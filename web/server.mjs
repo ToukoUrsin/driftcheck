@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractClaims, versionFromTitle } from '../core/extract.js';
-import { normIssue, check } from '../core/compare.js';
+import { normIssue, check, vnorm } from '../core/compare.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(here, 'public');
@@ -35,15 +35,12 @@ async function projectKeys() {
 async function resolvePage(input) {
   let s = String(input || '').trim();
   if (!s) { const e = new Error('Paste a cwiki.apache.org page link or a numeric page id.'); e.status = 400; throw e; }
-  // Short links (cwiki.apache.org/confluence/x/AJO8Aw) redirect to the page; follow them on cwiki only.
-  for (let hop = 0; hop < 3 && /^https?:\/\/cwiki\.apache\.org\/confluence\/x\/[A-Za-z0-9_-]+/.test(s); hop++) {
-    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 6000);
-    try {
-      const r = await fetch(s, { method: 'HEAD', redirect: 'manual', headers: UA, signal: ac.signal });
-      const loc = r.headers.get('location');
-      if (!loc) { const e = new Error('That short link does not point to a page on cwiki.apache.org.'); e.status = 404; throw e; }
-      s = new URL(loc, 'https://cwiki.apache.org').href;
-    } finally { clearTimeout(t); }
+  // Short links (cwiki.apache.org/confluence/x/AJO8Aw, or the tinyurl.action they redirect to) encode the page id
+  // as little-endian base64, so they resolve without a request.
+  const tiny = s.match(/^https?:\/\/cwiki\.apache\.org\/confluence\/(?:x\/|pages\/tinyurl\.action\?urlIdentifier=)([A-Za-z0-9_-]+)/);
+  if (tiny) {
+    const b = Buffer.from(tiny[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64'); const buf = Buffer.alloc(8); b.copy(buf, 0, 0, Math.min(8, b.length));
+    const n = buf.readBigUInt64LE(0); if (n > 0n) return String(n);
   }
   if (/^https?:\/\//.test(s) && !/^https?:\/\/cwiki\.apache\.org\//.test(s)) { const e = new Error('Only pages on cwiki.apache.org can be checked here. Install the app to check your own Confluence.'); e.status = 400; throw e; }
   let id = /^\d{3,12}$/.test(s) ? s : (s.match(/[?&]pageId=(\d{3,12})/) || [])[1];
@@ -76,8 +73,19 @@ async function checkLive(id) {
     const j = await get(JIRA + '/rest/api/2/search?validateQuery=false&maxResults=100&fields=' + FIELDS + '&jql=' + encodeURIComponent('key in (' + chunk.join(',') + ')'), 9000);
     for (const is of j.issues || []) raw[is.key] = normIssue(is, JIRA);
   }
-  const rows = check(claims, raw).map(({ loc, ...c }) => ({ ...c, issue: c.result.key || c.keys[0] ? slim(raw[c.result.key || c.keys[0]]) : null }));
+  const versions = await releases(new Set(Object.keys(raw).map((k) => k.split('-')[0])));
+  const rows = check(claims, raw, undefined, { versions }).map(({ loc, ...c }) => ({ ...c, issue: c.result.key || c.keys[0] ? slim(raw[c.result.key || c.keys[0]]) : null }));
   return { id: p.id, title: p.title, space: p.space?.key, url: 'https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=' + p.id, lastEdited: p.version?.when, checkedAt: new Date().toISOString(), live: true, rows };
+}
+// Each project's releases (cached an hour), so a page naming a renamed release isn't flagged as serious.
+const relCache = new Map();
+async function releases(projects) {
+  const out = {};
+  await Promise.all([...projects].slice(0, 6).map(async (p) => {
+    const c = relCache.get(p); if (c && Date.now() - c.t < 3600000) { out[p] = c.v; return; }
+    try { const v = new Set((await get(JIRA + '/rest/api/2/project/' + encodeURIComponent(p) + '/versions', 6000)).map((x) => vnorm(x.name))); relCache.set(p, { t: Date.now(), v }); out[p] = v; } catch (e) { /* no release list: version rules fall back */ }
+  }));
+  return out;
 }
 const slim = (i) => i && { key: i.key, url: i.url, summary: i.summary, status: i.status, resolution: i.resolution, fixVersions: i.fixVersions.map((v) => v.name) };
 

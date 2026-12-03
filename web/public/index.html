@@ -14,8 +14,8 @@
 <header class="top">
   <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
   <nav aria-label="Sections">
-    <a href="#try">Try it</a>
-    <a href="#evidence">Evidence</a>
+    <a class="nav-keep" href="#try">Try it</a>
+    <a class="nav-keep" href="#evidence">Evidence</a>
     <a href="#inside">In Atlassian</a>
     <a href="https://github.com/ToukoUrsin/driftcheck">Code</a>
     <a class="btn btn-small" href="#install">Install</a>
@@ -43,14 +43,14 @@
 <section id="evidence" class="evidence">
   <h2>Tested on 2,082 public Apache wiki pages</h2>
   <p class="measure">Every Kafka release plan and KIP, and every Flink FLIP, on cwiki.apache.org, checked against the real tickets on issues.apache.org with the same code the app runs. 710 pages make statements about a ticket that can be checked: 1,734 statements in all.</p>
-  <p class="measure">Driftcheck flagged <strong>57 serious contradictions on 56 pages</strong>: a page says a ticket is open, under discussion, dropped or due in one release, and Jira says otherwise. Each of the 57 was checked by hand against the page and the ticket: <strong>53 are right (93%)</strong>, and the 4 counted as wrong are listed first, each with its reason.</p>
-  <div class="compare" role="img" aria-label="Pages to read to find the same contradictions, out of 710 pages with checkable statements: 90-day stale-page rule 673, ticket-changed rule 147, Driftcheck 56">
-    <p class="compare-head">Pages someone has to read to find them (of the 710 pages with checkable statements)</p>
-    <div class="row"><span class="row-label">Flag pages not edited for 90 days</span><span class="bar"><span class="fill fill-base" style="--w:100%"></span></span><span class="row-n">673</span><span class="row-note">51 of them hold a confirmed contradiction (8%). Misses 1. You still have to find the line.</span></div>
-    <div class="row"><span class="row-label">Flag pages whose ticket changed after the page</span><span class="bar"><span class="fill fill-base" style="--w:21.8%"></span></span><span class="row-n">147</span><span class="row-note">36 hold one (24%). Misses 16. A timestamp check that never reads what the page says.</span></div>
-    <div class="row"><span class="row-label">Driftcheck</span><span class="bar"><span class="fill fill-dc" style="--w:8.3%"></span></span><span class="row-n">56</span><span class="row-note">Names the line, the ticket and what Jira says. 93% of serious flags checked as right.</span></div>
+  <p class="measure">Driftcheck flagged <strong>48 serious contradictions on 48 pages</strong>: a page says a ticket is open, under discussion, dropped or due in one release, and Jira says otherwise. Each of the 48 was checked one by one against the page and the ticket (by the builder, an AI agent; ambiguous counts as wrong): <strong>44 are right (92%)</strong>. The 4 counted as wrong are listed first, each with its reason.</p>
+  <div class="compare" role="img" aria-label="Pages someone has to open to find the 44 confirmed contradictions, out of 710 pages with checkable statements: 90-day stale-page rule 673, ticket-changed rule 147, Driftcheck 48">
+    <p class="compare-head">Pages someone has to open to find those 44 (of the 710 pages with checkable statements)</p>
+    <div class="row"><span class="row-label">Flag pages not edited for 90 days</span><span class="bar"><span class="fill fill-base" style="--w:100%"></span></span><span class="row-n">673</span><span class="row-note">43 of them hold one (6%). Misses 1. You still have to find the line.</span></div>
+    <div class="row"><span class="row-label">Flag pages whose ticket changed after the page</span><span class="bar"><span class="fill fill-base" style="--w:21.8%"></span></span><span class="row-n">147</span><span class="row-note">34 hold one (23%). Misses 10. A timestamp check that never reads what the page says.</span></div>
+    <div class="row"><span class="row-label">Driftcheck</span><span class="bar"><span class="fill fill-dc" style="--w:7.1%"></span></span><span class="row-n">48</span><span class="row-note">44 hold one (92%), and it names the line, the ticket and what Jira says.</span></div>
   </div>
-  <p class="small">Data fetched 2026-12-03. Recall is not measured: nobody has a list of every false line on these pages. <a href="/evidence">All 57 flags with our grades</a> · <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> · reproduce with <code>node bench/fetch-apache.mjs data/apache &amp;&amp; node bench/fetch-jira.mjs data/apache &amp;&amp; node bench/measure.mjs data/apache &gt; results.json</code></p>
+  <p class="small">Data fetched 2026-12-03. Recall is not measured: nobody has a list of every false line on these pages. Minor flags (owner, due date, release implied by a page title, a release Jira renamed) are shown in the app but not counted here. <a href="/evidence">All 48 flags with grades and reasons</a> · <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> · reproduce with <code>node bench/fetch-apache.mjs data/apache &amp;&amp; node bench/fetch-jira.mjs data/apache &amp;&amp; node bench/measure.mjs data/apache &gt; results.json</code></p>
 </section>
 
 <section id="try" class="try">
@@ -87,10 +87,11 @@
   <ol class="steps">
     <li><strong>Find the claims.</strong> It parses the page’s storage format: tables with a status, release, owner or due column, status lozenges, “Label: value” lines, and plain sentences like “PAY-12 shipped in 2.4”.</li>
     <li><strong>Ask Jira, as you.</strong> Every read and write runs with the signed-in user’s permissions. It never shows you a ticket you can’t open.</li>
-    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” and “Accepted” are left alone. Release plans are judged against their own release. An open umbrella ticket whose sub-tasks shipped, a rejected proposal whose ticket was done another way, and a ticket closed as “Later” are shown but not counted as serious.</li>
+    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” and “Accepted” are left alone. Release plans are judged against their own release. An open umbrella ticket whose sub-tasks shipped, a release Jira no longer has (renamed), a rejected proposal whose ticket was done another way, and a ticket closed as “Later” are shown but not counted as serious.</li>
     <li><strong>Fix in place, or say why not.</strong> Lozenges, versions, mentions and dates are rewritten exactly where they sit. Sentences are flagged but never rewritten.</li>
   </ol>
   <p class="measure small">No language model decides anything, and nothing is stored: the check is deterministic and runs on Atlassian’s Forge platform.</p>
+  <p class="measure small"><strong>Why not just embed the Jira macro?</strong> The macro shows a ticket’s live status, but the words around it don’t move: the Status column someone typed, “ships in 2.4”, “owner: Ana”, “due 12 Dec”. Those are what a release manager reads before a go/no-go, and what Driftcheck checks.</p>
 </section>
 
 <section id="install" class="install">

@@ -17,6 +17,11 @@ const claims = withClaims.flatMap((p) => p.claims.filter((c) => c.result && c.re
 const dis = claims.filter((c) => c.result.verdict === 'disagree');
 const sev3 = dis.filter((c) => c.result.severity === 3);
 const sev3Pages = new Set(sev3.map((c) => c.page.id));
+// Grades are matched to today's serious flags by page id + work item key; grades for flags the rules no longer raise are ignored.
+const flagKey = (pageId, issue) => pageId + '|' + issue;
+const live = new Set(sev3.map((c) => flagKey(c.page.id, c.result.key || c.keys[0])));
+if (grades) grades.items = grades.items.filter((x) => live.has(flagKey(String(x.id).split(':')[0], x.issue)));
+const ungraded = grades ? [...live].filter((k) => !grades.items.some((x) => flagKey(String(x.id).split(':')[0], x.issue) === k)) : [];
 // Ground truth for the baselines: pages holding a serious flag that grading confirmed (falls back to all serious flags without grades).
 const confirmed = grades ? new Set(grades.items.filter((x) => x.grade === 'correct').map((x) => String(x.id).split(':')[0])) : sev3Pages;
 const stale = withClaims.filter((p) => (today - new Date(p.lastEdited)) / DAY > 90);
@@ -33,7 +38,7 @@ let precision = null;
 if (grades) {
   const g = grades.items.filter((x) => x.grade === 'correct' || x.grade === 'wrong');
   const ok = g.filter((x) => x.grade === 'correct').length;
-  precision = { sampled: g.length, correct: ok, rate: +(ok / g.length).toFixed(3), seed: grades.seed, method: grades.method };
+  precision = { sampled: g.length, correct: ok, rate: +(ok / g.length).toFixed(3), ungraded_serious_flags: ungraded.length, seed: grades.seed, method: grades.method };
 }
 const precRate = precision ? precision.rate : 1;
 

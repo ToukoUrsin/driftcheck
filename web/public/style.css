@@ -149,3 +149,5 @@ details.unk .k{font:500 .82rem var(--mono);color:var(--ink)}
 .flags .why{grid-column:2;font-size:.88rem;color:var(--ink-2)}
 .flags .k{font:500 .84rem var(--mono)}
 @media (max-width:640px){.flags li{grid-template-columns:1fr}.flags .sv,.flags .why{grid-column:1}}
+.t-min{background:var(--amber-wash);color:var(--amber)}.t-dis-0{background:var(--paper-2);color:var(--ink-2)}
+@media (max-width:900px){.top nav{gap:.9rem}.top nav a.nav-keep{display:inline}}

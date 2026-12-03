@@ -39,7 +39,8 @@ export function normIssue(raw, base) {
     resolved: f.resolutiondate ? f.resolutiondate.slice(0, 10) : null,
     statusSince: f.statuscategorychangedate ? f.statuscategorychangedate.slice(0, 10) : null,
     fixVersions: (f.fixVersions || []).map((v) => ({ name: v.name, released: !!v.released, releaseDate: v.releaseDate || null })),
-    assignee: f.assignee ? { id: f.assignee.accountId || f.assignee.key || f.assignee.name, name: f.assignee.displayName } : null,
+    // Cloud users have an accountId shared by Jira and Confluence; Server/DC user keys differ per product.
+    assignee: f.assignee ? { id: f.assignee.accountId || f.assignee.key || f.assignee.name, name: f.assignee.displayName, cloud: !!f.assignee.accountId } : null,
     due: f.duedate || null,
     // Umbrella items: sub-tasks often ship in the planned release while the parent's fix version moves on.
     subtasks: { total: (f.subtasks || []).length, done: (f.subtasks || []).filter((s) => s.fields?.status?.statusCategory?.key === 'done').length },
@@ -54,7 +55,7 @@ const CAT_LABEL = { new: 'not started', indeterminate: 'in progress', done: 'don
  * Verdict for one claim. Returns { verdict: 'agree'|'disagree'|'unknown', severity: 1-3, says, jira, why }.
  * severity 3 = a reader would act on the wrong fact (says done/shipped but it isn't, or vice versa).
  */
-export function judge(claim, issues, today = new Date().toISOString().slice(0, 10)) {
+export function judge(claim, issues, today = new Date().toISOString().slice(0, 10), ctx = {}) {
   const list = claim.keys.map((k) => issues[k]).filter((i) => i && i.category !== 'neutral');
   if (!list.length) return { verdict: 'unknown', why: 'work item not found or closed as duplicate' };
   if (claim.kind === 'status') {
@@ -98,12 +99,16 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     // A fix version on another release line ("kubernetes-operator-1.16.0" vs a page's "2.4.0") is not comparable.
     if (i.fixVersions.every((v) => /^[a-z][\w-]*?-\d/i.test(v.name)) && !/[a-z]/i.test(claim.value)) return { verdict: 'unknown', why: 'different release line' };
     const names = i.fixVersions.map((v) => v.name).join(', ');
+    // The page names a release Jira doesn't have (renamed, e.g. 0.8.3 -> 0.9.0.0, or never created): show it, not serious.
+    const proj = i.key.split('-')[0], known = ctx.versions && ctx.versions[proj];
+    if (known && known.size && !known.has(want)) return { verdict: 'disagree', severity: 2, key: i.key, says: claim.value, jira: 'fix version ' + names + '; Jira ' + proj + ' has no release ' + claim.value, suggested: i.fixVersions[i.fixVersions.length - 1].name, why: 'release ' + claim.value + ' is not a version in Jira (renamed or never created)' };
     const st = i.subtasks || { total: 0, done: 0 };
     if (i.category !== 'done' && st.total > 0) return { verdict: 'disagree', severity: 2, key: i.key, says: claim.value, jira: 'fix version ' + names + ' · ' + i.status + ' · ' + st.done + ' of ' + st.total + ' sub-tasks done', suggested: null, why: 'umbrella work item still open; its sub-tasks may have shipped in ' + claim.value };
     return { verdict: 'disagree', severity: claim.weak ? 2 : 3, key: i.key, says: claim.value, jira: 'fix version ' + names + (i.category === 'done' ? '' : ' · ' + i.status), suggested: i.fixVersions[i.fixVersions.length - 1].name, why: claim.weak ? 'release implied by the page title, not written next to the ticket' : null };
   }
   if (claim.kind === 'owner') {
     const i = list[0];
+    if (claim.user && i.assignee && !i.assignee.cloud) return { verdict: 'unknown', why: 'user mention on a Server/Data Center site: its user id can’t be matched to the Jira assignee' };
     if (!claim.user) {
       if (!i.assignee) return { verdict: 'unknown', why: 'unassigned in Jira' };
       const a = i.assignee.name.toLowerCase(), b = String(claim.value).toLowerCase().replace(/^@/, '');
@@ -124,10 +129,11 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
 }
 
 /** Check every claim; returns claims with verdicts, worst first. */
-export function check(claims, issues, today) {
-  const out = claims.map((c) => ({ ...c, result: judge(c, issues, today) }));
+/** ctx.versions: { PROJECTKEY: Set of normalised release names } (optional). */
+export function check(claims, issues, today, ctx = {}) {
+  const out = claims.map((c) => ({ ...c, result: judge(c, issues, today, ctx) }));
   const rank = (c) => (c.result.verdict === 'disagree' ? 10 + (c.result.severity || 0) : c.result.verdict === 'agree' ? 1 : 0);
   return out.sort((a, b) => rank(b) - rank(a));
 }
 
-export { CAT_LABEL };
+export { CAT_LABEL, vnorm };

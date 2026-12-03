@@ -70,16 +70,16 @@ export function PageReport({ pageId, compact = false }) {
     setBusy(null);
     if (res.ok) {
       showFlag({ id: 'dc-fix-' + row.id, title: 'Page updated', description: res.summary, type: 'success', isAutoDismiss: true });
-      setNote({ ok: true, text: 'Updated: ' + res.summary + '. Reload the page to see it.' });
-      load();
+      setNote({ ok: true, text: 'Updated: ' + res.summary + '. Reloading the page…' });
+      setTimeout(() => router.reload(), 1800);
     } else setNote({ ok: false, text: res.reason || res.error });
   };
   const fixAll = async () => {
     setBusy('all'); setNote(null);
     const res = await invoke('fixAll', { pageId: data.pageId });
     setBusy(null);
-    setNote(res.fixed?.length ? { ok: true, text: 'Updated ' + res.fixed.length + ': ' + res.fixed.join('; ') + '. Reload the page to see it.' } : { ok: false, text: res.reason || res.error || 'Nothing to fix.' });
-    load();
+    setNote(res.fixed?.length ? { ok: true, text: 'Updated ' + res.fixed.length + ': ' + res.fixed.join('; ') + '. Reloading the page…' } : { ok: false, text: res.reason || res.error || 'Nothing to fix.' });
+    if (res.fixed?.length) setTimeout(() => router.reload(), 1800); else load();
   };
 
   if (!data.rows.length) {
@@ -107,6 +107,7 @@ export function PageReport({ pageId, compact = false }) {
         <TabPanel>
           <Stack space="space.150">
             {fixableCount > 1 ? <Inline><LoadingButton isLoading={busy === 'all'} onClick={fixAll}>{'Update all ' + fixableCount + ' to match Jira'}</LoadingButton></Inline> : null}
+            {dis.length > fixableCount ? <Text>{(dis.length - fixableCount) + (dis.length - fixableCount === 1 ? ' is' : ' are') + ' in a sentence or has no single right value, so ' + (dis.length - fixableCount === 1 ? 'it needs' : 'they need') + ' a manual edit.'}</Text> : null}
             {dis.map((r) => <ClaimCard key={r.id} row={r} busy={busy === r.id} onFix={() => fix(r)} />)}
             {!dis.length ? <Text>Nothing to fix.</Text> : null}
           </Stack>

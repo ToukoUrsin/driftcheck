@@ -28,7 +28,7 @@ const App = () => {
     <Stack space="space.200">
       {wrong.length
         ? <SectionMessage appearance="warning" title={wrong.length + (wrong.length === 1 ? ' page is' : ' pages are') + ' out of date about ' + key}><Text>{wrong.length === 1 ? 'It says something Jira no longer agrees with. Readers of that page will act on the old fact.' : 'They say something Jira no longer agrees with. Readers of those pages will act on the old fact.'}</Text></SectionMessage>
-        : <SectionMessage appearance="success" title={'Docs agree with Jira'}><Text>{pages.length + (pages.length === 1 ? ' page mentions ' : ' pages mention ') + key + ' and still tell the truth.'}</Text></SectionMessage>}
+        : <SectionMessage appearance="success" title={'Docs agree with Jira'}><Text>{pages.length + (pages.length === 1 ? ' page mentions ' + key + ' and still tells the truth.' : ' pages mention ' + key + ' and still tell the truth.')}</Text></SectionMessage>}
       {wrong.map((p) => (
         <Stack key={p.pageId} space="space.100">
           <Heading size="xsmall">{p.url ? <Link href={p.url} openNewTab>{p.title}</Link> : p.title}</Heading>

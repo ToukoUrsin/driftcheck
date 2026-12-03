@@ -3,7 +3,7 @@
 // signed-in user, so people only see and fix what their own permissions allow.
 import api, { route, assumeTrustedRoute } from '@forge/api';
 import { extractClaims, versionFromTitle } from '../../core/extract.js';
-import { normIssue, check } from '../../core/compare.js';
+import { normIssue, check, vnorm } from '../../core/compare.js';
 import { applyFix, fixable } from '../../core/fix.js';
 
 const FIELDS = ['summary', 'status', 'resolution', 'resolutiondate', 'fixVersions', 'assignee', 'duedate', 'statuscategorychangedate', 'subtasks'];
@@ -68,6 +68,18 @@ export async function fetchIssues(keys) {
   return out;
 }
 
+/** Each project's release names, so a page naming a renamed release is shown but not called serious. */
+export async function releases(issues) {
+  const out = {};
+  for (const p of [...new Set(Object.keys(issues).map((k) => k.split('-')[0]))].slice(0, 6)) {
+    try {
+      const r = await api.asUser().requestJira(route`/rest/api/3/project/${p}/versions`);
+      if (r.ok) out[p] = new Set((await r.json()).map((v) => vnorm(v.name)));
+    } catch (e) { /* no release list: version rules fall back */ }
+  }
+  return out;
+}
+
 export async function getPage(pageId) {
   return json(await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${pageId}?body-format=storage`), 'page read');
 }
@@ -79,7 +91,7 @@ export async function checkPage(pageId, opts = {}) {
   const keys = opts.projectKeys || (await projectKeys());
   const claims = extractClaims(storage, { title: page.title, titleVersion: versionFromTitle(page.title), projectKeys: keys });
   const issues = await fetchIssues(claims.flatMap((c) => c.keys));
-  const checked = check(claims, issues);
+  const checked = check(claims, issues, undefined, { versions: await releases(issues) });
   const base = await siteBase();
   const names = await userNames(checked.filter((c) => c.kind === 'owner' && c.user).map((c) => c.value));
   const rows = checked.map((c) => ({
@@ -125,7 +137,7 @@ export async function fixClaim(pageId, claimId, expectVersion) {
   const claim = claims.find((c) => c.id === claimId);
   if (!claim) return { ok: false, reason: 'That statement is no longer on the page.' };
   const issues = await fetchIssues(claim.keys);
-  const [c] = check([claim], issues);
+  const [c] = check([claim], issues, undefined, { versions: await releases(issues) });
   const issue = issues[c.result.key || claim.keys[0]];
   const fx = applyFix(storage, claim, c.result, issue);
   if (!fx) return { ok: false, reason: c.result.verdict === 'disagree' ? 'This statement has no safe one-click fix. Edit the page.' : 'Page and Jira already agree.' };

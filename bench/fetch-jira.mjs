@@ -31,4 +31,11 @@ for (let i = 0; i < all.length; i += 100) {
   await sleep(400);
 }
 await fs.writeFile(path.join(out, 'issues.json'), JSON.stringify({ fetchedAt: new Date().toISOString(), base: JIRA, issues }));
+// Every release each project has, so a page naming a release Jira doesn't have (renamed) is not counted as serious.
+const versions = {};
+for (const p of projectKeys) {
+  const r = await fetch(JIRA + '/rest/api/2/project/' + p + '/versions', { headers: { Accept: 'application/json', 'User-Agent': 'driftcheck-benchmark (public data research)' } });
+  if (r.ok) versions[p] = (await r.json()).map((v) => v.name);
+}
+await fs.writeFile(path.join(out, 'versions.json'), JSON.stringify({ fetchedAt: new Date().toISOString(), versions }));
 console.log('keys', all.length, 'found', Object.keys(issues).length);

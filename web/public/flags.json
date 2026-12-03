@@ -83,16 +83,6 @@
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6490 as done (Resolved (Fixed) since 2018-10-20)."
   },
   {
-   "id": "50860288:0",
-   "page": "KIP-3 - Mirror Maker Enhancement",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50860288",
-   "issue": "KAFKA-1997",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
-  },
-  {
    "id": "62690048:0",
    "page": "KIP-52: Connector Control APIs",
    "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62690048",
@@ -101,16 +91,6 @@
    "jira_says": "Resolved (Fixed) since 2016-04-20",
    "grade": "correct",
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-2370 as done (Resolved (Fixed) since 2016-04-20)."
-  },
-  {
-   "id": "50859269:0",
-   "page": "KIP-1 - Remove support of request.required.acks",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50859269",
-   "issue": "KAFKA-1697",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
   },
   {
    "id": "311627623:0",
@@ -193,16 +173,6 @@
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-4208 as done (Resolved (Fixed) since 2017-04-29)."
   },
   {
-   "id": "53740845:0",
-   "page": "KIP-16 - Automated Replica Lag Tuning",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=53740845",
-   "issue": "KAFKA-1546",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
-  },
-  {
    "id": "61311226:0",
    "page": "KIP-29 - Add an IsrPropagateIntervalMs configuration to KafkaConfig",
    "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=61311226",
@@ -211,26 +181,6 @@
    "jira_says": "Resolved (Fixed) since 2015-08-13",
    "grade": "correct",
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-2406 as done (Resolved (Fixed) since 2015-08-13)."
-  },
-  {
-   "id": "51809757:0",
-   "page": "KIP-8 - Add a flush method to the producer API",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=51809757",
-   "issue": "KAFKA-1865",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
-  },
-  {
-   "id": "53739782:0",
-   "page": "KIP-15 - Add a close method with a timeout in the producer",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=53739782",
-   "issue": "KAFKA-1660",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
   },
   {
    "id": "51806551:0",
@@ -353,16 +303,6 @@
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6498 as done (Resolved (Done) since 2021-11-03)."
   },
   {
-   "id": "75979789:0",
-   "page": "KIP-284: Set default retention ms for Streams repartition topics to Long.MAX_VALUE",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75979789",
-   "issue": "KAFKA-6535",
-   "page_says": "1.2",
-   "jira_says": "fix version 2.0.0",
-   "grade": "correct",
-   "reason": "The page names release 1.2, which never shipped under that number (it became 2.0.0); Jira records the fix in 2.0.0."
-  },
-  {
    "id": "74691099:0",
    "page": "KIP-242: Mask password in Kafka Connect Rest API response",
    "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74691099",
@@ -393,26 +333,6 @@
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6455 as done (Resolved (Fixed) since 2019-05-18)."
   },
   {
-   "id": "75972350:1",
-   "page": "KIP-259: Improve Streams DSL Timestamp Propagation Semantics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972350",
-   "issue": "KAFKA-6455",
-   "page_says": "1.2",
-   "jira_says": "fix version 2.3.0",
-   "grade": "correct",
-   "reason": "The page puts KAFKA-6455 in 1.2; Jira says it shipped in 2.3.0."
-  },
-  {
-   "id": "67639958:0",
-   "page": "KIP-115: Enforce offsets.topic.replication.factor upon __consumer_offsets auto topic creation",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=67639958",
-   "issue": "KAFKA-3959",
-   "page_says": "0.10.3.0",
-   "jira_says": "fix version 0.11.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.10.3.0, which never shipped under that number (it became 0.11.0.0); Jira records the fix in 0.11.0.0."
-  },
-  {
    "id": "62696048:0",
    "page": "KIP-60 - Make Java client classloading more flexible",
    "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62696048",
@@ -421,16 +341,6 @@
    "jira_says": "Resolved (Fixed) since 2016-08-23",
    "grade": "correct",
    "reason": "The page says “Under Discussion”; Jira resolved KAFKA-3680 as done (Resolved (Fixed) since 2016-08-23)."
-  },
-  {
-   "id": "50860018:0",
-   "page": "KIP-2 - Refactor brokers to allow listening on multiple ports and IPs",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50860018",
-   "issue": "KAFKA-1809",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct",
-   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
   },
   {
    "id": "61337336:0",

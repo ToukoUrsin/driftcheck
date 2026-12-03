@@ -79,3 +79,15 @@ test('umbrella, rejected-but-done and "Later" are shown but not serious', () => 
   const [ac] = check([{ kind: 'status', keys: ['RJ-1'], value: 'Accepted' }], issues);
   assert.equal(ac.result.verdict, 'unknown'); assert.match(ac.result.why, /decision/);
 });
+
+test('a release Jira does not have is minor; Server user mentions are not compared', () => {
+  const raw = (key, fix, assignee) => normIssue({ key, fields: { summary: key, status: { name: 'Resolved', statusCategory: { key: 'done' } }, resolution: { name: 'Fixed' }, fixVersions: [{ name: fix }], assignee } });
+  const issues = { 'KX-1': raw('KX-1', '0.9.0.0'), 'KX-2': raw('KX-2', '2.0.0', { key: 'JIRAUSER1', displayName: 'Ana' }) };
+  const versions = { KX: new Set(['0.9', '2']) };
+  const [renamed] = check([{ kind: 'version', keys: ['KX-1'], value: '0.8.3' }], issues, undefined, { versions });
+  assert.equal(renamed.result.severity, 2); assert.match(renamed.result.why, /not a version in Jira/);
+  const [wrong] = check([{ kind: 'version', keys: ['KX-2'], value: '0.9' }], issues, undefined, { versions });
+  assert.equal(wrong.result.severity, 3);
+  const [owner] = check([{ kind: 'owner', keys: ['KX-2'], value: '8aa98087', user: true }], issues);
+  assert.equal(owner.result.verdict, 'unknown');
+});
