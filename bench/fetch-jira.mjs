@@ -6,7 +6,7 @@ import { extractClaims, versionFromTitle } from '../core/extract.js';
 
 const out = process.argv[2] || 'data/apache';
 const JIRA = 'https://issues.apache.org/jira';
-const FIELDS = 'summary,status,resolution,resolutiondate,fixVersions,assignee,duedate,statuscategorychangedate,updated';
+const FIELDS = 'summary,status,resolution,resolutiondate,fixVersions,assignee,duedate,statuscategorychangedate,updated,subtasks,issuetype';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const index = JSON.parse(await fs.readFile(path.join(out, 'index.json'), 'utf8'));
 const projectKeys = new Set(['KAFKA', 'FLINK']);

@@ -10,9 +10,17 @@ Built by Touko Ursin with AI agents (Claude).
 
 ## The number
 
-On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,734 checkable statements about tickets on issues.apache.org. Driftcheck flags **78 serious contradictions on 77 pages**. Every one was checked against the page and the ticket: **73 of 78 are right (94%)**; the 5 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json).
+On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,734 checkable statements about tickets on issues.apache.org. Driftcheck flags **57 serious contradictions on 56 pages**. Every one was checked against the page and the ticket: **53 of 57 are right (93%)**; the 4 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json) and on [/evidence](https://hk-codegeist2026.fly.dev/evidence).
 
-The strongest naive baseline, “flag every page not edited for 90 days”, flags **673 pages**; only 75 of them (11%) contain such a contradiction, it misses 2, and it never says which line is wrong. Driftcheck sends a reader to 77 pages instead of 673, and names the line, the ticket and what Jira says.
+Two naive baselines, scored on the same 710 pages against the 52 pages with a confirmed contradiction:
+
+| Rule | Pages flagged | Hold a confirmed contradiction | Misses | Names the line |
+|---|---|---|---|---|
+| Page not edited for 90+ days | 673 | 51 (8%) | 1 | no |
+| A ticket on the page changed status after the page was last edited | 147 | 36 (24%) | 16 | no |
+| **Driftcheck** | **56** | **52 (93%)** | 0 | yes |
+
+The baselines are scored against Driftcheck's own confirmed flags, so “misses 0” for Driftcheck is by construction, not a recall measurement. Recall is not measured: there is no list of every false line on these pages.
 
 All figures are in [numbers.json](numbers.json), measured on the commit named inside it. Grading was done by the builder (an AI agent) reading each page statement and Jira issue; ambiguous cases count as wrong.
 
@@ -48,7 +56,7 @@ The benchmark imports the same `core/` modules the Forge app runs. Pages and tic
 
 1. **Find the claims** (`core/extract.js`). Parses Confluence storage format with source offsets. Claims come from tables with a status / release / owner / due / ticket column, status lozenges, two-column property tables, “Label: value” lines, plain sentences with exactly one ticket key (“PAY-12 shipped in 2.4”), and, weakly, the release in a page title.
 2. **Ask Jira** (`src/lib/service.js`). Batch JQL by key, as the signed-in user (`asUser`), so nobody sees a ticket they couldn’t open. Pages that embed a work item are found from Jira’s “mentioned in” remote links plus CQL text search.
-3. **Compare by meaning** (`core/compare.js`). Status categories and resolutions, not label strings: Won’t Fix / Won’t Do / Cancelled are “dropped”, Duplicate / Auto Closed are ignored, “partially done”, “accepted”, “subsumed” are left alone. Release plans are judged against their own release. Versions are normalised (`v2.4.0` = `2.4`). Severity 3 = done vs not done, dropped, wrong release; 2 = owner, date, title-implied release.
+3. **Compare by meaning** (`core/compare.js`). Status categories and resolutions, not label strings: Won’t Fix / Won’t Do / Cancelled are “dropped”, Duplicate / Auto Closed are ignored, “partially done”, “accepted”, “approved”, “subsumed” are left alone. Release plans are judged against their own release. Versions are normalised (`v2.4.0` = `2.4`). Severity 3 = done vs not done, dropped, wrong release; 2 = owner, date, title-implied release.
 4. **Fix in place** (`core/fix.js`). Rewrites the status lozenge (with matching colour), version text, user mention or date exactly where it sits, then saves a new page version with the message “Driftcheck: … (matched to Jira)”. It refuses if the page changed since you looked. Sentences are flagged but never rewritten.
 
 No language model is involved in any decision, and the app stores nothing. Rovo uses the actions; the answers come from the same deterministic check.
@@ -71,7 +79,9 @@ test/        node --test test/core.test.mjs
 
 - It checks statements tied to a ticket key. A sentence about work with no key (“checkout ships next week”) is out of scope.
 - Free-text statuses are mapped with rules. Unusual status words land in “can’t check” rather than being guessed.
-- Sometimes Jira is the stale side. Of the 5 wrong Apache flags, 3 are pages that are right while the ticket’s fix version or status is out of date, 1 is a page that kept a template’s ticket and release, and 1 is a new proposal that links an old closed ticket. Driftcheck shows both sides and only rewrites when a person clicks.
+- Sometimes the page is right and the flag is not. Of the 4 wrong Apache flags: 1 page keeps a template's ticket and release, 1 new proposal links an old closed ticket as background, 1 ticket's status in Jira is out of date, and 1 is a backport where page and Jira each name a different correct release. Driftcheck shows both sides and only rewrites when a person clicks.
+- Shown but not counted as serious: an open umbrella ticket whose sub-tasks shipped in the page's release, a rejected proposal whose ticket was done another way, a ticket closed as “Later”, owner and due-date mismatches, releases implied only by a page title.
+- Recall is not measured; the precision grades were done by the builder (an AI agent), one written rule, ambiguous counts as wrong.
 - Space scan checks the 25 most recently edited pages per run to stay inside Forge time limits.
 - Data Center is not supported; Forge is Cloud only.
 

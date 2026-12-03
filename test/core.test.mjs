@@ -62,3 +62,20 @@ test('helpers', () => {
   assert.equal(claimCategory('DONE'), 'done');
   assert.equal(claimCategory("Won't do"), 'dropped');
 });
+
+test('umbrella, rejected-but-done and "Later" are shown but not serious', () => {
+  const raw = (key, cat, status, res, fix, subs = []) => normIssue({ key, fields: { summary: key, status: { name: status, statusCategory: { key: cat } }, resolution: res ? { name: res } : null, fixVersions: fix ? [{ name: fix }] : [], subtasks: subs.map((c) => ({ fields: { status: { statusCategory: { key: c } } } })) } });
+  const issues = {
+    'UM-1': raw('UM-1', 'indeterminate', 'In Progress', null, '2.0', ['done', 'done', 'new']),
+    'RJ-1': raw('RJ-1', 'done', 'Resolved', 'Fixed', '1.5'),
+    'LT-1': raw('LT-1', 'done', 'Closed', 'Later', null),
+  };
+  const [um] = check([{ kind: 'version', keys: ['UM-1'], value: '1.9' }], issues);
+  assert.equal(um.result.verdict, 'disagree'); assert.equal(um.result.severity, 2); assert.match(um.result.jira, /2 of 3 sub-tasks done/);
+  const [rj] = check([{ kind: 'status', keys: ['RJ-1'], value: 'Rejected' }], issues);
+  assert.equal(rj.result.severity, 2);
+  const [lt] = check([{ kind: 'status', keys: ['LT-1'], value: 'Done' }], issues);
+  assert.equal(lt.result.severity, 2); assert.match(lt.result.why, /Later/);
+  const [ac] = check([{ kind: 'status', keys: ['RJ-1'], value: 'Accepted' }], issues);
+  assert.equal(ac.result.verdict, 'unknown'); assert.match(ac.result.why, /decision/);
+});

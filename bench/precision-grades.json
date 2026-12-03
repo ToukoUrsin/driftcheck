@@ -1,714 +1,577 @@
 {
- "seed": "all (no sampling: every serious flag graded)",
- "method": "Every severity-3 flag on the Apache data was checked one by one by the builder (an AI agent, Claude) reading the page statement and the Jira issue. A flag counts as correct when a reader of the page would be misled about the current state of the work. Ambiguous cases count as wrong.",
- "graded_on_commit_core": "core/ at the commit in numbers.json",
+ "seed": null,
+ "method": "Every severity-3 flag on the Apache data was graded by the builder (an AI agent, Claude, run by Touko Ursin) against one written rule. A flag is correct when a reader who trusts that line would be wrong about the work item as Jira records it today, and Jira is not itself the stale side. A flag is wrong when the line is not about that ticket (template copy, background link) or the page is right and Jira is stale. Ambiguous cases count as wrong. Each grade has its reason; check any of them against cwiki.apache.org and issues.apache.org.",
+ "gradedAt": "2026-12-03",
  "items": [
   {
-   "id": "293046859:1",
-   "page": "FLIP-425: Asynchronous Execution Model",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=293046859",
-   "issue": "FLINK-34973",
-   "page_says": "2.0",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "67640736:1",
-   "page": "KIP-116: Add State Store Checkpoint Interval Configuration",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=67640736",
-   "issue": "KAFKA-4317",
-   "page_says": "Rejected",
-   "jira_says": "Resolved (Fixed) since 2017-02-17",
-   "grade": "correct"
-  },
-  {
-   "id": "247827660:1",
-   "page": "FLIP-304: Pluggable Failure Enrichers",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=247827660",
-   "issue": "FLINK-31508",
-   "page_says": "1.18",
-   "jira_says": "fix version 2.1.0",
-   "grade": "wrong",
-   "note": "FLIP-304 shipped in 1.18 per the release notes; the ticket's fix version 2.1.0 likely reflects a later subtask. Not clearly a page error"
-  },
-  {
-   "id": "293046861:1",
-   "page": "FLIP-426: Grouping Remote State Access",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=293046861",
-   "issue": "FLINK-34981",
-   "page_says": "2.0",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "73632042:1",
-   "page": "KIP-179 - Change ReassignPartitionsCommand to use AdminClient",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=73632042",
-   "issue": "KAFKA-5601",
-   "page_says": "Withdrawn",
-   "jira_says": "Resolved (Fixed) since 2020-05-15",
-   "grade": "correct"
-  },
-  {
-   "id": "321719074:1",
-   "page": "KIP-1091: Improved Kafka Streams operator metrics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=321719074",
-   "issue": "KAFKA-17561",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2024-11-18",
-   "grade": "correct"
-  },
-  {
-   "id": "61337336:1",
-   "page": "KIP-45 - Standardize all client sequence interaction on j.u.Collection.",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=61337336",
-   "issue": "KAFKA-3006",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2016-03-18",
-   "grade": "correct"
-  },
-  {
-   "id": "75968185:1",
-   "page": "KIP-254: JsonConverter Exception Handeling",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75968185",
-   "issue": "KAFKA-6490",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2018-10-20",
-   "grade": "correct"
-  },
-  {
-   "id": "293046857:1",
-   "page": "FLIP-424: Asynchronous State APIs",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=293046857",
-   "issue": "FLINK-34974",
-   "page_says": "2.0",
-   "jira_says": "fix version 2.5.0 · In Progress",
-   "grade": "correct"
-  },
-  {
-   "id": "75976307:1",
-   "page": "KIP-270 - A Scala Wrapper Library for Kafka Streams",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75976307",
-   "issue": "KAFKA-6670",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2018-04-23",
-   "grade": "correct"
-  },
-  {
-   "id": "132321191:1",
-   "page": "FLIP-79 Flink Function DDL Support3",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=132321191",
-   "issue": "FLINK-7151",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Closed (Fixed) since 2024-04-01",
-   "grade": "correct"
-  },
-  {
-   "id": "158874971:1",
-   "page": "KIP-668: Expose REST endpoint to list converter plugins",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=158874971",
-   "issue": "KAFKA-4279",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Won't Do) since 2022-06-24",
-   "grade": "correct"
-  },
-  {
-   "id": "80445997:1",
-   "page": "KIP-286: producer.send() should not block on metadata update",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=80445997",
-   "issue": "KAFKA-6705",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Won't Fix) since 2018-04-24",
-   "grade": "correct"
-  },
-  {
-   "id": "217390040:1",
-   "page": "FLIP-250: Support Customized Kubernetes Schedulers Proposal",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=217390040",
-   "issue": "FLINK-26559",
-   "page_says": "1.17",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "97552162:1",
-   "page": "FLIP-28: Long-term goal of making flink-table Scala-free",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=97552162",
-   "issue": "FLINK-11063",
-   "page_says": "\"Discarded\"",
-   "jira_says": "Closed (Implemented) since 2022-01-25",
-   "grade": "correct"
-  },
-  {
-   "id": "62696048:1",
-   "page": "KIP-60 - Make Java client classloading more flexible",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62696048",
-   "issue": "KAFKA-3680",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2016-08-23",
-   "grade": "correct"
-  },
-  {
-   "id": "75972350:1",
-   "page": "KIP-259: Improve Streams DSL Timestamp Propagation Semantics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972350",
-   "issue": "KAFKA-6455",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2019-05-18",
-   "grade": "correct"
-  },
-  {
-   "id": "75979789:2",
-   "page": "KIP-284: Set default retention ms for Streams repartition topics to Long.MAX_VALUE",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75979789",
-   "issue": "KAFKA-6535",
-   "page_says": "1.2",
-   "jira_says": "fix version 2.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "53740845:2",
-   "page": "KIP-16 - Automated Replica Lag Tuning",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=53740845",
-   "issue": "KAFKA-1546",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "301796079:1",
-   "page": "FLIP-447: Upgrade FRocksDB from 6.20.3  to 8.10.0",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=301796079",
-   "issue": "FLINK-35573",
-   "page_says": "2.0",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "181306178:1",
-   "page": "KIP-737: Add canTrackSource to ReplicationPolicy",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=181306178",
-   "issue": "KAFKA-9726",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2021-07-01",
-   "grade": "correct"
-  },
-  {
-   "id": "50860018:2",
-   "page": "KIP-2 - Refactor brokers to allow listening on multiple ports and IPs",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50860018",
-   "issue": "KAFKA-1809",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "87298200:1",
-   "page": "KIP-335: Consider configurations for KafkaStreams",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=87298200",
-   "issue": "KAFKA-6127",
-   "page_says": "Discarded",
-   "jira_says": "Resolved (Fixed) since 2020-09-18",
-   "grade": "correct"
-  },
-  {
-   "id": "75972258:1",
-   "page": "KIP-256: Add RocksDB statistics via Streams metrics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972258",
-   "issue": "KAFKA-6498",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Done) since 2021-11-03",
-   "grade": "correct"
-  },
-  {
-   "id": "165224366:1",
-   "page": "KIP-681: Rename master key in delegation token feature",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=165224366",
-   "issue": "KAFKA-10201",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2021-07-14",
-   "grade": "correct"
-  },
-  {
-   "id": "75958025:1",
-   "page": "KIP-249: Add Delegation Token Operations to KafkaAdminClient",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75958025",
-   "issue": "KAFKA-6447",
-   "page_says": "[\"Under Discussion\"]",
-   "jira_says": "Resolved (Fixed) since 2018-04-11",
-   "grade": "correct"
-  },
-  {
-   "id": "61311226:1",
-   "page": "KIP-29 - Add an IsrPropagateIntervalMs configuration to KafkaConfig",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=61311226",
-   "issue": "KAFKA-2406",
-   "page_says": "[\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2015-08-13",
-   "grade": "correct"
-  },
-  {
-   "id": "80453062:1",
-   "page": "KIP-DRAFT: Error Handling in Connect",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=80453062",
-   "issue": "KAFKA-6738",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2018-05-30",
-   "grade": "correct"
-  },
-  {
-   "id": "355568048:1",
-   "page": "KIP-1177: Consider renaming org.apache.kafka.storage.internals.log.RemoteStorageThreadPool metrics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=355568048",
-   "issue": "KAFKA-19150",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2025-09-28",
-   "grade": "correct"
-  },
-  {
-   "id": "240882934:1",
-   "page": "FLIP-291: Externalized Declarative Resource Management",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=240882934",
-   "issue": "FLINK-31316",
-   "page_says": "1.18",
-   "jira_says": "fix version 2.5.0 · In Progress",
-   "grade": "correct"
-  },
-  {
-   "id": "74690904:1",
-   "page": "KIP-240: AdminClient.listReassignments AdminClient.describeReassignments",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74690904",
-   "issue": "KAFKA-6379",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2020-05-15",
-   "grade": "correct"
-  },
-  {
-   "id": "228494279:1",
-   "page": "FLIP-261: Support DEFAULT Constraint In Sql DDL",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=228494279",
-   "issue": "FLINK-4557",
-   "page_says": "1.3",
-   "jira_says": "fix version 1.4.0",
-   "grade": "wrong",
-   "note": "FLIP-261 carries FLIP-11's template values (FLINK-4557, release 1.3); the flag is technically true but the suggested fix is meaningless"
-  },
-  {
-   "id": "51809757:2",
-   "page": "KIP-8 - Add a flush method to the producer API",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=51809757",
-   "issue": "KAFKA-1865",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "87298631:1",
-   "page": "KIP-340: Allow kafka-reassign-partitions.sh and kafka-log-dirs.sh to take admin client property file",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=87298631",
-   "issue": "KAFKA-7147",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2018-08-10",
-   "grade": "correct"
-  },
-  {
-   "id": "311627623:1",
-   "page": "KIP-1067: Remove ReplicaVerificationTool in 5.0 (deprecate in 3.9)",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=311627623",
-   "issue": "KAFKA-17073",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2024-07-16",
-   "grade": "correct"
-  },
-  {
-   "id": "373886441:1",
-   "page": "FLIP-536: Add latest checkpoint details endpoint to Rest API",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=373886441",
-   "issue": "FLINK-38120",
-   "page_says": "2.1",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "240884364:1",
-   "page": "FLIP-295: Support lazy initialization of catalogs and persistence of catalog configurations",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=240884364",
-   "issue": "FLINK-32427",
-   "page_says": "1.18",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "284789481:1",
-   "page": "FLIP-405: Migrate string configuration key to ConfigOption",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=284789481",
-   "issue": "FLINK-34079",
-   "page_says": "1.19",
-   "jira_says": "fix version 2.0-preview",
-   "grade": "correct"
-  },
-  {
-   "id": "53739782:2",
-   "page": "KIP-15 - Add a close method with a timeout in the producer",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=53739782",
-   "issue": "KAFKA-1660",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "199541185:1",
-   "page": "FLIP-218: Support SELECT clause in CREATE TABLE(CTAS)",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=199541185",
-   "issue": "FLINK-26942",
-   "page_says": "1.17",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "293046863:1",
-   "page": "FLIP-427: ForSt - Disaggregated state Store",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=293046863",
-   "issue": "FLINK-34975",
-   "page_says": "2.0",
-   "jira_says": "fix version 2.5.0 · In Progress",
-   "grade": "correct"
-  },
-  {
-   "id": "263425202:1",
-   "page": "FLIP-342: Remove brackets around keys returned by MetricGroup#getAllVariables",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=263425202",
-   "issue": "FLINK-24078",
-   "page_says": "2.0",
-   "jira_says": "fix version 3.0.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "74685208:1",
-   "page": "KIP-217: Expose a timeout to allow an expired ZK session to be re-created",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74685208",
-   "issue": "KAFKA-5473",
-   "page_says": "[\"Cancelled\"]",
-   "jira_says": "Resolved (Fixed) since 2017-12-15",
-   "grade": "correct"
-  },
-  {
-   "id": "195726424:1",
-   "page": "KIP-799: Align behaviour for producer callbacks with documented behaviour",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=195726424",
-   "issue": "KAFKA-13448",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2022-04-26",
-   "grade": "correct"
-  },
-  {
-   "id": "75977558:1",
-   "page": "KIP-273 - Kafka to support using ETCD beside Zookeeper",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75977558",
-   "issue": "KAFKA-6598",
-   "page_says": "Under discussion",
-   "jira_says": "Resolved (Won't Fix) since 2021-06-15",
-   "grade": "correct"
-  },
-  {
-   "id": "57311420:1",
-   "page": "KIP-24 - Remove ISR information from TopicMetadataRequest and add broker level metadata request",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=57311420",
-   "issue": "KAFKA-1367",
-   "page_says": "Discarded",
-   "jira_says": "Resolved (Fixed) since 2015-07-07",
-   "grade": "correct"
-  },
-  {
-   "id": "68715537:1",
-   "page": "KIP-125: ZookeeperConsumerConnector to KafkaConsumer Migration and Rollback",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=68715537",
-   "issue": "KAFKA-4513",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Won't Fix) since 2025-01-10",
-   "grade": "correct"
-  },
-  {
-   "id": "210079339:1",
-   "page": "KIP-828: Add the corresponding validator to the configuration where the validator is missing",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=210079339",
-   "issue": "KAFKA-13793",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2022-05-09",
-   "grade": "correct"
-  },
-  {
-   "id": "67639958:2",
-   "page": "KIP-115: Enforce offsets.topic.replication.factor upon __consumer_offsets auto topic creation",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=67639958",
-   "issue": "KAFKA-3959",
-   "page_says": "0.10.3.0",
-   "jira_says": "fix version 0.11.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "123900176:1",
-   "page": "KIP-503: Add metric for number of topics marked for deletion",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=123900176",
-   "issue": "KAFKA-8753",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2019-08-23",
-   "grade": "correct"
-  },
-  {
-   "id": "293046865:1",
-   "page": "FLIP-428: Fault Tolerance/Rescale Integration for Disaggregated State",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=293046865",
-   "issue": "FLINK-34982",
-   "page_says": "2.0",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "65868406:1",
-   "page": "FLIP-11: Table API Stream Aggregations",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=65868406",
-   "issue": "FLINK-4557",
-   "page_says": "1.3",
-   "jira_says": "fix version 1.4.0",
-   "grade": "correct"
-  },
-  {
-   "id": "75972350:2",
-   "page": "KIP-259: Improve Streams DSL Timestamp Propagation Semantics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972350",
-   "issue": "KAFKA-6455",
-   "page_says": "1.2",
-   "jira_says": "fix version 2.3.0",
-   "grade": "correct"
-  },
-  {
-   "id": "173088012:1",
-   "page": "KIP-717: Deprecate batch-size config from console producer",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=173088012",
-   "issue": "KAFKA-12392",
-   "page_says": "Discarded",
-   "jira_says": "Resolved (Fixed) since 2025-11-24",
-   "grade": "correct"
-  },
-  {
-   "id": "451975182:1",
-   "page": "FLIP-614: Add built-in DEDUPLICATE_KEEP_FIRST PTF",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=451975182",
-   "issue": "FLINK-40896",
-   "page_says": "Voting",
-   "jira_says": "Closed (Fixed) since 2026-10-27",
-   "grade": "correct"
-  },
-  {
-   "id": "74689571:1",
-   "page": "KIP-236: Interruptible Partition Reassignment",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74689571",
-   "issue": "KAFKA-6359",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Implemented) since 2020-02-25",
-   "grade": "correct"
-  },
-  {
-   "id": "128652578:1",
-   "page": "KIP-526: Reduce Producer Metadata Lookups for Large Number of Topics",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=128652578",
-   "issue": "KAFKA-8904",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2020-03-02",
-   "grade": "correct"
-  },
-  {
-   "id": "255073708:1",
-   "page": "KIP-945: Update threading model for Consumer",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=255073708",
-   "issue": "KAFKA-14246",
-   "page_says": "WIP",
-   "jira_says": "Resolved (Fixed) since 2024-03-25",
-   "grade": "correct"
-  },
-  {
-   "id": "263425799:1",
-   "page": "FLIP-352: Use camelCast for all REST API fields/parameters",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=263425799",
-   "issue": "FLINK-15787",
-   "page_says": "2.0",
-   "jira_says": "fix version 3.0.0 · In Progress",
-   "grade": "correct"
-  },
-  {
-   "id": "62690630:1",
-   "page": "KIP-53 - Add custom policies for reconnect attempts to NetworkdClient",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62690630",
-   "issue": "KAFKA-3496",
-   "page_says": "Discussion",
-   "jira_says": "Resolved (Won't Fix) since 2017-12-22",
-   "grade": "correct"
-  },
-  {
-   "id": "195729191:1",
-   "page": "FLIP-197: API stability graduation process",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=195729191",
-   "issue": "FLINK-25346",
-   "page_says": "1.15",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "correct"
-  },
-  {
-   "id": "235835215:2",
-   "page": "FLIP-275: Support Remote SQL Client Based on SQL Gateway",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=235835215",
-   "issue": "FLINK-29941",
-   "page_says": "1.17",
-   "jira_says": "fix version 2.5.0 · Open",
-   "grade": "wrong",
-   "note": "FLIP-275 did ship in 1.17; the umbrella ticket is still open. Jira is the stale side here"
-  },
-  {
-   "id": "211882578:1",
-   "page": "KIP-832: Allow creating a producer/consumer using a producer/consumer config",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=211882578",
-   "issue": "KAFKA-13864",
-   "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Won't Do) since 2022-05-18",
-   "grade": "correct"
-  },
-  {
-   "id": "158873338:1",
-   "page": "FLIP-138: Declarative Resource management",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=158873338",
-   "issue": "FLINK-10404",
-   "page_says": "1.12",
-   "jira_says": "fix version 1.13.0",
-   "grade": "correct"
-  },
-  {
-   "id": "87295403:1",
-   "page": "KIP-320: Allow fetchers to detect and handle log truncation",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=87295403",
-   "issue": "KAFKA-6880",
-   "page_says": "Discussion",
-   "jira_says": "Resolved (Fixed) since 2018-10-05",
-   "grade": "correct"
-  },
-  {
-   "id": "51806551:1",
-   "page": "KIP-10 - Running Producer, Consumers and Brokers on Mesos",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=51806551",
-   "issue": "KAFKA-1207",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Won't Do) since 2024-10-09",
-   "grade": "correct"
-  },
-  {
-   "id": "406620639:1",
-   "page": "FLIP-564: Support FROM_CHANGELOG and TO_CHANGELOG built-in PTFs",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=406620639",
-   "issue": "FLINK-39258",
-   "page_says": "2.3",
-   "jira_says": "fix version 2.4.0",
-   "grade": "correct"
-  },
-  {
-   "id": "65877248:1",
-   "page": "KIP-87 - Add Compaction Tombstone Flag",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=65877248",
-   "issue": "KAFKA-4341",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Later) since 2017-08-17",
-   "grade": "correct"
-  },
-  {
-   "id": "145723429:1",
-   "page": "KIP-568: Support RPC message type 'double'",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=145723429",
-   "issue": "KAFKA-9474",
-   "page_says": "Under discussion",
-   "jira_says": "Resolved (Fixed) since 2020-01-30",
-   "grade": "correct"
-  },
-  {
-   "id": "50860288:2",
-   "page": "KIP-3 - Mirror Maker Enhancement",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50860288",
-   "issue": "KAFKA-1997",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "284789560:1",
-   "page": "FLIP-406: Reorganize State & Checkpointing & Recovery Configuration",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=284789560",
-   "issue": "FLINK-34255",
-   "page_says": "1.20",
-   "jira_says": "fix version 2.5.0 · In Progress",
-   "grade": "correct"
-  },
-  {
-   "id": "399279015:1",
+   "id": "399279015:0",
    "page": "KIP-1246: Deprecate backdoor that allows clients to produce to internal topics",
    "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=399279015",
    "issue": "KAFKA-5246",
    "page_says": "Under Discussion",
    "jira_says": "Resolved (Won't Fix) since 2017-06-08",
    "grade": "wrong",
-   "note": "KIP-1246 (2025) links a 2017 ticket closed Won't Fix; the KIP state is about the new proposal, not that ticket"
+   "reason": "A new proposal (2025) that links a ticket closed in 2017 as background. The page’s “Under Discussion” is about the new KIP, not the ticket."
   },
   {
-   "id": "80452561:1",
+   "id": "321719074:0",
+   "page": "KIP-1091: Improved Kafka Streams operator metrics",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=321719074",
+   "issue": "KAFKA-17561",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2024-11-18",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-17561 as done (Resolved (Fixed) since 2024-11-18)."
+  },
+  {
+   "id": "74690904:0",
+   "page": "KIP-240: AdminClient.listReassignments AdminClient.describeReassignments",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74690904",
+   "issue": "KAFKA-6379",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2020-05-15",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6379 as done (Resolved (Fixed) since 2020-05-15)."
+  },
+  {
+   "id": "355568048:0",
+   "page": "KIP-1177: Consider renaming org.apache.kafka.storage.internals.log.RemoteStorageThreadPool metrics",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=355568048",
+   "issue": "KAFKA-19150",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2025-09-28",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-19150 as done (Resolved (Fixed) since 2025-09-28)."
+  },
+  {
+   "id": "181306178:0",
+   "page": "KIP-737: Add canTrackSource to ReplicationPolicy",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=181306178",
+   "issue": "KAFKA-9726",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2021-07-01",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-9726 as done (Resolved (Fixed) since 2021-07-01)."
+  },
+  {
+   "id": "74689571:0",
+   "page": "KIP-236: Interruptible Partition Reassignment",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74689571",
+   "issue": "KAFKA-6359",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Implemented) since 2020-02-25",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6359 as done (Resolved (Implemented) since 2020-02-25)."
+  },
+  {
+   "id": "80453062:0",
+   "page": "KIP-DRAFT: Error Handling in Connect",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=80453062",
+   "issue": "KAFKA-6738",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2018-05-30",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6738 as done (Resolved (Fixed) since 2018-05-30)."
+  },
+  {
+   "id": "75968185:0",
+   "page": "KIP-254: JsonConverter Exception Handeling",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75968185",
+   "issue": "KAFKA-6490",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2018-10-20",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6490 as done (Resolved (Fixed) since 2018-10-20)."
+  },
+  {
+   "id": "50860288:0",
+   "page": "KIP-3 - Mirror Maker Enhancement",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50860288",
+   "issue": "KAFKA-1997",
+   "page_says": "0.8.3",
+   "jira_says": "fix version 0.9.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
+  },
+  {
+   "id": "62690048:0",
+   "page": "KIP-52: Connector Control APIs",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62690048",
+   "issue": "KAFKA-2370",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2016-04-20",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-2370 as done (Resolved (Fixed) since 2016-04-20)."
+  },
+  {
+   "id": "50859269:0",
+   "page": "KIP-1 - Remove support of request.required.acks",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50859269",
+   "issue": "KAFKA-1697",
+   "page_says": "0.8.3",
+   "jira_says": "fix version 0.9.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
+  },
+  {
+   "id": "311627623:0",
+   "page": "KIP-1067: Remove ReplicaVerificationTool in 5.0 (deprecate in 3.9)",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=311627623",
+   "issue": "KAFKA-17073",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2024-07-16",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-17073 as done (Resolved (Fixed) since 2024-07-16)."
+  },
+  {
+   "id": "284790213:0",
+   "page": "KIP-1014: Managing Unstable Features in Apache Kafka",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=284790213",
+   "issue": "KAFKA-15922",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2024-01-05",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-15922 as done (Resolved (Fixed) since 2024-01-05)."
+  },
+  {
+   "id": "255073708:0",
+   "page": "KIP-945: Update threading model for Consumer",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=255073708",
+   "issue": "KAFKA-14246",
+   "page_says": "WIP",
+   "jira_says": "Resolved (Fixed) since 2024-03-25",
+   "grade": "correct",
+   "reason": "The page says “WIP”; Jira resolved KAFKA-14246 as done (Resolved (Fixed) since 2024-03-25)."
+  },
+  {
+   "id": "145723429:0",
+   "page": "KIP-568: Support RPC message type 'double'",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=145723429",
+   "issue": "KAFKA-9474",
+   "page_says": "Under discussion",
+   "jira_says": "Resolved (Fixed) since 2020-01-30",
+   "grade": "correct",
+   "reason": "The page says “Under discussion”; Jira resolved KAFKA-9474 as done (Resolved (Fixed) since 2020-01-30)."
+  },
+  {
+   "id": "80445997:0",
+   "page": "KIP-286: producer.send() should not block on metadata update",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=80445997",
+   "issue": "KAFKA-6705",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Won't Fix) since 2018-04-24",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira closed KAFKA-6705 without doing it (Resolved (Won't Fix) since 2018-04-24)."
+  },
+  {
+   "id": "75958025:0",
+   "page": "KIP-249: Add Delegation Token Operations to KafkaAdminClient",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75958025",
+   "issue": "KAFKA-6447",
+   "page_says": "[\"Under Discussion\"]",
+   "jira_says": "Resolved (Fixed) since 2018-04-11",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6447 as done (Resolved (Fixed) since 2018-04-11)."
+  },
+  {
+   "id": "68715537:0",
+   "page": "KIP-125: ZookeeperConsumerConnector to KafkaConsumer Migration and Rollback",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=68715537",
+   "issue": "KAFKA-4513",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Won't Fix) since 2025-01-10",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira closed KAFKA-4513 without doing it (Resolved (Won't Fix) since 2025-01-10)."
+  },
+  {
+   "id": "67642267:0",
+   "page": "KIP-82 - Add Record Headers - Typed",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=67642267",
+   "issue": "KAFKA-4208",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2017-04-29",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-4208 as done (Resolved (Fixed) since 2017-04-29)."
+  },
+  {
+   "id": "53740845:0",
+   "page": "KIP-16 - Automated Replica Lag Tuning",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=53740845",
+   "issue": "KAFKA-1546",
+   "page_says": "0.8.3",
+   "jira_says": "fix version 0.9.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
+  },
+  {
+   "id": "61311226:0",
+   "page": "KIP-29 - Add an IsrPropagateIntervalMs configuration to KafkaConfig",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=61311226",
+   "issue": "KAFKA-2406",
+   "page_says": "[\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2015-08-13",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-2406 as done (Resolved (Fixed) since 2015-08-13)."
+  },
+  {
+   "id": "51809757:0",
+   "page": "KIP-8 - Add a flush method to the producer API",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=51809757",
+   "issue": "KAFKA-1865",
+   "page_says": "0.8.3",
+   "jira_says": "fix version 0.9.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
+  },
+  {
+   "id": "53739782:0",
+   "page": "KIP-15 - Add a close method with a timeout in the producer",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=53739782",
+   "issue": "KAFKA-1660",
+   "page_says": "0.8.3",
+   "jira_says": "fix version 0.9.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
+  },
+  {
+   "id": "51806551:0",
+   "page": "KIP-10 - Running Producer, Consumers and Brokers on Mesos",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=51806551",
+   "issue": "KAFKA-1207",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Won't Do) since 2024-10-09",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira closed KAFKA-1207 without doing it (Resolved (Won't Do) since 2024-10-09)."
+  },
+  {
+   "id": "75976307:0",
+   "page": "KIP-270 - A Scala Wrapper Library for Kafka Streams",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75976307",
+   "issue": "KAFKA-6670",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2018-04-23",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6670 as done (Resolved (Fixed) since 2018-04-23)."
+  },
+  {
+   "id": "211882578:0",
+   "page": "KIP-832: Allow creating a producer/consumer using a producer/consumer config",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=211882578",
+   "issue": "KAFKA-13864",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Won't Do) since 2022-05-18",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira closed KAFKA-13864 without doing it (Resolved (Won't Do) since 2022-05-18)."
+  },
+  {
+   "id": "210079339:0",
+   "page": "KIP-828: Add the corresponding validator to the configuration where the validator is missing",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=210079339",
+   "issue": "KAFKA-13793",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2022-05-09",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-13793 as done (Resolved (Fixed) since 2022-05-09)."
+  },
+  {
+   "id": "195726424:0",
+   "page": "KIP-799: Align behaviour for producer callbacks with documented behaviour",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=195726424",
+   "issue": "KAFKA-13448",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2022-04-26",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-13448 as done (Resolved (Fixed) since 2022-04-26)."
+  },
+  {
+   "id": "165224366:0",
+   "page": "KIP-681: Rename master key in delegation token feature",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=165224366",
+   "issue": "KAFKA-10201",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2021-07-14",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-10201 as done (Resolved (Fixed) since 2021-07-14)."
+  },
+  {
+   "id": "158874971:0",
+   "page": "KIP-668: Expose REST endpoint to list converter plugins",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=158874971",
+   "issue": "KAFKA-4279",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Won't Do) since 2022-06-24",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira closed KAFKA-4279 without doing it (Resolved (Won't Do) since 2022-06-24)."
+  },
+  {
+   "id": "128652578:0",
+   "page": "KIP-526: Reduce Producer Metadata Lookups for Large Number of Topics",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=128652578",
+   "issue": "KAFKA-8904",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2020-03-02",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-8904 as done (Resolved (Fixed) since 2020-03-02)."
+  },
+  {
+   "id": "87295403:0",
+   "page": "KIP-320: Allow fetchers to detect and handle log truncation",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=87295403",
+   "issue": "KAFKA-6880",
+   "page_says": "Discussion",
+   "jira_says": "Resolved (Fixed) since 2018-10-05",
+   "grade": "correct",
+   "reason": "The page says “Discussion”; Jira resolved KAFKA-6880 as done (Resolved (Fixed) since 2018-10-05)."
+  },
+  {
+   "id": "123900176:0",
+   "page": "KIP-503: Add metric for number of topics marked for deletion",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=123900176",
+   "issue": "KAFKA-8753",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2019-08-23",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-8753 as done (Resolved (Fixed) since 2019-08-23)."
+  },
+  {
+   "id": "87298631:0",
+   "page": "KIP-340: Allow kafka-reassign-partitions.sh and kafka-log-dirs.sh to take admin client property file",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=87298631",
+   "issue": "KAFKA-7147",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2018-08-10",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-7147 as done (Resolved (Fixed) since 2018-08-10)."
+  },
+  {
+   "id": "75972258:0",
+   "page": "KIP-256: Add RocksDB statistics via Streams metrics",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972258",
+   "issue": "KAFKA-6498",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Done) since 2021-11-03",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6498 as done (Resolved (Done) since 2021-11-03)."
+  },
+  {
+   "id": "75979789:0",
+   "page": "KIP-284: Set default retention ms for Streams repartition topics to Long.MAX_VALUE",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75979789",
+   "issue": "KAFKA-6535",
+   "page_says": "1.2",
+   "jira_says": "fix version 2.0.0",
+   "grade": "correct",
+   "reason": "The page names release 1.2, which never shipped under that number (it became 2.0.0); Jira records the fix in 2.0.0."
+  },
+  {
+   "id": "74691099:0",
+   "page": "KIP-242: Mask password in Kafka Connect Rest API response",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74691099",
+   "issue": "KAFKA-5117",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2019-01-23",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-5117 as done (Resolved (Fixed) since 2019-01-23)."
+  },
+  {
+   "id": "75977558:0",
+   "page": "KIP-273 - Kafka to support using ETCD beside Zookeeper",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75977558",
+   "issue": "KAFKA-6598",
+   "page_says": "Under discussion",
+   "jira_says": "Resolved (Won't Fix) since 2021-06-15",
+   "grade": "correct",
+   "reason": "The page says “Under discussion”; Jira closed KAFKA-6598 without doing it (Resolved (Won't Fix) since 2021-06-15)."
+  },
+  {
+   "id": "75972350:0",
+   "page": "KIP-259: Improve Streams DSL Timestamp Propagation Semantics",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972350",
+   "issue": "KAFKA-6455",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2019-05-18",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-6455 as done (Resolved (Fixed) since 2019-05-18)."
+  },
+  {
+   "id": "75972350:1",
+   "page": "KIP-259: Improve Streams DSL Timestamp Propagation Semantics",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=75972350",
+   "issue": "KAFKA-6455",
+   "page_says": "1.2",
+   "jira_says": "fix version 2.3.0",
+   "grade": "correct",
+   "reason": "The page puts KAFKA-6455 in 1.2; Jira says it shipped in 2.3.0."
+  },
+  {
+   "id": "67639958:0",
+   "page": "KIP-115: Enforce offsets.topic.replication.factor upon __consumer_offsets auto topic creation",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=67639958",
+   "issue": "KAFKA-3959",
+   "page_says": "0.10.3.0",
+   "jira_says": "fix version 0.11.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.10.3.0, which never shipped under that number (it became 0.11.0.0); Jira records the fix in 0.11.0.0."
+  },
+  {
+   "id": "62696048:0",
+   "page": "KIP-60 - Make Java client classloading more flexible",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62696048",
+   "issue": "KAFKA-3680",
+   "page_says": "Under Discussion",
+   "jira_says": "Resolved (Fixed) since 2016-08-23",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-3680 as done (Resolved (Fixed) since 2016-08-23)."
+  },
+  {
+   "id": "50860018:0",
+   "page": "KIP-2 - Refactor brokers to allow listening on multiple ports and IPs",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50860018",
+   "issue": "KAFKA-1809",
+   "page_says": "0.8.3",
+   "jira_says": "fix version 0.9.0.0",
+   "grade": "correct",
+   "reason": "The page names release 0.8.3, which never shipped under that number (it became 0.9.0.0); Jira records the fix in 0.9.0.0."
+  },
+  {
+   "id": "61337336:0",
+   "page": "KIP-45 - Standardize all client sequence interaction on j.u.Collection.",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=61337336",
+   "issue": "KAFKA-3006",
+   "page_says": "\"Under Discussion\"",
+   "jira_says": "Resolved (Fixed) since 2016-03-18",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved KAFKA-3006 as done (Resolved (Fixed) since 2016-03-18)."
+  },
+  {
+   "id": "62690630:0",
+   "page": "KIP-53 - Add custom policies for reconnect attempts to NetworkdClient",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62690630",
+   "issue": "KAFKA-3496",
+   "page_says": "Discussion",
+   "jira_says": "Resolved (Won't Fix) since 2017-12-22",
+   "grade": "correct",
+   "reason": "The page says “Discussion”; Jira closed KAFKA-3496 without doing it (Resolved (Won't Fix) since 2017-12-22)."
+  },
+  {
+   "id": "451975182:0",
+   "page": "FLIP-614: Add built-in DEDUPLICATE_KEEP_FIRST PTF",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=451975182",
+   "issue": "FLINK-40896",
+   "page_says": "Voting",
+   "jira_says": "Closed (Fixed) since 2026-10-27",
+   "grade": "correct",
+   "reason": "The page says “Voting”; Jira resolved FLINK-40896 as done (Closed (Fixed) since 2026-10-27)."
+  },
+  {
+   "id": "406620639:0",
+   "page": "FLIP-564: Support FROM_CHANGELOG and TO_CHANGELOG built-in PTFs",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=406620639",
+   "issue": "FLINK-39258",
+   "page_says": "2.3",
+   "jira_says": "fix version 2.4.0",
+   "grade": "correct",
+   "reason": "The page puts FLINK-39258 in 2.3; Jira says it shipped in 2.4.0."
+  },
+  {
+   "id": "247827660:0",
+   "page": "FLIP-304: Pluggable Failure Enrichers",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=247827660",
+   "issue": "FLINK-31508",
+   "page_says": "1.18",
+   "jira_says": "fix version 2.1.0",
+   "grade": "wrong",
+   "reason": "The feature shipped in 1.18; the ticket’s fix version was later moved to 2.1.0. Jira is the stale side."
+  },
+  {
+   "id": "158873338:0",
+   "page": "FLIP-138: Declarative Resource management",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=158873338",
+   "issue": "FLINK-10404",
+   "page_says": "1.12",
+   "jira_says": "fix version 1.13.0",
+   "grade": "correct",
+   "reason": "The page puts FLINK-10404 in 1.12; Jira says it shipped in 1.13.0."
+  },
+  {
+   "id": "373886441:0",
+   "page": "FLIP-536: Add latest checkpoint details endpoint to Rest API",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=373886441",
+   "issue": "FLINK-38120",
+   "page_says": "2.1",
+   "jira_says": "fix version 2.5.0 · Open",
+   "grade": "correct",
+   "reason": "The page puts FLINK-38120 in 2.1; Jira says it is still not done (fix version 2.5.0 · Open)."
+  },
+  {
+   "id": "284789481:0",
+   "page": "FLIP-405: Migrate string configuration key to ConfigOption",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=284789481",
+   "issue": "FLINK-34079",
+   "page_says": "1.19",
+   "jira_says": "fix version 2.0-preview",
+   "grade": "correct",
+   "reason": "The page puts FLINK-34079 in 1.19; Jira says it shipped in 2.0-preview."
+  },
+  {
+   "id": "65868406:0",
+   "page": "FLIP-11: Table API Stream Aggregations",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=65868406",
+   "issue": "FLINK-4557",
+   "page_says": "1.3",
+   "jira_says": "fix version 1.4.0",
+   "grade": "correct",
+   "reason": "The page puts FLINK-4557 in 1.3; Jira says it shipped in 1.4.0."
+  },
+  {
+   "id": "80452561:0",
    "page": "FLIP-25: Support User State TTL Natively",
    "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=80452561",
    "issue": "FLINK-3089",
    "page_says": "1.6",
    "jira_says": "fix version 1.8.4",
    "grade": "wrong",
-   "note": "FLIP-25 TTL shipped in 1.6; fix version 1.8.4 on the ticket is likely a later backport. Not clearly a page error"
+   "reason": "State TTL shipped in 1.6; fix version 1.8.4 is a later backport. The page is right."
   },
   {
-   "id": "67642267:1",
-   "page": "KIP-82 - Add Record Headers - Typed",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=67642267",
-   "issue": "KAFKA-4208",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2017-04-29",
-   "grade": "correct"
-  },
-  {
-   "id": "62690048:1",
-   "page": "KIP-52: Connector Control APIs",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62690048",
-   "issue": "KAFKA-2370",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2016-04-20",
-   "grade": "correct"
-  },
-  {
-   "id": "50859269:2",
-   "page": "KIP-1 - Remove support of request.required.acks",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=50859269",
-   "issue": "KAFKA-1697",
-   "page_says": "0.8.3",
-   "jira_says": "fix version 0.9.0.0",
-   "grade": "correct"
-  },
-  {
-   "id": "284790213:1",
-   "page": "KIP-1014: Managing Unstable Features in Apache Kafka",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=284790213",
-   "issue": "KAFKA-15922",
+   "id": "132321191:0",
+   "page": "FLIP-79 Flink Function DDL Support3",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=132321191",
+   "issue": "FLINK-7151",
    "page_says": "\"Under Discussion\"",
-   "jira_says": "Resolved (Fixed) since 2024-01-05",
-   "grade": "correct"
+   "jira_says": "Closed (Fixed) since 2024-04-01",
+   "grade": "correct",
+   "reason": "The page says “Under Discussion”; Jira resolved FLINK-7151 as done (Closed (Fixed) since 2024-04-01)."
   },
   {
-   "id": "74691099:1",
-   "page": "KIP-242: Mask password in Kafka Connect Rest API response",
-   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=74691099",
-   "issue": "KAFKA-5117",
-   "page_says": "Under Discussion",
-   "jira_says": "Resolved (Fixed) since 2019-01-23",
-   "grade": "correct"
+   "id": "228494279:0",
+   "page": "FLIP-261: Support DEFAULT Constraint In Sql DDL",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=228494279",
+   "issue": "FLINK-4557",
+   "page_says": "1.3",
+   "jira_says": "fix version 1.4.0",
+   "grade": "wrong",
+   "reason": "The page kept the FLIP template’s ticket and release (FLINK-4557, 1.3). The line is not about this FLIP, so it is not a claim about FLINK-4557."
+  },
+  {
+   "id": "263425799:0",
+   "page": "FLIP-352: Use camelCast for all REST API fields/parameters",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=263425799",
+   "issue": "FLINK-15787",
+   "page_says": "2.0",
+   "jira_says": "fix version 3.0.0 · In Progress",
+   "grade": "correct",
+   "reason": "The page puts FLINK-15787 in 2.0; Jira says it is still not done (fix version 3.0.0 · In Progress)."
+  },
+  {
+   "id": "263425202:0",
+   "page": "FLIP-342: Remove brackets around keys returned by MetricGroup#getAllVariables",
+   "url": "https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=263425202",
+   "issue": "FLINK-24078",
+   "page_says": "2.0",
+   "jira_says": "fix version 3.0.0 · Open",
+   "grade": "correct",
+   "reason": "The page puts FLINK-24078 in 2.0; Jira says it is still not done (fix version 3.0.0 · Open)."
   }
  ]
 }

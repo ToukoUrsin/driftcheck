@@ -41,6 +41,8 @@ export function normIssue(raw, base) {
     fixVersions: (f.fixVersions || []).map((v) => ({ name: v.name, released: !!v.released, releaseDate: v.releaseDate || null })),
     assignee: f.assignee ? { id: f.assignee.accountId || f.assignee.key || f.assignee.name, name: f.assignee.displayName } : null,
     due: f.duedate || null,
+    // Umbrella items: sub-tasks often ship in the planned release while the parent's fix version moves on.
+    subtasks: { total: (f.subtasks || []).length, done: (f.subtasks || []).filter((s) => s.fields?.status?.statusCategory?.key === 'done').length },
   };
 }
 
@@ -57,7 +59,7 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
   if (!list.length) return { verdict: 'unknown', why: 'work item not found or closed as duplicate' };
   if (claim.kind === 'status') {
     let says = claimCategory(claim.value);
-    if (!says) return { verdict: 'unknown', why: 'status word not recognised' };
+    if (!says) return { verdict: 'unknown', why: /\b(accepted|approved|agreed|adopted)\b/i.test(String(claim.value)) ? 'records a decision (accepted / approved), not whether the work shipped: not checked' : /\b(partial|partially|some|mostly)\b/i.test(String(claim.value)) ? 'partial status: can’t be checked against one work item' : 'status word not recognised' };
     const inScope = (i) => !claim.scope || !i.fixVersions.length || i.fixVersions.some((v) => vnorm(v.name) === vnorm(claim.scope));
     const bad = list.filter((i) => {
       const is = i.category;
@@ -75,8 +77,12 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     const i = bad[0];
     let sev = says === 'done' || says === 'closed' || i.category === 'done' || i.category === 'dropped' ? 3 : 1;
     if (bad.length < list.length) sev = 1;
+    // A proposal can be rejected while its ticket was fixed another way: show it, but not as serious.
+    let why = list.length > 1 ? bad.length + ' of ' + list.length + ' linked work items disagree' : null;
+    if (says === 'dropped' && i.category === 'done') { sev = 2; why = 'the page drops it, Jira says the work item was done (possibly another way)'; }
+    if (/\blater\b/i.test(i.resolution || '') && sev === 3) { sev = 2; why = 'Jira closed it as "Later": deferred, not decided'; }
     const when = i.category === 'done' || i.category === 'dropped' ? (i.resolved || i.statusSince) : i.statusSince;
-    return { verdict: 'disagree', severity: sev, key: i.key, says: claim.value, jira: i.status + (i.resolution && i.category !== 'indeterminate' ? ' (' + i.resolution + ')' : '') + (when ? ' since ' + when : ''), suggested: i.status, why: list.length > 1 ? bad.length + ' of ' + list.length + ' linked work items disagree' : null };
+    return { verdict: 'disagree', severity: sev, key: i.key, says: claim.value, jira: i.status + (i.resolution && i.category !== 'indeterminate' ? ' (' + i.resolution + ')' : '') + (when ? ' since ' + when : ''), suggested: i.status, why };
   }
   if (claim.kind === 'version') {
     const want = vnorm(claim.value);
@@ -92,6 +98,8 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     // A fix version on another release line ("kubernetes-operator-1.16.0" vs a page's "2.4.0") is not comparable.
     if (i.fixVersions.every((v) => /^[a-z][\w-]*?-\d/i.test(v.name)) && !/[a-z]/i.test(claim.value)) return { verdict: 'unknown', why: 'different release line' };
     const names = i.fixVersions.map((v) => v.name).join(', ');
+    const st = i.subtasks || { total: 0, done: 0 };
+    if (i.category !== 'done' && st.total > 0) return { verdict: 'disagree', severity: 2, key: i.key, says: claim.value, jira: 'fix version ' + names + ' · ' + i.status + ' · ' + st.done + ' of ' + st.total + ' sub-tasks done', suggested: null, why: 'umbrella work item still open; its sub-tasks may have shipped in ' + claim.value };
     return { verdict: 'disagree', severity: claim.weak ? 2 : 3, key: i.key, says: claim.value, jira: 'fix version ' + names + (i.category === 'done' ? '' : ' · ' + i.status), suggested: i.fixVersions[i.fixVersions.length - 1].name };
   }
   if (claim.kind === 'owner') {

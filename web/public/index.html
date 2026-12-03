@@ -43,13 +43,14 @@
 <section id="evidence" class="evidence">
   <h2>Tested on 2,082 public Apache wiki pages</h2>
   <p class="measure">Every Kafka release plan and KIP, and every Flink FLIP, on cwiki.apache.org, checked against the real tickets on issues.apache.org with the same code the app runs. 710 pages make statements about a ticket that can be checked: 1,734 statements in all.</p>
-  <p class="measure">Driftcheck flagged <strong>78 serious contradictions on 77 pages</strong>: a page says a ticket is open, under discussion, dropped or due in one release, and Jira says otherwise. Each of the 78 flags was checked against the page and the ticket: <strong>73 are right</strong>, and the 5 counted as wrong are listed with a reason.</p>
-  <div class="compare" role="img" aria-label="Pages to read to find the same contradictions: stale-page rule 673, Driftcheck 77">
-    <p class="compare-head">Pages someone has to read to find these contradictions</p>
-    <div class="row"><span class="row-label">Flag pages not edited for 90 days</span><span class="bar"><span class="fill fill-base" style="--w:100%"></span></span><span class="row-n">673</span><span class="row-note">75 of them hold one (11%), and you still have to find the line. Misses 2.</span></div>
-    <div class="row"><span class="row-label">Driftcheck</span><span class="bar"><span class="fill fill-dc" style="--w:11.4%"></span></span><span class="row-n">77</span><span class="row-note">Names the line, the ticket and what Jira says. 94% of flags checked as right.</span></div>
+  <p class="measure">Driftcheck flagged <strong>57 serious contradictions on 56 pages</strong>: a page says a ticket is open, under discussion, dropped or due in one release, and Jira says otherwise. Each of the 57 was checked by hand against the page and the ticket: <strong>53 are right (93%)</strong>, and the 4 counted as wrong are listed first, each with its reason.</p>
+  <div class="compare" role="img" aria-label="Pages to read to find the same contradictions, out of 710 pages with checkable statements: 90-day stale-page rule 673, ticket-changed rule 147, Driftcheck 56">
+    <p class="compare-head">Pages someone has to read to find them (of the 710 pages with checkable statements)</p>
+    <div class="row"><span class="row-label">Flag pages not edited for 90 days</span><span class="bar"><span class="fill fill-base" style="--w:100%"></span></span><span class="row-n">673</span><span class="row-note">51 of them hold a confirmed contradiction (8%). Misses 1. You still have to find the line.</span></div>
+    <div class="row"><span class="row-label">Flag pages whose ticket changed after the page</span><span class="bar"><span class="fill fill-base" style="--w:21.8%"></span></span><span class="row-n">147</span><span class="row-note">36 hold one (24%). Misses 16. A timestamp check that never reads what the page says.</span></div>
+    <div class="row"><span class="row-label">Driftcheck</span><span class="bar"><span class="fill fill-dc" style="--w:8.3%"></span></span><span class="row-n">56</span><span class="row-note">Names the line, the ticket and what Jira says. 93% of serious flags checked as right.</span></div>
   </div>
-  <p class="small">Data fetched 2026-12-03. <a href="/evidence">All 78 flags with our grades</a> · <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> · reproduce with <code>node bench/fetch-apache.mjs data/apache &amp;&amp; node bench/fetch-jira.mjs data/apache &amp;&amp; node bench/measure.mjs data/apache &gt; results.json</code></p>
+  <p class="small">Data fetched 2026-12-03. Recall is not measured: nobody has a list of every false line on these pages. <a href="/evidence">All 57 flags with our grades</a> · <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> · reproduce with <code>node bench/fetch-apache.mjs data/apache &amp;&amp; node bench/fetch-jira.mjs data/apache &amp;&amp; node bench/measure.mjs data/apache &gt; results.json</code></p>
 </section>
 
 <section id="try" class="try">
@@ -57,7 +58,7 @@
   <p class="measure">Pick an Apache page or paste any cwiki.apache.org link. The server reads the page and asks Apache Jira, live.</p>
   <form id="check" class="check" autocomplete="off">
     <label for="page" class="vh">Apache wiki page</label>
-    <input id="page" name="page" type="text" inputmode="url" placeholder="https://cwiki.apache.org/confluence/display/KAFKA/…  or a page id" required>
+    <input id="page" name="page" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://cwiki.apache.org/confluence/display/KAFKA/…  or a page id" required>
     <button class="btn" type="submit" id="go">Check page</button>
   </form>
   <ul id="examples" class="examples" aria-label="Example pages"></ul>
@@ -86,7 +87,7 @@
   <ol class="steps">
     <li><strong>Find the claims.</strong> It parses the page’s storage format: tables with a status, release, owner or due column, status lozenges, “Label: value” lines, and plain sentences like “PAY-12 shipped in 2.4”.</li>
     <li><strong>Ask Jira, as you.</strong> Every read and write runs with the signed-in user’s permissions. It never shows you a ticket you can’t open.</li>
-    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” is left alone. Release plans are judged against their own release.</li>
+    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” and “Accepted” are left alone. Release plans are judged against their own release. An open umbrella ticket whose sub-tasks shipped, a rejected proposal whose ticket was done another way, and a ticket closed as “Later” are shown but not counted as serious.</li>
     <li><strong>Fix in place, or say why not.</strong> Lozenges, versions, mentions and dates are rewritten exactly where they sit. Sentences are flagged but never rewritten.</li>
   </ol>
   <p class="measure small">No language model decides anything, and nothing is stored: the check is deterministic and runs on Atlassian’s Forge platform.</p>

@@ -12,7 +12,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(here, 'public');
 const CW = 'https://cwiki.apache.org/confluence/rest/api';
 const JIRA = 'https://issues.apache.org/jira';
-const FIELDS = 'summary,status,resolution,resolutiondate,fixVersions,assignee,duedate,statuscategorychangedate';
+const FIELDS = 'summary,status,resolution,resolutiondate,fixVersions,assignee,duedate,statuscategorychangedate,subtasks';
 const UA = { 'User-Agent': 'driftcheck-demo (public data)', Accept: 'application/json' };
 const featured = JSON.parse(await fs.readFile(path.join(PUB, 'featured.json'), 'utf8'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
@@ -33,14 +33,30 @@ async function projectKeys() {
 
 /** Accepts a numeric page id, a viewpage.action?pageId= URL, or a /display/SPACE/Title URL on cwiki.apache.org. */
 async function resolvePage(input) {
-  const s = String(input || '').trim();
+  let s = String(input || '').trim();
+  if (!s) { const e = new Error('Paste a cwiki.apache.org page link or a numeric page id.'); e.status = 400; throw e; }
+  // Short links (cwiki.apache.org/confluence/x/AJO8Aw) redirect to the page; follow them on cwiki only.
+  for (let hop = 0; hop < 3 && /^https?:\/\/cwiki\.apache\.org\/confluence\/x\/[A-Za-z0-9_-]+/.test(s); hop++) {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 6000);
+    try {
+      const r = await fetch(s, { method: 'HEAD', redirect: 'manual', headers: UA, signal: ac.signal });
+      const loc = r.headers.get('location');
+      if (!loc) { const e = new Error('That short link does not point to a page on cwiki.apache.org.'); e.status = 404; throw e; }
+      s = new URL(loc, 'https://cwiki.apache.org').href;
+    } finally { clearTimeout(t); }
+  }
+  if (/^https?:\/\//.test(s) && !/^https?:\/\/cwiki\.apache\.org\//.test(s)) { const e = new Error('Only pages on cwiki.apache.org can be checked here. Install the app to check your own Confluence.'); e.status = 400; throw e; }
   let id = /^\d{3,12}$/.test(s) ? s : (s.match(/[?&]pageId=(\d{3,12})/) || [])[1];
   if (!id && /^https?:\/\/cwiki\.apache\.org\//.test(s)) {
     const m = s.match(/\/display\/([A-Za-z0-9]+)\/([^?#]+)/) || s.match(/\/spaces\/([A-Za-z0-9]+)\/pages\/(\d+)/);
     if (m && /^\d+$/.test(m[2])) id = m[2];
     else if (m) {
-      const j = await get(CW + '/content?spaceKey=' + encodeURIComponent(m[1]) + '&title=' + encodeURIComponent(decodeURIComponent(m[2].replace(/\+/g, ' '))) + '&type=page');
-      id = j.results?.[0]?.id;
+      const title = decodeURIComponent(m[2].replace(/\+/g, ' '));
+      for (const space of [...new Set([m[1], m[1].toUpperCase()])]) {
+        const j = await get(CW + '/content?spaceKey=' + encodeURIComponent(space) + '&title=' + encodeURIComponent(title) + '&type=page');
+        id = j.results?.[0]?.id; if (id) break;
+      }
+      if (!id) { const e = new Error('No public page called “' + title.slice(0, 80) + '” in space ' + m[1] + ' on cwiki.apache.org. Space keys are case-sensitive; try the page id.'); e.status = 404; throw e; }
     }
   }
   if (!id) { const e = new Error('Paste a cwiki.apache.org page link or a numeric page id.'); e.status = 400; throw e; }
@@ -68,7 +84,7 @@ const hits = new Map();
 function limited(ip) {
   const now = Date.now(); const a = (hits.get(ip) || []).filter((t) => now - t < 60000); a.push(now); hits.set(ip, a);
   if (hits.size > 5000) hits.clear();
-  return a.length > 20;
+  return a.length > 60;
 }
 
 const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...extra }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
@@ -81,7 +97,7 @@ http.createServer(async (req, res) => {
       const ip = String(req.headers['fly-client-ip'] || req.socket.remoteAddress);
       if (limited(ip)) return send(res, 429, { error: 'Too many checks from your address. Wait a minute.' });
       let id;
-      try { id = await resolvePage(u.searchParams.get('page')); } catch (e) { return send(res, e.status === 400 ? 400 : 502, { error: e.status === 400 ? e.message : 'Could not reach cwiki.apache.org. Try again in a moment.' }); }
+      try { id = await resolvePage(u.searchParams.get('page')); } catch (e) { return send(res, e.status === 400 || e.status === 404 ? e.status : 502, { error: e.status === 400 || (e.status === 404 && !String(e.message).startsWith('upstream')) ? e.message : e.status === 404 ? 'No public page at that address on cwiki.apache.org.' : 'Could not reach cwiki.apache.org. Try again in a moment.' }); }
       try { return send(res, 200, await checkLive(id)); }
       catch (e) {
         const cached = featured.pages.find((p) => p.id === id);

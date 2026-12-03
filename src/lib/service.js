@@ -6,7 +6,7 @@ import { extractClaims, versionFromTitle } from '../../core/extract.js';
 import { normIssue, check } from '../../core/compare.js';
 import { applyFix, fixable } from '../../core/fix.js';
 
-const FIELDS = ['summary', 'status', 'resolution', 'resolutiondate', 'fixVersions', 'assignee', 'duedate', 'statuscategorychangedate'];
+const FIELDS = ['summary', 'status', 'resolution', 'resolutiondate', 'fixVersions', 'assignee', 'duedate', 'statuscategorychangedate', 'subtasks'];
 
 async function json(res, what) {
   if (!res.ok) {

@@ -3,6 +3,8 @@
 // Usage: node bench/summarize.mjs results.json [precision-sample.json] > numbers.json
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import path from 'node:path';
+import { normIssue } from '../core/compare.js';
 
 const r = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const grades = process.argv[3] ? JSON.parse(readFileSync(process.argv[3], 'utf8')) : null;
@@ -15,9 +17,17 @@ const claims = withClaims.flatMap((p) => p.claims.filter((c) => c.result && c.re
 const dis = claims.filter((c) => c.result.verdict === 'disagree');
 const sev3 = dis.filter((c) => c.result.severity === 3);
 const sev3Pages = new Set(sev3.map((c) => c.page.id));
+// Ground truth for the baselines: pages holding a serious flag that grading confirmed (falls back to all serious flags without grades).
+const confirmed = grades ? new Set(grades.items.filter((x) => x.grade === 'correct').map((x) => String(x.id).split(':')[0])) : sev3Pages;
 const stale = withClaims.filter((p) => (today - new Date(p.lastEdited)) / DAY > 90);
-const staleHit = stale.filter((p) => sev3Pages.has(p.id));
-const freshMiss = [...sev3Pages].filter((id) => !stale.some((p) => p.id === id)).length;
+const staleHit = stale.filter((p) => confirmed.has(p.id));
+const freshMiss = [...confirmed].filter((id) => !stale.some((p) => p.id === id)).length;
+// Stronger baseline: flag a page when any ticket it mentions changed status after the page was last edited.
+const rawIssues = JSON.parse(readFileSync(path.join(path.dirname(process.argv[2]), 'issues.json'), 'utf8')).issues;
+const iss = Object.fromEntries(Object.entries(rawIssues).map(([k, v]) => [k, normIssue(v)]));
+const moved = withClaims.filter((p) => p.claims.some((c) => (c.keys || []).some((k) => { const i = iss[k]; const t = i && (i.statusSince || i.resolved); return t && t > String(p.lastEdited).slice(0, 10); })));
+const movedHit = moved.filter((p) => confirmed.has(p.id));
+const movedMiss = [...confirmed].filter((id) => !moved.some((p) => p.id === id)).length;
 
 let precision = null;
 if (grades) {
@@ -38,6 +48,7 @@ const out = {
   claims_disagree: dis.length,
   serious_disagreements: sev3.length,
   pages_with_serious_disagreement: sev3Pages.size,
+  pages_with_confirmed_serious_disagreement: confirmed.size,
   precision_sample: precision,
   baseline: {
     name: 'stale-page flag: page not edited for 90+ days (what Confluence analytics / page-age reports give you today)',
@@ -47,11 +58,19 @@ const out = {
     hit_rate: +(staleHit.length / stale.length).toFixed(3),
     names_the_wrong_line: false,
   },
+  baseline_ticket_moved: {
+    name: 'ticket-moved flag: page mentions a ticket whose Jira status changed after the page was last edited (a page-vs-Jira timestamp check, no reading of what the page says)',
+    pages_flagged: moved.length,
+    flagged_pages_that_contain_a_serious_disagreement: movedHit.length,
+    pages_with_serious_disagreement_it_misses: movedMiss,
+    hit_rate: +(movedHit.length / moved.length).toFixed(3),
+    names_the_wrong_line: false,
+  },
   driftcheck: {
     pages_flagged: sev3Pages.size,
     hit_rate_estimate: precRate,
     names_the_wrong_line: true,
   },
-  headline: `On ${pages.length.toLocaleString('en')} public Apache Kafka/Flink wiki pages (${withClaims.length.toLocaleString('en')} with checkable statements), Driftcheck found ${sev3.length} serious statements Jira contradicts on ${sev3Pages.size} pages` + (precision ? ` (${precision.correct}/${precision.sampled} checked one by one as correct)` : '') + `. A 90-day stale-page rule flags ${stale.length.toLocaleString('en')} pages, and only ${staleHit.length} of them hold such a contradiction.`,
+  headline: `On ${pages.length.toLocaleString('en')} public Apache Kafka/Flink wiki pages (${withClaims.length.toLocaleString('en')} with checkable statements), Driftcheck found ${sev3.length} serious statements Jira contradicts on ${sev3Pages.size} pages` + (precision ? ` (${precision.correct}/${precision.sampled} checked one by one as correct)` : '') + `. Of the ${withClaims.length.toLocaleString('en')} pages with checkable statements, a 90-day stale-page rule flags ${stale.length.toLocaleString('en')} (${staleHit.length} hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags ${moved.length.toLocaleString('en')} (${movedHit.length} hold one).`,
 };
 console.log(JSON.stringify(out, null, 2));
