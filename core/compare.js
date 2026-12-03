@@ -100,7 +100,7 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     const names = i.fixVersions.map((v) => v.name).join(', ');
     const st = i.subtasks || { total: 0, done: 0 };
     if (i.category !== 'done' && st.total > 0) return { verdict: 'disagree', severity: 2, key: i.key, says: claim.value, jira: 'fix version ' + names + ' · ' + i.status + ' · ' + st.done + ' of ' + st.total + ' sub-tasks done', suggested: null, why: 'umbrella work item still open; its sub-tasks may have shipped in ' + claim.value };
-    return { verdict: 'disagree', severity: claim.weak ? 2 : 3, key: i.key, says: claim.value, jira: 'fix version ' + names + (i.category === 'done' ? '' : ' · ' + i.status), suggested: i.fixVersions[i.fixVersions.length - 1].name };
+    return { verdict: 'disagree', severity: claim.weak ? 2 : 3, key: i.key, says: claim.value, jira: 'fix version ' + names + (i.category === 'done' ? '' : ' · ' + i.status), suggested: i.fixVersions[i.fixVersions.length - 1].name, why: claim.weak ? 'release implied by the page title, not written next to the ticket' : null };
   }
   if (claim.kind === 'owner') {
     const i = list[0];
