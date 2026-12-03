@@ -28,7 +28,7 @@ const App = () => {
     cells: [
       { key: 't', content: p.url ? <Link href={p.url} openNewTab>{p.title}</Link> : p.title },
       { key: 'd', content: p.summary.disagree ? <Lozenge appearance={p.summary.serious ? 'removed' : 'moved'}>{p.summary.disagree + ' disagree'}</Lozenge> : <Lozenge appearance="success">matches</Lozenge> },
-      { key: 'e', content: p.top[0] ? <Text size="small">{(p.top[0].result.key || p.top[0].keys[0]) + ': page "' + p.top[0].result.says + '" · Jira ' + p.top[0].result.jira}</Text> : <Text size="small">{p.summary.agree + ' statements checked'}</Text> },
+      { key: 'e', content: p.top[0] ? <Text size="small">{(p.top[0].result.key || p.top[0].keys[0]) + ': page "' + p.top[0].result.says + '" · Jira ' + p.top[0].result.jira}</Text> : <Text size="small">{p.summary.agree + (p.summary.agree === 1 ? ' statement checked, true' : ' statements checked, all true')}</Text> },
     ],
   }));
 

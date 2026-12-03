@@ -1,7 +1,7 @@
 // Driftcheck service layer: reads a Confluence page, finds its claims about Jira work items,
 // asks Jira for the truth, and (on request) rewrites a claim to match. Every call runs as the
 // signed-in user, so people only see and fix what their own permissions allow.
-import api, { route } from '@forge/api';
+import api, { route, assumeTrustedRoute } from '@forge/api';
 import { extractClaims, versionFromTitle } from '../../core/extract.js';
 import { normIssue, check } from '../../core/compare.js';
 import { applyFix, fixable } from '../../core/fix.js';
@@ -81,9 +81,12 @@ export async function checkPage(pageId, opts = {}) {
   const issues = await fetchIssues(claims.flatMap((c) => c.keys));
   const checked = check(claims, issues);
   const base = await siteBase();
+  const names = await userNames(checked.filter((c) => c.kind === 'owner' && c.user).map((c) => c.value));
   const rows = checked.map((c) => ({
-    id: c.id, keys: c.keys, kind: c.kind, value: c.value, source: c.source, label: c.label, context: c.context,
-    result: c.result, fixable: fixable(c, c.result),
+    id: c.id, keys: c.keys, kind: c.kind, source: c.source, label: c.label, context: c.context,
+    result: c.kind === 'owner' && c.user ? { ...c.result, says: names[c.value] || 'a user mention' } : c.result,
+    value: c.kind === 'owner' && c.user ? names[c.value] || 'a user mention' : c.value,
+    fixable: fixable(c, c.result),
     issue: c.result.key ? pick(issues[c.result.key]) : c.keys[0] && issues[c.keys[0]] ? pick(issues[c.keys[0]]) : null,
   }));
   const summary = {
@@ -93,6 +96,19 @@ export async function checkPage(pageId, opts = {}) {
     unknown: rows.filter((r) => r.result.verdict === 'unknown').length,
   };
   return { pageId: page.id, title: page.title, version: page.version?.number, url: base ? base + '/wiki/pages/viewpage.action?pageId=' + page.id : null, checkedAt: new Date().toISOString(), summary, rows, _issues: opts.keepIssues ? issues : undefined };
+}
+
+/** Display names for user mentions (account ids), via Jira's bulk user API. */
+async function userNames(ids) {
+  const out = {};
+  const list = [...new Set(ids)].slice(0, 50);
+  if (!list.length) return out;
+  try {
+    const qs = list.map((id) => 'accountId=' + encodeURIComponent(id)).join('&');
+    const r = await api.asUser().requestJira(assumeTrustedRoute('/rest/api/3/user/bulk?' + qs));
+    if (r.ok) for (const u of (await r.json()).values || []) out[u.accountId] = u.displayName;
+  } catch (e) { /* names are cosmetic */ }
+  return out;
 }
 
 const pick = (i) => i && { key: i.key, url: i.url, summary: i.summary, status: i.status, category: i.category, resolution: i.resolution, fixVersions: i.fixVersions.map((v) => v.name), assignee: i.assignee?.name || null, due: i.due };
@@ -149,7 +165,11 @@ export async function searchPages(cql, limit = 25) {
 
 /** Pages that mention a work item and say something about it that Jira contradicts. */
 export async function docsForIssue(issueKey) {
-  const pages = await searchPages('type=page AND text ~ "' + issueKey + '"', 20);
+  // Pages that embed the work item (Jira macro / smart link) show up as "mentioned in" remote links;
+  // plain-text mentions come from search. Use both.
+  const [linked, found] = await Promise.all([mentionedIn(issueKey), searchPages('type=page AND text ~ "' + issueKey + '"', 20).catch(() => [])]);
+  const seen = new Set();
+  const pages = [...linked, ...found].filter((p) => !seen.has(String(p.id)) && seen.add(String(p.id))).slice(0, 25);
   const keys = await projectKeys();
   const out = [];
   await pool(pages, 4, async (p) => {
@@ -175,6 +195,17 @@ export async function scanSpace(spaceKey, limit = 25) {
   });
   out.sort((a, b) => b.summary.serious - a.summary.serious || b.summary.disagree - a.summary.disagree);
   return { spaceKey, scanned: pages.length, withClaims: out.length, pages: out };
+}
+
+/** Confluence pages Jira lists as "mentioned in" for a work item (same site only). */
+async function mentionedIn(issueKey) {
+  try {
+    const r = await api.asUser().requestJira(route`/rest/api/3/issue/${issueKey}/remotelink`);
+    if (!r.ok) return [];
+    return (await r.json())
+      .filter((l) => l.application?.type === 'com.atlassian.confluence' && /pageId=\d+/.test(l.globalId || ''))
+      .map((l) => ({ id: l.globalId.match(/pageId=(\d+)/)[1], title: l.object?.title }));
+  } catch (e) { return []; }
 }
 
 async function pool(items, n, fn) {

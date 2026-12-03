@@ -11,7 +11,7 @@ const WORDS = [
 ];
 export function claimCategory(value) {
   const t = String(value || '').toLowerCase().replace(/[_\-]+/g, ' ').trim();
-  if (!t || /\b(partial|partially|part \d|some|mostly|accepted|approved|agreed)\b/.test(t)) return null; // partial claims can't be checked against one item
+  if (!t || /\b(partial|partially|part \d|some|mostly|accepted|approved|agreed|subsumed|replaced by|merged into)\b/.test(t)) return null; // partial claims can't be checked against one item
   if (/\b(not done|not complete|not finished|not merged|not released|not shipped|incomplete)\b/.test(t)) return 'indeterminate';
   if (/^\W*closed\W*$|\bwas closed\b|^\W*closed\b/.test(t)) return 'closed';
   for (const [cat, re] of WORDS) if (re.test(t)) return cat;
