@@ -53,8 +53,9 @@ async function resolvePage(input) {
     else if (m) {
       const title = decodeURIComponent(m[2].replace(/\+/g, ' '));
       for (const space of [...new Set([m[1], m[1].toUpperCase()])]) {
-        const j = await get(CW + '/content?spaceKey=' + encodeURIComponent(space) + '&title=' + encodeURIComponent(title) + '&type=page');
-        id = j.results?.[0]?.id; if (id) break;
+        try { const j = await get(CW + '/content?spaceKey=' + encodeURIComponent(space) + '&title=' + encodeURIComponent(title) + '&type=page'); id = j.results?.[0]?.id; }
+        catch (e) { if (e.status !== 404 && e.status !== 400) throw e; }
+        if (id) break;
       }
       if (!id) { const e = new Error('No public page called “' + title.slice(0, 80) + '” in space ' + m[1] + ' on cwiki.apache.org. Space keys are case-sensitive; try the page id.'); e.status = 404; throw e; }
     }
