@@ -10,7 +10,7 @@ Built by Touko Ursin with AI agents (Claude).
 
 ## The number
 
-On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,734 checkable statements about tickets on issues.apache.org. Driftcheck flags **78 serious contradictions on 77 pages**. Every one was checked by hand: **73 of 78 are right (94%)**; the 5 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json).
+On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,734 checkable statements about tickets on issues.apache.org. Driftcheck flags **78 serious contradictions on 77 pages**. Every one was checked against the page and the ticket: **73 of 78 are right (94%)**; the 5 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json).
 
 The strongest naive baseline, “flag every page not edited for 90 days”, flags **673 pages**; only 75 of them (11%) contain such a contradiction, it misses 2, and it never says which line is wrong. Driftcheck sends a reader to 77 pages instead of 673, and names the line, the ticket and what Jira says.
 

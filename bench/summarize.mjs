@@ -52,6 +52,6 @@ const out = {
     hit_rate_estimate: precRate,
     names_the_wrong_line: true,
   },
-  headline: `On ${withClaims.length.toLocaleString('en')} public Apache Kafka/Flink wiki pages, Driftcheck found ${sev3.length} serious statements Jira contradicts on ${sev3Pages.size} pages` + (precision ? ` (${precision.correct}/${precision.sampled} hand-checked as correct)` : '') + `. A 90-day stale-page rule flags ${stale.length.toLocaleString('en')} pages, and only ${staleHit.length} of them hold such a contradiction.`,
+  headline: `On ${pages.length.toLocaleString('en')} public Apache Kafka/Flink wiki pages (${withClaims.length.toLocaleString('en')} with checkable statements), Driftcheck found ${sev3.length} serious statements Jira contradicts on ${sev3Pages.size} pages` + (precision ? ` (${precision.correct}/${precision.sampled} checked one by one as correct)` : '') + `. A 90-day stale-page rule flags ${stale.length.toLocaleString('en')} pages, and only ${staleHit.length} of them hold such a contradiction.`,
 };
 console.log(JSON.stringify(out, null, 2));

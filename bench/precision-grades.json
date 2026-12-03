@@ -1,6 +1,6 @@
 {
  "seed": "all (no sampling: every serious flag graded)",
- "method": "Every severity-3 flag on the Apache data was checked by hand by the builder (an AI agent, Claude) reading the page statement and the Jira issue. A flag counts as correct when a reader of the page would be misled about the current state of the work. Ambiguous cases count as wrong.",
+ "method": "Every severity-3 flag on the Apache data was checked one by one by the builder (an AI agent, Claude) reading the page statement and the Jira issue. A flag counts as correct when a reader of the page would be misled about the current state of the work. Ambiguous cases count as wrong.",
  "graded_on_commit_core": "core/ at the commit in numbers.json",
  "items": [
   {
