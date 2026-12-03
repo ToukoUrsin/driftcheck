@@ -1,5 +1,5 @@
 {
-  "measured_on_commit": "903031e",
+  "measured_on_commit": "c735781",
   "data": {
     "source": "cwiki.apache.org (Confluence REST, public) + issues.apache.org (Jira REST, public)",
     "fetched_at": "2026-12-03T13:26:13.258Z",
@@ -11,9 +11,9 @@
   },
   "pages_read": 2082,
   "pages_with_checkable_claims": 710,
-  "claims_checked": 1734,
+  "claims_checked": 1727,
   "claims_agree": 1456,
-  "claims_disagree": 278,
+  "claims_disagree": 271,
   "serious_disagreements": 48,
   "pages_with_serious_disagreement": 48,
   "pages_with_confirmed_serious_disagreement": 44,
