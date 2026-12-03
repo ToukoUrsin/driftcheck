@@ -1,0 +1,86 @@
+// Entry points referenced from manifest.yml.
+import Resolver from '@forge/resolver';
+import api, { route } from '@forge/api';
+import { checkPage, fixClaim, fixAll, docsForIssue, scanSpace, headline } from './lib/service.js';
+import { seedDemo } from './lib/seed.js';
+
+const resolver = new Resolver();
+const errOut = (e) => ({ error: String(e.message || e).slice(0, 300) });
+
+resolver.define('checkPage', async ({ payload, context }) => {
+  try { return await checkPage(payload?.pageId || context.extension?.content?.id); } catch (e) { return errOut(e); }
+});
+resolver.define('fixClaim', async ({ payload }) => {
+  try { return await fixClaim(payload.pageId, payload.claimId, payload.version); } catch (e) { return errOut(e); }
+});
+resolver.define('fixAll', async ({ payload }) => {
+  try { return await fixAll(payload.pageId); } catch (e) { return errOut(e); }
+});
+resolver.define('docsForIssue', async ({ payload, context }) => {
+  try { return { pages: await docsForIssue(payload?.issueKey || context.extension?.issue?.key) }; } catch (e) { return errOut(e); }
+});
+resolver.define('scanSpace', async ({ payload }) => {
+  try { return await scanSpace(payload.spaceKey, 25); } catch (e) { return errOut(e); }
+});
+resolver.define('pickers', async () => {
+  try {
+    const [sp, pj] = await Promise.all([
+      api.asUser().requestConfluence(route`/wiki/api/v2/spaces?limit=100&type=global`).then((r) => r.json()),
+      api.asUser().requestJira(route`/rest/api/3/project/search?maxResults=100`).then((r) => r.json()),
+    ]);
+    return {
+      spaces: (sp.results || []).map((s) => ({ key: s.key, name: s.name })),
+      projects: (pj.values || []).filter((p) => !p.simplified || true).map((p) => ({ key: p.key, name: p.name, style: p.style })),
+    };
+  } catch (e) { return errOut(e); }
+});
+resolver.define('seedDemo', async ({ payload, context }) => {
+  try { return await seedDemo({ projectKey: payload.projectKey, spaceKey: payload.spaceKey, accountId: context.accountId }); } catch (e) { return errOut(e); }
+});
+export const handler = resolver.getDefinitions();
+
+// Byline title: "2 statements disagree with Jira" right under the page title.
+export async function bylineProps(payload) {
+  try {
+    const id = payload?.extension?.content?.id || payload?.content?.id || payload?.contentId;
+    if (!id) return { title: 'Check against Jira' };
+    const r = await checkPage(id);
+    return { title: headline(r.summary), tooltip: 'Driftcheck compares what this page says about Jira work with what Jira says now' };
+  } catch (e) {
+    return { title: 'Check against Jira' };
+  }
+}
+
+// ---- Rovo actions (also exposed as MCP tools) ----
+const pageIdFrom = (s) => { const m = /pages\/(\d+)|pageId=(\d+)|^(\d+)$/.exec(String(s || '').trim()); return m ? m[1] || m[2] || m[3] : null; };
+const compactRow = (r) => ({
+  workItem: r.result.key || r.keys.join(', '), claim: r.kind, pageSays: r.result.says ?? r.value, jiraSays: r.result.jira || null,
+  verdict: r.result.verdict, severity: r.result.severity || null, quote: r.context, oneClickFix: r.fixable,
+});
+
+export async function actionCheckPage(payload) {
+  const id = pageIdFrom(payload.page) || payload.context?.confluence?.contentId;
+  if (!id) return 'Tell me which Confluence page to check (a link or page id).';
+  try {
+    const r = await checkPage(id);
+    return JSON.stringify({ page: r.title, url: r.url, headline: headline(r.summary), summary: r.summary, statements: r.rows.filter((x) => x.result.verdict !== 'unknown').slice(0, 30).map(compactRow) });
+  } catch (e) { return 'Could not check that page: ' + e.message; }
+}
+
+export async function actionIssueDocs(payload) {
+  const key = String(payload.issueKey || payload.context?.jira?.issueKey || '').trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9_]+-\d+$/.test(key)) return 'Tell me which Jira work item (e.g. ABC-123).';
+  try {
+    const pages = await docsForIssue(key);
+    return JSON.stringify({ workItem: key, pages: pages.map((p) => ({ page: p.title, url: p.url, statements: p.rows.map(compactRow) })) });
+  } catch (e) { return 'Could not search pages: ' + e.message; }
+}
+
+export async function actionScanSpace(payload) {
+  const key = String(payload.spaceKey || '').trim();
+  if (!key) return 'Tell me which Confluence space key to scan.';
+  try {
+    const r = await scanSpace(key, 20);
+    return JSON.stringify({ space: key, scanned: r.scanned, pages: r.pages.slice(0, 15).map((p) => ({ page: p.title, url: p.url, disagree: p.summary.disagree, serious: p.summary.serious, examples: p.top.map(compactRow) })) });
+  } catch (e) { return 'Could not scan that space: ' + e.message; }
+}

@@ -1,0 +1,44 @@
+// Jira issue panel: Confluence pages that say something about this work item that Jira contradicts.
+import React, { useEffect, useState } from 'react';
+import ForgeReconciler, { useProductContext, Stack, Inline, Text, Link, Spinner, SectionMessage, Button, Heading } from '@forge/react';
+import { invoke, showFlag } from '@forge/bridge';
+import { ClaimCard } from './components.jsx';
+
+const App = () => {
+  const ctx = useProductContext();
+  const key = ctx?.extension?.issue?.key;
+  const [data, setData] = useState(null);
+  const [busy, setBusy] = useState(null);
+  const load = () => { setData(null); invoke('docsForIssue', { issueKey: key }).then(setData); };
+  useEffect(() => { if (key) load(); }, [key]);
+  if (!data) return <Inline space="space.100" alignBlock="center"><Spinner size="small" /><Text>Reading Confluence pages that mention this work item…</Text></Inline>;
+  if (data.error) return <SectionMessage appearance="error" title="Couldn't search Confluence"><Text>{data.error}</Text><Text>Driftcheck has to be installed on Confluence on this site too.</Text></SectionMessage>;
+  const pages = data.pages || [];
+  const wrong = pages.filter((p) => p.rows.some((r) => r.result.verdict === 'disagree'));
+  const right = pages.filter((p) => !p.rows.some((r) => r.result.verdict === 'disagree'));
+  const fix = async (p, r) => {
+    setBusy(p.pageId + ':' + r.id);
+    const res = await invoke('fixClaim', { pageId: p.pageId, claimId: r.id, version: p.version });
+    setBusy(null);
+    showFlag({ id: 'dc-' + r.id, title: res.ok ? 'Page updated' : "Couldn't update the page", description: res.ok ? p.title + ': ' + res.summary : res.reason || res.error, type: res.ok ? 'success' : 'error', isAutoDismiss: true });
+    load();
+  };
+  if (!pages.length) return <Text>{'No Confluence page makes a checkable statement about ' + key + '.'}</Text>;
+  return (
+    <Stack space="space.200">
+      {wrong.length
+        ? <SectionMessage appearance="warning" title={wrong.length + (wrong.length === 1 ? ' page is' : ' pages are') + ' out of date about ' + key}><Text>They say something Jira no longer agrees with. Readers of those pages will act on the old fact.</Text></SectionMessage>
+        : <SectionMessage appearance="success" title={'Docs agree with Jira'}><Text>{pages.length + (pages.length === 1 ? ' page mentions ' : ' pages mention ') + key + ' and still tell the truth.'}</Text></SectionMessage>}
+      {wrong.map((p) => (
+        <Stack key={p.pageId} space="space.100">
+          <Heading size="xsmall">{p.url ? <Link href={p.url} openNewTab>{p.title}</Link> : p.title}</Heading>
+          {p.rows.filter((r) => r.result.verdict === 'disagree').map((r) => <ClaimCard key={r.id} row={r} busy={busy === p.pageId + ':' + r.id} onFix={() => fix(p, r)} />)}
+        </Stack>
+      ))}
+      {right.length ? <Text size="small" color="color.text.subtlest">{'Also correct: ' + right.map((p) => p.title).join(', ')}</Text> : null}
+      <Inline><Button appearance="subtle" spacing="compact" onClick={load}>Re-check</Button></Inline>
+    </Stack>
+  );
+};
+
+ForgeReconciler.render(<React.StrictMode><App /></React.StrictMode>);

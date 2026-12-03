@@ -1,0 +1,152 @@
+modules:
+  confluence:pageBanner:
+    - key: driftcheck-banner
+      resource: banner
+      resolver:
+        function: resolver
+      render: native
+  confluence:contentBylineItem:
+    - key: driftcheck-byline
+      resource: report
+      resolver:
+        function: resolver
+      render: native
+      title: Check against Jira
+      tooltip: What this page says about Jira work vs what Jira says now
+      icon: resource:icons;driftcheck.svg
+      dynamicProperties:
+        function: byline-props
+  confluence:globalPage:
+    - key: driftcheck-home
+      resource: home
+      resolver:
+        function: resolver
+      render: native
+      title: Driftcheck
+      route: driftcheck
+      icon: resource:icons;driftcheck.svg
+  jira:issuePanel:
+    - key: driftcheck-issue
+      resource: issue
+      resolver:
+        function: resolver
+      render: native
+      title: Docs vs Jira
+      icon: resource:icons;driftcheck.svg
+  rovo:agent:
+    - key: driftcheck-agent
+      name: Driftcheck
+      description: Finds what your Confluence pages say about Jira work that Jira no longer agrees with.
+      icon: resource:icons;driftcheck.svg
+      prompt: >
+        You are Driftcheck. Teams write status, release, owner and date statements about Jira work
+        items into Confluence pages, and those pages go stale. You check them against Jira.
+
+        Use check-confluence-page when the user gives a page link or id, or is looking at a page.
+        Use find-pages-contradicting-work-item when the user names a Jira work item (like ABC-123),
+        for example before a release or after changing its status.
+        Use scan-space-for-drift when the user names a Confluence space.
+
+        Answer with the disagreements first, one line each: work item, what the page says, what Jira
+        says, and the page. Jira is the source of truth. Say plainly when everything agrees. Never
+        invent statements; only report what the actions return. If a statement has oneClickFix true,
+        tell the user they can fix it from the Driftcheck byline on that page.
+      conversationStarters:
+        - Is this page still true according to Jira?
+        - Which pages are wrong about a work item?
+        - Check a space for pages that drifted from Jira
+      actions:
+        - check-confluence-page
+        - find-pages-contradicting-work-item
+        - scan-space-for-drift
+      skills:
+        - driftcheck-skill
+  rovo:skill:
+    - key: driftcheck-skill
+      source:
+        dir: skills/driftcheck-skill
+      dependencies:
+        tools:
+          - check-confluence-page
+          - find-pages-contradicting-work-item
+          - scan-space-for-drift
+  rovo:mcp:
+    - key: driftcheck-mcp
+      name: Driftcheck
+      tools:
+        - check-confluence-page
+        - find-pages-contradicting-work-item
+        - scan-space-for-drift
+  action:
+    - key: check-confluence-page
+      name: Check a Confluence page against Jira
+      function: action-check-page
+      actionVerb: GET
+      description: Reads one Confluence page, finds every statement it makes about Jira work items (status, release, owner, due date) and returns which ones Jira contradicts right now.
+      inputs:
+        page:
+          title: Page link or id
+          type: string
+          required: false
+          description: A Confluence page URL or numeric page id. Leave empty to use the page the user is viewing.
+    - key: find-pages-contradicting-work-item
+      name: Find pages that are wrong about a work item
+      function: action-issue-docs
+      actionVerb: GET
+      description: Searches Confluence for pages that mention a Jira work item and returns the statements about it that Jira contradicts (for example a page that says DONE while Jira says In Progress).
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: A Jira work item key such as ABC-123. Leave empty to use the work item the user is viewing.
+    - key: scan-space-for-drift
+      name: Scan a space for pages that drifted from Jira
+      function: action-scan-space
+      actionVerb: GET
+      description: Checks the most recently edited pages of a Confluence space and lists the pages whose statements about Jira work items Jira contradicts.
+      inputs:
+        spaceKey:
+          title: Space key
+          type: string
+          required: true
+          description: The Confluence space key, for example ENG.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: byline-props
+      handler: index.bylineProps
+    - key: action-check-page
+      handler: index.actionCheckPage
+    - key: action-issue-docs
+      handler: index.actionIssueDocs
+    - key: action-scan-space
+      handler: index.actionScanSpace
+resources:
+  - key: report
+    path: src/frontend/index.jsx
+  - key: banner
+    path: src/frontend/banner.jsx
+  - key: home
+    path: src/frontend/home.jsx
+  - key: issue
+    path: src/frontend/issue.jsx
+  - key: icons
+    path: static/icons
+permissions:
+  scopes:
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - search:confluence
+    - read:confluence-content.summary
+    - read:jira-work
+    - write:jira-work
+    - manage:jira-project
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/7b069556-5139-4f53-b3c3-00dc82417319
