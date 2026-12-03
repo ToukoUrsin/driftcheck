@@ -1,0 +1,10 @@
+node_modules
+src
+static
+skills
+bench
+test
+data
+.git
+*.md
+manifest.yml

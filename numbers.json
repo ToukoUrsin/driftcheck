@@ -1,0 +1,40 @@
+{
+  "measured_on_commit": "35d67a7",
+  "data": {
+    "source": "cwiki.apache.org (Confluence REST, public) + issues.apache.org (Jira REST, public)",
+    "fetched_at": "2026-12-03T11:42:05.045Z",
+    "today": "2026-12-03",
+    "spaces": [
+      "KAFKA",
+      "FLINK"
+    ]
+  },
+  "pages_read": 2082,
+  "pages_with_checkable_claims": 710,
+  "claims_checked": 1734,
+  "claims_agree": 1456,
+  "claims_disagree": 278,
+  "serious_disagreements": 78,
+  "pages_with_serious_disagreement": 77,
+  "precision_sample": {
+    "sampled": 78,
+    "correct": 73,
+    "rate": 0.936,
+    "seed": "all (no sampling: every serious flag graded)",
+    "method": "Every severity-3 flag on the Apache data was checked by hand by the builder (an AI agent, Claude) reading the page statement and the Jira issue. A flag counts as correct when a reader of the page would be misled about the current state of the work. Ambiguous cases count as wrong."
+  },
+  "baseline": {
+    "name": "stale-page flag: page not edited for 90+ days (what Confluence analytics / page-age reports give you today)",
+    "pages_flagged": 673,
+    "flagged_pages_that_contain_a_serious_disagreement": 75,
+    "pages_with_serious_disagreement_it_misses": 2,
+    "hit_rate": 0.111,
+    "names_the_wrong_line": false
+  },
+  "driftcheck": {
+    "pages_flagged": 77,
+    "hit_rate_estimate": 0.936,
+    "names_the_wrong_line": true
+  },
+  "headline": "On 710 public Apache Kafka/Flink wiki pages, Driftcheck found 78 serious statements Jira contradicts on 77 pages (73/78 correct in a hand-checked sample). A 90-day stale-page rule flags 673 pages, and only 75 of them hold such a contradiction."
+}
