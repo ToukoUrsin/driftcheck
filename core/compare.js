@@ -11,7 +11,7 @@ const WORDS = [
 ];
 export function claimCategory(value) {
   const t = String(value || '').toLowerCase().replace(/[_\-]+/g, ' ').trim();
-  if (!t || /\b(partial|partially|part \d|some|mostly|accepted|approved|agreed|subsumed|replaced by|merged into)\b/.test(t)) return null; // partial claims can't be checked against one item
+  if (!t || /\b(partial|partially|part \d|some|mostly|accepted|approved|agreed|subsumed|superseded|replaced by|merged into)\b/.test(t)) return null; // partial claims can't be checked against one item
   if (/\b(not done|not complete|not finished|not merged|not released|not shipped|incomplete)\b/.test(t)) return 'indeterminate';
   if (/^\W*closed\W*$|\bwas closed\b|^\W*closed\b/.test(t)) return 'closed';
   for (const [cat, re] of WORDS) if (re.test(t)) return cat;
@@ -85,7 +85,7 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     const i = bad[0];
     if (!i.fixVersions.length) {
       // No fix version in Jira: only a real conflict when the page says it shipped, or the item was dropped.
-      if (i.category === 'dropped') return { verdict: 'disagree', severity: 3, key: i.key, says: claim.value, jira: i.status + ' (' + i.resolution + '), no fix version' };
+      if (i.category === 'dropped') return { verdict: 'disagree', severity: claim.weak ? 2 : 3, key: i.key, says: claim.value, jira: i.status + ' (' + i.resolution + '), no fix version' };
       if (claim.done && i.category !== 'done') return { verdict: 'disagree', severity: 3, key: i.key, says: 'shipped in ' + claim.value, jira: i.status + ', no fix version' };
       return { verdict: 'unknown', why: 'no fix version in Jira' };
     }

@@ -16,7 +16,7 @@ export function classifyLabel(label) {
   if (/\b(doc|document|page|review|approval|vote|voting|discussion|kip|proposal|design)\b/.test(t) && !/\b(jira|issue|ticket)\b/.test(t)) return null;
   if (/\b(status|state|progress|done)\b/.test(t)) return 'status';
   if (/\b(due|eta|deadline|target date|release date|ship date|go live|date|when)\b/.test(t) && !/\b(created|updated|start|started|last)\b/.test(t)) return 'date';
-  if (/\b(fix ?version|fix version s|version|versions|release|released|milestone|target|target release|shipped in|ships in|landed in)\b/.test(t) && !/\bnotes?\b/.test(t)) return 'version';
+  if (/\b(fix ?version|fix version s|version|versions|release|released|milestone|target|target release|shipped in|ships in|landed in)\b/.test(t) && !/\b(notes?|java|jdk|jre|scala|python|go|node|os|kernel|docker|image|kubernetes|k8s|zookeeper|api|protocol|schema|client|server|library|dependency|minimum|min|max|supported|compatible|compatibility)\b/.test(t)) return 'version';
   if (/\b(owner|owners|assignee|assigned|dri|lead|responsible|who|developer|engineer|driver|implementer)\b/.test(t)) return 'owner';
   if (/\b(jira|jiras|issue|issues|ticket|tickets|key|epic|story|task|work item|bug)\b/.test(t)) return 'key';
   return null;

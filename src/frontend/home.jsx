@@ -37,7 +37,7 @@ const App = () => {
       <Stack space="space.300">
         <Stack space="space.100">
           <Heading size="large">Driftcheck</Heading>
-          <Text>Confluence pages say things about Jira work: "DONE", "ships in 2.4", "owner: Ana", "due 12 Dec". Jira moves on and the page doesn't. Driftcheck reads those statements, checks each one against Jira, and fixes the page in one click.</Text>
+          <Text>Confluence pages say things about Jira work: "DONE", "ships in 2.4", "owner: payments team", "due 12 Dec". Jira moves on and the page doesn't. Driftcheck reads those statements, checks each one against Jira, and fixes the page in one click.</Text>
         </Stack>
         <Box xcss={panel}>
           <Stack space="space.150">
