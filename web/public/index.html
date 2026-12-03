@@ -42,7 +42,7 @@
 
 <section id="evidence" class="evidence">
   <h2>Tested on 2,082 public Apache wiki pages</h2>
-  <p class="measure">Every Kafka release plan and KIP, and every Flink FLIP, on cwiki.apache.org, checked against the real tickets on issues.apache.org with the same code the app runs. 710 pages make statements about a ticket that can be checked: 1,734 statements in all.</p>
+  <p class="measure">Every Kafka release plan and KIP, and every Flink FLIP, on cwiki.apache.org, checked against the real tickets on issues.apache.org with the same code the app runs. 710 pages make statements about a ticket that can be checked: 1,727 statements in all.</p>
   <p class="measure">Driftcheck flagged <strong>48 serious contradictions on 48 pages</strong>: a page says a ticket is open, under discussion, dropped or due in one release, and Jira says otherwise. Each of the 48 was checked one by one against the page and the ticket (by the builder, an AI agent; ambiguous counts as wrong): <strong>44 are right (92%)</strong>. The 4 counted as wrong are listed first, each with its reason.</p>
   <div class="compare" role="img" aria-label="Pages someone has to open to find the 44 confirmed contradictions, out of 710 pages with checkable statements: 90-day stale-page rule 673, ticket-changed rule 147, Driftcheck 48">
     <p class="compare-head">Pages someone has to open to find those 44 (of the 710 pages with checkable statements)</p>
@@ -87,7 +87,7 @@
   <ol class="steps">
     <li><strong>Find the claims.</strong> It parses the page’s storage format: tables with a status, release, owner or due column, status lozenges, “Label: value” lines, and plain sentences like “PAY-12 shipped in 2.4”.</li>
     <li><strong>Ask Jira, as you.</strong> Every read and write runs with the signed-in user’s permissions. It never shows you a ticket you can’t open.</li>
-    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” and “Accepted” are left alone. Release plans are judged against their own release. An open umbrella ticket whose sub-tasks shipped, a release Jira no longer has (renamed), a rejected proposal whose ticket was done another way, and a ticket closed as “Later” are shown but not counted as serious.</li>
+    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” and “Accepted” are left alone. Release plans are judged against their own release. An open umbrella ticket the page calls done, a page saying “merged” about a ticket left open, a release Jira no longer has (renamed), a rejected proposal whose ticket was done another way, and a ticket closed as “Later” are shown but not counted as serious.</li>
     <li><strong>Fix in place, or say why not.</strong> Lozenges, versions, mentions and dates are rewritten exactly where they sit. Sentences are flagged but never rewritten.</li>
   </ol>
   <p class="measure small">No language model decides anything, and nothing is stored: the check is deterministic and runs on Atlassian’s Forge platform.</p>

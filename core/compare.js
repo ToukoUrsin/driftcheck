@@ -82,6 +82,11 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     let why = list.length > 1 ? bad.length + ' of ' + list.length + ' linked work items disagree' : null;
     if (says === 'dropped' && i.category === 'done') { sev = 2; why = 'the page drops it, Jira says the work item was done (possibly another way)'; }
     if (/\blater\b/i.test(i.resolution || '') && sev === 3) { sev = 2; why = 'Jira closed it as "Later": deferred, not decided'; }
+    // An umbrella ticket stays open while its parts ship, and merged code can leave a ticket open for other branches.
+    if (sev === 3 && (says === 'done' || says === 'closed') && i.category !== 'done') {
+      if ((i.subtasks && i.subtasks.total > 0) || /\bumbrella\b/i.test(i.summary || '')) { sev = 2; why = 'umbrella work item still open; the page may mean the parts that shipped'; }
+      else if (/\bmerged\b/i.test(String(claim.value))) { sev = 2; why = 'code merged; a Jira ticket often stays open for other branches or follow-ups'; }
+    }
     const when = i.category === 'done' || i.category === 'dropped' ? (i.resolved || i.statusSince) : i.statusSince;
     return { verdict: 'disagree', severity: sev, key: i.key, says: claim.value, jira: i.status + (i.resolution && i.category !== 'indeterminate' ? ' (' + i.resolution + ')' : '') + (when ? ' since ' + when : ''), suggested: i.status, why };
   }
@@ -99,6 +104,8 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     // A fix version on another release line ("kubernetes-operator-1.16.0" vs a page's "2.4.0") is not comparable.
     if (i.fixVersions.every((v) => /^[a-z][\w-]*?-\d/i.test(v.name)) && !/[a-z]/i.test(claim.value)) return { verdict: 'unknown', why: 'different release line' };
     const names = i.fixVersions.map((v) => v.name).join(', ');
+    // A title-implied release, where the row itself names Jira's release ("most of it went out in 3.6"): not a contradiction.
+    if (claim.weak && claim.context) { const ctxv = (String(claim.context).match(/\d+(?:\.\d+)+/g) || []).map(vnorm); if (i.fixVersions.some((v) => ctxv.includes(vnorm(v.name)))) return { verdict: 'unknown', why: 'the row itself mentions Jira’s release ' + names }; }
     // The page names a release Jira doesn't have (renamed, e.g. 0.8.3 -> 0.9.0.0, or never created): show it, not serious.
     const proj = i.key.split('-')[0], known = ctx.versions && ctx.versions[proj];
     if (known && known.size && !known.has(want)) return { verdict: 'disagree', severity: 2, key: i.key, says: claim.value, jira: 'fix version ' + names + '; Jira ' + proj + ' has no release ' + claim.value, suggested: i.fixVersions[i.fixVersions.length - 1].name, why: 'release ' + claim.value + ' is not a version in Jira (renamed or never created)' };
@@ -111,8 +118,9 @@ export function judge(claim, issues, today = new Date().toISOString().slice(0, 1
     if (claim.user && i.assignee && !i.assignee.cloud) return { verdict: 'unknown', why: 'user mention on a Server/Data Center site: its user id can’t be matched to the Jira assignee' };
     if (!claim.user) {
       if (!i.assignee) return { verdict: 'unknown', why: 'unassigned in Jira' };
-      const a = i.assignee.name.toLowerCase(), b = String(claim.value).toLowerCase().replace(/^@/, '');
-      const ok = a.includes(b) || b.includes(a) || a.split(/\s+/)[0] === b.split(/\s+/)[0];
+      const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@/, '').trim();
+      const a = fold(i.assignee.name);
+      const ok = fold(claim.value).split(/\s*(?:\/|,|&|\band\b)\s*/).filter(Boolean).some((b) => a.includes(b) || b.includes(a) || a.split(/\s+/)[0] === b.split(/\s+/)[0]);
       return ok ? { verdict: 'agree', says: claim.value } : { verdict: 'disagree', severity: 2, key: i.key, says: claim.value, jira: 'assignee ' + i.assignee.name, suggested: i.assignee.id };
     }
     if (!i.assignee) return i.category === 'done' ? { verdict: 'unknown' } : { verdict: 'disagree', severity: 1, key: i.key, says: claim.value, jira: 'unassigned' };

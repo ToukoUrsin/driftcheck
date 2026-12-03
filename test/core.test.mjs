@@ -91,3 +91,19 @@ test('a release Jira does not have is minor; Server user mentions are not compar
   const [owner] = check([{ kind: 'owner', keys: ['KX-2'], value: '8aa98087', user: true }], issues);
   assert.equal(owner.result.verdict, 'unknown');
 });
+
+test('open umbrella or merged-only tickets are minor; a row naming Jira’s release is not flagged; owner names fold accents', () => {
+  const raw = (key, summary, cat, status, fix, assignee) => normIssue({ key, fields: { summary, status: { name: status, statusCategory: { key: cat } }, resolution: null, fixVersions: fix ? [{ name: fix }] : [], assignee } });
+  const issues = { 'YN-1': raw('YN-1', '[Umbrella] Timeline service v2', 'new', 'Open'), 'YN-2': raw('YN-2', 'Rolling upgrades', 'new', 'Open'), 'YN-3': raw('YN-3', 'Real bug', 'new', 'Open'),
+    'KF-1': raw('KF-1', 'Deprecate x', 'done', 'Resolved', '3.6.0'), 'HD-1': raw('HD-1', 'Router', 'indeterminate', 'In Progress', null, { displayName: 'Íñigo Goiri' }) };
+  const [um] = check([{ kind: 'status', keys: ['YN-1'], value: 'Merged' }], issues);
+  assert.equal(um.result.severity, 2); assert.match(um.result.why, /umbrella/);
+  const [mg] = check([{ kind: 'status', keys: ['YN-2'], value: 'Merged in branch-2' }], issues);
+  assert.equal(mg.result.severity, 2); assert.match(mg.result.why, /merged/);
+  const [real] = check([{ kind: 'status', keys: ['YN-3'], value: 'Done' }], issues);
+  assert.equal(real.result.severity, 3);
+  const [weak] = check([{ kind: 'version', keys: ['KF-1'], value: '3.7.0', weak: true, context: 'KF-1 Majority was completed in 3.6' }], issues);
+  assert.equal(weak.result.verdict, 'unknown');
+  const [own] = check([{ kind: 'owner', keys: ['HD-1'], value: 'Inigo' }], issues);
+  assert.equal(own.result.verdict, 'agree');
+});

@@ -34,6 +34,9 @@ async function projectKeys() {
 /** Accepts a numeric page id, a viewpage.action?pageId= URL, or a /display/SPACE/Title URL on cwiki.apache.org. */
 async function resolvePage(input) {
   let s = String(input || '').trim();
+  if (/^cwiki\.apache\.org\//i.test(s)) s = 'https://' + s;
+  // viewpage.action?spaceKey=KAFKA&title=Some+Title
+  try { const uu = new URL(s); const sk = uu.searchParams.get('spaceKey'), ti = uu.searchParams.get('title'); if (/(^|\.)cwiki\.apache\.org$/i.test(uu.hostname) && sk && ti && !uu.searchParams.get('pageId')) s = 'https://cwiki.apache.org/confluence/display/' + sk + '/' + encodeURIComponent(ti); } catch (e) {}
   if (!s) { const e = new Error('Paste a cwiki.apache.org page link or a numeric page id.'); e.status = 400; throw e; }
   // Short links (cwiki.apache.org/confluence/x/AJO8Aw, or the tinyurl.action they redirect to) encode the page id
   // as little-endian base64, so they resolve without a request.
@@ -93,7 +96,7 @@ const hits = new Map();
 function limited(ip) {
   const now = Date.now(); const a = (hits.get(ip) || []).filter((t) => now - t < 60000); a.push(now); hits.set(ip, a);
   if (hits.size > 5000) hits.clear();
-  return a.length > 60;
+  return a.length > 200;
 }
 
 const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...extra }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };

@@ -90,7 +90,7 @@ table.claims{width:100%;border-collapse:collapse;font-size:.93rem}
 .claims th{text-align:left;font-weight:600;font-size:.8rem;color:var(--ink-2);padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
 .claims td{padding:.75rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
 .claims .verdict{font-size:.78rem;font-weight:600;padding:.15rem .45rem;border-radius:4px;white-space:nowrap}
-.v-disagree{background:var(--red-wash);color:#7a2410}.v-agree{background:var(--green-wash);color:#1f4a2b}.v-unknown{background:var(--paper-2);color:var(--ink-2)}
+.v-disagree{background:var(--red-wash);color:#7a2410}.v-minor{background:#f8eed8;color:#6b4a00}.top nav a{white-space:nowrap}.v-agree{background:var(--green-wash);color:#1f4a2b}.v-unknown{background:var(--paper-2);color:var(--ink-2)}
 .claims .ctx{display:block;color:var(--ink-2);font-size:.84rem;margin-top:.25rem;max-width:48ch}
 .claims .k{font:500 .86rem var(--mono);white-space:nowrap}
 .claims td.num{font-variant-numeric:tabular-nums}
