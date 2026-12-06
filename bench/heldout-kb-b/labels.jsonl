@@ -1,0 +1,600 @@
+{"n":1,"uid":"1229032839:1","label":"OK","key":null,"kind":null,"reason":"Bare key-summary list item, no state claim."}
+{"n":2,"uid":"1101933423:1","label":"OK","key":null,"kind":null,"reason":"Cause statement scoped to Confluence 6.15.4; no open claim."}
+{"n":3,"uid":"779171709:0","label":"STALE","key":"BSERV-3403","kind":"says-open-but-fixed","reason":"Presented as a current known issue to rule out, but fixed in 2.5.0."}
+{"n":4,"uid":"779171468:0","label":"OK","key":null,"kind":null,"reason":"Says the fix was included; Jira Fixed."}
+{"n":5,"uid":"779158656:0","label":"OK","key":null,"kind":null,"reason":"Says implemented in 9.11.0; Jira fix version 9.11.0."}
+{"n":6,"uid":"854032550:0","label":"OK","key":null,"kind":null,"reason":"Cause attribution only, no state claim."}
+{"n":7,"uid":"1229032839:0","label":"OK","key":null,"kind":null,"reason":"Bare key-summary list item, no state claim."}
+{"n":8,"uid":"1101933423:0","label":"OK","key":null,"kind":null,"reason":"Cause attribution (\"hitting the bug\"), no open/fixed claim."}
+{"n":9,"uid":"779171709:1","label":"STALE","key":"BSERV-4287","kind":"says-open-but-fixed","reason":"Presented as a current known issue to rule out, but fixed in 2.11.2."}
+{"n":10,"uid":"1472433092:0","label":"STALE","key":"JSDSERVER-15551","kind":"says-open-but-fixed","reason":"Heading/sentence call it a known bug in 5.12+ unbounded, but fixed in 10.2.0."}
+{"n":11,"uid":"1115159991:0","label":"OK","key":null,"kind":null,"reason":"Bare key after statement it was done in 6.8.0; matches fix version."}
+{"n":12,"uid":"1167831117:0","label":"STALE","key":"JRACLOUD-62157","kind":"says-tracked-but-closed-unfixed","reason":"Says a feature is open to enable this in future, but Jira is Won't Fix."}
+{"n":13,"uid":"967877782:0","label":"STALE","key":"JRASERVER-69388","kind":"fixed-version-mismatch","reason":"Says fixed in 8.2.4, but Jira fix version is only 8.3.1."}
+{"n":14,"uid":"854032550:1","label":"OK","key":null,"kind":null,"reason":"Cause attribution only, no state claim."}
+{"n":15,"uid":"376832117:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 6.1 and later; Jira fix 6.1."}
+{"n":16,"uid":"282174825:0","label":"OK","key":null,"kind":null,"reason":"Next sentence clarifies it is Won't Fix, consistent with Jira."}
+{"n":17,"uid":"1283495268:3","label":"OK","key":null,"kind":null,"reason":"Bare list item under Associated bugs, no state claim."}
+{"n":18,"uid":"323390270:0","label":"OK","key":null,"kind":null,"reason":"Possible-cause attribution, no state claim."}
+{"n":19,"uid":"1255455041:0","label":"OK","key":null,"kind":null,"reason":"Bare reference list item."}
+{"n":20,"uid":"968680089:0","label":"OK","key":null,"kind":null,"reason":"Says issue was reported in the bug; no open/tracked claim."}
+{"n":21,"uid":"1333826346:0","label":"OK","key":null,"kind":null,"reason":"Says not implemented due to low traction; Jira Won't Do."}
+{"n":22,"uid":"819988351:0","label":"OK","key":null,"kind":null,"reason":"Pointer only."}
+{"n":23,"uid":"300810404:0","label":"OK","key":null,"kind":null,"reason":"Says a bug was raised; no pending-work claim."}
+{"n":24,"uid":"939925299:0","label":"OK","key":null,"kind":null,"reason":"Scoped to versions before 10.0; fixed in 10.0.0."}
+{"n":25,"uid":"1333990426:1","label":"OK","key":null,"kind":null,"reason":"Bare list item under Feature requests."}
+{"n":26,"uid":"1409288575:0","label":"STALE","key":"JSWSERVER-25984","kind":"says-open-but-fixed","reason":"Says problem is being tracked, but fixed in 10.4.0."}
+{"n":27,"uid":"834000120:0","label":"OK","key":null,"kind":null,"reason":"Not-supported claim; Jira closed Not a bug, still unsupported."}
+{"n":28,"uid":"297669098:0","label":"OK","key":null,"kind":null,"reason":"Upgrade to 4.3 matches fix version 4.3."}
+{"n":29,"uid":"800858161:0","label":"OK","key":null,"kind":null,"reason":"Example key format, not a claim about the ticket."}
+{"n":30,"uid":"943962907:0","label":"OK","key":null,"kind":null,"reason":"Alpine listed as unsupported; suggestion Won't Do."}
+{"n":31,"uid":"800862366:0","label":"OK","key":null,"kind":null,"reason":"Says addressed for 5.8.5 and above; matches fix version."}
+{"n":32,"uid":"794366513:0","label":"OK","key":null,"kind":null,"reason":"Known bug scoped to 5.9.2; fixed 5.9.3."}
+{"n":33,"uid":"834000120:1","label":"OK","key":null,"kind":null,"reason":"NTLM not supported; Jira Won't Fix."}
+{"n":34,"uid":"779171232:1","label":"OK","key":null,"kind":null,"reason":"Says fixed in 3.2.0; matches Jira."}
+{"n":35,"uid":"590251807:0","label":"STALE","key":"BAM-8266","kind":"says-open-but-fixed","reason":"Says improvement request for future releases, but Done in 6.3.0."}
+{"n":36,"uid":"1189790548:0","label":"OK","key":null,"kind":null,"reason":"List item; behavior still true, Jira Won't Fix."}
+{"n":37,"uid":"1345825019:2","label":"OK","key":null,"kind":null,"reason":"Bare list item; upvote note refers to suggestion tickets generally."}
+{"n":38,"uid":"779171232:0","label":"OK","key":null,"kind":null,"reason":"Cause identification only, no open claim."}
+{"n":39,"uid":"1142450886:2","label":"STALE","key":"JSDCLOUD-14457","kind":"says-open-but-fixed","reason":"Prev warns the rule will re-add previously removed users, but the Cloud bug is Fixed."}
+{"n":40,"uid":"394466207:0","label":"OK","key":null,"kind":null,"reason":"Cause attribution only."}
+{"n":41,"uid":"779171782:0","label":"OK","key":null,"kind":null,"reason":"Pointer to bug workaround; no explicit open claim."}
+{"n":42,"uid":"894648998:3","label":"OK","key":null,"kind":null,"reason":"Release notes for 2.0 list it; Jira fix version includes 2.0."}
+{"n":43,"uid":"1255451366:0","label":"OK","key":null,"kind":null,"reason":"Cause attribution only."}
+{"n":44,"uid":"1142450886:1","label":"OK","key":null,"kind":null,"reason":"Present advice, no tracked claim; Cannot Reproduce leaves it valid."}
+{"n":45,"uid":"1345825019:0","label":"OK","key":null,"kind":null,"reason":"Bare list item."}
+{"n":46,"uid":"1345824741:0","label":"STALE","key":"JRACLOUD-82906","kind":"says-tracked-but-closed-unfixed","reason":"Says the feature request intends to improve this, but it Timed out."}
+{"n":47,"uid":"376834096:0","label":"OK","key":null,"kind":null,"reason":"Scoped to 5.1.4 or earlier; fixed 5.2."}
+{"n":48,"uid":"894648998:2","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":49,"uid":"1142450886:0","label":"STALE","key":"JSDCLOUD-4519","kind":"says-open-but-fixed","reason":"Says feature request tracks the improvement, but it is Done."}
+{"n":50,"uid":"1044099916:3","label":"OK","key":null,"kind":null,"reason":"Bare list item under relevant bugs."}
+{"n":51,"uid":"1018774372:0","label":"OK","key":null,"kind":null,"reason":"Possible-cause attribution only."}
+{"n":52,"uid":"894648998:1","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":53,"uid":"1018269728:0","label":"OK","key":null,"kind":null,"reason":"Upgrade to 7.1.1, later than fix 7.1.0 on same line."}
+{"n":54,"uid":"894648998:0","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":55,"uid":"1108675859:4","label":"OK","key":null,"kind":null,"reason":"Context mention, no state claim."}
+{"n":56,"uid":"884357177:0","label":"STALE","key":"CONFSERVER-53197","kind":"says-open-but-fixed","reason":"Says known issue being tracked, but fixed in 6.6.3/6.7.1."}
+{"n":57,"uid":"987142819:1","label":"STALE","key":"CONFSERVER-51594","kind":"says-open-but-fixed","reason":"Workaround for an issue prev says is being tracked, but fixed in 7.4.3/7.5.0."}
+{"n":58,"uid":"894648998:7","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":59,"uid":"1295682320:0","label":"STALE","key":"JSWSERVER-24811","kind":"says-open-but-fixed","reason":"Says Jira does not wipe Parent Link on move, but fixed in 10.7.0/10.3.20."}
+{"n":60,"uid":"1409092715:0","label":"OK","key":null,"kind":null,"reason":"Says not taken up for fix; Jira Not a bug."}
+{"n":61,"uid":"373261121:0","label":"OK","key":null,"kind":null,"reason":"Historical: was tracked; fixed."}
+{"n":62,"uid":"987142819:0","label":"STALE","key":"CONFSERVER-51594","kind":"says-open-but-fixed","reason":"Says issue is being tracked, but fixed in 7.4.3/7.5.0."}
+{"n":63,"uid":"894648998:6","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix versions include 2.0."}
+{"n":64,"uid":"968673104:0","label":"OK","key":null,"kind":null,"reason":"Environment scoped to 8.0-8.1.1; no open claim contradicted."}
+{"n":65,"uid":"1108675859:2","label":"OK","key":null,"kind":null,"reason":"Listed as fixed; Jira Fixed."}
+{"n":66,"uid":"1295682320:1","label":"STALE","key":"JSWSERVER-24811","kind":"says-open-but-fixed","reason":"Says this is the issue tracked, but fixed in 10.7.0/10.3.20."}
+{"n":67,"uid":"373261121:1","label":"OK","key":null,"kind":null,"reason":"Cause attribution only."}
+{"n":68,"uid":"894648998:5","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":69,"uid":"1155496923:0","label":"STALE","key":"JRASERVER-74171","kind":"says-open-but-fixed","reason":"Next says code currently causes duplicates, but fixed in 8.20.15/9.3.1."}
+{"n":70,"uid":"747834973:0","label":"OK","key":null,"kind":null,"reason":"Says implemented since 2.11; matches fix version."}
+{"n":71,"uid":"1108675859:3","label":"OK","key":null,"kind":null,"reason":"Listed as fixed; fix versions consistent."}
+{"n":72,"uid":"894648998:4","label":"UNSURE","key":null,"kind":null,"reason":"Release notes list it as fixed but Jira resolution is Duplicate."}
+{"n":73,"uid":"747834973:1","label":"OK","key":null,"kind":null,"reason":"Scoped to versions older than 2.7.3; fixed 2.7.3."}
+{"n":74,"uid":"1108675859:0","label":"OK","key":null,"kind":null,"reason":"Closed in 8.22/8.20.8; matches fix versions."}
+{"n":75,"uid":"402031458:0","label":"OK","key":null,"kind":null,"reason":"Says resolved with Crowd 1.2; matches fix version."}
+{"n":76,"uid":"957499065:0","label":"OK","key":null,"kind":null,"reason":"Pointer for more information."}
+{"n":77,"uid":"826893146:0","label":"OK","key":null,"kind":null,"reason":"Scoped to 2.8.3 and below; fixed 2.8.4."}
+{"n":78,"uid":"744329880:0","label":"OK","key":null,"kind":null,"reason":"Fixed versions listed match Jira."}
+{"n":79,"uid":"1108675859:1","label":"OK","key":null,"kind":null,"reason":"Listed as fixed; Jira Fixed."}
+{"n":80,"uid":"294489289:0","label":"OK","key":null,"kind":null,"reason":"Upgrade to 5.8+; fixed in 5.8."}
+{"n":81,"uid":"779171774:0","label":"OK","key":null,"kind":null,"reason":"Git-version bug description; Won't Fix, no pending claim."}
+{"n":82,"uid":"858687365:0","label":"OK","key":null,"kind":null,"reason":"Pointer for further information."}
+{"n":83,"uid":"229181322:0","label":"STALE","key":"BAM-6304","kind":"says-tracked-but-closed-unfixed","reason":"Says being tracked, but both issues Timed out."}
+{"n":84,"uid":"858687365:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says working to address it, but Jira is Obsolete."}
+{"n":85,"uid":"1108488688:0","label":"OK","key":null,"kind":null,"reason":"Says a bug was raised; no pending-work promise."}
+{"n":86,"uid":"1141985219:0","label":"OK","key":null,"kind":null,"reason":"Self-scoped \"fixed in 9.11.0 and later\" matches Jira."}
+{"n":87,"uid":"894648998:9","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":88,"uid":"1082269065:0","label":"OK","key":null,"kind":null,"reason":"Cause attribution only."}
+{"n":89,"uid":"1442907383:1","label":"OK","key":null,"kind":null,"reason":"Known bug claim; Cannot Reproduce leaves no-fix true."}
+{"n":90,"uid":"1108675904:0","label":"OK","key":null,"kind":null,"reason":"Cause attribution (variation of the bug)."}
+{"n":91,"uid":"976755756:0","label":"OK","key":null,"kind":null,"reason":"Pointer to suggestion."}
+{"n":92,"uid":"963659691:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 8.2.2; matches Jira."}
+{"n":93,"uid":"1018783640:0","label":"STALE","key":"JSWSERVER-21960","kind":"says-open-but-fixed","reason":"Says tracked as a bug with workaround, but fixed in 9.13.0."}
+{"n":94,"uid":"894648998:8","label":"OK","key":null,"kind":null,"reason":"Release notes 2.0; fix version 2.0."}
+{"n":95,"uid":"1141966315:0","label":"OK","key":null,"kind":null,"reason":"Says implemented in 10.2.0; matches."}
+{"n":96,"uid":"1442907383:0","label":"OK","key":null,"kind":null,"reason":"Known bug claim; Cannot Reproduce leaves no-fix true."}
+{"n":97,"uid":"289964061:0","label":"OK","key":null,"kind":null,"reason":"Related bug pointer."}
+{"n":98,"uid":"800686285:3","label":"OK","key":null,"kind":null,"reason":"Pointer to implemented setting."}
+{"n":99,"uid":"1014666975:0","label":"OK","key":null,"kind":null,"reason":"Bare list item."}
+{"n":100,"uid":"280068503:0","label":"OK","key":null,"kind":null,"reason":"Pointer for details."}
+{"n":101,"uid":"776635348:0","label":"OK","key":null,"kind":null,"reason":"Historical cause statement; no open/fixed state claim on CWD-3001."}
+{"n":102,"uid":"800686285:2","label":"OK","key":null,"kind":null,"reason":"Refers to the feature as available; Jira shows it implemented."}
+{"n":103,"uid":"280068503:1","label":"OK","key":null,"kind":null,"reason":"Says fixed in 2.6.2, matching Jira fix version."}
+{"n":104,"uid":"838545079:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; change shipped in 1.3 as Jira shows."}
+{"n":105,"uid":"1442158748:1","label":"OK","key":null,"kind":null,"reason":"Bare related-ticket list item; no state claim."}
+{"n":106,"uid":"1417150893:0","label":"OK","key":null,"kind":null,"reason":"Bare ticket reference; no state claim."}
+{"n":107,"uid":"800686285:1","label":"OK","key":null,"kind":null,"reason":"Presents Kanplan as available; Jira shows implemented in 7.4.0."}
+{"n":108,"uid":"1107626894:0","label":"OK","key":null,"kind":null,"reason":"Says implemented; Cloud ticket Fixed."}
+{"n":109,"uid":"224398003:2","label":"OK","key":null,"kind":null,"reason":"Pointer to workaround; no state claim."}
+{"n":110,"uid":"1416822832:0","label":"OK","key":null,"kind":null,"reason":"Bare ticket reference under Cause; no state claim."}
+{"n":111,"uid":"800686285:0","label":"OK","key":null,"kind":null,"reason":"Related-bug pointer; no state claim."}
+{"n":112,"uid":"224398003:1","label":"STALE","key":"JRASERVER-28941","kind":"says-open-but-fixed","reason":"Says the suggestion is tracked, but Jira shows it fixed in 7.13.1/8.0.0."}
+{"n":113,"uid":"1456345485:0","label":"STALE","key":"CONFSERVER-99116","kind":"says-open-but-fixed","reason":"Tells 9.2 readers to track progress, but it is fixed in 9.2.5."}
+{"n":114,"uid":"358908194:0","label":"OK","key":null,"kind":null,"reason":"Watch suggestion is followed by text saying 6.1.1+ has the ability, consistent with Jira fix 6.1.1."}
+{"n":115,"uid":"1097178110:1","label":"OK","key":null,"kind":null,"reason":"Bare ticket reference under cause; no state claim."}
+{"n":116,"uid":"224398003:0","label":"STALE","key":"JRASERVER-28941","kind":"says-open-but-fixed","reason":"Says suggestion is tracked, but Jira shows it fixed in 7.13.1/8.0.0."}
+{"n":117,"uid":"838545875:1","label":"OK","key":null,"kind":null,"reason":"Patch file name; no state claim."}
+{"n":118,"uid":"226790300:1","label":"OK","key":null,"kind":null,"reason":"Fixed in 5.6.3 claim matches Jira."}
+{"n":119,"uid":"838545875:0","label":"OK","key":null,"kind":null,"reason":"Advisory pointer; page says upgrade fixes it, consistent with Jira."}
+{"n":120,"uid":"1688928980:0","label":"STALE","key":"JSWSERVER-26624","kind":"says-open-but-fixed","reason":"Warns 10.3.x upgraders about the issue, but it is fixed in 10.3.15 on the same line."}
+{"n":121,"uid":"1167841367:0","label":"OK","key":null,"kind":null,"reason":"See-also pointer; no state claim."}
+{"n":122,"uid":"969514644:0","label":"OK","key":null,"kind":null,"reason":"For-more-information pointer; no state claim."}
+{"n":123,"uid":"317197647:0","label":"OK","key":null,"kind":null,"reason":"Implies feature exists in newer versions; implemented in 8.0.0."}
+{"n":124,"uid":"226790300:0","label":"OK","key":null,"kind":null,"reason":"Historical: affects 2.9 or before; fixed in 2.10."}
+{"n":125,"uid":"429917256:0","label":"STALE","key":"CONFSERVER-31868","kind":"says-open-but-fixed","reason":"Says the bug is being tracked, but Jira shows it fixed in 5.7.1."}
+{"n":126,"uid":"939919914:0","label":"OK","key":null,"kind":null,"reason":"Original bug report pointer; introduced in 7.6 matches fix 7.6.0."}
+{"n":127,"uid":"1189791625:0","label":"STALE","key":"BSERV-13613","kind":"says-open-but-fixed","reason":"Says Atlassian is tracking the bug, but it is fixed in 9.3.0."}
+{"n":128,"uid":"800686285:4","label":"OK","key":null,"kind":null,"reason":"See-bug pointer; no state claim."}
+{"n":129,"uid":"838545875:2","label":"OK","key":null,"kind":null,"reason":"Patch file name; no state claim."}
+{"n":130,"uid":"1540850335:0","label":"OK","key":null,"kind":null,"reason":"Scoped to Jira 9 versions; fix is 10.0.0, consistent."}
+{"n":131,"uid":"637960213:0","label":"OK","key":null,"kind":null,"reason":"See pointer; no state claim."}
+{"n":132,"uid":"779171380:1","label":"OK","key":null,"kind":null,"reason":"Fixed in 3.11.0 matches Jira."}
+{"n":133,"uid":"417366516:0","label":"STALE","key":"JRASERVER-35342","kind":"says-tracked-but-closed-unfixed","reason":"Says being tracked, but closed as Low Engagement."}
+{"n":134,"uid":"415367467:0","label":"OK","key":null,"kind":null,"reason":"Known-bug claim with no pending-work promise; closed Answered, still unfixed."}
+{"n":135,"uid":"321857058:0","label":"STALE","key":"JRASERVER-31464","kind":"says-tracked-but-closed-unfixed","reason":"Says being tracked, but closed as Won't Do."}
+{"n":136,"uid":"779171380:0","label":"OK","key":null,"kind":null,"reason":"Historical change for BSERV-6868; Jira shows it fixed."}
+{"n":137,"uid":"1142258684:0","label":"OK","key":null,"kind":null,"reason":"Cause statement only; no state claim."}
+{"n":138,"uid":"317950524:0","label":"STALE","key":"CONFSERVER-27826","kind":"says-tracked-but-closed-unfixed","reason":"Says the bug is being tracked, but closed as Obsolete."}
+{"n":139,"uid":"744330789:0","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.7 matches Jira fix 5.7.0."}
+{"n":140,"uid":"1129680967:0","label":"OK","key":null,"kind":null,"reason":"More-details pointer; no state claim."}
+{"n":141,"uid":"1431248571:1","label":"OK","key":null,"kind":null,"reason":"Notes a feature request exists; no tracked/pending claim."}
+{"n":142,"uid":"526614671:0","label":"STALE","key":"JRASERVER-37496","kind":"says-tracked-but-closed-unfixed","reason":"Previous line says it is being tracked, but closed as Won't Do."}
+{"n":143,"uid":"1267761550:0","label":"OK","key":null,"kind":null,"reason":"Bare CVE ticket reference."}
+{"n":144,"uid":"1141484226:0","label":"OK","key":null,"kind":null,"reason":"Cause statement; no explicit state claim."}
+{"n":145,"uid":"1346050746:0","label":"STALE","key":"JSDCLOUD-5701","kind":"says-open-but-fixed","reason":"Cloud page asks readers to watch the bug, but the Cloud ticket is now Fixed."}
+{"n":146,"uid":"726566732:0","label":"STALE","key":"JRASERVER-43495","kind":"says-open-but-fixed","reason":"Says it is being investigated, but Jira shows it fixed in 7.1.1."}
+{"n":147,"uid":"979408650:0","label":"OK","key":null,"kind":null,"reason":"Historical cause statement."}
+{"n":148,"uid":"970605958:0","label":"OK","key":null,"kind":null,"reason":"Bug opened plus next line says fixed in 7.0.1, matching Jira."}
+{"n":149,"uid":"779159029:0","label":"OK","key":null,"kind":null,"reason":"Vague might-encounter mention; no clear state claim."}
+{"n":150,"uid":"1063179837:0","label":"OK","key":null,"kind":null,"reason":"Pointer; surrounding text says fixed 7.12.1/7.4.9, matching Jira."}
+{"n":151,"uid":"1206555386:0","label":"OK","key":null,"kind":null,"reason":"Historical change reference."}
+{"n":152,"uid":"1319570362:0","label":"OK","key":null,"kind":null,"reason":"Bare related ticket in advisory."}
+{"n":153,"uid":"826871565:0","label":"OK","key":null,"kind":null,"reason":"Bug ticket raised; no state claim."}
+{"n":154,"uid":"1376321758:1","label":"OK","key":null,"kind":null,"reason":"Says endpoint introduced in later versions; Jira shows implemented."}
+{"n":155,"uid":"1376321758:0","label":"OK","key":null,"kind":null,"reason":"Implemented in 8.4 matches fix 8.4.0."}
+{"n":156,"uid":"939515499:0","label":"STALE","key":"BSERV-13613","kind":"says-open-but-fixed","reason":"Says there are known issues with Bearer Auth and LFS, but BSERV-13613 is fixed in 9.3.0."}
+{"n":157,"uid":"1047540076:0","label":"OK","key":null,"kind":null,"reason":"Says a bug was created; no state claim."}
+{"n":158,"uid":"1026542528:0","label":"OK","key":null,"kind":null,"reason":"Bare ticket reference under Cause; Won't Fix still unimplemented."}
+{"n":159,"uid":"39354401:0","label":"OK","key":null,"kind":null,"reason":"Example of a past bug; no state claim."}
+{"n":160,"uid":"1051984214:0","label":"UNSURE","key":null,"kind":null,"reason":"Says tracked on this key, but Jira shows Tracked Elsewhere so the real state is unknown."}
+{"n":161,"uid":"1267761511:1","label":"OK","key":null,"kind":null,"reason":"Workaround pointer; upgrade to 9.11.0 matches fix version."}
+{"n":162,"uid":"1072207752:1","label":"OK","key":null,"kind":null,"reason":"Removed in 2.6 matches Jira fix version."}
+{"n":163,"uid":"1071820875:0","label":"STALE","key":"CONFSERVER-53548","kind":"says-open-but-fixed","reason":"Presents the limitation as current per the feature request, but it was implemented in 7.20.0."}
+{"n":164,"uid":"803374196:0","label":"OK","key":null,"kind":null,"reason":"Ticket is a doc-update request; no state claim contradicted."}
+{"n":165,"uid":"1416829419:1","label":"OK","key":null,"kind":null,"reason":"Next line says not observed from 9.11.0, matching fix version."}
+{"n":166,"uid":"968684632:0","label":"OK","key":null,"kind":null,"reason":"Based-on pointer; no state claim."}
+{"n":167,"uid":"1072207752:0","label":"OK","key":null,"kind":null,"reason":"Removed in Crowd 2.6 matches Jira."}
+{"n":168,"uid":"1044114088:1","label":"OK","key":null,"kind":null,"reason":"Known issue on 7.13 upgrade notes; fix is 8.0.0, not fixed for 7.13."}
+{"n":169,"uid":"703401450:0","label":"OK","key":null,"kind":null,"reason":"See-also pointer; no state claim."}
+{"n":170,"uid":"1416829419:0","label":"OK","key":null,"kind":null,"reason":"Log4j 2 in 9.5 matches fix version 9.5.0."}
+{"n":171,"uid":"233767559:0","label":"OK","key":null,"kind":null,"reason":"See pointer; no state claim."}
+{"n":172,"uid":"1044114088:0","label":"OK","key":null,"kind":null,"reason":"Change in 7.13.7 matches fix version."}
+{"n":173,"uid":"779171248:0","label":"STALE","key":"BSERV-2630","kind":"says-open-but-fixed","reason":"Next line says until the issue is fixed, but Jira shows fixed in 1.1.2."}
+{"n":174,"uid":"744331963:0","label":"OK","key":null,"kind":null,"reason":"Limitation statement; suggestion closed Low Engagement, still not available."}
+{"n":175,"uid":"779166410:0","label":"STALE","key":"JRASERVER-27438","kind":"says-tracked-but-closed-unfixed","reason":"Says tracked, vote and watch for a permanent fix, but closed as Won't Fix."}
+{"n":176,"uid":"949244076:1","label":"OK","key":null,"kind":null,"reason":"Mentions an improvement request exists; CWD-3826 fixed in 2.11.0 matches Jira."}
+{"n":177,"uid":"297672155:0","label":"OK","key":null,"kind":null,"reason":"Implemented in 5.6.3 matches Jira."}
+{"n":178,"uid":"762874705:0","label":"OK","key":null,"kind":null,"reason":"Next line says fixed in 8.20.24 and 9.6.0, matching Jira."}
+{"n":179,"uid":"814196452:0","label":"OK","key":null,"kind":null,"reason":"Bare ticket reference in a diagnosis list."}
+{"n":180,"uid":"781393121:0","label":"OK","key":null,"kind":null,"reason":"Says closed feature request; Jira shows Won't Fix."}
+{"n":181,"uid":"1003129551:0","label":"OK","key":null,"kind":null,"reason":"Known issue on Confluence 7.4 docs; fix landed in 2025 with no version, not on the 7.4 line."}
+{"n":182,"uid":"949244076:0","label":"OK","key":null,"kind":null,"reason":"Next line says fixed in embedded Crowd 2.11.0, matching Jira."}
+{"n":183,"uid":"1044107783:0","label":"STALE","key":"BAM-20420","kind":"says-open-but-fixed","reason":"Says the extra listener cannot be disabled, but the suggestion was implemented in Bamboo 8.0.0."}
+{"n":184,"uid":"1235853531:0","label":"STALE","key":"JSDCLOUD-6037","kind":"says-open-but-fixed","reason":"Lists it as an open feature request, but the Cloud ticket is Fixed."}
+{"n":185,"uid":"715361922:0","label":"OK","key":null,"kind":null,"reason":"Resolved in 9.0.1 matches Jira."}
+{"n":186,"uid":"304578955:0","label":"OK","key":null,"kind":null,"reason":"Cause statement; Won't Fix leaves it unfixed."}
+{"n":187,"uid":"317949379:0","label":"STALE","key":"CONFSERVER-22296","kind":"says-open-but-fixed","reason":"Asks readers to watch for updates, but the suggestion was implemented in 9.3.1."}
+{"n":188,"uid":"1207183483:0","label":"OK","key":null,"kind":null,"reason":"Notes a suggestion was created; no pending-work claim."}
+{"n":189,"uid":"192872663:1","label":"STALE","key":"JRASERVER-73281","kind":"says-open-but-fixed","reason":"Presents it as a cause for all Jira 8.20+, but it is fixed in 9.4.8 and 9.6.0."}
+{"n":190,"uid":"949244076:2","label":"UNSURE","key":null,"kind":null,"reason":"Watch/vote claim is on FE-7028, which has no snapshot; CWD-3826 fixed claim matches."}
+{"n":191,"uid":"362971805:0","label":"OK","key":null,"kind":null,"reason":"See-bug pointer; no state claim."}
+{"n":192,"uid":"1295385958:0","label":"OK","key":null,"kind":null,"reason":"Cause statement only; no open claim."}
+{"n":193,"uid":"302809332:0","label":"UNSURE","key":null,"kind":null,"reason":"BAM-13222 fixed in 5.0 matches, but the CLOV-1290 fixed claim has no snapshot."}
+{"n":194,"uid":"779171846:0","label":"OK","key":null,"kind":null,"reason":"Doc ticket pointer; no state claim."}
+{"n":195,"uid":"1005327428:0","label":"STALE","key":"CWD-4585","kind":"says-open-but-fixed","reason":"Says it is being tracked, but Jira shows it fixed in 5.0.6/5.1.3/4.4.6."}
+{"n":196,"uid":"1167818834:0","label":"OK","key":null,"kind":null,"reason":"Historical fix reference, consistent with Jira."}
+{"n":197,"uid":"302809332:1","label":"OK","key":null,"kind":null,"reason":"Bug pointer; page says it was solved in Bamboo 5.0, matching Jira."}
+{"n":198,"uid":"779171846:1","label":"OK","key":null,"kind":null,"reason":"Current limitation; Low Engagement means it stays unfixed."}
+{"n":199,"uid":"438501501:0","label":"OK","key":null,"kind":null,"reason":"Says 1.0.294 fixes CONFSERVER-48036, matching Jira."}
+{"n":200,"uid":"1178864762:0","label":"OK","key":null,"kind":null,"reason":"Next line lists fix versions 9.1.0/8.2.7/9.0.2, matching Jira."}
+{"n":201,"uid":"701596498:0","label":"STALE","key":"BAM-15208","kind":"says-open-but-fixed","reason":"Page says Bamboo is still waiting for a proper fix, but BAM-15208 was fixed in 5.8."}
+{"n":202,"uid":"432804342:0","label":"OK","key":null,"kind":null,"reason":"Pointer to an improvement ticket, with no claim about its state."}
+{"n":203,"uid":"972329916:2","label":"STALE","key":"BSERV-19649","kind":"says-open-but-fixed","reason":"Listed as a feature request that will help in future, but it was implemented in 9.5.0."}
+{"n":204,"uid":"779171517:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 1.0.4, which matches the Jira fix version."}
+{"n":205,"uid":"779171415:0","label":"STALE","key":"BSERV-3323","kind":"says-tracked-but-closed-unfixed","reason":"Readers are asked to watch a suggestion that was closed as Won't Fix."}
+{"n":206,"uid":"1115158124:1","label":"OK","key":null,"kind":null,"reason":"Past tense \"was tracked\" is historical and the ticket is fixed."}
+{"n":207,"uid":"779171415:1","label":"STALE","key":"BSERV-4514","kind":"says-open-but-fixed","reason":"Readers are asked to watch a bug that was fixed in 3.9.1."}
+{"n":208,"uid":"1123198636:0","label":"OK","key":null,"kind":null,"reason":"Bare reference in the cause; the page itself describes the fix."}
+{"n":209,"uid":"218278387:0","label":"OK","key":null,"kind":null,"reason":"Says to upgrade to 2.0.2 for the fix, which matches Jira."}
+{"n":210,"uid":"933708251:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in JSD 3.5.0, which matches Jira."}
+{"n":211,"uid":"376833568:0","label":"OK","key":null,"kind":null,"reason":"Bare \"see\" pointer."}
+{"n":212,"uid":"790959539:0","label":"OK","key":null,"kind":null,"reason":"Fixed versions 8.20.12, 8.22.6 and 9.1.1 match Jira."}
+{"n":213,"uid":"1035239834:0","label":"OK","key":null,"kind":null,"reason":"Historical cause scoped to 3.4.0-3.13.x; fixed in 3.14.0."}
+{"n":214,"uid":"738590896:1","label":"OK","key":null,"kind":null,"reason":"Scoped to versions before 5.12.0.2, which matches the fix version."}
+{"n":215,"uid":"738590896:0","label":"OK","key":null,"kind":null,"reason":"Points to the bug report for a workaround and makes no open or fixed claim."}
+{"n":216,"uid":"922914154:0","label":"OK","key":null,"kind":null,"reason":"Bare key in the cause section."}
+{"n":217,"uid":"1333990532:0","label":"OK","key":null,"kind":null,"reason":"Says implemented, and the Cloud suggestion is Fixed."}
+{"n":218,"uid":"1014277931:0","label":"STALE","key":"BSERV-12229","kind":"says-tracked-but-closed-unfixed","reason":"Says \"currently being tracked\", but the ticket was closed as Not a bug."}
+{"n":219,"uid":"1047554310:0","label":"OK","key":null,"kind":null,"reason":"Only names the bug as the cause; the next sentence says it is fixed in Cloud."}
+{"n":220,"uid":"1116298907:0","label":"OK","key":null,"kind":null,"reason":"A plain does-not-work statement, and the ticket is Won't Fix."}
+{"n":221,"uid":"1283492364:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 8.4.1, which matches Jira."}
+{"n":222,"uid":"1252002108:0","label":"OK","key":null,"kind":null,"reason":"Mentions a related feature request as a pointer, with no state claim."}
+{"n":223,"uid":"738590896:2","label":"OK","key":null,"kind":null,"reason":"Refers to the workaround in the ticket, with no state claim."}
+{"n":224,"uid":"1047554310:1","label":"OK","key":null,"kind":null,"reason":"Fix versions 8.20.7, 8.22.1 and 9.0.0 match Jira."}
+{"n":225,"uid":"1005805284:0","label":"OK","key":null,"kind":null,"reason":"Says it was addressed, and the ticket is fixed."}
+{"n":226,"uid":"1442910454:0","label":"OK","key":null,"kind":null,"reason":"Says a bug was reported, a pointer with no pending-state claim."}
+{"n":227,"uid":"1236932742:0","label":"STALE","key":"JSDCLOUD-9553","kind":"says-open-but-fixed","reason":"Called a known bug being tracked, but both Cloud tickets are Fixed."}
+{"n":228,"uid":"590258832:0","label":"STALE","key":"JRASERVER-38065","kind":"says-tracked-but-closed-unfixed","reason":"Says the bug is being tracked, but it was closed as Won't Fix."}
+{"n":229,"uid":"150798644:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in version 3, which matches the 3.0 fix."}
+{"n":230,"uid":"282169482:0","label":"OK","key":null,"kind":null,"reason":"Says logged and fixed, and the ticket is fixed."}
+{"n":231,"uid":"1299914429:0","label":"OK","key":null,"kind":null,"reason":"Bare \"Relevant Bug\" pointer."}
+{"n":232,"uid":"1282250410:1","label":"STALE","key":"JSWSERVER-24811","kind":"says-open-but-fixed","reason":"Says \"while ... isn't implemented\", but it was fixed in 10.7.0 and 10.3.20."}
+{"n":233,"uid":"1346051912:0","label":"OK","key":null,"kind":null,"reason":"Fixed in 8.5.5 and 8.7.2, as the page says."}
+{"n":234,"uid":"181536872:0","label":"OK","key":null,"kind":null,"reason":"Pointer to a related suggestion."}
+{"n":235,"uid":"1299914429:1","label":"OK","key":null,"kind":null,"reason":"Bare \"Relevant Bug\" pointer."}
+{"n":236,"uid":"1282250410:0","label":"STALE","key":"JSWSERVER-24811","kind":"says-open-but-fixed","reason":"Described as tracked and not yet implemented, but fixed in 10.7.0 and 10.3.20."}
+{"n":237,"uid":"1333826180:0","label":"OK","key":null,"kind":null,"reason":"Bare key with no state claim."}
+{"n":238,"uid":"1014665156:0","label":"OK","key":null,"kind":null,"reason":"Says handled from 8.10, which matches the fix version 8.10.0."}
+{"n":239,"uid":"282989418:0","label":"STALE","key":"CONFSERVER-25278","kind":"says-open-but-fixed","reason":"Says \"being tracked\", but it was fixed in 6.6.3 and 6.7.0."}
+{"n":240,"uid":"1332810990:0","label":"OK","key":null,"kind":null,"reason":"Bare \"Relevant Feature Request\" pointer."}
+{"n":241,"uid":"833942890:0","label":"OK","key":null,"kind":null,"reason":"Only suggests the reader may be hitting this issue."}
+{"n":242,"uid":"143884330:0","label":"STALE","key":"JRASERVER-27796","kind":"says-open-but-fixed","reason":"Says it is tracked in the bug, but it was fixed in 6.2.3."}
+{"n":243,"uid":"1180143465:1","label":"STALE","key":"JRASERVER-74492","kind":"says-open-but-fixed","reason":"Says the issue is being tracked, but it was fixed in 10.0.0."}
+{"n":244,"uid":"983794548:4","label":"UNSURE","key":null,"kind":null,"reason":"Upgrade notes for 7.3 present a known issue, but the ticket was fixed in 7.1.0, before 7.3; it is unclear whether the fix covers user-supplied JDKs."}
+{"n":245,"uid":"1180143465:0","label":"OK","key":null,"kind":null,"reason":"The 8.13.25+, 8.20.12+ and 9.2.0+ versions match Jira."}
+{"n":246,"uid":"983794548:3","label":"STALE","key":"CONFSERVER-59513","kind":"says-open-but-fixed","reason":"The 7.3 upgrade notes present an open issue that was fixed in 7.3.4, on the same line."}
+{"n":247,"uid":"1069027699:0","label":"UNSURE","key":null,"kind":null,"reason":"The next sentence implies upgrading to 7.12 avoids the bug, but Jira fix is 7.14.0; scope is unclear."}
+{"n":248,"uid":"1331003535:0","label":"OK","key":null,"kind":null,"reason":"Only refers to the ticket for configuration steps."}
+{"n":249,"uid":"1063176067:0","label":"OK","key":null,"kind":null,"reason":"Historical cause; the ticket is fixed."}
+{"n":250,"uid":"1283492411:0","label":"OK","key":null,"kind":null,"reason":"Reference pointer."}
+{"n":251,"uid":"943547015:0","label":"OK","key":null,"kind":null,"reason":"Says the symptom is caused by this bug, with no state claim."}
+{"n":252,"uid":"414187622:0","label":"OK","key":null,"kind":null,"reason":"Bare key with no state claim."}
+{"n":253,"uid":"296096579:0","label":"STALE","key":"BAM-11913","kind":"says-tracked-but-closed-unfixed","reason":"Says \"being tracked\", but the suggestion Timed out."}
+{"n":254,"uid":"983794548:1","label":"OK","key":null,"kind":null,"reason":"The page Update says it was fixed from 7.3.4, which matches Jira."}
+{"n":255,"uid":"859461966:0","label":"STALE","key":"JRACLOUD-31806","kind":"says-open-but-fixed","reason":"Tells readers to request the ability via the suggestion, which is Fixed for Cloud."}
+{"n":256,"uid":"229183955:0","label":"UNSURE","key":null,"kind":null,"reason":"Present-tense silent failure versus a CWD fix in Crowd 3.2.0; the mapping to this shared user-management doc is unknown."}
+{"n":257,"uid":"503611411:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 5.4.2, which matches Jira."}
+{"n":258,"uid":"1086419212:0","label":"OK","key":null,"kind":null,"reason":"Closed feature request implemented in 4.15, which matches Jira."}
+{"n":259,"uid":"1097182089:7","label":"OK","key":null,"kind":null,"reason":"Historical note on why the download was pulled."}
+{"n":260,"uid":"389284296:0","label":"STALE","key":"CONFSERVER-27248","kind":"says-open-but-fixed","reason":"Says the feature request is being tracked, but it was implemented in 5.7."}
+{"n":261,"uid":"309133697:0","label":"OK","key":null,"kind":null,"reason":"Pointer to the ticket's description, with no state claim."}
+{"n":262,"uid":"1044096571:0","label":"STALE","key":"JSDSERVER-7387","kind":"says-open-but-fixed","reason":"Says a bug is filed to investigate, with no workaround, but it was fixed in Insight Macro 1.6.9."}
+{"n":263,"uid":"953661203:0","label":"OK","key":null,"kind":null,"reason":"Bare \"possibly related\" key."}
+{"n":264,"uid":"1318389083:0","label":"STALE","key":"JSDCLOUD-13564","kind":"says-open-but-fixed","reason":"Says the feature request is being tracked, but the Cloud suggestion is Done."}
+{"n":265,"uid":"1095769950:0","label":"OK","key":null,"kind":null,"reason":"\"See for more information\" pointer."}
+{"n":266,"uid":"1097182089:6","label":"OK","key":null,"kind":null,"reason":"The key is only the anchor of a JQL release-notes link, not a claim about this ticket."}
+{"n":267,"uid":"834006218:0","label":"STALE","key":"CONFSERVER-43358","kind":"says-tracked-but-closed-unfixed","reason":"Says it is tracked for a permanent resolution, but it was closed as Low Engagement."}
+{"n":268,"uid":"962361439:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 8.10.0 and later, which matches Jira."}
+{"n":269,"uid":"1097182089:5","label":"OK","key":null,"kind":null,"reason":"Historical note on why the download was pulled."}
+{"n":270,"uid":"1387596965:0","label":"OK","key":null,"kind":null,"reason":"Mentions the feature request as a pointer."}
+{"n":271,"uid":"1097182089:4","label":"OK","key":null,"kind":null,"reason":"The key is only the anchor of a JQL release-notes link, not a claim about this ticket."}
+{"n":272,"uid":"281480970:0","label":"OK","key":null,"kind":null,"reason":"Relevant bug pointer."}
+{"n":273,"uid":"1455890554:2","label":"OK","key":null,"kind":null,"reason":"The fix versions include 9.4.24."}
+{"n":274,"uid":"976167282:0","label":"OK","key":null,"kind":null,"reason":"Says identified and fixed, and the ticket is fixed."}
+{"n":275,"uid":"1108488817:1","label":"OK","key":null,"kind":null,"reason":"Bare background list item."}
+{"n":276,"uid":"1097182089:3","label":"OK","key":null,"kind":null,"reason":"The fix version 7.19.2 matches."}
+{"n":277,"uid":"836079308:0","label":"OK","key":null,"kind":null,"reason":"Says handled in 5.14, which matches the fix version 5.14.0."}
+{"n":278,"uid":"1369276676:1","label":"OK","key":null,"kind":null,"reason":"Workaround for a known bug with no pending-fix claim; the ticket is Won't Fix."}
+{"n":279,"uid":"1209869865:0","label":"STALE","key":"CONFCLOUD-72937","kind":"says-open-but-fixed","reason":"Says the bug \"will be present\", but the Cloud bug is Fixed."}
+{"n":280,"uid":"1188403670:0","label":"OK","key":null,"kind":null,"reason":"Scoped to older versions with an upgrade to 8.20.7+, which matches the fix version."}
+{"n":281,"uid":"931234554:0","label":"OK","key":null,"kind":null,"reason":"A not-supported statement with a feature request that is Won't Fix, so it is still true."}
+{"n":282,"uid":"986877754:0","label":"OK","key":null,"kind":null,"reason":"Bare pointer to the bug."}
+{"n":283,"uid":"1095770376:0","label":"OK","key":null,"kind":null,"reason":"Says queries may fail due to the bug; Won't Fix, so this is still true."}
+{"n":284,"uid":"1097182089:2","label":"OK","key":null,"kind":null,"reason":"The key is only the anchor of a JQL release-notes link, not a claim about this ticket."}
+{"n":285,"uid":"1369276676:0","label":"OK","key":null,"kind":null,"reason":"Says queries may fail due to the bug; Won't Fix, so this is still true."}
+{"n":286,"uid":"1209869865:1","label":"STALE","key":"CONFCLOUD-30161","kind":"says-open-but-fixed","reason":"Says changes are tracked under the suggestion, but the Cloud suggestion is Fixed."}
+{"n":287,"uid":"779171806:0","label":"OK","key":null,"kind":null,"reason":"Says \"has been reported here\", a pointer."}
+{"n":288,"uid":"1002475123:0","label":"OK","key":null,"kind":null,"reason":"Says resolved from 7.0.5, which matches Jira."}
+{"n":289,"uid":"1097182089:1","label":"OK","key":null,"kind":null,"reason":"The fix versions include 7.19.4."}
+{"n":290,"uid":"282989449:1","label":"OK","key":null,"kind":null,"reason":"Cause pointer."}
+{"n":291,"uid":"1141500654:0","label":"OK","key":null,"kind":null,"reason":"Historical statement scoped to before 9.1, the fix version for both keys."}
+{"n":292,"uid":"969514880:0","label":"OK","key":null,"kind":null,"reason":"\"More information\" pointer."}
+{"n":293,"uid":"1295815663:0","label":"OK","key":null,"kind":null,"reason":"Says a bug ticket was submitted, a pointer; the ticket is fixed."}
+{"n":294,"uid":"1455890554:1","label":"OK","key":null,"kind":null,"reason":"The fix versions include 9.4.27."}
+{"n":295,"uid":"1047554319:0","label":"OK","key":null,"kind":null,"reason":"Bare key in the cause section."}
+{"n":296,"uid":"1097182089:0","label":"OK","key":null,"kind":null,"reason":"The key is only the anchor of a JQL release-notes link, not a claim about this ticket."}
+{"n":297,"uid":"442271568:0","label":"OK","key":null,"kind":null,"reason":"A not-possible claim, and the ticket is Won't Fix."}
+{"n":298,"uid":"1442156091:0","label":"STALE","key":"JSDCLOUD-14174","kind":"says-open-but-fixed","reason":"Invites readers to track progress, but the Cloud bug is Fixed."}
+{"n":299,"uid":"484278668:0","label":"OK","key":null,"kind":null,"reason":"Historical, scoped to versions before 6.2.1."}
+{"n":300,"uid":"875322422:0","label":"OK","key":null,"kind":null,"reason":"Says \"bug reported in\", a pointer."}
+{"n":301,"uid":"1206552984:0","label":"OK","key":null,"kind":null,"reason":"\"See related problem\" is a pointer, no state claim."}
+{"n":302,"uid":"1157481722:0","label":"OK","key":null,"kind":null,"reason":"Pointer to bug report for affected versions; no state claim."}
+{"n":303,"uid":"282989449:2","label":"OK","key":null,"kind":null,"reason":"Refers to the workaround in the ticket; no state claim."}
+{"n":304,"uid":"284364965:0","label":"OK","key":null,"kind":null,"reason":"Says implemented in 5.6.3, matching Jira fix version."}
+{"n":305,"uid":"298979209:0","label":"OK","key":null,"kind":null,"reason":"Describes a Mercurial bug causing incompatibility; no open/fixed claim contradicted."}
+{"n":306,"uid":"1141483722:0","label":"STALE","key":"JSDCLOUD-9964","kind":"says-open-but-fixed","reason":"Cloud page presents the suggestion as pending consideration, but Jira shows it Fixed."}
+{"n":307,"uid":"983503335:0","label":"OK","key":null,"kind":null,"reason":"Historical: change came from fixing the ticket; Jira fixed in 8.3.0, consistent."}
+{"n":308,"uid":"1131089687:0","label":"OK","key":null,"kind":null,"reason":"Bare list item; no state claim."}
+{"n":309,"uid":"1063162278:0","label":"OK","key":null,"kind":null,"reason":"Bug scoped to 7.4.0-7.12.0, consistent with fix in 7.13.0."}
+{"n":310,"uid":"1387860436:0","label":"OK","key":null,"kind":null,"reason":"Refers to the resolution of a fixed issue; consistent."}
+{"n":311,"uid":"894219354:0","label":"OK","key":null,"kind":null,"reason":"Pointer to check whether the case applies; ticket fixed in 4.13.0 as context says."}
+{"n":312,"uid":"895368365:1","label":"STALE","key":"BSERV-9570","kind":"says-open-but-fixed","reason":"Bitbucket 4.14 page lists Git 2.11.1 blame error as known, but it was fixed in 4.14.1 on the same line."}
+{"n":313,"uid":"1267073314:0","label":"OK","key":null,"kind":null,"reason":"Implies the bug is unfixed; ticket Timed out, so no-fix remains true."}
+{"n":314,"uid":"887739948:0","label":"OK","key":null,"kind":null,"reason":"\"For more information\" pointer only."}
+{"n":315,"uid":"254738702:0","label":"OK","key":null,"kind":null,"reason":"\"This relates to\" bug; no open claim."}
+{"n":316,"uid":"596181603:1","label":"OK","key":null,"kind":null,"reason":"Instructs applying the ticket workaround; no state claim."}
+{"n":317,"uid":"254738702:1","label":"OK","key":null,"kind":null,"reason":"\"There is an improvement request\" is a pointer, no pending-work claim."}
+{"n":318,"uid":"658179671:0","label":"STALE","key":"CONFSERVER-34751","kind":"says-open-but-fixed","reason":"Says issue is being tracked, but Jira shows it fixed in 7.0.1."}
+{"n":319,"uid":"596181603:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Confluence 7.1, matching fix version 7.1.0."}
+{"n":320,"uid":"330794583:0","label":"OK","key":null,"kind":null,"reason":"Cause attributed to the bug; no open claim."}
+{"n":321,"uid":"952604493:0","label":"STALE","key":"JRASERVER-36135","kind":"says-open-but-fixed","reason":"Says result will be rectified once the improvement is completed, but it was fixed in 8.0.0."}
+{"n":322,"uid":"316113059:0","label":"OK","key":null,"kind":null,"reason":"Cause pointer to the bug; no state claim."}
+{"n":323,"uid":"952604493:1","label":"OK","key":null,"kind":null,"reason":"\"Related improvement request\" pointer."}
+{"n":324,"uid":"1295682146:0","label":"OK","key":null,"kind":null,"reason":"Reference only; upgrade to 8.1.0 matches fix version."}
+{"n":325,"uid":"1455890445:0","label":"OK","key":null,"kind":null,"reason":"Describes scenarios; fix versions in next sentence match Jira."}
+{"n":326,"uid":"1027126085:0","label":"OK","key":null,"kind":null,"reason":"\"Might be affected by\" pointer, no explicit open claim."}
+{"n":327,"uid":"1071813084:0","label":"OK","key":null,"kind":null,"reason":"Scoped to 8.0.1 and 8.0.2, consistent with fixes in 8.1.1/8.2.0."}
+{"n":328,"uid":"1115129640:0","label":"OK","key":null,"kind":null,"reason":"Known issue with fixed version 8.2 stated next, consistent with Jira."}
+{"n":329,"uid":"856713110:0","label":"OK","key":null,"kind":null,"reason":"Scoped to versions below 6.13.0, matching fix 6.13.0."}
+{"n":330,"uid":"1416565968:1","label":"OK","key":null,"kind":null,"reason":"Pointer in a uses list; no state claim."}
+{"n":331,"uid":"744327247:0","label":"OK","key":null,"kind":null,"reason":"Page says closed as Won't Fix, matching Jira."}
+{"n":332,"uid":"938027858:0","label":"OK","key":null,"kind":null,"reason":"\"Bug report for reference\" pointer."}
+{"n":333,"uid":"1072477982:0","label":"STALE","key":"BSERV-13879","kind":"says-open-but-fixed","reason":"Presents repository size not recalculating in 8.0 or higher as a current bug, but it is fixed (8.9.21, 8.19.11, 9.3.1, 9.4.0)."}
+{"n":334,"uid":"826877456:0","label":"OK","key":null,"kind":null,"reason":"\"There is a feature request created\" pointer; Answered."}
+{"n":335,"uid":"815572424:0","label":"OK","key":null,"kind":null,"reason":"Listed among consolidated bug reports; no state claim."}
+{"n":336,"uid":"777027027:0","label":"OK","key":null,"kind":null,"reason":"Pointer to a feature request (key appears mis-typed); no pending claim."}
+{"n":337,"uid":"964975534:0","label":"OK","key":null,"kind":null,"reason":"Says implemented in 7.12.0, consistent with Jira."}
+{"n":338,"uid":"815572424:1","label":"OK","key":null,"kind":null,"reason":"Listed bug report; no state claim on this key."}
+{"n":339,"uid":"1188762102:0","label":"STALE","key":"JSDSERVER-12193","kind":"says-open-but-fixed","reason":"Says export issue is tracked, but Jira shows it fixed in 4.20.20 and 5.7.0."}
+{"n":340,"uid":"317196439:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Bamboo 5.9, a fix version."}
+{"n":341,"uid":"747836945:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 6.4.14, 7.1.7 and later, matching Jira."}
+{"n":342,"uid":"1295682276:0","label":"OK","key":null,"kind":null,"reason":"Related ticket list on advisory; no state claim."}
+{"n":343,"uid":"976773667:0","label":"OK","key":null,"kind":null,"reason":"Starting 9.6.0 consistent with fix version 9.6.0."}
+{"n":344,"uid":"949755397:0","label":"OK","key":null,"kind":null,"reason":"EAP milestone note promising fix for final; Jira fixed in 6.5.0, consistent."}
+{"n":345,"uid":"320110851:0","label":"STALE","key":"JRASERVER-27796","kind":"says-open-but-fixed","reason":"Says bug is tracked, but Jira shows it fixed in 6.2.3."}
+{"n":346,"uid":"857065451:0","label":"OK","key":null,"kind":null,"reason":"Says support introduced in 4.11.0, matching Jira."}
+{"n":347,"uid":"949224466:0","label":"OK","key":null,"kind":null,"reason":"Pointer to bug for the plugin update; no open claim."}
+{"n":348,"uid":"648546039:0","label":"STALE","key":"CONFSERVER-34649","kind":"says-open-but-fixed","reason":"Says it is being tracked, but Jira shows it fixed in 5.7."}
+{"n":349,"uid":"1038779857:0","label":"STALE","key":"JRACLOUD-15900","kind":"says-open-but-fixed","reason":"Says a feature request tracks the ability, but the Cloud suggestion is Done."}
+{"n":350,"uid":"826879636:1","label":"OK","key":null,"kind":null,"reason":"Bare list item."}
+{"n":351,"uid":"946616137:0","label":"OK","key":null,"kind":null,"reason":"Related tickets list, Jira 8.10 improvement, matches fix 8.10.0."}
+{"n":352,"uid":"826879636:0","label":"OK","key":null,"kind":null,"reason":"Bare list item."}
+{"n":353,"uid":"1333826494:0","label":"OK","key":null,"kind":null,"reason":"\"Further information\" pointer."}
+{"n":354,"uid":"859462192:0","label":"OK","key":null,"kind":null,"reason":"\"We have a feature request\" pointer; Won't Do, Alpine remains unsupported."}
+{"n":355,"uid":"757465762:0","label":"OK","key":null,"kind":null,"reason":"Refers to the fix as done; Jira Fixed."}
+{"n":356,"uid":"1018788864:0","label":"STALE","key":"CONFSERVER-11285","kind":"says-open-but-fixed","reason":"Says it may be resolved in the future by the feature request, but it was implemented in 9.1.0."}
+{"n":357,"uid":"859462192:1","label":"STALE","key":"CONFSERVER-98444","kind":"says-open-but-fixed","reason":"Says bug is tracked, but Jira shows it fixed in 8.5.21, 9.2.3 and 9.4.0."}
+{"n":358,"uid":"1026057701:1","label":"OK","key":null,"kind":null,"reason":"Pointer; implementation stated, matching Jira."}
+{"n":359,"uid":"779171540:0","label":"STALE","key":"BSERV-5259","kind":"says-open-but-fixed","reason":"Says issue is being tracked, but Jira shows it fixed in 3.5.0."}
+{"n":360,"uid":"779171638:0","label":"OK","key":null,"kind":null,"reason":"\"For more information\" pointer; 3.5 change matches fix."}
+{"n":361,"uid":"269979882:0","label":"OK","key":null,"kind":null,"reason":"Says behaviour changed in 4.4 as part of the ticket, matching fix 4.4."}
+{"n":362,"uid":"1252000841:0","label":"STALE","key":"JSDCLOUD-10605","kind":"says-open-but-fixed","reason":"Cloud page says not possible and tracked as feature request, but it is Fixed."}
+{"n":363,"uid":"1026057701:0","label":"OK","key":null,"kind":null,"reason":"Says RFC 8332 implemented, matching Jira Fixed."}
+{"n":364,"uid":"192053505:0","label":"OK","key":null,"kind":null,"reason":"Mentions performance improvement as done; Fixed 2.8."}
+{"n":365,"uid":"1082265595:0","label":"STALE","key":"BAM-21398","kind":"says-open-but-fixed","reason":"Says bug is already being tracked, but Jira shows it fixed in 8.0.1 and 8.1.1."}
+{"n":366,"uid":"1425055685:0","label":"UNSURE","key":null,"kind":null,"reason":"Known-issue claim on a Crowd ticket fixed in Crowd 7.2.1; whether Bitbucket ships that fix is unknown."}
+{"n":367,"uid":"779166060:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 5.10-OD-02, matching Jira."}
+{"n":368,"uid":"269979882:1","label":"OK","key":null,"kind":null,"reason":"\"There is an improvement request\" pointer."}
+{"n":369,"uid":"296094968:0","label":"STALE","key":"JRASERVER-25329","kind":"says-open-but-fixed","reason":"Says bug is tracked under the ticket, but Jira shows it fixed in 5.0.5."}
+{"n":370,"uid":"1141987390:0","label":"OK","key":null,"kind":null,"reason":"\"Related to\" pointer."}
+{"n":371,"uid":"800692650:0","label":"OK","key":null,"kind":null,"reason":"Change since 8.7.0 matches fix version."}
+{"n":372,"uid":"1014676958:0","label":"OK","key":null,"kind":null,"reason":"Listed with fixed versions 8.5.6, 8.9.2, 8.10.1, matching Jira."}
+{"n":373,"uid":"829054902:0","label":"OK","key":null,"kind":null,"reason":"\"More information\" pointer."}
+{"n":374,"uid":"162431509:0","label":"OK","key":null,"kind":null,"reason":"\"There is an improvement request\" pointer; Won't Fix."}
+{"n":375,"uid":"938044882:0","label":"OK","key":null,"kind":null,"reason":"Says resolutions below 1024x768 not supported; Won't Fix consistent."}
+{"n":376,"uid":"1387593766:0","label":"OK","key":null,"kind":null,"reason":"Mentions a submitted feature request; no pending claim, implemented 5.11 per context."}
+{"n":377,"uid":"1014676958:2","label":"OK","key":null,"kind":null,"reason":"Says workaround documented on the ticket; no state claim."}
+{"n":378,"uid":"1369442443:0","label":"OK","key":null,"kind":null,"reason":"Bare list item."}
+{"n":379,"uid":"1167844215:2","label":"OK","key":null,"kind":null,"reason":"Bare list item in notes."}
+{"n":380,"uid":"1364132177:1","label":"OK","key":null,"kind":null,"reason":"Labelled feature implementation; Jira Fixed."}
+{"n":381,"uid":"1085209850:0","label":"OK","key":null,"kind":null,"reason":"Says not possible; suggestion Won't Fix, consistent."}
+{"n":382,"uid":"1163773182:0","label":"OK","key":null,"kind":null,"reason":"Says feature introduced by the implementation; Fixed 7.20.0."}
+{"n":383,"uid":"302810011:0","label":"STALE","key":"CONFSERVER-28564","kind":"says-open-but-fixed","reason":"Calls it a known bug and says follow its progress, but it was fixed in 5.5."}
+{"n":384,"uid":"1251411790:0","label":"OK","key":null,"kind":null,"reason":"Historical: workaround for the bug in older versions; still true."}
+{"n":385,"uid":"978201813:0","label":"OK","key":null,"kind":null,"reason":"\"See for details\" pointer."}
+{"n":386,"uid":"1364132177:0","label":"OK","key":null,"kind":null,"reason":"Labelled feature implementation; Jira Done."}
+{"n":387,"uid":"218270026:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Jira 6.2, matching Jira."}
+{"n":388,"uid":"712769790:0","label":"OK","key":null,"kind":null,"reason":"Says it was confirmed a bug; no open/fixed claim."}
+{"n":389,"uid":"224396919:0","label":"OK","key":null,"kind":null,"reason":"\"More information\" pointer."}
+{"n":390,"uid":"1188420757:0","label":"OK","key":null,"kind":null,"reason":"Past-tense tracking; context says 9.6 fix, matching Jira."}
+{"n":391,"uid":"779171377:0","label":"STALE","key":"BSERV-10920","kind":"says-open-but-fixed","reason":"DC KB presents it as a known bug with no version scope, but it was fixed in 5.10.3, 5.11.3, 5.12.2 and 5.13.0."}
+{"n":392,"uid":"943951391:0","label":"OK","key":null,"kind":null,"reason":"Says fix released in 7.8.0, a fix version."}
+{"n":393,"uid":"213524919:0","label":"OK","key":null,"kind":null,"reason":"\"See also\" pointer."}
+{"n":394,"uid":"644875089:0","label":"OK","key":null,"kind":null,"reason":"\"Might be encountering\" pointer; no explicit open claim."}
+{"n":395,"uid":"819988550:0","label":"STALE","key":"CWD-1398","kind":"says-open-but-fixed","reason":"Crowd 2.8 docs warn readers may encounter the issue, but it was fixed in 1.6.1/2.0."}
+{"n":396,"uid":"732269562:0","label":"OK","key":null,"kind":null,"reason":"\"New feature request\" pointer."}
+{"n":397,"uid":"826895869:0","label":"OK","key":null,"kind":null,"reason":"Bare list item under causes."}
+{"n":398,"uid":"134480131:0","label":"OK","key":null,"kind":null,"reason":"Cites the ticket for an error; no state claim."}
+{"n":399,"uid":"719095740:0","label":"OK","key":null,"kind":null,"reason":"Says fix released in Bitbucket 4.0.4+, matching Jira."}
+{"n":400,"uid":"1224773149:0","label":"OK","key":null,"kind":null,"reason":"Says known bug fixed in 5.15.2, matching Jira."}
+{"n":401,"uid":"47448218:0","label":"OK","key":null,"kind":null,"reason":"Historical note on an interim plugin fix; BAM-2933 was later fixed, no state contradicted."}
+{"n":402,"uid":"296912358:0","label":"OK","key":null,"kind":null,"reason":"Bare related-improvement pointer, no state claim."}
+{"n":403,"uid":"780083735:0","label":"OK","key":null,"kind":null,"reason":"States the bug is reported; no pending-work promise, Obsolete keeps not-fixed true."}
+{"n":404,"uid":"719095740:1","label":"OK","key":null,"kind":null,"reason":"Scoped as fixed from Bamboo 5.13.1+, matching Jira fix 5.13.1."}
+{"n":405,"uid":"1189793829:0","label":"OK","key":null,"kind":null,"reason":"Release notes 2.4.1 list both keys; both have fix version 2.4.1."}
+{"n":406,"uid":"1229036683:0","label":"OK","key":null,"kind":null,"reason":"Bare related link, no state claim."}
+{"n":407,"uid":"1114811749:1","label":"OK","key":null,"kind":null,"reason":"Workaround offered alongside upgrade to fixed 8.15.0, consistent with Jira."}
+{"n":408,"uid":"1489142858:1","label":"OK","key":null,"kind":null,"reason":"Bare list item; Cannot Reproduce keeps not-fixed true, no pending promise."}
+{"n":409,"uid":"1114811749:0","label":"OK","key":null,"kind":null,"reason":"Root-cause description; page names 8.15.0 as the fixed version, consistent with Jira."}
+{"n":410,"uid":"942841062:0","label":"OK","key":null,"kind":null,"reason":"Pointer to an existing feature request, no explicit state claim in sentence."}
+{"n":411,"uid":"1442156393:1","label":"OK","key":null,"kind":null,"reason":"Known bug scoped by next line as no longer seen from 5.11.0, matching fix 5.11.0."}
+{"n":412,"uid":"1489142858:2","label":"OK","key":null,"kind":null,"reason":"Bare list item; Won't Fix keeps not-fixed true."}
+{"n":413,"uid":"407208019:0","label":"OK","key":null,"kind":null,"reason":"Pointer to a possibly related report, no state claim."}
+{"n":414,"uid":"1489142858:3","label":"OK","key":null,"kind":null,"reason":"Bare list item; Won't Fix keeps not-fixed true."}
+{"n":415,"uid":"779171397:0","label":"OK","key":null,"kind":null,"reason":"Says now possible per BSERV-3112; Jira Fixed in 2.4.0."}
+{"n":416,"uid":"289276750:0","label":"OK","key":null,"kind":null,"reason":"Patch advice on a 2.6 upgrade guide, with fix in 2.6.1 stated; consistent."}
+{"n":417,"uid":"1283363357:0","label":"STALE","key":"JSDCLOUD-11018","kind":"says-open-but-fixed","reason":"Says forms cannot natively support multiple languages with a feature request, but the Cloud suggestion is Closed/Fixed."}
+{"n":418,"uid":"1141987324:0","label":"OK","key":null,"kind":null,"reason":"Says a bug has been raised (pointer), no explicit open/tracked claim."}
+{"n":419,"uid":"278694922:0","label":"OK","key":null,"kind":null,"reason":"Says an improvement request was created; pointer, no state claim."}
+{"n":420,"uid":"289276750:1","label":"OK","key":null,"kind":null,"reason":"Fixed in 2.6.1 and above matches Jira fix 2.6.1."}
+{"n":421,"uid":"674990056:0","label":"STALE","key":"JRASERVER-62455","kind":"says-open-but-fixed","reason":"Says the bug is currently tracked, but Jira shows it fixed in 8.5.9/8.8.1/8.9.0."}
+{"n":422,"uid":"1044107769:0","label":"OK","key":null,"kind":null,"reason":"Bare key after a pointer to check fixed releases."}
+{"n":423,"uid":"1044096965:0","label":"STALE","key":"JRASERVER-41675","kind":"fixed-version-mismatch","reason":"Implies the fix shipped in Jira 8.15.x, but Jira gives the only fix version as 10.2.0."}
+{"n":424,"uid":"1282250524:0","label":"OK","key":null,"kind":null,"reason":"Bare feature-request pointer, no state claim."}
+{"n":425,"uid":"892612178:0","label":"OK","key":null,"kind":null,"reason":"See-related pointer, no state claim."}
+{"n":426,"uid":"947180707:0","label":"OK","key":null,"kind":null,"reason":"For-more-info pointer; resolution describes the fixed behaviour."}
+{"n":427,"uid":"278692028:0","label":"OK","key":null,"kind":null,"reason":"See-also pointer, no state claim."}
+{"n":428,"uid":"1456341454:5","label":"OK","key":null,"kind":null,"reason":"List item says Closed; Jira Closed/Answered, consistent."}
+{"n":429,"uid":"957128787:0","label":"OK","key":null,"kind":null,"reason":"Says related to the issue; pointer, no state claim."}
+{"n":430,"uid":"1456341454:4","label":"OK","key":null,"kind":null,"reason":"List item says Closed; Jira Closed/Answered, consistent."}
+{"n":431,"uid":"800702874:0","label":"OK","key":null,"kind":null,"reason":"Says errors are related to the bug; pointer, no state claim."}
+{"n":432,"uid":"1189803281:0","label":"STALE","key":"JRASERVER-74666","kind":"says-open-but-fixed","reason":"Unscoped KB says readers face this known bug (env 8.10+ any higher), but Jira fixed it in 9.4.5/9.7.1/9.8.0."}
+{"n":433,"uid":"200707747:0","label":"STALE","key":"CONFSERVER-16765","kind":"says-open-but-fixed","reason":"Tells readers to track the resolution, but Jira shows it fixed in 5.3.1."}
+{"n":434,"uid":"1264713748:0","label":"OK","key":null,"kind":null,"reason":"Bare key after a statement of expected behaviour; Not a Bug consistent."}
+{"n":435,"uid":"1456341454:3","label":"OK","key":null,"kind":null,"reason":"List item says Closed; Jira Closed/Fixed, consistent."}
+{"n":436,"uid":"856834816:0","label":"OK","key":null,"kind":null,"reason":"Diagnostic check against an affected version, no open claim."}
+{"n":437,"uid":"282173461:0","label":"OK","key":null,"kind":null,"reason":"Historical example bug tied to JIRA 4.4, no state claim."}
+{"n":438,"uid":"779171639:0","label":"STALE","key":"BSERV-3238","kind":"says-open-but-fixed","reason":"Says HA is planned and to vote/watch BSERV-3238, but the suggestion is Fixed in 3.5.1."}
+{"n":439,"uid":"1456341454:2","label":"OK","key":null,"kind":null,"reason":"List item says Closed; Jira Closed/Tracked Elsewhere, consistent."}
+{"n":440,"uid":"1014273314:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in plugin 5.5.6 / Jira 8.5.6, matching Jira fix 8.5.6."}
+{"n":441,"uid":"779293508:0","label":"OK","key":null,"kind":null,"reason":"Says closed as Won't Fix; Jira Won't Fix."}
+{"n":442,"uid":"278691916:0","label":"OK","key":null,"kind":null,"reason":"Says an improvement request was raised; pointer, Answered keeps not-supported true."}
+{"n":443,"uid":"1456341454:1","label":"OK","key":null,"kind":null,"reason":"Upgrade advice matches Jira fix versions 8.9.20, 8.19.10, 9.2.1."}
+{"n":444,"uid":"1108673568:0","label":"UNSURE","key":null,"kind":null,"reason":"Not-possible claim, but the suggestion is closed as Duplicate so the real state is elsewhere."}
+{"n":445,"uid":"1167730496:0","label":"OK","key":null,"kind":null,"reason":"Bare relevant feature request; Won't Do keeps not-supported true."}
+{"n":446,"uid":"1456341454:0","label":"OK","key":null,"kind":null,"reason":"Says installer change from 7.21.1 and 8.0; Jira fix 7.21.1, 8.0.0."}
+{"n":447,"uid":"1115149136:2","label":"STALE","key":"BAM-21755","kind":"says-open-but-fixed","reason":"Listed under \"tickets can be used to track progress... notified when a fixed version is released\", but Jira shows it fixed in 8.0.7/8.1.6/8.2.2."}
+{"n":448,"uid":"794212749:0","label":"OK","key":null,"kind":null,"reason":"Says documented in bug report; pointer, no state claim."}
+{"n":449,"uid":"1115149136:3","label":"OK","key":null,"kind":null,"reason":"Released versions listed match Jira fix versions incl. 8.22.2."}
+{"n":450,"uid":"1167730496:2","label":"OK","key":null,"kind":null,"reason":"Bare relevant feature request; Won't Fix keeps not-supported true."}
+{"n":451,"uid":"218277962:0","label":"OK","key":null,"kind":null,"reason":"Known bug scoped to Crowd 2.0.4 with fix 2.0.5 stated; matches Jira."}
+{"n":452,"uid":"979421823:0","label":"OK","key":null,"kind":null,"reason":"Confluence 7.2 upgrade notes; fix 7.3.2 is on a later line, so still true for 7.2 readers."}
+{"n":453,"uid":"1115149136:0","label":"STALE","key":"JSWSERVER-21350","kind":"says-open-but-fixed","reason":"Says the ticket tracks progress until a fixed version is released, but Jira shows it fixed in 8.13.20/8.20.8/8.22.2."}
+{"n":454,"uid":"1167730496:3","label":"OK","key":null,"kind":null,"reason":"Bare relevant feature request, no state claim."}
+{"n":455,"uid":"1115149136:1","label":"STALE","key":"CONFSERVER-78586","kind":"says-open-but-fixed","reason":"Listed as a ticket to track progress until a fix ships, but Jira shows it fixed in several 7.x versions."}
+{"n":456,"uid":"1097172094:0","label":"OK","key":null,"kind":null,"reason":"Says change starts in 8.19.0; Jira fix 8.19.0."}
+{"n":457,"uid":"222201405:0","label":"OK","key":null,"kind":null,"reason":"Workaround pointer, no explicit open/tracked claim."}
+{"n":458,"uid":"1055004194:0","label":"OK","key":null,"kind":null,"reason":"Cause description citing the issue, no explicit state claim."}
+{"n":459,"uid":"956170106:0","label":"STALE","key":"CONFSERVER-56313","kind":"says-tracked-but-closed-unfixed","reason":"Says a bug is raised and offers a CSS fix \"in the meantime\", but Jira closed it as Low Engagement."}
+{"n":460,"uid":"1115149136:4","label":"OK","key":null,"kind":null,"reason":"Reference link next to versions that match Jira fix versions."}
+{"n":461,"uid":"779171154:0","label":"OK","key":null,"kind":null,"reason":"Says improved in 3.10; Jira fix 3.10.0."}
+{"n":462,"uid":"765396117:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is just an example key format, not a cited item."}
+{"n":463,"uid":"973491509:0","label":"OK","key":null,"kind":null,"reason":"Says upgrade task from 7.9 per the ticket; Jira fix 7.9.0."}
+{"n":464,"uid":"621314402:1","label":"OK","key":null,"kind":null,"reason":"Corresponding-bug pointer, no state claim."}
+{"n":465,"uid":"1216583903:0","label":"OK","key":null,"kind":null,"reason":"Says lock might be caused by the bug; no state claim."}
+{"n":466,"uid":"917965952:0","label":"OK","key":null,"kind":null,"reason":"Plain no-fix description with workaround; Obsolete keeps not-fixed true."}
+{"n":467,"uid":"297666290:0","label":"OK","key":null,"kind":null,"reason":"Cause description; Won't Fix keeps the bug true."}
+{"n":468,"uid":"621314402:0","label":"OK","key":null,"kind":null,"reason":"Cause description of a Crowd bug, no explicit open/tracked claim."}
+{"n":469,"uid":"757467576:0","label":"OK","key":null,"kind":null,"reason":"Scoped to Jira 7.6 to 8.3, consistent with fix 8.3.0."}
+{"n":470,"uid":"1252002326:0","label":"OK","key":null,"kind":null,"reason":"Bare key under Related Bug heading, no state claim."}
+{"n":471,"uid":"757467576:1","label":"OK","key":null,"kind":null,"reason":"Says update to 6.4.13 or later; Jira fix 6.4.13."}
+{"n":472,"uid":"1206791858:0","label":"STALE","key":"CONFSERVER-66547","kind":"says-open-but-fixed","reason":"Confluence 8.1 upgrade notes list it as a known issue, but Jira fixed it in 8.0.0, before the 8.1 line."}
+{"n":473,"uid":"1027125241:0","label":"STALE","key":"JRASERVER-45878","kind":"says-open-but-fixed","reason":"Says the issue is tracked, but Jira shows it fixed in 9.1.0."}
+{"n":474,"uid":"779171447:1","label":"OK","key":null,"kind":null,"reason":"Possible-cause pointer, no state claim."}
+{"n":475,"uid":"1217200624:0","label":"OK","key":null,"kind":null,"reason":"Scoped to versions before 7.0.6/7.1.3/7.2.0, matching Jira fix versions."}
+{"n":476,"uid":"1376321610:0","label":"STALE","key":"CONFSERVER-95123","kind":"says-open-but-fixed","reason":"Unscoped KB calls it a known bug for Confluence 8.5.7+, but Jira fixed it in 8.5.9/8.9.1/9.0.1."}
+{"n":477,"uid":"779171447:0","label":"STALE","key":"BSERV-9625","kind":"says-open-but-fixed","reason":"Says the problem is tracked as BSERV-9625, but Jira shows it fixed in 5.8.0."}
+{"n":478,"uid":"313465826:0","label":"STALE","key":"JRASERVER-41675","kind":"says-open-but-fixed","reason":"Says a bug ticket tracks the progress, but Jira shows it fixed in 10.2.0."}
+{"n":479,"uid":"1188421018:0","label":"STALE","key":"JRACLOUD-81949","kind":"says-open-but-fixed","reason":"Cloud page offers a request \"to avoid this in the future\", but the Cloud ticket is Closed/Fixed."}
+{"n":480,"uid":"813697086:0","label":"OK","key":null,"kind":null,"reason":"Diagnostic check for an affected version, no open claim."}
+{"n":481,"uid":"779171760:0","label":"OK","key":null,"kind":null,"reason":"Cause description; the next line gives a client-side workaround, no explicit open claim."}
+{"n":482,"uid":"590256581:0","label":"STALE","key":"CWD-1263","kind":"says-open-but-fixed","reason":"Calls it an existing suggestion that would change the behaviour, but Jira shows it Closed/Fixed."}
+{"n":483,"uid":"813697086:1","label":"STALE","key":"JRASERVER-47568","kind":"says-open-but-fixed","reason":"Says open bug tracked with fix scheduled for a future release, but Jira fixed it in 7.1.6."}
+{"n":484,"uid":"1333826705:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 9.0.0; Jira fix 9.0.0."}
+{"n":485,"uid":"1047540328:0","label":"OK","key":null,"kind":null,"reason":"For-more-information pointer, no state claim."}
+{"n":486,"uid":"301662474:0","label":"OK","key":null,"kind":null,"reason":"Says an issue was raised; Timed out keeps not-fixed true, no explicit tracking promise."}
+{"n":487,"uid":"833942736:0","label":"OK","key":null,"kind":null,"reason":"Next line says implemented in 5.12.4, 5.13.0.1; matches Jira."}
+{"n":488,"uid":"813697086:2","label":"OK","key":null,"kind":null,"reason":"Bare bug ticket pointer; Won't Fix keeps the bug true."}
+{"n":489,"uid":"216958257:0","label":"OK","key":null,"kind":null,"reason":"Bare key under Problem; Timed out keeps not-fixed true."}
+{"n":490,"uid":"1129680529:0","label":"OK","key":null,"kind":null,"reason":"Bare key under Relevant bugs; Answered keeps not-fixed true."}
+{"n":491,"uid":"779158589:0","label":"OK","key":null,"kind":null,"reason":"See-related pointer, no state claim."}
+{"n":492,"uid":"959307746:0","label":"OK","key":null,"kind":null,"reason":"Take-note pointer in a Jira 7.x context, no explicit open claim."}
+{"n":493,"uid":"1005792525:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Jira 8.12; Jira fix 8.12.0."}
+{"n":494,"uid":"813697086:3","label":"STALE","key":"JRASERVER-65595","kind":"says-open-but-fixed","reason":"Tells readers to watch for a permanent fix, but Jira fixed it in 7.6.4/7.7.2/7.8.0."}
+{"n":495,"uid":"869183268:0","label":"OK","key":null,"kind":null,"reason":"Bug report pointer; next line hedges on any fix, no open claim."}
+{"n":496,"uid":"972341742:0","label":"OK","key":null,"kind":null,"reason":"Related-issue pointer; next line scopes the problem to before 6.8.3/6.9.1, matching Jira."}
+{"n":497,"uid":"779158623:0","label":"STALE","key":"JSWSERVER-10243","kind":"says-open-but-fixed","reason":"Says the issue is being tracked, but Jira shows it fixed in 7.1.4 and Cloud."}
+{"n":498,"uid":"299569505:0","label":"OK","key":null,"kind":null,"reason":"Says it could be related; pointer, no state claim."}
+{"n":499,"uid":"922911414:0","label":"OK","key":null,"kind":null,"reason":"Says resolved in 6.2.4 and 6.3.1; Jira fix versions match."}
+{"n":500,"uid":"753893970:0","label":"OK","key":null,"kind":null,"reason":"Availability per version cited from a fixed ticket; no contradiction shown."}
+{"n":501,"uid":"1452670977:1","label":"OK","key":null,"kind":null,"reason":"Says was tracked and next sentence gives fix versions matching Jira."}
+{"n":502,"uid":"890749059:0","label":"OK","key":null,"kind":null,"reason":"Says fixed via BAM-20996, workaround only for 7.0.5 or earlier; matches Jira fix 7.0.6/7.1.0."}
+{"n":503,"uid":"346325879:0","label":"OK","key":null,"kind":null,"reason":"Only a reference to a similar issue; no state claim."}
+{"n":504,"uid":"1167741095:1","label":"OK","key":null,"kind":null,"reason":"Bare key-summary list item; no state claim."}
+{"n":505,"uid":"1388150814:0","label":"OK","key":null,"kind":null,"reason":"Bare key-summary item; no state claim."}
+{"n":506,"uid":"1452670977:2","label":"STALE","key":"JSWSERVER-26255","kind":"says-open-but-fixed","reason":"Says we are facing the bug, affecting any 9.12.x from 9.12.19, but Jira shows it fixed in 9.12.24."}
+{"n":507,"uid":"1167741095:0","label":"OK","key":null,"kind":null,"reason":"Bare key-summary list item; no state claim."}
+{"n":508,"uid":"1031831878:0","label":"OK","key":null,"kind":null,"reason":"Pointer only (\"please refer to\")."}
+{"n":509,"uid":"1319244667:0","label":"STALE","key":"JSDCLOUD-12665","kind":"says-open-but-fixed","reason":"Calls it a known bug, but the Cloud ticket is resolved Fixed."}
+{"n":510,"uid":"1311474136:0","label":"STALE","key":"JSDCLOUD-11516","kind":"says-open-but-fixed","reason":"Presented as a known bug with a workaround, but the Cloud ticket is resolved Fixed."}
+{"n":511,"uid":"296096573:0","label":"OK","key":null,"kind":null,"reason":"Historical cause on a page scoped to Bamboo up to 5.10; ticket fixed in 5.10.0."}
+{"n":512,"uid":"1031831878:1","label":"OK","key":null,"kind":null,"reason":"Pointer only (\"please refer to\")."}
+{"n":513,"uid":"222200924:0","label":"OK","key":null,"kind":null,"reason":"Pointer to the workaround on the ticket; no state claim."}
+{"n":514,"uid":"1055692042:2","label":"OK","key":null,"kind":null,"reason":"Bare related list item."}
+{"n":515,"uid":"1043905245:0","label":"OK","key":null,"kind":null,"reason":"Bare related list item."}
+{"n":516,"uid":"1345820893:0","label":"OK","key":null,"kind":null,"reason":"Bare \"relevant bug\" item; no state claim."}
+{"n":517,"uid":"1044092458:0","label":"OK","key":null,"kind":null,"reason":"Release candidate 7.12 claims a fix; Jira fix versions include 7.12.0."}
+{"n":518,"uid":"731119836:0","label":"OK","key":null,"kind":null,"reason":"Historical cause statement; no open claim."}
+{"n":519,"uid":"1055692042:0","label":"OK","key":null,"kind":null,"reason":"Bare related list item."}
+{"n":520,"uid":"422019438:0","label":"OK","key":null,"kind":null,"reason":"Pointer/source citation only."}
+{"n":521,"uid":"187859244:0","label":"STALE","key":"BAM-3858","kind":"says-tracked-but-closed-unfixed","reason":"Asks readers to vote for BAM-3858 to be resolved, but it closed as Low Engagement."}
+{"n":522,"uid":"1252001201:0","label":"OK","key":null,"kind":null,"reason":"Says newer versions fix it; Jira shows Fixed."}
+{"n":523,"uid":"1055692042:1","label":"OK","key":null,"kind":null,"reason":"Bare related list item."}
+{"n":524,"uid":"1354203403:0","label":"OK","key":null,"kind":null,"reason":"Affected versions 7.19.18/8.5.5/8.7.2 match Jira fixes in 7.19.19/8.5.6/8.8.0."}
+{"n":525,"uid":"1283492161:1","label":"STALE","key":"JSDSERVER-14090","kind":"says-open-but-fixed","reason":"Says vote for the request to get it on the roadmap (no solution), but Jira shows it fixed in 10.3.17 and 11.3.2."}
+{"n":526,"uid":"1206796039:1","label":"OK","key":null,"kind":null,"reason":"Only says a suggestion exists; no explicit state claim."}
+{"n":527,"uid":"1369639847:2","label":"OK","key":null,"kind":null,"reason":"Describes what the fix includes; consistent with Jira Fixed."}
+{"n":528,"uid":"217743668:0","label":"OK","key":null,"kind":null,"reason":"Pointer only (\"See:\")."}
+{"n":529,"uid":"1283492161:0","label":"STALE","key":"JSDSERVER-14090","kind":"says-open-but-fixed","reason":"Says the limitation is tracked in the feature request, but Jira shows it fixed in 10.3.17 and 11.3.2."}
+{"n":530,"uid":"712641658:0","label":"OK","key":null,"kind":null,"reason":"Only says a request ticket exists; no claim about pending work."}
+{"n":531,"uid":"1206796039:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 9.0.0, matching Jira."}
+{"n":532,"uid":"1369639847:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Bamboo 9.6; Jira fix versions include 9.6.0."}
+{"n":533,"uid":"1018783465:0","label":"STALE","key":"JRASERVER-71479","kind":"says-open-but-fixed","reason":"Says \"we are tracking this issue\" with a workaround, but Jira shows it fixed in 10.3.9/10.6.0."}
+{"n":534,"uid":"191005034:1","label":"OK","key":null,"kind":null,"reason":"Conditional workaround with no explicit state claim."}
+{"n":535,"uid":"1236932630:3","label":"STALE","key":"JSDCLOUD-10626","kind":"says-open-but-fixed","reason":"Listed under \"Some Known Bugs\" but the Cloud ticket is resolved Fixed."}
+{"n":536,"uid":"1044107824:1","label":"OK","key":null,"kind":null,"reason":"Mentions a possible related issue; no explicit state claim."}
+{"n":537,"uid":"950801435:0","label":"OK","key":null,"kind":null,"reason":"Says the tables were not removed; Jira Won't Do agrees."}
+{"n":538,"uid":"1369639847:1","label":"OK","key":null,"kind":null,"reason":"Says it was reported and fixed from 10.0; matches Jira 10.0.0."}
+{"n":539,"uid":"831657530:0","label":"OK","key":null,"kind":null,"reason":"Next line says fixed in 6.2.0, matching Jira."}
+{"n":540,"uid":"191005034:0","label":"STALE","key":"CWD-933","kind":"says-open-but-fixed","reason":"Calls it a known issue causing the problem, but Jira shows it fixed in Crowd 2.0.1."}
+{"n":541,"uid":"1044107824:0","label":"STALE","key":"CONFSERVER-59016","kind":"says-open-but-fixed","reason":"Says the behaviour is being discussed in an open bug report, but Jira shows it fixed (7.19.26, 8.5.14, 8.9.5, 9.0.1)."}
+{"n":542,"uid":"909643110:0","label":"OK","key":null,"kind":null,"reason":"Bare \"see related\" item."}
+{"n":543,"uid":"1141976787:4","label":"OK","key":null,"kind":null,"reason":"A known issue in the 7.19 notes; the fix is 8.0.0, so 7.19 readers still have it."}
+{"n":544,"uid":"1236932630:1","label":"OK","key":null,"kind":null,"reason":"Known bug listing; Not a Bug only closes it unfixed, and there is no pending-work promise."}
+{"n":545,"uid":"1081349116:0","label":"STALE","key":"BAM-21400","kind":"says-open-but-fixed","reason":"Says there is no way to tune it and the feature request is open, but Jira shows it implemented in 9.6.0."}
+{"n":546,"uid":"1167825518:0","label":"OK","key":null,"kind":null,"reason":"Cause statement only; no open or fixed claim."}
+{"n":547,"uid":"808748283:0","label":"OK","key":null,"kind":null,"reason":"Bare reference item."}
+{"n":548,"uid":"249858149:0","label":"OK","key":null,"kind":null,"reason":"Pointer to the original issue."}
+{"n":549,"uid":"967869114:2","label":"OK","key":null,"kind":null,"reason":"7.0 notes workaround; the fix landed in 7.1.0 (6.13.13 is a backport), so 7.0 is not fixed."}
+{"n":550,"uid":"225120071:0","label":"OK","key":null,"kind":null,"reason":"\"See also\" pointer."}
+{"n":551,"uid":"611812070:0","label":"OK","key":null,"kind":null,"reason":"Example key in mail subject; no state claim."}
+{"n":552,"uid":"1001823835:0","label":"STALE","key":"CONFSERVER-59847","kind":"says-open-but-fixed","reason":"7.5 notes say the fix is still aimed at 7.5.1 (workaround meanwhile); Jira shows it fixed in 7.5.1."}
+{"n":553,"uid":"967869114:1","label":"OK","key":null,"kind":null,"reason":"States 7.0.1 behaviour, which is still true; fixed in 7.0.4."}
+{"n":554,"uid":"1141976787:1","label":"STALE","key":"CONFSERVER-94970","kind":"says-open-but-fixed","reason":"7.19 notes say \"we are working on a fix\", but Jira shows it fixed in 7.19.21."}
+{"n":555,"uid":"1167704640:0","label":"OK","key":null,"kind":null,"reason":"Says it was not implemented; Jira Won't Fix agrees."}
+{"n":556,"uid":"660965863:0","label":"STALE","key":"CONFSERVER-33194","kind":"says-open-but-fixed","reason":"Says Confluence does not currently support SQL Server 2014 (see request), but support was added in 5.7."}
+{"n":557,"uid":"611812070:1","label":"OK","key":null,"kind":null,"reason":"Says as of JIRA 5.2; Jira fix is 5.2."}
+{"n":558,"uid":"726565294:0","label":"OK","key":null,"kind":null,"reason":"Pointer (\"seems related\"); the ticket is Tracked Elsewhere."}
+{"n":559,"uid":"951410954:0","label":"OK","key":null,"kind":null,"reason":"Bare key-summary item."}
+{"n":560,"uid":"1072220881:0","label":"OK","key":null,"kind":null,"reason":"Names a possible cause; no explicit open claim."}
+{"n":561,"uid":"1141976787:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; the section label on the page says 7.19.15+, consistent with Jira."}
+{"n":562,"uid":"779158658:0","label":"STALE","key":"JSWSERVER-20815","kind":"fixed-version-mismatch","reason":"Says fixed in 8.13.5, but Jira fix on the 8.13 line is 8.13.15."}
+{"n":563,"uid":"223904158:0","label":"OK","key":null,"kind":null,"reason":"Calls it a limitation; Won't Fix agrees."}
+{"n":564,"uid":"1141976787:3","label":"OK","key":null,"kind":null,"reason":"Says 7.19.7 contains the fix, matching Jira."}
+{"n":565,"uid":"1476363077:0","label":"OK","key":null,"kind":null,"reason":"Only says a bug has been raised; no explicit state claim."}
+{"n":566,"uid":"1141976787:2","label":"OK","key":null,"kind":null,"reason":"Pointer; the ticket closed as Not a Bug and the page offers an OS workaround."}
+{"n":567,"uid":"1064085143:0","label":"STALE","key":"BSERV-13879","kind":"says-open-but-fixed","reason":"Says the known issue is under review, but Jira shows it fixed (8.9.21, 8.19.11, 9.3.1, 9.4.0)."}
+{"n":568,"uid":"1167825718:0","label":"OK","key":null,"kind":null,"reason":"Bare related list item."}
+{"n":569,"uid":"1235850505:0","label":"OK","key":null,"kind":null,"reason":"Explains the bug as the cause; no open claim."}
+{"n":570,"uid":"1014276836:0","label":"OK","key":null,"kind":null,"reason":"Sentence gives fix versions matching Jira."}
+{"n":571,"uid":"732398914:0","label":"STALE","key":"JRASERVER-32422","kind":"says-tracked-but-closed-unfixed","reason":"Says the documentation mistake is tracked in this ticket, but it closed as Won't Do."}
+{"n":572,"uid":"1206796735:2","label":"OK","key":null,"kind":null,"reason":"Bare item under a \"Feature requests\" heading; ambiguous, so no clear open claim."}
+{"n":573,"uid":"1431241546:0","label":"STALE","key":"JSDSERVER-15438","kind":"says-open-but-fixed","reason":"Says \"this is tracked on\" the ticket, but Jira shows it fixed in Discovery 7.0.5."}
+{"n":574,"uid":"1319573874:4","label":"STALE","key":"BSERV-13648","kind":"says-open-but-fixed","reason":"Listed under Known Bugs, but Jira shows it fixed in 7.21.10 and 8.x."}
+{"n":575,"uid":"1043890260:0","label":"OK","key":null,"kind":null,"reason":"Pointer; the before sentence is scoped to app version 1.2.0."}
+{"n":576,"uid":"1271268630:0","label":"OK","key":null,"kind":null,"reason":"Says the feature was added in 5.0; matches Jira 5.0.0."}
+{"n":577,"uid":"732398914:1","label":"OK","key":null,"kind":null,"reason":"Bare list item; the \"tracked\" claim belongs to the previous key."}
+{"n":578,"uid":"779159223:0","label":"OK","key":null,"kind":null,"reason":"Pointer to the workaround; no explicit open claim."}
+{"n":579,"uid":"1157172453:0","label":"STALE","key":"BAM-25932","kind":"says-open-but-fixed","reason":"Says the bug is reported and a permanent fix is being worked on, but Jira shows it fixed in 9.6.9/10.1.0."}
+{"n":580,"uid":"1318891491:0","label":"OK","key":null,"kind":null,"reason":"Known bug with no fix; Won't Fix makes no pending promise false."}
+{"n":581,"uid":"1319573874:2","label":"STALE","key":"BSERV-13368","kind":"says-open-but-fixed","reason":"Listed under Known Bugs, but Jira shows it fixed in 7.21.0."}
+{"n":582,"uid":"624034042:1","label":"OK","key":null,"kind":null,"reason":"Says applied in 6.3.12 and higher, matching Jira."}
+{"n":583,"uid":"1319573874:3","label":"UNSURE","key":null,"kind":null,"reason":"Listed under Known Bugs, but the ticket closed as Duplicate."}
+{"n":584,"uid":"1026048631:0","label":"OK","key":null,"kind":null,"reason":"Scoped to 8.10 to 8.13.1; fixed in 8.13.2."}
+{"n":585,"uid":"1021228162:1","label":"OK","key":null,"kind":null,"reason":"Pointer to the ticket."}
+{"n":586,"uid":"1189784993:0","label":"STALE","key":"JSDCLOUD-11476","kind":"says-open-but-fixed","reason":"Tells readers they are probably hitting this bug, but the Cloud ticket is resolved Fixed."}
+{"n":587,"uid":"624034042:0","label":"OK","key":null,"kind":null,"reason":"Pointer for details."}
+{"n":588,"uid":"1319573874:0","label":"STALE","key":"BSERV-12267","kind":"says-open-but-fixed","reason":"Listed under Known Bugs, but Jira shows it fixed in 7.21.0."}
+{"n":589,"uid":"1021228162:0","label":"OK","key":null,"kind":null,"reason":"Pointer to the ticket."}
+{"n":590,"uid":"1319573874:1","label":"STALE","key":"BSERV-12056","kind":"says-open-but-fixed","reason":"Listed under Known Bugs, but Jira shows it fixed in 7.21.0."}
+{"n":591,"uid":"785320851:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":592,"uid":"203392541:0","label":"OK","key":null,"kind":null,"reason":"\"See\" pointer."}
+{"n":593,"uid":"1004958825:0","label":"OK","key":null,"kind":null,"reason":"Advises an unaffected version; consistent with Fixed."}
+{"n":594,"uid":"726108967:0","label":"OK","key":null,"kind":null,"reason":"Bare key-summary item."}
+{"n":595,"uid":"966686624:0","label":"OK","key":null,"kind":null,"reason":"Cause reference; no state claim."}
+{"n":596,"uid":"608011906:0","label":"STALE","key":"JRASERVER-32750","kind":"says-open-but-fixed","reason":"Says the problem is caused by a known bug, but Jira shows it fixed in 7.1.0."}
+{"n":597,"uid":"774244759:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Jira 7.0 and later, consistent with fix 7.0.0-OD-02."}
+{"n":598,"uid":"689013894:0","label":"OK","key":null,"kind":null,"reason":"Bare key-summary item."}
+{"n":599,"uid":"425461742:0","label":"OK","key":null,"kind":null,"reason":"Historical: says XSRF checks came with the fix; consistent."}
+{"n":600,"uid":"1489808892:1","label":"STALE","key":"CONFSERVER-95142","kind":"says-open-but-fixed","reason":"Listed as a known issue in the 9.3 upgrade notes, but Jira shows it fixed in 8.9.1, before 9.3."}
