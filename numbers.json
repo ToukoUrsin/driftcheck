@@ -48,7 +48,7 @@
   },
   "headline": "On 2,082 public Apache Kafka/Flink wiki pages (710 with checkable statements), Driftcheck found 48 serious statements Jira contradicts on 48 pages (44/48 checked one by one as correct). Of the 710 pages with checkable statements, a 90-day stale-page rule flags 673 (43 hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags 147 (34 hold one).",
   "kb": {
-    "measured_on_commit": "aa93400",
+    "measured_on_commit": "a703a5b",
     "data": {
       "source": "confluence.atlassian.com (Confluence REST, public) + jira.atlassian.com (Jira REST, public)",
       "fetched_at": "2026-12-06T16:44:17.921Z",
@@ -272,6 +272,42 @@
         "moved_to_support_site": 173,
         "moved_and_still_saying_it": 149,
         "checked_on": "2026-12-06",
+        "distinct_statements": 170,
+        "distinct_work_items": 161,
+        "distinct_kinds": {
+          "says-open-but-fixed": 126,
+          "says-tracked-but-closed-unfixed": 42,
+          "fixed-version-mismatch": 2
+        },
+        "copied_to_more_than_one_place": 17,
+        "most_copied": [
+          {
+            "key": "JRASERVER-66787",
+            "places": 31,
+            "sentence": "This is a know issue tracked in the ticket JRASERVER-66787 ."
+          },
+          {
+            "key": "CWD-1283",
+            "places": 31,
+            "sentence": "The Crowd development team has opened an improvement request (CWD-1283) for this issue."
+          },
+          {
+            "key": "CWD-1238",
+            "places": 31,
+            "sentence": "If you would like to see this work undertaken, please vote for issue CWD-1238 ."
+          },
+          {
+            "key": "JRASERVER-45878",
+            "places": 29,
+            "sentence": "This is an open issue being tracked at JRASERVER-45878 ."
+          },
+          {
+            "key": "BAM-3323",
+            "places": 25,
+            "sentence": "Please note, we are aware of these problems and are working to address them — see the following Jira issue for further information, BAM-3323 ."
+          }
+        ],
+        "distinct_method": "A distinct statement is one work item plus one sentence (case and spacing ignored); the same sentence copied into several doc versions counts once.",
         "method": "Articles still on confluence.atlassian.com count as live. Articles Atlassian moved to support.atlassian.com count only if the live copy still cites the same work item and at least 80% of the sentence's words."
       }
     }
