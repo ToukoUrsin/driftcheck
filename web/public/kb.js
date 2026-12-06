@@ -1,0 +1,74 @@
+(() => {
+  document.documentElement.classList.add('js');
+  const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (v != null) n.setAttribute(k, v); } for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : String(k)); return n; };
+  const fmt = (s) => s ? new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const KIND = { 'says-open-but-fixed': ['Says open', 'tag-open'], 'says-tracked-but-closed-unfixed': ['Says tracked', 'tag-closed'], 'fixed-version-mismatch': ['Wrong version', 'tag-ver'] };
+  // highlight the claim words inside a sentence
+  const CUE = /(known (?:bug|issue|problem|limitation)s?|open issue|being tracked|is tracked|tracked (?:in|at|under|here|as)|not (?:yet )?(?:been )?fixed|no fix|unresolved|vote|watch|feature request|currently|follow its progress|there (?:is|are) (?:a )?(?:known )?(?:bug|issues?))/i;
+  const said = (txt) => { const m = CUE.exec(txt); if (!m) return [txt]; return [txt.slice(0, m.index), el('mark', {}, m[0]), txt.slice(m.index + m[0].length)]; };
+
+  const clip = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + ' …';
+  // ---------- wall teaser ----------
+  const wl = document.getElementById('wall-list');
+  if (wl) fetch('/wall.json').then((r) => r.json()).then((w) => {
+    const pick = ['1688897318', '1822590851', '1346244792', '186515527', '951412236', '1416822839'];
+    for (const id of pick) { const x = w.find((y) => y.pageId === id && y.liveStale); if (x) wl.append(wallItem(x)); }
+  }).catch(() => {});
+  function wallItem(x) {
+    const lead = x.before && x.sentence.length < 90 ? x.before.split(/(?<=[.:!?])\s/).slice(-1)[0] + ' ' : '';
+    return el('li', {},
+      el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · edited ' + fmt(x.lastEdited) : '')),
+      el('span', { class: 'w-title' }, el('a', { href: x.liveUrl || x.url }, x.title)),
+      el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), '“', ...said(clip((lead + x.sentence).trim(), 220)), '”'),
+      el('span', { class: 'w-jira' }, 'Jira: ', el('a', { class: 'key', href: x.ticketUrl }, x.key), ' ', el('b', {}, x.jira)));
+  }
+  window.__wallItem = wallItem;
+
+  // ---------- live check ----------
+  const form = document.getElementById('check'); if (!form) return;
+  const input = document.getElementById('page'), go = document.getElementById('go'), out = document.getElementById('out'), ex = document.getElementById('examples');
+  let seq = 0, ctl = null;
+  fetch('/kb-featured.json').then((r) => r.json()).then((f) => {
+    for (const p of f.pages) {
+      const b = el('button', { type: 'button', 'aria-pressed': 'false' }, p.title.slice(0, 54) + (p.title.length > 54 ? '…' : ''));
+      b.addEventListener('click', () => { input.value = p.url; ex.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); run(p.url, true); });
+      ex.append(el('li', {}, b));
+    }
+  }).catch(() => {});
+  form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value.trim(); if (!v) { out.replaceChildren(el('p', { class: 'err' }, 'Paste a link to an Atlassian doc or KB article first, or pick an example below.')); input.focus(); return; } ex.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false')); run(v, true); });
+  const fromUrl = () => { const v = new URLSearchParams(location.search).get('url'); if (v) { input.value = v; run(v, false); } };
+  window.addEventListener('popstate', fromUrl);
+  if (new URLSearchParams(location.search).get('url')) { fromUrl(); document.getElementById('try').scrollIntoView(); }
+
+  async function run(v, push) {
+    const my = ++seq; if (ctl) ctl.abort(); ctl = new AbortController();
+    if (push) { const u = new URL(location.href); u.searchParams.set('url', v); u.hash = 'try'; if (u.href !== location.href) history.pushState(null, '', u); }
+    go.disabled = true; go.textContent = 'Checking…';
+    out.replaceChildren(el('p', { class: 'status' }, 'Reading the article and asking jira.atlassian.com…'));
+    const t0 = performance.now();
+    try {
+      const r = await fetch('/api/kb?url=' + encodeURIComponent(v), { signal: ctl.signal });
+      const j = await r.json().catch(() => ({ error: 'Unexpected answer from the server.' }));
+      if (my !== seq) return;
+      if (!r.ok || j.error) throw new Error(j.error || ('Error ' + r.status));
+      render(j, Math.round(performance.now() - t0));
+    } catch (e) {
+      if (my !== seq || e.name === 'AbortError') return;
+      out.replaceChildren(el('p', { class: 'err' }, e.message || 'Something went wrong. Try again.'));
+    } finally { if (my === seq) { go.disabled = false; go.textContent = 'Check article'; } }
+  }
+  function render(j, ms) {
+    const kids = [el('div', { class: 'res-head' }, el('h3', {}, el('a', { href: j.movedTo || j.url }, j.title))),
+      el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last edited ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
+    if (!j.findings.length) kids.push(el('p', {}, j.cited ? 'Nothing Jira contradicts: ' + (j.agree.length ? j.agree.length + ' bug-state sentence' + (j.agree.length === 1 ? '' : 's') + ' checked, and Jira agrees (the bug is still open, or the article already names the fix).' : 'no sentence here says a cited bug is open, tracked or pending in words Driftcheck reads.') : 'This article cites no work item on Atlassian’s public Jira, so there is nothing to check.'));
+    else kids.push(el('div', { class: 'kbres' }, j.findings.map((f) => {
+      const lead = f.before && f.sentence.length < 90 ? f.before.split(/(?<=[.:!?])\s/).slice(-1)[0] + ' ' : '';
+      return el('article', { class: 'kbcard' },
+        el('p', { class: 'says' }, el('span', { class: 'tag ' + (KIND[f.kind] || ['', ''])[1] }, (KIND[f.kind] || [f.kind])[0]), '“', ...said((lead + f.sentence).trim()), '”', f.heading ? el('span', { class: 'lead' }, ' · under “' + f.heading + '”') : null),
+        el('p', { class: 'jira' }, 'Jira: ', el('a', { class: 'key', href: f.ticket.url }, f.key), el('span', {}, f.ticket.summary || ''), el('span', { class: 'st' }, f.jira)),
+        el('p', { class: 'why' }, f.why + ' ' + (f.applies || '')),
+        el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds: '), f.note));
+    })));
+    out.replaceChildren(...kids);
+  }
+})();

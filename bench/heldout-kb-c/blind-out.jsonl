@@ -1,0 +1,255 @@
+{"uid":"779171576:0","n":1,"flag":false,"findings":[]}
+{"uid":"1481867830:0","n":2,"flag":true,"findings":[{"key":"JSDCLOUD-12773","kind":"says-open-but-fixed","severity":3,"says":"We have a feature request","jira":"Fixed on 2025-09-10","why":"The article presents JSDCLOUD-12773 as unresolved. Jira: Fixed on 2025-09-10.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"899180330:0","n":3,"flag":false,"findings":[]}
+{"uid":"781191406:0","n":4,"flag":true,"findings":[{"key":"JSDSERVER-943","kind":"says-open-but-fixed","severity":3,"says":"Other known issues:","jira":"fixed in 2.0.4, 2.1-OD-04 (resolved 2014-11-03)","why":"The article presents JSDSERVER-943 as unresolved. Jira: fixed in 2.0.4, 2.1-OD-04 (resolved 2014-11-03).","applies":"Readers on 2.0.4 / 2.1-OD-04 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1282249628:0","n":5,"flag":false,"findings":[]}
+{"uid":"1416825165:0","n":6,"flag":false,"findings":[]}
+{"uid":"779171719:0","n":7,"flag":false,"findings":[]}
+{"uid":"873931719:3","n":8,"flag":false,"findings":[]}
+{"uid":"779171719:1","n":9,"flag":false,"findings":[]}
+{"uid":"873931719:2","n":10,"flag":false,"findings":[]}
+{"uid":"952611012:0","n":11,"flag":false,"findings":[]}
+{"uid":"873931719:1","n":12,"flag":false,"findings":[]}
+{"uid":"1014672875:1","n":13,"flag":false,"findings":[]}
+{"uid":"779171347:1","n":14,"flag":false,"findings":[]}
+{"uid":"873931719:0","n":15,"flag":false,"findings":[]}
+{"uid":"779171347:0","n":16,"flag":false,"findings":[]}
+{"uid":"941591391:0","n":17,"flag":false,"findings":[]}
+{"uid":"169578:0","n":18,"flag":false,"findings":[]}
+{"uid":"960167204:0","n":19,"flag":true,"findings":[{"key":"CONFSERVER-57895","kind":"says-open-but-fixed","severity":3,"says":"Known issues","jira":"fixed in 7.3.1 (resolved 2020-10-08)","why":"The article presents CONFSERVER-57895 as unresolved. Jira: fixed in 7.3.1 (resolved 2020-10-08).","applies":"Readers on 7.3.1 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"715130128:0","n":20,"flag":false,"findings":[]}
+{"uid":"1018270466:0","n":21,"flag":false,"findings":[]}
+{"uid":"1072218921:0","n":22,"flag":false,"findings":[]}
+{"uid":"219021520:0","n":23,"flag":false,"findings":[]}
+{"uid":"1072218921:1","n":24,"flag":false,"findings":[]}
+{"uid":"1353585778:0","n":25,"flag":false,"findings":[]}
+{"uid":"590251182:0","n":26,"flag":false,"findings":[]}
+{"uid":"590251182:1","n":27,"flag":false,"findings":[]}
+{"uid":"1114804025:0","n":28,"flag":false,"findings":[]}
+{"uid":"626328686:0","n":29,"flag":false,"findings":[]}
+{"uid":"1026057670:0","n":30,"flag":false,"findings":[]}
+{"uid":"430605857:0","n":31,"flag":false,"findings":[]}
+{"uid":"1188422015:0","n":32,"flag":false,"findings":[]}
+{"uid":"1188422015:2","n":33,"flag":false,"findings":[]}
+{"uid":"1251410534:0","n":34,"flag":false,"findings":[]}
+{"uid":"1082262050:0","n":35,"flag":false,"findings":[]}
+{"uid":"1369277804:1","n":36,"flag":false,"findings":[]}
+{"uid":"1044099313:1","n":37,"flag":true,"findings":[{"key":"JSDSERVER-7098","kind":"says-open-but-fixed","severity":3,"says":"tracked in","jira":"fixed in 4.13.4, 4.15.1, 4.16.0 (resolved 2021-06-22)","why":"The article presents JSDSERVER-7098 as unresolved. Jira: fixed in 4.13.4, 4.15.1, 4.16.0 (resolved 2021-06-22).","applies":"Readers on 4.13.4 / 4.15.1 / 4.16.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"830275709:0","n":38,"flag":false,"findings":[]}
+{"uid":"1082262050:2","n":39,"flag":false,"findings":[]}
+{"uid":"980460833:0","n":40,"flag":false,"findings":[]}
+{"uid":"1283687959:0","n":41,"flag":false,"findings":[]}
+{"uid":"1167723316:0","n":42,"flag":false,"findings":[]}
+{"uid":"1209876331:9","n":43,"flag":false,"findings":[]}
+{"uid":"779171887:0","n":44,"flag":false,"findings":[]}
+{"uid":"1209876331:8","n":45,"flag":false,"findings":[]}
+{"uid":"1417153195:0","n":46,"flag":false,"findings":[]}
+{"uid":"1209876331:7","n":47,"flag":false,"findings":[]}
+{"uid":"1209876331:6","n":48,"flag":false,"findings":[]}
+{"uid":"1409091829:0","n":49,"flag":false,"findings":[]}
+{"uid":"1319249492:0","n":50,"flag":false,"findings":[]}
+{"uid":"1209876331:5","n":51,"flag":false,"findings":[]}
+{"uid":"1209876331:4","n":52,"flag":false,"findings":[]}
+{"uid":"1209876331:3","n":53,"flag":false,"findings":[]}
+{"uid":"902076143:1","n":54,"flag":false,"findings":[]}
+{"uid":"1209876331:2","n":55,"flag":false,"findings":[]}
+{"uid":"1209876331:1","n":56,"flag":false,"findings":[]}
+{"uid":"1409286300:4","n":57,"flag":false,"findings":[]}
+{"uid":"753402027:0","n":58,"flag":true,"findings":[{"key":"CONFSERVER-29166","kind":"says-open-but-fixed","severity":3,"says":"Currently there is","jira":"fixed in 5.8.6 (resolved 2015-07-06)","why":"The article presents CONFSERVER-29166 as unresolved. Jira: fixed in 5.8.6 (resolved 2015-07-06).","applies":"Readers on 5.8.6 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1425670562:0","n":59,"flag":false,"findings":[]}
+{"uid":"1409286300:7","n":60,"flag":true,"findings":[{"key":"JRACLOUD-71695","kind":"says-open-but-fixed","severity":3,"says":"Known bugs and feature requests","jira":"Fixed on 2026-07-29","why":"The article presents JRACLOUD-71695 as unresolved. Jira: Fixed on 2026-07-29.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"751632580:0","n":61,"flag":false,"findings":[]}
+{"uid":"779171680:1","n":62,"flag":false,"findings":[]}
+{"uid":"1409286300:1","n":63,"flag":true,"findings":[{"key":"JRACLOUD-83718","kind":"says-open-but-fixed","severity":3,"says":"Known bugs and feature requests","jira":"Fixed on 2025-04-04","why":"The article presents JRACLOUD-83718 as unresolved. Jira: Fixed on 2025-04-04.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"779171680:0","n":64,"flag":false,"findings":[]}
+{"uid":"1409286300:2","n":65,"flag":false,"findings":[]}
+{"uid":"963659203:0","n":66,"flag":false,"findings":[]}
+{"uid":"744522112:0","n":67,"flag":true,"findings":[{"key":"CONFSERVER-32523","kind":"says-open-but-fixed","severity":3,"says":"A known bug","jira":"fixed in 5.5 (resolved 2014-02-16)","why":"The article presents CONFSERVER-32523 as unresolved. Jira: fixed in 5.5 (resolved 2014-02-16).","applies":"Readers on 5.5 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"154239332:0","n":68,"flag":false,"findings":[]}
+{"uid":"1064075872:0","n":69,"flag":false,"findings":[]}
+{"uid":"586056672:0","n":70,"flag":false,"findings":[]}
+{"uid":"703398523:0","n":71,"flag":true,"findings":[{"key":"CONFSERVER-38233","kind":"says-open-but-fixed","severity":3,"says":"is being tracked","jira":"fixed in 5.10.4 (resolved 2016-08-11)","why":"The article presents CONFSERVER-38233 as unresolved. Jira: fixed in 5.10.4 (resolved 2016-08-11).","applies":"Readers on 5.10.4 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"779171259:7","n":72,"flag":false,"findings":[]}
+{"uid":"744328065:0","n":73,"flag":true,"findings":[{"key":"BAM-16019","kind":"says-open-but-fixed","severity":3,"says":"Please follow the issue","jira":"fixed in 5.10-OD-03, 5.9.3 (resolved 2015-07-28)","why":"The article presents BAM-16019 as unresolved. Jira: fixed in 5.10-OD-03, 5.9.3 (resolved 2015-07-28).","applies":"Readers on 5.10-OD-03 / 5.9.3 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1072483607:1","n":74,"flag":false,"findings":[]}
+{"uid":"779171259:6","n":75,"flag":false,"findings":[]}
+{"uid":"1014672139:0","n":76,"flag":false,"findings":[]}
+{"uid":"779171259:5","n":77,"flag":false,"findings":[]}
+{"uid":"779171259:4","n":78,"flag":false,"findings":[]}
+{"uid":"779158970:2","n":79,"flag":false,"findings":[]}
+{"uid":"779171259:3","n":80,"flag":false,"findings":[]}
+{"uid":"779158970:3","n":81,"flag":false,"findings":[]}
+{"uid":"838278894:0","n":82,"flag":false,"findings":[]}
+{"uid":"779171259:2","n":83,"flag":false,"findings":[]}
+{"uid":"781194723:0","n":84,"flag":false,"findings":[]}
+{"uid":"779171259:1","n":85,"flag":false,"findings":[]}
+{"uid":"718834030:0","n":86,"flag":false,"findings":[]}
+{"uid":"779171259:0","n":87,"flag":false,"findings":[]}
+{"uid":"1005791769:0","n":88,"flag":false,"findings":[]}
+{"uid":"1236437698:0","n":89,"flag":false,"findings":[]}
+{"uid":"204050051:0","n":90,"flag":false,"findings":[]}
+{"uid":"1431770975:0","n":91,"flag":false,"findings":[]}
+{"uid":"1063562242:0","n":92,"flag":false,"findings":[]}
+{"uid":"779171259:9","n":93,"flag":false,"findings":[]}
+{"uid":"779171259:8","n":94,"flag":false,"findings":[]}
+{"uid":"1319568645:0","n":95,"flag":true,"findings":[{"key":"JRACLOUD-15900","kind":"says-open-but-fixed","severity":3,"says":"when the below open feature is implemented","jira":"Done on 2024-11-20","why":"The article presents JRACLOUD-15900 as unresolved. Jira: Done on 2024-11-20.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"790630308:1","n":96,"flag":true,"findings":[{"key":"BSERV-2550","kind":"says-open-but-fixed","severity":3,"says":"We have a Feature request","jira":"fixed in 6.3.0 (resolved 2019-05-14)","why":"The article presents BSERV-2550 as unresolved. Jira: fixed in 6.3.0 (resolved 2019-05-14).","applies":"Readers on 6.3.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"790630308:0","n":97,"flag":false,"findings":[]}
+{"uid":"218278175:0","n":98,"flag":true,"findings":[{"key":"CWD-1942","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is being tracked","jira":"closed as Not a bug on 2013-06-18","why":"The article points readers to CWD-1942 as pending work; Jira closed it as Not a bug on 2013-06-18, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"779166011:0","n":99,"flag":false,"findings":[]}
+{"uid":"376834034:0","n":100,"flag":true,"findings":[{"key":"JRASERVER-33663","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is being tracked","jira":"closed as Won't Fix on 2013-11-15","why":"The article points readers to JRASERVER-33663 as pending work; Jira closed it as Won't Fix on 2013-11-15, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"945118068:2","n":101,"flag":false,"findings":[]}
+{"uid":"945118068:1","n":102,"flag":false,"findings":[]}
+{"uid":"945118068:0","n":103,"flag":false,"findings":[]}
+{"uid":"952058612:0","n":104,"flag":false,"findings":[]}
+{"uid":"779171229:0","n":105,"flag":false,"findings":[]}
+{"uid":"244352137:0","n":106,"flag":false,"findings":[]}
+{"uid":"884114666:0","n":107,"flag":false,"findings":[]}
+{"uid":"1043903351:0","n":108,"flag":false,"findings":[]}
+{"uid":"1096100947:0","n":109,"flag":false,"findings":[]}
+{"uid":"829036698:0","n":110,"flag":false,"findings":[]}
+{"uid":"1409092647:0","n":111,"flag":true,"findings":[{"key":"JRACLOUD-83818","kind":"says-open-but-fixed","severity":3,"says":"Feature Request raised","jira":"Fixed on 2025-12-09","why":"The article presents JRACLOUD-83818 as unresolved. Jira: Fixed on 2025-12-09.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"1047541818:0","n":112,"flag":false,"findings":[]}
+{"uid":"852592789:1","n":113,"flag":false,"findings":[]}
+{"uid":"965554124:1","n":114,"flag":true,"findings":[{"key":"CONFSERVER-58556","kind":"says-open-but-fixed","severity":3,"says":"There is a known issue","jira":"fixed in 6.15.8, 7.0.1 (resolved 2019-08-26)","why":"This is the Confluence 6.15 documentation. Jira: fixed in 6.15.8, 7.0.1 (resolved 2019-08-26).","applies":"Readers on Confluence 6.15 from 6.15.8 have the fix.","pageVersion":"Confluence 6.15"}]}
+{"uid":"785618919:0","n":115,"flag":false,"findings":[]}
+{"uid":"965554124:2","n":116,"flag":false,"findings":[]}
+{"uid":"1652918282:1","n":117,"flag":false,"findings":[]}
+{"uid":"1652918282:0","n":118,"flag":false,"findings":[]}
+{"uid":"1041827696:0","n":119,"flag":false,"findings":[]}
+{"uid":"1168848469:1","n":120,"flag":false,"findings":[]}
+{"uid":"224398579:0","n":121,"flag":false,"findings":[]}
+{"uid":"212172961:0","n":122,"flag":false,"findings":[]}
+{"uid":"1224770887:1","n":123,"flag":false,"findings":[]}
+{"uid":"1455424815:1","n":124,"flag":false,"findings":[]}
+{"uid":"1224770887:0","n":125,"flag":false,"findings":[]}
+{"uid":"1431966401:0","n":126,"flag":false,"findings":[]}
+{"uid":"757727378:0","n":127,"flag":false,"findings":[]}
+{"uid":"1189493463:0","n":128,"flag":false,"findings":[]}
+{"uid":"1385103509:0","n":129,"flag":false,"findings":[]}
+{"uid":"330793951:0","n":130,"flag":true,"findings":[{"key":"JRASERVER-24889","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is being tracked","jira":"closed as Obsolete on 2014-12-10","why":"The article points readers to JRASERVER-24889 as pending work; Jira closed it as Obsolete on 2014-12-10, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"323982768:0","n":131,"flag":false,"findings":[]}
+{"uid":"1031834650:0","n":132,"flag":true,"findings":[{"key":"CONFSERVER-23073","kind":"says-open-but-fixed","severity":3,"says":"is not supported","jira":"fixed in 7.11.0 (resolved 2022-08-01)","why":"The article presents CONFSERVER-23073 as unresolved. Jira: fixed in 7.11.0 (resolved 2022-08-01).","applies":"Readers on 7.11.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1387599846:0","n":133,"flag":false,"findings":[]}
+{"uid":"1026036904:0","n":134,"flag":false,"findings":[]}
+{"uid":"1103437735:0","n":135,"flag":false,"findings":[]}
+{"uid":"284365538:1","n":136,"flag":false,"findings":[]}
+{"uid":"574685212:1","n":137,"flag":false,"findings":[]}
+{"uid":"284365538:0","n":138,"flag":false,"findings":[]}
+{"uid":"1129691012:0","n":139,"flag":false,"findings":[]}
+{"uid":"1387599752:0","n":140,"flag":false,"findings":[]}
+{"uid":"1216583605:0","n":141,"flag":false,"findings":[]}
+{"uid":"1216583605:1","n":142,"flag":false,"findings":[]}
+{"uid":"574685212:2","n":143,"flag":false,"findings":[]}
+{"uid":"1216583605:2","n":144,"flag":false,"findings":[]}
+{"uid":"316637568:0","n":145,"flag":false,"findings":[]}
+{"uid":"1333990428:1","n":146,"flag":false,"findings":[]}
+{"uid":"1216583605:3","n":147,"flag":false,"findings":[]}
+{"uid":"1206550574:0","n":148,"flag":false,"findings":[]}
+{"uid":"1333990428:0","n":149,"flag":false,"findings":[]}
+{"uid":"1333986992:0","n":150,"flag":true,"findings":[{"key":"JRACLOUD-80486","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is being tracked","jira":"closed as Not a bug on 2026-07-29","why":"The article points readers to JRACLOUD-80486 as pending work; Jira closed it as Not a bug on 2026-07-29, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"1251417100:0","n":151,"flag":false,"findings":[]}
+{"uid":"1236929541:0","n":152,"flag":false,"findings":[]}
+{"uid":"1095241438:0","n":153,"flag":false,"findings":[]}
+{"uid":"1114819862:0","n":154,"flag":false,"findings":[]}
+{"uid":"1095241438:1","n":155,"flag":false,"findings":[]}
+{"uid":"1114819862:1","n":156,"flag":false,"findings":[]}
+{"uid":"1387597429:0","n":157,"flag":false,"findings":[]}
+{"uid":"1167820244:0","n":158,"flag":true,"findings":[{"key":"JSDCLOUD-4038","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is tracked","jira":"closed as Cannot Reproduce on 2025-07-15","why":"The article points readers to JSDCLOUD-4038 as pending work; Jira closed it as Cannot Reproduce on 2025-07-15, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"800304645:1","n":159,"flag":false,"findings":[]}
+{"uid":"800304645:0","n":160,"flag":false,"findings":[]}
+{"uid":"437912978:0","n":161,"flag":true,"findings":[{"key":"CWD-4206","kind":"says-open-but-fixed","severity":3,"says":"This is a bug","jira":"fixed in 2.9.1 (resolved 2016-02-18)","why":"The article presents CWD-4206 as unresolved. Jira: fixed in 2.9.1 (resolved 2016-02-18).","applies":"Readers on 2.9.1 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1077915207:0","n":162,"flag":false,"findings":[]}
+{"uid":"420975853:0","n":163,"flag":false,"findings":[]}
+{"uid":"1019409041:0","n":164,"flag":false,"findings":[]}
+{"uid":"1216973868:1","n":165,"flag":false,"findings":[]}
+{"uid":"692420919:0","n":166,"flag":false,"findings":[]}
+{"uid":"794500571:0","n":167,"flag":false,"findings":[]}
+{"uid":"972341073:0","n":168,"flag":false,"findings":[]}
+{"uid":"1125876200:0","n":169,"flag":false,"findings":[]}
+{"uid":"1168844193:0","n":170,"flag":false,"findings":[]}
+{"uid":"1456341462:0","n":171,"flag":false,"findings":[]}
+{"uid":"674988256:0","n":172,"flag":false,"findings":[]}
+{"uid":"296097082:0","n":173,"flag":true,"findings":[{"key":"JRASERVER-45161","kind":"says-open-but-fixed","severity":3,"says":"There is a bug","jira":"fixed in 7.2.0 (resolved 2016-06-30)","why":"The article presents JRASERVER-45161 as unresolved. Jira: fixed in 7.2.0 (resolved 2016-06-30).","applies":"Readers on 7.2.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"610763201:0","n":174,"flag":true,"findings":[{"key":"CONFSERVER-33994","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"tracked in","jira":"closed as Obsolete on 2016-09-21","why":"The article points readers to CONFSERVER-33994 as pending work; Jira closed it as Obsolete on 2016-09-21, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"1721008969:0","n":175,"flag":false,"findings":[]}
+{"uid":"1072219008:0","n":176,"flag":false,"findings":[]}
+{"uid":"317951241:0","n":177,"flag":false,"findings":[]}
+{"uid":"1004934149:0","n":178,"flag":false,"findings":[]}
+{"uid":"862622301:0","n":179,"flag":false,"findings":[]}
+{"uid":"779171849:0","n":180,"flag":false,"findings":[]}
+{"uid":"1417150484:0","n":181,"flag":true,"findings":[{"key":"JRASERVER-67279","kind":"says-open-but-fixed","severity":3,"says":"tracked in","jira":"fixed in 9.12.17, 9.17.5, 10.2.0 (resolved 2024-11-14)","why":"The article presents JRASERVER-67279 as unresolved. Jira: fixed in 9.12.17, 9.17.5, 10.2.0 (resolved 2024-11-14).","applies":"Readers on 9.12.17 / 9.17.5 / 10.2.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"779171237:0","n":182,"flag":false,"findings":[]}
+{"uid":"1417150484:1","n":183,"flag":false,"findings":[]}
+{"uid":"776998352:0","n":184,"flag":false,"findings":[]}
+{"uid":"1387598063:0","n":185,"flag":false,"findings":[]}
+{"uid":"1142427087:1","n":186,"flag":false,"findings":[]}
+{"uid":"1417150484:2","n":187,"flag":false,"findings":[]}
+{"uid":"1368985936:0","n":188,"flag":false,"findings":[]}
+{"uid":"1041078856:1","n":189,"flag":false,"findings":[]}
+{"uid":"1142427087:0","n":190,"flag":false,"findings":[]}
+{"uid":"1041078856:0","n":191,"flag":false,"findings":[]}
+{"uid":"1189488173:1","n":192,"flag":false,"findings":[]}
+{"uid":"1167838219:1","n":193,"flag":false,"findings":[]}
+{"uid":"1189488173:0","n":194,"flag":true,"findings":[{"key":"CONFSERVER-59298","kind":"says-open-but-fixed","severity":3,"says":"is tracked","jira":"fixed in 9.4.0, 8.5.20, 9.2.2, 9.3.2 (resolved 2025-03-04)","why":"The article presents CONFSERVER-59298 as unresolved. Jira: fixed in 9.4.0, 8.5.20, 9.2.2, 9.3.2 (resolved 2025-03-04).","applies":"Readers on 9.4.0 / 8.5.20 / 9.2.2 / 9.3.2 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"934717801:0","n":195,"flag":false,"findings":[]}
+{"uid":"779159218:0","n":196,"flag":true,"findings":[{"key":"JSWSERVER-13163","kind":"says-open-but-fixed","severity":3,"says":"tracked in","jira":"fixed in 7.2.0 (resolved 2016-08-24)","why":"The article presents JSWSERVER-13163 as unresolved. Jira: fixed in 7.2.0 (resolved 2016-08-24).","applies":"Readers on 7.2.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"779159218:1","n":197,"flag":false,"findings":[]}
+{"uid":"311920269:0","n":198,"flag":false,"findings":[]}
+{"uid":"641826991:0","n":199,"flag":true,"findings":[{"key":"JSWSERVER-10844","kind":"says-open-but-fixed","severity":3,"says":"is tracked","jira":"fixed in 6.6.41 (resolved 2014-12-15)","why":"The article presents JSWSERVER-10844 as unresolved. Jira: fixed in 6.6.41 (resolved 2014-12-15).","applies":"Readers on 6.6.41 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1128300648:0","n":200,"flag":false,"findings":[]}
+{"uid":"1236927365:0","n":201,"flag":false,"findings":[]}
+{"uid":"1455424000:0","n":202,"flag":false,"findings":[]}
+{"uid":"1365017280:0","n":203,"flag":false,"findings":[]}
+{"uid":"314449941:0","n":204,"flag":true,"findings":[{"key":"CONFSERVER-27527","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"tracked here","jira":"closed as Answered on 2014-06-16","why":"The article points readers to CONFSERVER-27527 as pending work; Jira closed it as Answered on 2014-06-16, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"800858895:0","n":205,"flag":false,"findings":[]}
+{"uid":"994316965:0","n":206,"flag":false,"findings":[]}
+{"uid":"983794798:0","n":207,"flag":true,"findings":[{"key":"CONFSERVER-60152","kind":"says-open-but-fixed","severity":3,"says":"is currently being tracked","jira":"fixed in 7.14.0 (resolved 2021-10-11)","why":"The article presents CONFSERVER-60152 as unresolved. Jira: fixed in 7.14.0 (resolved 2021-10-11).","applies":"Readers on 7.14.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"316637646:0","n":208,"flag":true,"findings":[{"key":"CONFSERVER-18770","kind":"says-open-but-fixed","severity":3,"says":"is being tracked","jira":"fixed in 5.6 (resolved 2014-06-12)","why":"The article presents CONFSERVER-18770 as unresolved. Jira: fixed in 5.6 (resolved 2014-06-12).","applies":"Readers on 5.6 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"802597745:0","n":209,"flag":false,"findings":[]}
+{"uid":"1456178166:0","n":210,"flag":false,"findings":[]}
+{"uid":"715132830:0","n":211,"flag":false,"findings":[]}
+{"uid":"1087518069:0","n":212,"flag":false,"findings":[]}
+{"uid":"859515462:0","n":213,"flag":false,"findings":[]}
+{"uid":"827335781:0","n":214,"flag":false,"findings":[]}
+{"uid":"1167839848:0","n":215,"flag":false,"findings":[]}
+{"uid":"1167839848:1","n":216,"flag":false,"findings":[]}
+{"uid":"1063553939:0","n":217,"flag":false,"findings":[]}
+{"uid":"1142241071:0","n":218,"flag":false,"findings":[]}
+{"uid":"951392345:0","n":219,"flag":false,"findings":[]}
+{"uid":"820119309:0","n":220,"flag":false,"findings":[]}
+{"uid":"1167730073:0","n":221,"flag":true,"findings":[{"key":"JRASERVER-74326","kind":"says-open-but-fixed","severity":3,"says":"tracked in","jira":"fixed in 10.1.2, 10.2.0 (resolved 2024-10-31)","why":"The article presents JRASERVER-74326 as unresolved. Jira: fixed in 10.1.2, 10.2.0 (resolved 2024-10-31).","applies":"Readers on 10.1.2 / 10.2.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"1364560115:0","n":222,"flag":false,"findings":[]}
+{"uid":"606470296:2","n":223,"flag":false,"findings":[]}
+{"uid":"606470296:0","n":224,"flag":false,"findings":[]}
+{"uid":"1369442538:0","n":225,"flag":false,"findings":[]}
+{"uid":"1101934366:0","n":226,"flag":false,"findings":[]}
+{"uid":"779158922:0","n":227,"flag":false,"findings":[]}
+{"uid":"333810061:0","n":228,"flag":false,"findings":[]}
+{"uid":"333810061:1","n":229,"flag":false,"findings":[]}
+{"uid":"148078632:0","n":230,"flag":false,"findings":[]}
+{"uid":"779171354:1","n":231,"flag":false,"findings":[]}
+{"uid":"779171354:0","n":232,"flag":false,"findings":[]}
+{"uid":"1282249540:0","n":233,"flag":false,"findings":[]}
+{"uid":"1063552575:0","n":234,"flag":false,"findings":[]}
+{"uid":"329980133:0","n":235,"flag":false,"findings":[]}
+{"uid":"1252010170:1","n":236,"flag":false,"findings":[]}
+{"uid":"1130730976:0","n":237,"flag":false,"findings":[]}
+{"uid":"1319242919:0","n":238,"flag":false,"findings":[]}
+{"uid":"1041075950:1","n":239,"flag":false,"findings":[]}
+{"uid":"1047544945:0","n":240,"flag":false,"findings":[]}
+{"uid":"1041075950:0","n":241,"flag":false,"findings":[]}
+{"uid":"1047544945:1","n":242,"flag":false,"findings":[]}
+{"uid":"779171360:0","n":243,"flag":false,"findings":[]}
+{"uid":"946013671:0","n":244,"flag":false,"findings":[]}
+{"uid":"244351800:0","n":245,"flag":false,"findings":[]}
+{"uid":"939932271:1","n":246,"flag":false,"findings":[]}
+{"uid":"1167709529:2","n":247,"flag":false,"findings":[]}
+{"uid":"1079345967:0","n":248,"flag":false,"findings":[]}
+{"uid":"1167709529:3","n":249,"flag":false,"findings":[]}
+{"uid":"1431965247:0","n":250,"flag":false,"findings":[]}
+{"uid":"1167709529:0","n":251,"flag":false,"findings":[]}
+{"uid":"1167709529:1","n":252,"flag":false,"findings":[]}
+{"uid":"285839562:0","n":253,"flag":false,"findings":[]}
+{"uid":"779158916:0","n":254,"flag":false,"findings":[]}
+{"uid":"240193685:0","n":255,"flag":false,"findings":[]}

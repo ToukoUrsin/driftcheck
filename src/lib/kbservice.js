@@ -3,10 +3,10 @@
 // are read from jira.atlassian.com through the app's declared egress; keys from this site's own projects
 // are read from this site's Jira as the signed-in user.
 import api, { route, fetch } from '@forge/api';
-import { judgeKb, fixedInNote, claimOf } from '../../core/kb.js';
-import { keyedSentences, storageToBlocks } from '../../core/kbtext.js';
+import { fixedInNote } from '../../core/kb.js';
+import { checkKb, PUBLIC_PROJECTS } from '../../core/kbcheck.js';
 
-export const PUBLIC_PROJECTS = ['JRASERVER', 'JSWSERVER', 'JSDSERVER', 'CONFSERVER', 'BSERV', 'BAM', 'CWD', 'JRACLOUD', 'CONFCLOUD', 'JSDCLOUD', 'JSWCLOUD', 'FE', 'CRUC'];
+export { PUBLIC_PROJECTS };
 const FIELDS = 'summary,status,resolution,fixVersions,versions,resolutiondate,issuetype';
 const PUBLIC_JIRA = 'https://jira.atlassian.com';
 const CAT = { done: 'done', indeterminate: 'indeterminate', new: 'new' };
@@ -54,44 +54,29 @@ const hash = (s) => { let x = 5381; for (const c of s) x = ((x * 33) ^ c.charCod
 
 /** Bug-state findings for one page, shaped as report rows. */
 export async function kbRows(page, storage, siteKeys, base) {
-  const projs = [...new Set([...PUBLIC_PROJECTS, ...siteKeys])].filter((p) => /^[A-Z][A-Z0-9_]+$/.test(p));
-  if (!projs.length) return [];
-  const re = new RegExp('\\b(' + projs.join('|') + ')-\\d+\\b', 'g');
-  const units = keyedSentences(storage, re);
-  if (!units.length) return [];
-  const keys = [...new Set(units.flatMap((u) => u.keys))];
-  const pub = keys.filter((k) => PUBLIC_PROJECTS.includes(k.split('-')[0]) && !siteKeys.has(k.split('-')[0]));
-  const own = keys.filter((k) => !pub.includes(k));
-  const [a, b] = await Promise.all([pub.length ? publicIssues(pub) : {}, own.length ? siteIssues(own, base) : {}]);
-  const tickets = { ...a, ...b };
-  const space = sourceSpace(storage) || page.spaceKey || null;
-  const text = storageToBlocks(storage).map((x) => x.text).join('\n');
+  const isPub = (k) => PUBLIC_PROJECTS.includes(k.split('-')[0]) && !siteKeys.has(k.split('-')[0]);
+  const getTickets = async (keys) => {
+    const pub = keys.filter(isPub), own = keys.filter((k) => !isPub(k));
+    const [a, b] = await Promise.all([pub.length ? publicIssues(pub) : {}, own.length ? siteIssues(own, base) : {}]);
+    return { ...a, ...b };
+  };
+  const { findings, agree, tickets } = await checkKb({ storage, title: page.title, space: sourceSpace(storage) || page.spaceKey || null, projects: [...PUBLIC_PROJECTS, ...siteKeys], getTickets });
+  const issueOf = (t, key) => t ? { key: t.key, url: t._url, summary: t.fields.summary, status: t.fields.status?.name, category: CAT[t.fields.status?.statusCategory?.key] || 'done', resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), public: isPub(key) } : null;
   const rows = [];
-  const issueOf = (t, key) => t ? { key: t.key, url: t._url, summary: t.fields.summary, status: t.fields.status?.name, category: CAT[t.fields.status?.statusCategory?.key] || 'done', resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), public: pub.includes(key) } : null;
-  for (const u of units) {
-    const found = judgeKb({ ...u, space, title: page.title }, tickets, text);
-    // a bug-state sentence Jira does not contradict (still open, or the page already names the fix): shown as checked
-    if (!found.length && claimOf(u.sentence).open) {
-      for (const k of u.keys.filter((x) => tickets[x])) {
-        const t = tickets[k];
-        rows.push({ id: 'kb:' + k + ':' + hash(u.sentence), keys: [k], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true, context: u.sentence, value: 'cites ' + k,
-          result: { verdict: 'agree', key: k, says: 'cites ' + k, jira: (t.fields.status?.name || '') + (t.fields.resolution ? ' (' + t.fields.resolution.name + ')' : '') }, fixable: false, issue: issueOf(t, k) });
-      }
-    }
-    for (const f of found) {
-      const t = tickets[f.key];
-      rows.push({
-        id: 'kb:' + f.key + ':' + hash(u.sentence),
-        keys: [f.key], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true,
-        context: u.sentence, value: f.says,
-        result: { verdict: 'disagree', severity: f.severity, key: f.key, says: f.says, jira: f.jira, why: f.why, applies: f.applies, kind: f.kind, note: fixedInNote(f) },
-        fixable: true,
-        issue: issueOf(t, f.key),
-        pageVersion: f.pageVersion,
-      });
-    }
+  for (const { unit: u, f } of findings) {
+    rows.push({
+      id: 'kb:' + f.key + ':' + hash(u.sentence), keys: [f.key], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true,
+      context: u.sentence, value: f.says,
+      result: { verdict: 'disagree', severity: f.severity, key: f.key, says: f.says, jira: f.jira, why: f.why, applies: f.applies, kind: f.kind, note: fixedInNote(f) },
+      fixable: true, issue: issueOf(tickets[f.key], f.key), pageVersion: f.pageVersion,
+    });
   }
-  // one row per (key, sentence)
+  // a bug-state sentence Jira does not contradict (still open, or the page already names the fix): shown as checked
+  for (const { unit: u, key: k } of agree) {
+    const t = tickets[k];
+    rows.push({ id: 'kb:' + k + ':' + hash(u.sentence), keys: [k], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true, context: u.sentence, value: 'cites ' + k,
+      result: { verdict: 'agree', key: k, says: 'cites ' + k, jira: (t.fields.status?.name || '') + (t.fields.resolution ? ' (' + t.fields.resolution.name + ')' : '') }, fixable: false, issue: issueOf(t, k) });
+  }
   const seen = new Set();
   return rows.filter((r) => !seen.has(r.id) && seen.add(r.id));
 }

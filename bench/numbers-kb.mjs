@@ -1,0 +1,60 @@
+// KB numbers for numbers.json, measured on the current commit.
+// Re-runs the frozen KB checker on the three held-out sets (ticket snapshot in DATADIR), compares with the blind
+// labels, and reads the committed blind outputs, model baseline and corpus checks.
+// Usage: node bench/numbers-kb.mjs DATADIR > kb-numbers.json
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
+const here = path.dirname(new URL(import.meta.url).pathname);
+const D = process.argv[2];
+const read = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: here }).toString().trim();
+const dirty = execFileSync('git', ['status', '--porcelain', '--', 'core', 'bench'], { cwd: here }).toString().trim() !== '';
+let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
+function score(units, pred, idx) { let tp = 0, fp = 0, fn = 0; for (const i of idx) { const u = units[i]; const p = !!pred.get(u.uid); const y = u.label === 'STALE'; if (p && y) tp++; else if (p && !y) fp++; else if (!p && y) fn++; } const P = tp + fp ? tp / (tp + fp) : 0, R = tp + fn ? tp / (tp + fn) : 0; return { tp, fp, fn, precision: +P.toFixed(3), recall: +R.toFixed(3) }; }
+function ci(units, pred, key) { seed = 12345; const xs = []; for (let b = 0; b < 2000; b++) { const idx = units.map(() => Math.floor(rnd() * units.length)); xs.push(score(units, pred, idx)[key]); } xs.sort((a, b) => a - b); return [xs[50], xs[1949]]; }
+function full(units, pred) { const all = units.map((_, i) => i); return { ...score(units, pred, all), precision_ci95: ci(units, pred, 'precision'), recall_ci95: ci(units, pred, 'recall') }; }
+const sets = {};
+for (const [name, dir, note] of [
+  ['A', 'heldout-kb', 'first held-out set: blind run used method v1; then studied and used to improve the method'],
+  ['B', 'heldout-kb-b', 'second held-out set: blind run used method v2; then studied and used to improve the method'],
+  ['C', 'heldout-kb-c', 'final held-out set: the frozen method (commit 42c2642) run once, blind; never studied before that run'],
+]) {
+  const P = path.join(here, dir);
+  const labels = read(path.join(P, 'labels.jsonl'));
+  const units = labels.filter((l) => l.label !== 'UNSURE');
+  const tmp = path.join(os.tmpdir(), 'kbnum-' + name + '.jsonl');
+  execFileSync('node', [path.join(here, 'run-kb.mjs'), D, path.join(P, 'units.jsonl'), tmp], { stdio: ['ignore', 'ignore', 'ignore'] });
+  const now = new Map(read(tmp).map((x) => [x.uid, !!x.flag]));
+  const blind = new Map(read(path.join(P, 'blind-out.jsonl')).map((x) => [x.uid, !!x.flag]));
+  const base = new Map(read(path.join(P, 'baseline.jsonl')).filter((x) => x.label !== 'ERROR').map((x) => [x.uid, x.label === 'STALE']));
+  const both = new Map(units.map((u) => [u.uid, blind.get(u.uid) && base.get(u.uid)]));
+  sets[name] = { note, units: labels.length, scored: units.length, unsure_excluded: labels.length - units.length, stale: units.filter((u) => u.label === 'STALE').length,
+    driftcheck_blind: full(units, blind), driftcheck_current_commit: full(units, now), baseline_one_call_opus: full(units, base), driftcheck_and_model_agree: score(units, both, units.map((_, i) => i)) };
+}
+const agreeAll = Object.values(sets).reduce((a, s) => ({ tp: a.tp + s.driftcheck_and_model_agree.tp, fp: a.fp + s.driftcheck_and_model_agree.fp }), { tp: 0, fp: 0 });
+const C = path.join(here, 'corpus-kb');
+const wall = JSON.parse(fs.readFileSync(path.join(C, 'wall.json'), 'utf8'));
+const meth = read(path.join(C, 'method-out.jsonl'));
+const flagged = meth.filter((x) => x.flag);
+const model = read(path.join(C, 'model-check.jsonl'));
+const live = wall.filter((w) => w.liveStale);
+const fetched = JSON.parse(fs.readFileSync(path.join(D, 'fetched.json'), 'utf8'));
+const kinds = (xs) => xs.reduce((a, w) => ((a[w.kind] = (a[w.kind] || 0) + 1), a), {});
+console.log(JSON.stringify({
+  measured_on_commit: commit + (dirty ? '+uncommitted' : ''),
+  data: { source: 'confluence.atlassian.com (Confluence REST, public) + jira.atlassian.com (Jira REST, public)', fetched_at: fetched.at || fetched.fetchedAt || null, pages: fetched.pages || null, issues: fetched.issues || null },
+  labels: 'Each held-out set: sentences drawn at random from Atlassian doc and KB articles that cite a work item; a rule (rule.md) written by a fresh model agent and committed; every sentence labelled STALE / OK / UNSURE by fresh Claude Opus 5.5 agents that saw the sentence, its page and the ticket, before the method ran on it. UNSURE is excluded.',
+  baseline: 'One plain Claude Opus 5.5 call per sentence, given the same sentence, context and ticket, asked the same question.',
+  heldout: sets,
+  driftcheck_and_model_agree_all_sets: { flagged: agreeAll.tp + agreeAll.fp, correct: agreeAll.tp, precision: +(agreeAll.tp / (agreeAll.tp + agreeAll.fp)).toFixed(3) },
+  corpus: {
+    sentences_citing_a_work_item: meth.length, articles_with_such_sentences: new Set(meth.map((x) => x.uid.split(':')[0])).size,
+    driftcheck_flags: flagged.length, articles_flagged: new Set(flagged.map((x) => x.uid.split(':')[0])).size,
+    model_double_check: { checked: model.length, agree_stale: model.filter((x) => x.label === 'STALE').length, ok: model.filter((x) => x.label === 'OK').length, unsure: model.filter((x) => x.label === 'UNSURE').length },
+    wall: { statements: wall.length, articles: new Set(wall.map((w) => w.pageId)).size, kinds: kinds(wall) },
+    live_today: { statements: live.length, articles: new Set(live.map((w) => w.pageId)).size, kinds: kinds(live), moved_to_support_site: wall.filter((w) => w.migrated).length, moved_and_still_saying_it: live.filter((w) => w.migrated).length, checked_on: wall[0]?.liveCheckedAt || null,
+      method: 'Articles still on confluence.atlassian.com count as live. Articles Atlassian moved to support.atlassian.com count only if the live copy still cites the same work item and at least 80% of the sentence\'s words.' },
+  },
+}, null, 2));

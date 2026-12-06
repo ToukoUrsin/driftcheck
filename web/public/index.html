@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Driftcheck: find what your Confluence pages say that Jira no longer agrees with</title>
-<meta name="description" content="A Forge app for Confluence and Jira. Reads what a page claims about Jira work items, checks each claim against Jira, and fixes stale ones in one click. Tested on 2,082 public Apache wiki pages.">
+<title>Driftcheck: Atlassian's docs say these bugs are open. Atlassian's Jira says they're fixed.</title>
+<meta name="description" content="Driftcheck is a Forge app for Confluence and Jira. It checks what pages say about Jira work against Jira. Run on Atlassian's own public docs and KB: 345 statements on 333 live articles that Atlassian's Jira contradicts.">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kb.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -15,7 +16,8 @@
   <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
   <nav aria-label="Sections">
     <a class="nav-keep" href="#try">Try it</a>
-    <a class="nav-keep" href="#evidence">Evidence</a>
+    <a class="nav-keep" href="/wall">The 345</a>
+    <a href="#evidence">Evidence</a>
     <a href="#inside">In Atlassian</a>
     <a href="https://github.com/ToukoUrsin/driftcheck">Code</a>
     <a class="btn btn-small" href="#install">Install</a>
@@ -25,86 +27,106 @@
 <main>
 <section class="hero">
   <div class="hero-text">
-    <h1>Your Confluence page says it’s under discussion. Jira closed it years ago.</h1>
-    <p class="lede">Driftcheck is a Forge app for Confluence and Jira. It reads what a page claims about Jira work items (status, release, owner, due date), checks every claim against Jira, and rewrites the stale ones in one click.</p>
-    <p class="cta"><a class="btn" href="#try">Check a real Apache page</a><a class="link" href="#install">Install on your site</a></p>
+    <h1>Atlassian’s docs say these bugs are still open. Atlassian’s Jira says they were fixed.</h1>
+    <p class="lede">Driftcheck is a Forge app for Confluence and Jira. It reads what a page says about Jira work, checks it against Jira, and fixes the page in one click. Every doc set drifts; Atlassian’s is the largest public one, so we ran it there.</p>
+    <ul class="stats" aria-label="Results on Atlassian's public docs">
+      <li><b>3,536</b> public Atlassian doc and KB articles read</li>
+      <li><b>345</b> statements on 333 live articles that Jira contradicts</li>
+      <li><b>115 of 117</b> right on blind-labelled samples</li>
+    </ul>
+    <p class="cta"><a class="btn" href="#try">Check an Atlassian article</a><a class="link" href="/wall">See all 345</a></p>
   </div>
-  <figure class="specimen" aria-label="A real stale statement and its correction">
+  <figure class="specimen kb-spec" aria-label="A real stale statement in Atlassian's Jira 11.2 docs, its work item, and the note Driftcheck adds">
     <div class="doc">
-      <p class="doc-crumb">cwiki.apache.org › Apache Kafka</p>
-      <p class="doc-title">KIP-52: Connector Control APIs</p>
-      <p class="doc-line"><span class="doc-label">Current state:</span> <span class="claim"><span class="old">Under Discussion</span><ins class="new">Implemented. KAFKA-2370 resolved (Fixed) 20 Apr 2016, in 0.10.0.0</ins></span></p>
-      <p class="doc-line muted">JIRA: <span class="key">KAFKA-2370</span> Add pause/unpause connector support</p>
+      <p class="doc-crumb">confluence.atlassian.com › Administering Jira 11.2 applications</p>
+      <p class="doc-title">Commonly asked CSV questions and known issues</p>
+      <p class="doc-h">Known Issues</p>
+      <p class="doc-line">This is an <span class="old">open issue being tracked</span> at <span class="key">JRASERVER-45878</span>.</p>
+      <div class="ticket" aria-hidden="false"><span class="key">JRASERVER-45878</span><span class="tk-sum">CSV importer doesn’t import ‘Select List (cascading)’ field data correctly</span><span class="tk-state">Closed · Fixed in 9.1.0 · 21 Jul 2022</span></div>
+      <div class="note"><b>Update (Driftcheck):</b> JRASERVER-45878 is fixed in 9.1.0 (resolved 2022-07-21) on Jira. Readers on Jira 11.2 have the fix.</div>
     </div>
-    <figcaption>A real page, <a href="https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=62690048">KIP-52</a>, checked against <a href="https://issues.apache.org/jira/browse/KAFKA-2370">KAFKA-2370</a> on 3 Dec 2026. The page still says “Under Discussion”.</figcaption>
+    <figcaption>A real page in <a href="https://confluence.atlassian.com/spaces/ADMINJIRASERVER112/pages/1688897318/Commonly+asked+CSV+questions+and+known+issues">Atlassian’s Jira 11.2 docs</a> (last edited 3 Dec 2025), checked against <a href="https://jira.atlassian.com/browse/JRASERVER-45878">JRASERVER-45878</a> on 6 Dec 2026. Jira 11.2 readers are told a bug fixed three major versions earlier is still open.</figcaption>
   </figure>
 </section>
 
-<section id="evidence" class="evidence">
-  <h2>Tested on 2,082 public Apache wiki pages</h2>
-  <p class="measure">Every Kafka release plan and KIP, and every Flink FLIP, on cwiki.apache.org, checked against the real tickets on issues.apache.org with the same code the app runs. 710 pages make statements about a ticket that can be checked: 1,727 statements in all.</p>
-  <p class="measure">Driftcheck flagged <strong>48 serious contradictions on 48 pages</strong>: a page says a ticket is open, under discussion, dropped or due in one release, and Jira says otherwise. Each of the 48 was checked one by one against the page and the ticket (by the builder, an AI agent; ambiguous counts as wrong): <strong>44 are right (92%)</strong>. The 4 counted as wrong are listed first, each with its reason.</p>
-  <div class="compare" role="img" aria-label="Pages someone has to open to find the 44 confirmed contradictions, out of 710 pages with checkable statements: 90-day stale-page rule 673, ticket-changed rule 147, Driftcheck 48">
-    <p class="compare-head">Pages someone has to open to find those 44 (of the 710 pages with checkable statements)</p>
-    <div class="row"><span class="row-label">Flag pages not edited for 90 days</span><span class="bar"><span class="fill fill-base" style="--w:100%"></span></span><span class="row-n">673</span><span class="row-note">43 of them hold one (6%). Misses 1. You still have to find the line.</span></div>
-    <div class="row"><span class="row-label">Flag pages whose ticket changed after the page</span><span class="bar"><span class="fill fill-base" style="--w:21.8%"></span></span><span class="row-n">147</span><span class="row-note">34 hold one (23%). Misses 10. A timestamp check that never reads what the page says.</span></div>
-    <div class="row"><span class="row-label">Driftcheck</span><span class="bar"><span class="fill fill-dc" style="--w:7.1%"></span></span><span class="row-n">48</span><span class="row-note">44 hold one (92%), and it names the line, the ticket and what Jira says.</span></div>
-  </div>
-  <p class="small">Data fetched 2026-12-03. Recall is not measured: nobody has a list of every false line on these pages. Minor flags (owner, due date, release implied by a page title, a release Jira renamed) are shown in the app but not counted here. <a href="/evidence">All 48 flags with grades and reasons</a> · <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> · reproduce with <code>node bench/fetch-apache.mjs data/apache &amp;&amp; node bench/fetch-jira.mjs data/apache &amp;&amp; node bench/measure.mjs data/apache &gt; results.json</code></p>
+<section id="try" class="try">
+  <h2>Check any Atlassian article, live</h2>
+  <p class="measure">Paste a link to an Atlassian doc or KB article (confluence.atlassian.com or support.atlassian.com). The server reads the article and asks jira.atlassian.com, with the same code the app runs.</p>
+  <form id="check" class="check" autocomplete="off">
+    <label for="page" class="vh">Atlassian article link</label>
+    <input id="page" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://support.atlassian.com/jira/kb/…  or  https://confluence.atlassian.com/…">
+    <button class="btn" type="submit" id="go">Check article</button>
+  </form>
+  <ul id="examples" class="examples" aria-label="Example articles"></ul>
+  <div id="out" class="out" aria-live="polite"></div>
 </section>
 
-<section id="try" class="try">
-  <h2>Try it on a real page</h2>
-  <p class="measure">Pick an Apache page or paste any cwiki.apache.org link. The server reads the page and asks Apache Jira, live.</p>
-  <form id="check" class="check" autocomplete="off">
-    <label for="page" class="vh">Apache wiki page</label>
-    <input id="page" name="page" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://cwiki.apache.org/confluence/display/KAFKA/…  or a page id">
-    <button class="btn" type="submit" id="go">Check page</button>
-  </form>
-  <ul id="examples" class="examples" aria-label="Example pages"></ul>
-  <div id="out" class="out" aria-live="polite"></div>
+<section id="wall" class="wall-teaser">
+  <h2>345 statements Atlassian’s Jira contradicts, still live today</h2>
+  <p class="measure">Driftcheck read 5,060 sentences that cite a work item on Atlassian’s public Jira and flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. 345 of those are still live: on confluence.atlassian.com, or on support.atlassian.com where Atlassian moved the article and the sentence came with it.</p>
+  <ol id="wall-list" class="wall-list" aria-label="Examples from the list"></ol>
+  <p><a class="btn" href="/wall">See all 345, with filters</a></p>
+</section>
+
+<section id="evidence" class="evidence">
+  <h2>How often it’s right, measured blind</h2>
+  <p class="measure">Three held-out sets of sentences drawn at random from these articles. For each set a fresh agent wrote the labelling rule and fresh Claude Opus 5.5 agents labelled every sentence (stale or not, with the page and the ticket in front of them), and the labels were committed to git before Driftcheck ran on them. Set C was the final test: the method was frozen first and run on it once.</p>
+  <div class="tbl-wrap"><table class="ev">
+    <thead><tr><th></th><th>Driftcheck, frozen, blind (set C)</th><th>One Claude Opus 5.5 call per sentence (set C)</th><th>Both agree (sets A+B+C)</th></tr></thead>
+    <tbody>
+      <tr><th>Flags that are right</th><td><b>27 of 31</b> (87%)</td><td>44 of 65 (68%)</td><td><b>115 of 117</b> (98%)</td></tr>
+      <tr><th>Stale sentences found</th><td>27 of 63 (43%)</td><td>44 of 63 (70%)</td><td>115 of 275 (42%)</td></tr>
+      <tr><th>Cost per article</th><td>Free, deterministic, no model</td><td>One model call per sentence</td><td>One model call per flag</td></tr>
+    </tbody>
+  </table></div>
+  <p class="measure">So Driftcheck runs on every article, every night, for nothing, and what it flags is rarely wrong. It misses more than a model does: it only reads sentences that say a bug is open, tracked, pending or a known issue, in words it knows. The wall uses both: Driftcheck flags, a model double-checks.</p>
+  <p class="small">Data fetched 6 Dec 2026 from confluence.atlassian.com and jira.atlassian.com. 95% intervals, held-out sets A and B, and every label and reason: <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> · <a href="https://github.com/ToukoUrsin/driftcheck/tree/main/bench/heldout-kb-c">set C labels and rule</a> · reproduce with <code>node bench/fetch-atlassian.mjs data/atlassian &amp;&amp; node bench/numbers-kb.mjs data/atlassian</code></p>
 </section>
 
 <section id="inside" class="inside">
   <h2>Where it shows up in Atlassian</h2>
-  <p class="measure small">Screens from a test site. The work items and the page were made by the app’s “Try it on demo data” button and are labelled synthetic.</p>
+  <p class="measure small">Screens from a test site, on real Atlassian articles copied in by the app’s “Try it on real Atlassian KB articles” button (each keeps its source link).</p>
   <div class="shot-row">
-    <figure><img src="/shots/banner.webp" width="1200" height="760" alt="Confluence page with a Driftcheck banner: 6 statements on this page disagree with Jira, with a list of claims and Update page to match Jira buttons" loading="lazy"></figure>
-    <div><h3>On the page, before anyone reads it</h3><p>A banner says how many statements Jira disagrees with. Open it to see each one: what the page says, what Jira says, since when. One click rewrites the lozenge, version, mention or date in place and saves a new page version that says why.</p></div>
+    <figure><img src="/shots/kb-banner.webp" width="1440" height="900" alt="Confluence page with a Driftcheck banner: This article calls a bug open. Jira says it was fixed." loading="lazy"></figure>
+    <div><h3>On the article, before anyone follows it</h3><p>A banner says the bug the article calls open was fixed, in which version, and who still needs the workaround. The byline under the title says how many statements disagree.</p></div>
+  </div>
+  <div class="shot-row">
+    <figure><img src="/shots/kb-fix.webp" width="1440" height="900" alt="The stale line 'This is an open issue being tracked at JRASERVER-45878' with a Driftcheck info note under it: fixed in 9.1.0, readers on Jira 11.2 have the fix" loading="lazy"></figure>
+    <div><h3>Fix it in one click</h3><p>“Add a fixed-in note” puts a dated note right under the stale line, with the fix version from Jira, and saves a page version that says why. Status tables, lozenges, releases, owners and due dates are rewritten in place.</p></div>
+  </div>
+  <div class="shot-row">
+    <figure><img src="/shots/kb-rovo.webp" width="1440" height="900" alt="Rovo chat with the Driftcheck agent checking a KB article before quoting it" loading="lazy"></figure>
+    <div><h3>Rovo checks before it quotes</h3><p>The Driftcheck agent and skill tell Rovo to check a KB article against Jira before passing on its workaround. The same actions are MCP tools, so any agent can ask “is this page still true?”.</p></div>
   </div>
   <div class="shot-row">
     <figure><img src="/shots/jira.webp" width="1200" height="760" alt="Jira work item with a Docs vs Jira panel listing a Confluence page that is out of date about it" loading="lazy"></figure>
-    <div><h3>On the work item, when it moves</h3><p>The Docs vs Jira panel lists the pages that now say something false about this item, so whoever closed it can fix the page from Jira.</p></div>
-  </div>
-  <div class="shot-row">
-    <figure><img src="/shots/rovo.webp" width="1200" height="760" alt="Rovo chat with the Driftcheck agent listing five disagreements between the page and Jira" loading="lazy"></figure>
-    <div><h3>In Rovo, and to any agent over MCP</h3><p>The Driftcheck agent answers “is this page still true?”, finds pages that contradict a work item, and scans a space. The same three actions are exposed as MCP tools, so other agents check facts before they quote a page.</p></div>
+    <div><h3>On the work item, when it moves</h3><p>When a work item is resolved, Driftcheck notes it, and the Docs vs Jira panel lists the pages that now say something false about it, so whoever closed it can fix them from Jira.</p></div>
   </div>
 </section>
 
 <section class="how">
   <h2>How it decides</h2>
   <ol class="steps">
-    <li><strong>Find the claims.</strong> It parses the page’s storage format: tables with a status, release, owner or due column, status lozenges, “Label: value” lines, and plain sentences like “PAY-12 shipped in 2.4”.</li>
-    <li><strong>Ask Jira, as you.</strong> Every read and write runs with the signed-in user’s permissions. It never shows you a ticket you can’t open.</li>
-    <li><strong>Compare by meaning.</strong> Status categories and resolutions, not label text: “Won’t Fix” is dropped, “Duplicate” is ignored, “partially done” and “Accepted” are left alone. Release plans are judged against their own release. An open umbrella ticket the page calls done, a page saying “merged” about a ticket left open, a release Jira no longer has (renamed), a rejected proposal whose ticket was done another way, and a ticket closed as “Later” are shown but not counted as serious.</li>
-    <li><strong>Fix in place, or say why not.</strong> Lozenges, versions, mentions and dates are rewritten exactly where they sit. Sentences are flagged but never rewritten.</li>
+    <li><strong>Find the claims.</strong> Sentences that cite a work item and say its bug is open, tracked, pending, a known issue, or fixed in a given version; plus status tables, lozenges, “Label: value” lines and release plans on any page.</li>
+    <li><strong>Ask Jira, as you.</strong> Your site’s Jira with your permissions, and Atlassian’s public Jira for keys like JRASERVER-123.</li>
+    <li><strong>Judge by version.</strong> A page in the Jira 11.2 docs that calls a bug fixed in 9.1.0 open is wrong for every reader of that page. A cross-version KB article gets a note that says who has the fix and who still needs the workaround. Fixed-in-this-release notes, Cloud tickets cited on Data Center pages, and pages that already name the fix are left alone.</li>
+    <li><strong>Fix in place, or say why not.</strong> A dated fixed-in note under the line, or the lozenge, version, mention or date rewritten where it sits. Every change is a page version you can roll back.</li>
   </ol>
-  <p class="measure small">No language model decides anything, and nothing is stored: the check is deterministic and runs on Atlassian’s Forge platform.</p>
-  <p class="measure small"><strong>Why not just embed the Jira macro?</strong> The macro shows a ticket’s live status, but the words around it don’t move: the Status column someone typed, “ships in 2.4”, “owner: Ana”, “due 12 Dec”. Those are what a release manager reads before a go/no-go, and what Driftcheck checks.</p>
+  <p class="measure small">No language model runs in the app: the check is deterministic and runs on Atlassian’s Forge platform. The only data that leaves your site is the work-item key, sent to jira.atlassian.com when a page cites a public Atlassian work item.</p>
+  <p class="measure small">Also on your own pages: release plans and status tables. <a href="/apache">Tried on 2,082 public Apache wiki pages</a>.</p>
 </section>
 
 <section id="install" class="install">
   <h2>Install it</h2>
-  <p class="measure">Driftcheck installs on Confluence and Jira Cloud from one link. Choose both products on the install screen. On an empty site, open Apps › Driftcheck in Confluence and use “Try it on demo data”.</p>
+  <p class="measure">Driftcheck installs on Confluence and Jira Cloud from one link. Choose both products on the install screen. Then open Apps › Driftcheck in Confluence and click “Try it on real Atlassian KB articles” to copy eight real articles into a space and see them flagged.</p>
   <p class="cta"><a class="btn" id="install-link" href="https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&amp;product=confluence&amp;product=jira">Install Driftcheck</a><a class="link" href="https://github.com/ToukoUrsin/driftcheck">Source and setup (MIT)</a></p>
 </section>
 </main>
 
 <footer class="foot">
-  <p>Built by Touko Ursin with AI agents (Claude). Apache Kafka and Apache Flink pages and tickets are public data from cwiki.apache.org and issues.apache.org.</p>
+  <p>Built by Touko Ursin with AI agents (Claude). Atlassian doc and KB articles and work items are public data from confluence.atlassian.com, support.atlassian.com and jira.atlassian.com, quoted with links. Not affiliated with Atlassian.</p>
   <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/ToukoUrsin/driftcheck">GitHub</a></p>
 </footer>
-<script src="/app.js" defer></script>
+<script src="/kb.js" defer></script>
 </body>
 </html>

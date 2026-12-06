@@ -1,0 +1,93 @@
+{
+ "checkedAt": "2026-12-06",
+ "pages": [
+  {
+   "pageId": "1688897318",
+   "title": "Commonly asked CSV questions and known issues",
+   "url": "https://confluence.atlassian.com/spaces/ADMINJIRASERVER112/pages/1688897318/Commonly+asked+CSV+questions+and+known+issues",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/ADMINJIRASERVER112/pages/1688897318/Commonly+asked+CSV+questions+and+known+issues",
+   "space": "ADMINJIRASERVER112",
+   "spaceName": "Administering Jira 11.2 applications",
+   "key": "JRASERVER-45878",
+   "jira": "fixed in 9.1.0 (resolved 2022-07-21)",
+   "migrated": false
+  },
+  {
+   "pageId": "1822590851",
+   "title": "HTTP access tokens",
+   "url": "https://confluence.atlassian.com/spaces/BITBUCKETSERVER104/pages/1822590851/HTTP+access+tokens",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/BITBUCKETSERVER104/pages/1822590851/HTTP+access+tokens",
+   "space": "BITBUCKETSERVER104",
+   "spaceName": "Bitbucket Data Center 10.4",
+   "key": "BSERV-13613",
+   "jira": "fixed in 9.3.0 (resolved 2025-08-07)",
+   "migrated": false
+  },
+  {
+   "pageId": "1346244792",
+   "title": "Full re-index is failing with error org.apache.lucene.store.LockObtainFailedException: Lock held by this virtual machine",
+   "url": "https://support.atlassian.com/jira/kb/full-re-index-is-failing-with-error-orgapachelucenestorelockobtainfailedexception-lock-held-by-this-virtual-machine/",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/JIRAKB/pages/1346244792/Full+re-index+is+failing+with+error+org.apache.lucene.store.LockObtainFailedException+Lock+held+by+this+virtual+machine",
+   "space": "JIRAKB",
+   "spaceName": "JIRA Knowledge Base",
+   "key": "JRASERVER-74524",
+   "jira": "fixed in 10.7.0, 11.0.0 (resolved 2025-06-13)",
+   "migrated": true
+  },
+  {
+   "pageId": "1319244667",
+   "title": "Can't delete status type in Jira Service Management Assets",
+   "url": "https://confluence.atlassian.com/spaces/JIRAKB/pages/1319244667/Can+t+delete+status+type+in+Jira+Service+Management+Assets",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/JIRAKB/pages/1319244667/Can+t+delete+status+type+in+Jira+Service+Management+Assets",
+   "space": "JIRAKB",
+   "spaceName": "JIRA Knowledge Base",
+   "key": "JSDCLOUD-12665",
+   "jira": "Fixed on 2025-07-02",
+   "migrated": false
+  },
+  {
+   "pageId": "1108483872",
+   "title": "Jira/Service Managements notifications are piling up in the mail queue due to the bug JRASERVER-62072",
+   "url": "https://support.atlassian.com/jira/kb/jira-service-managements-notifications-are-piling-up-in-the-mail-queue-due-to-the-bug-jraserver-62072/",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/JIRAKB/pages/1108483872/Jira+Service+Managements+notifications+are+piling+up+in+the+mail+queue+due+to+the+bug+JRASERVER-62072",
+   "space": "JIRAKB",
+   "spaceName": "JIRA Knowledge Base",
+   "key": "JRASERVER-62072",
+   "jira": "fixed in 9.4.18, 9.11.0 (resolved 2023-08-30)",
+   "migrated": true
+  },
+  {
+   "pageId": "186515527",
+   "title": "Unable to Delete Space in Confluence Data Center",
+   "url": "https://support.atlassian.com/confluence/kb/unable-to-delete-space-in-confluence-data-center/",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/CONFKB/pages/186515527/Unable+to+Delete+Space+in+Confluence+Data+Center",
+   "space": "CONFKB",
+   "spaceName": "Confluence Knowledge Base",
+   "key": "CONFSERVER-5254",
+   "jira": "fixed in 9.1.0 (resolved 2024-10-03)",
+   "migrated": true
+  },
+  {
+   "pageId": "951412236",
+   "title": "Unable to connect to database with SSL enabled during Jira setup",
+   "url": "https://support.atlassian.com/jira/kb/jira-database-connection-ssl-setup-issue/",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/JIRAKB/pages/951412236/Unable+to+connect+to+database+with+SSL+enabled+during+Jira+setup",
+   "space": "JIRAKB",
+   "spaceName": "JIRA Knowledge Base",
+   "key": "JRASERVER-46026",
+   "jira": "fixed in 10.6.0 (resolved 2025-04-23)",
+   "migrated": true
+  },
+  {
+   "pageId": "1416822839",
+   "title": "Bamboo Data Center Remote Agent installation: Solving security token authentication errors",
+   "url": "https://support.atlassian.com/bamboo/kb/bamboo-data-center-remote-agent-installation-solving-security-token-authentication-errors/",
+   "sourceUrl": "https://confluence.atlassian.com/spaces/BAMKB/pages/1416822839/Bamboo+Data+Center+Remote+Agent+installation+Solving+security+token+authentication+errors",
+   "space": "BAMKB",
+   "spaceName": "Bamboo Knowledge Base",
+   "key": "BAM-25913",
+   "jira": "fixed in 9.2.20, 9.6.8, 10.0.3 (resolved 2024-10-28)",
+   "migrated": true
+  }
+ ]
+}

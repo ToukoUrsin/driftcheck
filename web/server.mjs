@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractClaims, versionFromTitle } from '../core/extract.js';
 import { normIssue, check, vnorm } from '../core/compare.js';
+import { checkKb, PUBLIC_PROJECTS } from '../core/kbcheck.js';
+import { fixedInNote } from '../core/kb.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(here, 'public');
@@ -92,6 +94,73 @@ async function releases(projects) {
 }
 const slim = (i) => i && { key: i.key, url: i.url, summary: i.summary, status: i.status, resolution: i.resolution, fixVersions: i.fixVersions.map((v) => v.name) };
 
+// ---------- Atlassian's own docs and KB vs Atlassian's public Jira ----------
+const CAC = 'https://confluence.atlassian.com';
+const PJ = 'https://jira.atlassian.com';
+const KB_FIELDS = 'summary,status,resolution,fixVersions,versions,resolutiondate,issuetype';
+async function getHtml(url, ms = 9000) {
+  const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (driftcheck-demo; public data)' }, signal: ac.signal, redirect: 'follow' }); if (!r.ok) { const e = new Error('upstream ' + r.status); e.status = r.status; throw e; } return { url: r.url, text: await r.text() }; }
+  finally { clearTimeout(t); }
+}
+async function publicTickets(keys) {
+  const out = {};
+  for (let i = 0; i < keys.length; i += 50) {
+    const chunk = keys.slice(i, i + 50);
+    try { const j = await get(PJ + '/rest/api/2/search?maxResults=50&fields=' + KB_FIELDS + '&jql=' + encodeURIComponent('key in (' + chunk.join(',') + ')'), 9000); for (const is of j.issues || []) out[is.key] = is; }
+    catch (e) { for (const k of chunk) { try { const is = await get(PJ + '/rest/api/2/issue/' + k + '?fields=' + KB_FIELDS, 6000); out[is.key] = is; } catch (e2) { /* missing or private */ } } }
+  }
+  return out;
+}
+const bad = (msg, status = 400) => { const e = new Error(msg); e.status = status; e.user = true; return e; };
+/** confluence.atlassian.com page (id, /spaces/KEY/pages/ID, /display/KEY/Title, viewpage.action?pageId=) or a support.atlassian.com article. */
+async function kbSource(input) {
+  let s = String(input || '').trim();
+  if (/^(confluence|support)\.atlassian\.com\//i.test(s)) s = 'https://' + s;
+  if (!s) throw bad('Paste a link to an Atlassian doc or KB article (confluence.atlassian.com or support.atlassian.com).');
+  let u = null; try { u = new URL(s); } catch (e) { /* not a URL */ }
+  if (u && /(^|\.)support\.atlassian\.com$/i.test(u.hostname)) return { kind: 'support', url: u.origin + u.pathname };
+  let id = /^\d{4,12}$/.test(s) ? s : null;
+  if (u && /(^|\.)confluence\.atlassian\.com$/i.test(u.hostname)) {
+    id = u.searchParams.get('pageId') || (u.pathname.match(/\/pages\/(\d+)/) || [])[1] || (u.pathname.match(/-(\d{6,12})\.html$/) || [])[1] || null;
+    const d = u.pathname.match(/\/display\/([A-Za-z0-9]+)\/([^/?#]+)/);
+    if (!id && d) { const j = await get(CAC + '/rest/api/content?type=page&spaceKey=' + encodeURIComponent(d[1]) + '&title=' + encodeURIComponent(decodeURIComponent(d[2].replace(/\+/g, ' ')))); id = j.results?.[0]?.id; if (!id) throw bad('No public page with that title in space ' + d[1] + '.', 404); }
+  } else if (u) throw bad('Only Atlassian docs and KB links work here (confluence.atlassian.com, support.atlassian.com). Install the app to check your own Confluence.');
+  if (!id) throw bad('Paste a link to an Atlassian doc or KB article, or a confluence.atlassian.com page id.');
+  return { kind: 'confluence', id };
+}
+function articleHtml(html) {
+  const m = /<article[^>]*id="maincontent"[^>]*>([\s\S]*?)<\/article>/i.exec(html) || /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);
+  return (m ? m[1] : html).replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ');
+}
+async function checkKbLive(input) {
+  const src = await kbSource(input);
+  let page;
+  if (src.kind === 'confluence') {
+    const p = await get(CAC + '/rest/api/content/' + src.id + '?expand=body.storage,version,space', 9000);
+    const storage = p.body?.storage?.value || '';
+    const moved = /https:\/\/support\.atlassian\.com\/[^"<\s]+/.exec(storage);
+    page = { title: p.title, url: CAC + (p._links?.webui || '/pages/viewpage.action?pageId=' + p.id), space: p.space?.key, lastEdited: (p.version?.when || '').slice(0, 10), storage };
+    if (moved && /Page Migrated|has been moved/i.test(storage)) {
+      // the article moved: check the live copy, keep the version from the old space
+      const live = await getHtml(moved[0].replace(/&amp;/g, '&'));
+      page = { ...page, movedTo: live.url, storage: articleHtml(live.text) };
+    }
+  } else {
+    const live = await getHtml(src.url);
+    const t = /<title>([^<]+)<\/title>/i.exec(live.text);
+    page = { title: (t ? t[1] : src.url).replace(/\s*\|.*$/, '').trim(), url: live.url, space: /\/[^/]*cloud[^/]*\//i.test(new URL(live.url).pathname) ? 'CLOUDKB' : 'SUPPORTKB', storage: articleHtml(live.text) };
+  }
+  const { findings, agree, tickets, units } = await checkKb({ storage: page.storage, title: page.title, space: page.space, projects: PUBLIC_PROJECTS, getTickets: publicTickets });
+  const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
+  return {
+    title: page.title, url: page.url, space: page.space, lastEdited: page.lastEdited || null, movedTo: page.movedTo || null, checkedAt: new Date().toISOString(),
+    cited: [...new Set(units.flatMap((u) => u.keys))].length,
+    findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) })),
+    agree: agree.map(({ unit, key }) => ({ key, sentence: unit.sentence, ticket: tk(key) })),
+  };
+}
+
 const hits = new Map();
 function limited(ip) {
   const now = Date.now(); const a = (hits.get(ip) || []).filter((t) => now - t < 60000); a.push(now); hits.set(ip, a);
@@ -105,6 +174,12 @@ http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   try {
     if (u.pathname === '/healthz') return send(res, 200, 'ok', 'text/plain');
+    if (u.pathname === '/api/kb') {
+      const ip = String(req.headers['fly-client-ip'] || req.socket.remoteAddress);
+      if (limited(ip)) return send(res, 429, { error: 'Too many checks from your address. Wait a minute.' });
+      try { return send(res, 200, await checkKbLive(u.searchParams.get('url'))); }
+      catch (e) { return send(res, e.user ? e.status : 502, { error: e.user ? e.message : e.status === 404 ? 'No public page at that address.' : 'Atlassian did not answer in time. Try again in a moment.' }); }
+    }
     if (u.pathname === '/api/check') {
       const ip = String(req.headers['fly-client-ip'] || req.socket.remoteAddress);
       if (limited(ip)) return send(res, 429, { error: 'Too many checks from your address. Wait a minute.' });
@@ -119,7 +194,7 @@ http.createServer(async (req, res) => {
     }
     let f = path.normalize(decodeURIComponent(u.pathname)).replace(/^(\.\.[/\\])+/, '');
     if (f === '/' ) f = '/index.html';
-    if (f === '/privacy' || f === '/terms' || f === '/evidence') f += '.html';
+    if (f === '/privacy' || f === '/terms' || f === '/evidence' || f === '/wall' || f === '/apache') f += '.html';
     const full = path.join(PUB, f);
     if (!full.startsWith(PUB)) return send(res, 404, 'Not found', 'text/plain');
     const data = await fs.readFile(full);

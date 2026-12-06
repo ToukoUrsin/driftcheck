@@ -1,0 +1,47 @@
+/* KB showcase (round: upgrade) */
+main p,main li,main a,main h1,main h2,main h3{overflow-wrap:anywhere}
+.stats{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.45rem;max-width:52ch}
+.stats li{font-size:1rem;color:var(--ink-2);padding-left:1rem;border-left:2px solid var(--rule)}
+.stats b{font:600 1.15rem/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.2rem}
+.doc-h{font:600 1.05rem/1.3 var(--serif);margin:0 0 .5rem}
+.kb-spec .doc-line{font-size:1.05rem}
+.kb-spec .old{white-space:normal;background:linear-gradient(var(--red),var(--red)) no-repeat 0 58%/0% 2px;animation:strikebg .7s var(--ease) .9s forwards}
+.kb-spec .old::after{display:none}
+@keyframes strikebg{to{background-size:100% 2px}}
+.ticket{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.9rem 0 0;padding:.65rem .8rem;border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:8px;background:#fbfdfb;font-size:.9rem;opacity:0;transform:translateX(14px);animation:arrive .7s var(--ease) 1.6s forwards}
+.ticket .key{grid-row:1/3;align-self:start;color:var(--ink)}
+.tk-sum{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-state{font-weight:600;color:var(--green)}
+.note{margin-top:.8rem;padding:.65rem .8rem;border-radius:6px;background:#e9f0fb;border-left:3px solid #2f5fb3;font-size:.92rem;color:#1d335c;opacity:0;filter:blur(6px);transform:translateY(4px);animation:arrive .8s var(--ease) 2.5s forwards}
+@media (prefers-reduced-motion:reduce){.kb-spec .old{animation:none;background-size:100% 2px}.ticket,.note{animation:none;opacity:1;transform:none;filter:none}}
+.kbres{display:grid;gap:1rem;margin-top:1rem}
+.kbcard{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:1.1rem 1.2rem}
+.kbcard .says{font-size:1rem;margin:.2rem 0 .6rem}
+.kbcard .says .lead{color:var(--ink-2)}
+.kbcard .says mark{background:var(--red-wash);color:#5c1a0b;padding:0 .15em;border-radius:3px}
+.kbcard .jira{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;font-size:.93rem}
+.kbcard .jira .key{font:500 .88rem var(--mono)}
+.kbcard .jira .st{font-weight:600;color:var(--green)}
+.kbcard .why{font-size:.9rem;color:var(--ink-2);margin:.5rem 0 0}
+.kbcard .notebox{margin-top:.7rem;padding:.55rem .75rem;border-radius:6px;background:#e9f0fb;border-left:3px solid #2f5fb3;font-size:.88rem;color:#1d335c}
+.tag{display:inline-block;font:600 .72rem/1 var(--sans);letter-spacing:.03em;text-transform:uppercase;padding:.3rem .45rem;border-radius:4px;margin-right:.5rem;vertical-align:.1em}
+.tag-open{background:var(--red-wash);color:#7a2410}.tag-closed{background:var(--amber-wash);color:var(--amber)}.tag-ver{background:var(--paper-2);color:var(--ink-2)}
+.wall-list{list-style:none;margin:1.5rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.wall-list li{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
+.wall-list .w-title{font:500 1.05rem/1.25 var(--serif)}
+.wall-list .w-title a{text-decoration:none}
+.wall-list .w-src{font-size:.78rem;color:var(--ink-2)}
+.wall-list .w-says{font-size:.93rem}
+.wall-list .w-says mark{background:var(--red-wash);color:#5c1a0b;padding:0 .15em;border-radius:3px}
+.wall-list .w-jira{font-size:.88rem;margin-top:auto}
+.wall-list .w-jira .key{font:500 .84rem var(--mono)}
+.wall-list .w-jira b{color:var(--green)}
+.tbl-wrap{overflow-x:auto;margin:1.5rem 0}
+table.ev{border-collapse:collapse;min-width:640px;width:100%;font-size:.95rem}
+.ev th,.ev td{padding:.75rem .8rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.ev thead th{font-size:.82rem;color:var(--ink-2);font-weight:600}
+.ev tbody th{font-weight:600;white-space:nowrap}
+.ev td b{font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.2rem 0}
+.filters select,.filters input{min-height:40px;padding:.4rem .6rem;border:1px solid #cfcabf;border-radius:8px;background:#fff;font:400 .95rem var(--sans);color:var(--ink)}
+.filters .count{font-size:.9rem;color:var(--ink-2)}

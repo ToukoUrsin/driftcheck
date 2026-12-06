@@ -95,7 +95,7 @@ export function PageReport({ pageId, compact = false }) {
     <Stack space="space.200">
       {dis.length
         ? <SectionMessage appearance="warning" title={dis.length + (dis.length === 1 ? ' statement on this page disagrees' : ' statements on this page disagree') + ' with Jira'}>
-            <Text>{'Checked ' + (dis.length + agree.length) + ' statements about Jira work items just now. Jira is the record; the page is out of date.'}</Text>
+            <Text>{'Checked ' + (dis.length + agree.length) + ' statement' + (dis.length + agree.length === 1 ? '' : 's') + ' about Jira work items just now. Jira is the record; the page is out of date.'}</Text>
           </SectionMessage>
         : <SectionMessage appearance="success" title="This page matches Jira"><Text>{'All ' + agree.length + ' statements about Jira work items are still true.'}</Text></SectionMessage>}
       {note ? <SectionMessage appearance={note.ok ? 'success' : 'error'}><Text>{note.text}</Text>{note.ok ? <Button spacing="compact" onClick={() => router.reload()}>Reload page</Button> : null}</SectionMessage> : null}
