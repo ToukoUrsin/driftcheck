@@ -32,6 +32,14 @@ export async function publicIssues(keys) {
 export async function siteIssues(keys, base) {
   const out = {};
   const list = [...new Set(keys)];
+  // a few keys: read each work item directly (search can lag a just-made change by seconds)
+  if (list.length <= 5) {
+    await Promise.all(list.map(async (k) => {
+      const res = await api.asUser().requestJira(route`/rest/api/3/issue/${k}?fields=${FIELDS}`, { headers: { Accept: 'application/json' } });
+      if (res.ok) { const is = await res.json(); out[is.key] = { ...is, _url: base ? base + '/browse/' + is.key : null }; }
+    }));
+    return out;
+  }
   for (let i = 0; i < list.length; i += 50) {
     const chunk = list.slice(i, i + 50);
     const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {

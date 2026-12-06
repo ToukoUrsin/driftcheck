@@ -147,7 +147,7 @@ const App = () => {
             {sweep && t && sweep.phase !== 'listing' && sweep.phase !== 'error' ? (
               <Stack space="space.150">
                 <Inline space="space.400" shouldWrap>
-                  <Text>{'Articles checked '}<Strong>{t.checked + ' of ' + sweep.total}</Strong></Text>
+                  <Text>{'Pages checked '}<Strong>{t.checked + ' of ' + sweep.total}</Strong></Text>
                   <Text>{'Statements Jira contradicts: '}<Strong>{String(t.contradicted)}</Strong></Text>
                   <Text>{'Articles affected: '}<Strong>{String(t.affected)}</Strong></Text>
                   {t.errors ? <Text>{"Couldn't check: "}<Strong>{String(t.errors)}</Strong></Text> : null}

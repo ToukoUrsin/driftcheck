@@ -22,6 +22,16 @@ resolver.define('fixAll', async ({ payload }) => {
 resolver.define('docsForIssue', async ({ payload, context }) => {
   try { return { pages: await docsForIssue(payload?.issueKey || context.extension?.issue?.key) }; } catch (e) { return errOut(e); }
 });
+// the work item's state, for the panel to notice a transition without a page reload (one Jira read)
+resolver.define('issueState', async ({ payload, context }) => {
+  try {
+    const key = payload?.issueKey || context.extension?.issue?.key;
+    const res = await api.asUser().requestJira(route`/rest/api/3/issue/${key}?fields=status,resolution,fixVersions`, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return { error: 'Jira ' + res.status };
+    const f = (await res.json()).fields;
+    return { state: [f.status?.name, f.resolution?.name, (f.fixVersions || []).map((v) => v.name).join(',')].join('|') };
+  } catch (e) { return errOut(e); }
+});
 resolver.define('scanSpace', async ({ payload }) => {
   try { return await scanSpace(payload.spaceKey, 25); } catch (e) { return errOut(e); }
 });
