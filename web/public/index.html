@@ -63,7 +63,7 @@
 
 <section id="wall" class="wall-teaser">
   <h2>170 statements Atlassian’s Jira contradicts, live in 345 places today</h2>
-  <p class="measure">Driftcheck read 5,060 sentences that cite a work item on Atlassian’s public Jira and flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. 345 of those are still live: on confluence.atlassian.com, or on support.atlassian.com where Atlassian moved the article and the sentence came with it. Many are the same sentence copied into every version of a product’s docs: one Crowd sentence sits in 31 versions, the CSV line above in 29. That makes 170 distinct statements.</p>
+  <p class="measure">Driftcheck read 5,060 sentences that cite a work item on Atlassian’s public Jira and flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. 345 of those are still live: on confluence.atlassian.com, or on support.atlassian.com where Atlassian moved the article and the sentence came with it. Many are the same sentence copied into every version of a product’s docs: one Crowd sentence sits in 31 versions, the CSV line above in 29. That makes 170 distinct statements. Customers have cast 7,694 votes on the 161 work items they cite on jira.atlassian.com.</p>
   <ol id="wall-list" class="wall-list" aria-label="Examples from the list"></ol>
   <p><a class="btn" href="/wall">See all 170, with every place they appear</a></p>
 </section>
@@ -95,6 +95,10 @@
     <div><h3>Fix it in one click</h3><p>“Add a fixed-in note” puts a dated note right under the stale line, with the fix version from Jira, and saves a page version that says why. Status tables, lozenges, releases, owners and due dates are rewritten in place.</p></div>
   </div>
   <div class="shot-row">
+    <figure><img src="/shots/kb-sweep.webp" width="1440" height="900" alt="Driftcheck app page, Fix a whole space: Added 47 fixed-in notes on 40 articles. Each is a page version you can roll back." loading="lazy"></figure>
+    <div><h3>Fix a whole KB in one pass</h3><p>“Fix a whole space” checks every article in a space against Jira, lists each statement Jira contradicts, and one click adds the fixed-in notes to all of them, each saved as a page version you can roll back. On a test space of 40 real Atlassian articles: 47 notes on 40 articles.</p></div>
+  </div>
+  <div class="shot-row">
     <figure><img src="/shots/kb-rovo.webp" width="1440" height="900" alt="Rovo chat with the Driftcheck agent checking a KB article before quoting it" loading="lazy"></figure>
     <div><h3>Rovo checks before it quotes</h3><p>The Driftcheck agent and skill tell Rovo to check a KB article against Jira before passing on its workaround. The same actions are MCP tools, so any agent can ask “is this page still true?”.</p></div>
   </div>
@@ -118,7 +122,7 @@
 
 <section id="install" class="install">
   <h2>Install it</h2>
-  <p class="measure">Driftcheck installs on Confluence and Jira Cloud from one link. Choose both products on the install screen. Then open Apps › Driftcheck in Confluence and click “Try it on real Atlassian KB articles” to copy eight real articles into a space and see them flagged.</p>
+  <p class="measure">Driftcheck installs on Confluence and Jira Cloud from one link. Choose both products on the install screen. Then open Apps › Driftcheck in Confluence and click “Try it on real Atlassian KB articles” to copy eight (or 40) real articles into a space and see them flagged, then “Fix a whole space”.</p>
   <p class="cta"><a class="btn" id="install-link" href="https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&amp;product=confluence&amp;product=jira">Install Driftcheck</a><a class="link" href="https://github.com/ToukoUrsin/driftcheck">Source and setup (MIT)</a></p>
 </section>
 </main>
