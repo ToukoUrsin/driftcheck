@@ -41,6 +41,9 @@ const flagged = meth.filter((x) => x.flag);
 const model = read(path.join(C, 'model-check.jsonl'));
 const live = wall.filter((w) => w.liveStale);
 const fetched = JSON.parse(fs.readFileSync(path.join(D, 'fetched.json'), 'utf8'));
+const norm = (s) => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+const groupsOf = (xs) => xs.reduce((m, w) => { const k = w.key + '|' + norm(w.sentence); (m.get(k) || m.set(k, []).get(k)).push(w); return m; }, new Map());
+const liveGroups = groupsOf(wall.filter((w) => w.liveStale));
 const kinds = (xs) => xs.reduce((a, w) => ((a[w.kind] = (a[w.kind] || 0) + 1), a), {});
 console.log(JSON.stringify({
   measured_on_commit: commit + (dirty ? '+uncommitted' : ''),
@@ -55,6 +58,10 @@ console.log(JSON.stringify({
     model_double_check: { checked: model.length, agree_stale: model.filter((x) => x.label === 'STALE').length, ok: model.filter((x) => x.label === 'OK').length, unsure: model.filter((x) => x.label === 'UNSURE').length },
     wall: { statements: wall.length, articles: new Set(wall.map((w) => w.pageId)).size, kinds: kinds(wall) },
     live_today: { statements: live.length, articles: new Set(live.map((w) => w.pageId)).size, kinds: kinds(live), moved_to_support_site: wall.filter((w) => w.migrated).length, moved_and_still_saying_it: live.filter((w) => w.migrated).length, checked_on: wall[0]?.liveCheckedAt || null,
+      distinct_statements: liveGroups.size, distinct_work_items: new Set(live.map((w) => w.key)).size, distinct_kinds: kinds([...liveGroups.values()].map((g) => g[0])),
+      copied_to_more_than_one_place: [...liveGroups.values()].filter((g) => g.length > 1).length,
+      most_copied: [...liveGroups.values()].sort((a, b) => b.length - a.length).slice(0, 5).map((g) => ({ key: g[0].key, places: g.length, sentence: g[0].sentence })),
+      distinct_method: 'A distinct statement is one work item plus one sentence (case and spacing ignored); the same sentence copied into several doc versions counts once.',
       method: 'Articles still on confluence.atlassian.com count as live. Articles Atlassian moved to support.atlassian.com count only if the live copy still cites the same work item and at least 80% of the sentence\'s words.' },
   },
 }, null, 2));

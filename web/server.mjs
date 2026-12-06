@@ -9,6 +9,7 @@ import { extractClaims, versionFromTitle } from '../core/extract.js';
 import { normIssue, check, vnorm } from '../core/compare.js';
 import { checkKb, PUBLIC_PROJECTS } from '../core/kbcheck.js';
 import { fixedInNote } from '../core/kb.js';
+const NOT_FOUND = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Driftcheck</title><link rel="stylesheet" href="/style.css"><main style="padding:4rem 1.5rem;max-width:40rem;margin:auto"><h1>Nothing at this address</h1><p><a href="/">Driftcheck home</a> · <a href="/#try">check an Atlassian article</a> · <a href="/wall">the wall</a></p></main>';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(here, 'public');
@@ -196,12 +197,12 @@ http.createServer(async (req, res) => {
     if (f === '/' ) f = '/index.html';
     if (f === '/privacy' || f === '/terms' || f === '/evidence' || f === '/wall' || f === '/apache') f += '.html';
     const full = path.join(PUB, f);
-    if (!full.startsWith(PUB)) return send(res, 404, 'Not found', 'text/plain');
+    if (!full.startsWith(PUB)) return send(res, 404, NOT_FOUND, 'text/html; charset=utf-8');
     const data = await fs.readFile(full);
     const ext = path.extname(full);
     return send(res, 200, data, TYPES[ext] || 'application/octet-stream', { 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400' });
   } catch (e) {
-    if (e.code === 'ENOENT' || e.code === 'EISDIR') return send(res, 404, 'Not found', 'text/plain');
+    if (e.code === 'ENOENT' || e.code === 'EISDIR') return send(res, 404, NOT_FOUND, 'text/html; charset=utf-8');
     return send(res, 500, { error: 'Something broke on our side.' });
   }
 }).listen(process.env.PORT || 8080, '0.0.0.0');

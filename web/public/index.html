@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driftcheck: Atlassian's docs say these bugs are open. Atlassian's Jira says they're fixed.</title>
-<meta name="description" content="Driftcheck is a Forge app for Confluence and Jira. It checks what pages say about Jira work against Jira. Run on Atlassian's own public docs and KB: 345 statements on 333 live articles that Atlassian's Jira contradicts.">
+<meta name="description" content="Driftcheck is a Forge app for Confluence and Jira. It checks what pages say about Jira work against Jira. Run on Atlassian's own public docs and KB: 170 statements Atlassian's Jira contradicts, live in 345 places on 333 articles.">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -16,7 +16,7 @@
   <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
   <nav aria-label="Sections">
     <a class="nav-keep" href="#try">Try it</a>
-    <a class="nav-keep" href="/wall">The 345</a>
+    <a class="nav-keep" href="/wall">The wall</a>
     <a href="#evidence">Evidence</a>
     <a href="#inside">In Atlassian</a>
     <a href="https://github.com/ToukoUrsin/driftcheck">Code</a>
@@ -28,13 +28,13 @@
 <section class="hero">
   <div class="hero-text">
     <h1>Atlassian’s docs say these bugs are still open. Atlassian’s Jira says they were fixed.</h1>
-    <p class="lede">Driftcheck is a Forge app for Confluence and Jira. It reads what a page says about Jira work, checks it against Jira, and fixes the page in one click. Every doc set drifts; Atlassian’s is the largest public one, so we ran it there.</p>
+    <p class="lede">Driftcheck is a Forge app for Confluence and Jira. It reads what a page says about Jira work, checks it against Jira, and fixes the page in one click. Every doc set drifts; Atlassian’s is public, so we measured it there.</p>
     <ul class="stats" aria-label="Results on Atlassian's public docs">
       <li><b>3,536</b> public Atlassian doc and KB articles read</li>
-      <li><b>345</b> statements on 333 live articles that Jira contradicts</li>
-      <li><b>115 of 117</b> right on blind-labelled samples</li>
+      <li><b>170</b> stale statements, live in 345 places on 333 articles (copied across doc versions)</li>
+      <li><b>27 of 31</b> Driftcheck flags right in a final blind test</li>
     </ul>
-    <p class="cta"><a class="btn" href="#try">Check an Atlassian article</a><a class="link" href="/wall">See all 345</a></p>
+    <p class="cta"><a class="btn" href="#try">Check an Atlassian article</a><a class="link" href="/wall">See all 170</a></p>
   </div>
   <figure class="specimen kb-spec" aria-label="A real stale statement in Atlassian's Jira 11.2 docs, its work item, and the note Driftcheck adds">
     <div class="doc">
@@ -62,10 +62,10 @@
 </section>
 
 <section id="wall" class="wall-teaser">
-  <h2>345 statements Atlassian’s Jira contradicts, still live today</h2>
-  <p class="measure">Driftcheck read 5,060 sentences that cite a work item on Atlassian’s public Jira and flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. 345 of those are still live: on confluence.atlassian.com, or on support.atlassian.com where Atlassian moved the article and the sentence came with it.</p>
+  <h2>170 statements Atlassian’s Jira contradicts, live in 345 places today</h2>
+  <p class="measure">Driftcheck read 5,060 sentences that cite a work item on Atlassian’s public Jira and flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. 345 of those are still live: on confluence.atlassian.com, or on support.atlassian.com where Atlassian moved the article and the sentence came with it. Many are the same sentence copied into every version of a product’s docs: one Crowd sentence sits in 31 versions, the CSV line above in 29. That makes 170 distinct statements.</p>
   <ol id="wall-list" class="wall-list" aria-label="Examples from the list"></ol>
-  <p><a class="btn" href="/wall">See all 345, with filters</a></p>
+  <p><a class="btn" href="/wall">See all 170, with every place they appear</a></p>
 </section>
 
 <section id="evidence" class="evidence">
@@ -99,7 +99,7 @@
     <div><h3>Rovo checks before it quotes</h3><p>The Driftcheck agent and skill tell Rovo to check a KB article against Jira before passing on its workaround. The same actions are MCP tools, so any agent can ask “is this page still true?”.</p></div>
   </div>
   <div class="shot-row">
-    <figure><img src="/shots/jira.webp" width="1200" height="760" alt="Jira work item with a Docs vs Jira panel listing a Confluence page that is out of date about it" loading="lazy"></figure>
+    <figure><img src="/shots/jira.webp" width="1200" height="760" alt="Jira work item with a Docs vs Jira panel listing a Confluence page that is out of date about it (synthetic demo data)" loading="lazy"><figcaption class="small">Synthetic demo data: a work item and page made by the app’s “Try it on demo data” button.</figcaption></figure>
     <div><h3>On the work item, when it moves</h3><p>When a work item is resolved, Driftcheck notes it, and the Docs vs Jira panel lists the pages that now say something false about it, so whoever closed it can fix them from Jira.</p></div>
   </div>
 </section>

@@ -45,3 +45,4 @@ table.ev{border-collapse:collapse;min-width:640px;width:100%;font-size:.95rem}
 .filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.2rem 0}
 .filters select,.filters input{min-height:40px;padding:.4rem .6rem;border:1px solid #cfcabf;border-radius:8px;background:#fff;font:400 .95rem var(--sans);color:var(--ink)}
 .filters .count{font-size:.9rem;color:var(--ink-2)}
+.w-more{margin-top:.4rem;font-size:.9rem}.w-more summary{cursor:pointer;font-weight:600}.w-more ul{margin:.3rem 0 0;padding-left:1.1rem;columns:2 14rem}.w-more li{break-inside:avoid}
