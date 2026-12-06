@@ -113,6 +113,9 @@ async function publicTickets(keys) {
   }
   return out;
 }
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+/** HTML entities in a page title (support.atlassian.com <title>, some API titles) to plain text. */
+const deEnt = (s) => String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m);
 const bad = (msg, status = 400) => { const e = new Error(msg); e.status = status; e.user = true; return e; };
 /** confluence.atlassian.com page (id, /spaces/KEY/pages/ID, /display/KEY/Title, viewpage.action?pageId=) or a support.atlassian.com article. */
 async function kbSource(input) {
@@ -155,7 +158,7 @@ async function checkKbLive(input) {
   const { findings, agree, tickets, units } = await checkKb({ storage: page.storage, title: page.title, space: page.space, projects: PUBLIC_PROJECTS, getTickets: publicTickets });
   const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
   return {
-    title: page.title, url: page.url, space: page.space, lastEdited: page.lastEdited || null, movedTo: page.movedTo || null, checkedAt: new Date().toISOString(),
+    title: deEnt(deEnt(page.title)), url: page.url, space: page.space, lastEdited: page.lastEdited || null, movedTo: page.movedTo || null, checkedAt: new Date().toISOString(),
     cited: [...new Set(units.flatMap((u) => u.keys))].length,
     findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) })),
     agree: agree.map(({ unit, key }) => ({ key, sentence: unit.sentence, ticket: tk(key) })),

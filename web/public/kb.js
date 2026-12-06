@@ -7,7 +7,9 @@
   const CUE = /(known (?:bug|issue|problem|limitation)s?|open issue|being tracked|is tracked|tracked (?:in|at|under|here|as)|not (?:yet )?(?:been )?fixed|no fix|unresolved|vote|watch|feature request|currently|follow its progress|there (?:is|are) (?:a )?(?:known )?(?:bug|issues?))/i;
   const said = (txt) => { const m = CUE.exec(txt); if (!m) return [txt]; return [txt.slice(0, m.index), el('mark', {}, m[0]), txt.slice(m.index + m[0].length)]; };
 
-  const clip = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + ' …';
+  const cut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + ' …';
+  // keep the stale words in view: when they fall past the cut, start just before them
+  const clip = (s, n, key) => { if (s.length <= n) return s; const m = CUE.exec(s); const at = m ? m.index : key && s.includes(key) ? s.indexOf(key) : -1; const end = m ? m.index + m[0].length : at + (key || '').length; if (at < 0 || end < n - 20) return cut(s, n); const from = s.lastIndexOf(' ', Math.max(0, Math.min(at - 70, s.length - n + 4))); return '… ' + cut(s.slice(from + 1), n); };
   // ---------- wall teaser ----------
   const wl = document.getElementById('wall-list');
   if (wl) fetch('/wall.json').then((r) => r.json()).then((w) => {
@@ -19,7 +21,7 @@
     return el('li', {},
       el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · edited ' + fmt(x.lastEdited) : '')),
       el('span', { class: 'w-title' }, el('a', { href: x.liveUrl || x.url }, x.title)),
-      el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), '“', ...said(clip((lead + x.sentence).trim(), 220)), '”'),
+      el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), '“', ...said(clip((lead + x.sentence).trim(), 220, x.key)), '”'),
       el('span', { class: 'w-jira' }, 'Jira: ', el('a', { class: 'key', href: x.ticketUrl }, x.key), ' ', el('b', {}, x.jira)));
   }
   window.__wallItem = wallItem;
