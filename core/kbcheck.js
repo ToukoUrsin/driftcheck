@@ -18,9 +18,12 @@ export async function checkKb({ storage, title, space, projects, getTickets }) {
   if (!units.length) return { findings: [], agree: [], tickets: {}, units };
   const tickets = await getTickets([...new Set(units.flatMap((u) => u.keys))]);
   const text = storageToBlocks(storage).map((x) => x.text).join('\n');
+  // keys that already carry a Driftcheck note on this page: the reader sees what Jira says, so the page is fixed for them
+  const noted = new Set([...text.matchAll(/Update \(Driftcheck[^)]*\):[^\n]*/g)].flatMap((m) => m[0].match(re) || []));
   const findings = [], agree = [];
   for (const u of units) {
-    const found = judgeKb({ ...u, space, title }, tickets, text);
+    if (/^\s*Update \(Driftcheck\b/.test(u.sentence)) continue; // the note itself
+    const found = judgeKb({ ...u, space, title }, tickets, text).filter((f) => !noted.has(f.key));
     for (const f of found) findings.push({ unit: u, f });
     if (!found.length && claimOf(u.sentence).open) for (const k of u.keys.filter((x) => tickets[x])) agree.push({ unit: u, key: k });
   }
