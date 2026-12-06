@@ -1,0 +1,600 @@
+{"n":1,"uid":"1251417643:1","label":"OK","key":null,"kind":null,"reason":"Security bulletin listing of a fixed vulnerability; consistent with Jira."}
+{"n":2,"uid":"1346047052:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked in the ticket and invites comments, but it is closed as Won't Fix."}
+{"n":3,"uid":"953135631:0","label":"OK","key":null,"kind":null,"reason":"Bare example list of issues; no state claim."}
+{"n":4,"uid":"1189793806:2","label":"OK","key":null,"kind":null,"reason":"Advisory lists fix in 3.1; Jira fix versions include 3.1."}
+{"n":5,"uid":"755336471:0","label":"OK","key":null,"kind":null,"reason":"Diagnostic pointer to a related bug; no state claim."}
+{"n":6,"uid":"1608123253:0","label":"STALE","key":"CWD-1283","kind":"says-open-but-fixed","reason":"Crowd 6.3 docs ask readers to vote on the improvement request, but it was implemented in Crowd 2.4."}
+{"n":7,"uid":"1044105401:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":8,"uid":"604209887:0","label":"OK","key":null,"kind":null,"reason":"See-also list item; no state claim."}
+{"n":9,"uid":"1279066436:0","label":"STALE","key":"JRACLOUD-80945","kind":"says-tracked-but-closed-unfixed","reason":"Tells readers to follow the ticket for updates, but it is closed as Not a bug."}
+{"n":10,"uid":"894649974:0","label":"STALE","key":"CWD-1238","kind":"says-tracked-but-closed-unfixed","reason":"Asks readers to vote for the suggestion, but it is closed as Low Engagement."}
+{"n":11,"uid":"338365426:0","label":"OK","key":null,"kind":null,"reason":"Pointer to the bug as cause; no state claim."}
+{"n":12,"uid":"1129690142:3","label":"OK","key":null,"kind":null,"reason":"Pointer only (see KEY); no state claim."}
+{"n":13,"uid":"1456179255:0","label":"STALE","key":"JSDCLOUD-10002","kind":"says-open-but-fixed","reason":"Says the feature request is being tracked and the limitation exists, but the Cloud suggestion is Fixed."}
+{"n":14,"uid":"998652523:0","label":"UNSURE","key":null,"kind":null,"reason":"Says open feature request, but the ticket is closed as Duplicate."}
+{"n":15,"uid":"1251417643:2","label":"OK","key":null,"kind":null,"reason":"Security bulletin listing of a fixed vulnerability; consistent with Jira."}
+{"n":16,"uid":"953135631:1","label":"OK","key":null,"kind":null,"reason":"Bare example list of issues; no state claim."}
+{"n":17,"uid":"1189793806:3","label":"OK","key":null,"kind":null,"reason":"Advisory lists fix in 3.1; Jira fix versions include 3.1."}
+{"n":18,"uid":"1072202874:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":19,"uid":"1319575618:0","label":"OK","key":null,"kind":null,"reason":"Says the bug has been fixed; Jira shows Fixed."}
+{"n":20,"uid":"604209887:1","label":"OK","key":null,"kind":null,"reason":"See-also list item; no state claim."}
+{"n":21,"uid":"1031179696:0","label":"OK","key":null,"kind":null,"reason":"BAM-12443 is only an example issue key."}
+{"n":22,"uid":"1236446286:2","label":"OK","key":null,"kind":null,"reason":"Says fixed in Bamboo 5.9; 5.9 is a Jira fix version."}
+{"n":23,"uid":"1129690142:2","label":"OK","key":null,"kind":null,"reason":"Pointer only (see KEY); no state claim."}
+{"n":24,"uid":"385912033:2","label":"OK","key":null,"kind":null,"reason":"Refers to fixed releases; Jira shows Fixed."}
+{"n":25,"uid":"1155487070:0","label":"OK","key":null,"kind":null,"reason":"Mentions the bug as a risk without an explicit open/unfixed claim."}
+{"n":26,"uid":"785326555:0","label":"OK","key":null,"kind":null,"reason":"Bug exists claim with no pending-work promise; Won't Fix keeps it unfixed."}
+{"n":27,"uid":"1189793806:0","label":"OK","key":null,"kind":null,"reason":"Advisory lists fixes in 2.7.4 and 3.0; Jira matches."}
+{"n":28,"uid":"1573751479:1","label":"OK","key":null,"kind":null,"reason":"Pointer for workaround details only; no state claim."}
+{"n":29,"uid":"935581499:1","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":30,"uid":"1455884729:0","label":"OK","key":null,"kind":null,"reason":"Link to the issue tracker for known issues; no claim about this ticket's state."}
+{"n":31,"uid":"894649341:0","label":"OK","key":null,"kind":null,"reason":"Says removed in Crowd 2.3; Jira fix version is 2.3."}
+{"n":32,"uid":"1043893347:0","label":"OK","key":null,"kind":null,"reason":"Jira 8.14 docs; fix versions 9.12.23/10.3.5 are later lines, so the caution holds for readers."}
+{"n":33,"uid":"954248869:0","label":"OK","key":null,"kind":null,"reason":"Describes scenarios from the bugs; no state claim."}
+{"n":34,"uid":"1224641935:1","label":"OK","key":null,"kind":null,"reason":"Bare list item of related bugs; no state claim."}
+{"n":35,"uid":"1688896597:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked in the ticket and invites comments, but it is closed as Won't Fix."}
+{"n":36,"uid":"785326555:1","label":"UNSURE","key":null,"kind":null,"reason":"Known bug claim, but the ticket is closed as Tracked Elsewhere."}
+{"n":37,"uid":"1236442967:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":38,"uid":"715260517:0","label":"UNSURE","key":null,"kind":null,"reason":"Implies the feature is missing and requested, but the suggestion is closed as Duplicate."}
+{"n":39,"uid":"1189793806:1","label":"OK","key":null,"kind":null,"reason":"Advisory lists fix in 3.1; Jira fix versions include 3.1."}
+{"n":40,"uid":"1027137453:0","label":"OK","key":null,"kind":null,"reason":"Jira 8.13 docs; fix versions 9.12.23/10.3.5 are later lines, so the caution holds for readers."}
+{"n":41,"uid":"939491422:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":42,"uid":"935581499:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":43,"uid":"894649341:1","label":"OK","key":null,"kind":null,"reason":"Scopes the problem to Crowd 2.1-2.3.2; Jira fix 2.3.3 matches."}
+{"n":44,"uid":"1236446286:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in Bamboo 5.7; Jira fix version 5.7.0."}
+{"n":45,"uid":"974369354:0","label":"OK","key":null,"kind":null,"reason":"Release note pointer for a feature shipped in 8.4.0 (JSD 4.4); consistent."}
+{"n":46,"uid":"1050547125:0","label":"OK","key":null,"kind":null,"reason":"Jira 8.15 docs; only fix version is 9.1.0, so open claim is correct for these readers."}
+{"n":47,"uid":"1224641935:0","label":"OK","key":null,"kind":null,"reason":"Bare list item of related bugs; no state claim."}
+{"n":48,"uid":"385912033:0","label":"OK","key":null,"kind":null,"reason":"Cause scoped to versions older than 6.2.2; Jira fix 6.2.2 matches."}
+{"n":49,"uid":"808765296:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":50,"uid":"1040619938:0","label":"OK","key":null,"kind":null,"reason":"Describes the bug as root cause; no state claim."}
+{"n":51,"uid":"935372743:1","label":"OK","key":null,"kind":null,"reason":"Scopes the problem to Crowd 2.1-2.3.2; Jira fix 2.3.3 matches."}
+{"n":52,"uid":"998652948:0","label":"OK","key":null,"kind":null,"reason":"Pointer for more information only; no state claim."}
+{"n":53,"uid":"933090924:0","label":"OK","key":null,"kind":null,"reason":"Fragment of a log/table; no state claim."}
+{"n":54,"uid":"1236445881:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":55,"uid":"962337213:0","label":"OK","key":null,"kind":null,"reason":"Historical statement that 6.0.x had the bug; fixed 6.1.0 is consistent."}
+{"n":56,"uid":"935373184:0","label":"STALE","key":"CWD-1283","kind":"says-open-but-fixed","reason":"Crowd 2.12 docs ask readers to vote on the improvement request, but it was implemented in Crowd 2.4."}
+{"n":57,"uid":"1236446286:1","label":"OK","key":null,"kind":null,"reason":"Pointer for details only; no state claim."}
+{"n":58,"uid":"385912033:1","label":"OK","key":null,"kind":null,"reason":"Pointer describing the cause; no state claim."}
+{"n":59,"uid":"868985801:1","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":60,"uid":"935372743:0","label":"OK","key":null,"kind":null,"reason":"Says removed in Crowd 2.3; Jira fix version is 2.3."}
+{"n":61,"uid":"590938663:0","label":"STALE","key":"CONFSERVER-33554","kind":"says-open-but-fixed","reason":"Says the upgrade process is currently affected by the bug, but it was fixed in 5.5.1."}
+{"n":62,"uid":"1236445881:1","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":63,"uid":"1056672480:3","label":"OK","key":null,"kind":null,"reason":"Confluence 7.12 docs; fix is 7.14.0, so the known issue holds for these readers."}
+{"n":64,"uid":"1426030698:0","label":"STALE","key":"JRASERVER-74524","kind":"says-open-but-fixed","reason":"Says there is not yet a fix, but Jira shows it fixed in 10.7.0 and 11.0.0."}
+{"n":65,"uid":"1333990257:0","label":"OK","key":null,"kind":null,"reason":"Security advisory related ticket; Fixed, consistent."}
+{"n":66,"uid":"815244321:2","label":"OK","key":null,"kind":null,"reason":"Bare related list item; no state claim."}
+{"n":67,"uid":"935581264:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":68,"uid":"868985801:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":69,"uid":"894237488:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":70,"uid":"1388152735:0","label":"STALE","key":"CWD-1283","kind":"says-open-but-fixed","reason":"Crowd 5.2 docs ask readers to vote on the improvement request, but it was implemented in Crowd 2.4."}
+{"n":71,"uid":"1056672480:2","label":"STALE","key":"CONFSERVER-60120","kind":"says-open-but-fixed","reason":"Confluence 7.12 docs list it as a known issue, but all fix versions (up to 7.7.2) are on earlier lines."}
+{"n":72,"uid":"939710384:0","label":"STALE","key":"BAM-16769","kind":"says-open-but-fixed","reason":"Workaround page presents the capability as a pending feature request, but it was Done in Bamboo 10.2.0."}
+{"n":73,"uid":"1236446363:0","label":"OK","key":null,"kind":null,"reason":"Bare KEY: summary line before extra steps; no explicit state claim."}
+{"n":74,"uid":"969513390:1","label":"OK","key":null,"kind":null,"reason":"Mentions a possible outcome citing the bug; no explicit state claim."}
+{"n":75,"uid":"996644997:0","label":"OK","key":null,"kind":null,"reason":"Historical, says the regression was fixed; consistent with Done."}
+{"n":76,"uid":"779158628:1","label":"STALE","key":"JSWSERVER-10140","kind":"says-open-but-fixed","reason":"Says the problem will be fixed when the bug is resolved, but it was fixed in 6.4.0.3."}
+{"n":77,"uid":"819988513:0","label":"UNSURE","key":null,"kind":null,"reason":"Says open feature request, but the ticket is closed as Duplicate."}
+{"n":78,"uid":"1056672480:1","label":"OK","key":null,"kind":null,"reason":"Workaround pointer; ticket closed as Answered, no pending-work promise."}
+{"n":79,"uid":"969513390:0","label":"OK","key":null,"kind":null,"reason":"Notes a feature request exists; no pending-work promise."}
+{"n":80,"uid":"1319242622:0","label":"OK","key":null,"kind":null,"reason":"Notes a feature request was raised; no pending-work promise."}
+{"n":81,"uid":"860033511:1","label":"OK","key":null,"kind":null,"reason":"Behaviour change since Bitbucket 4.8 via the ticket; fix 4.8.0 matches."}
+{"n":82,"uid":"1416822839:0","label":"STALE","key":"BAM-25913","kind":"says-open-but-fixed","reason":"Calls it a known bug, but it was fixed in 9.2.20, 9.6.8 and 10.0.3."}
+{"n":83,"uid":"779158628:0","label":"STALE","key":"JSWSERVER-10140","kind":"says-open-but-fixed","reason":"Calls it a known bug tracked under the ticket, but it was fixed in 6.4.0.3."}
+{"n":84,"uid":"1255455124:0","label":"STALE","key":"JSDCLOUD-194","kind":"says-open-but-fixed","reason":"Says an open feature request is being tracked, but the Cloud suggestion is Fixed."}
+{"n":85,"uid":"1115666247:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":86,"uid":"1056672480:0","label":"OK","key":null,"kind":null,"reason":"Known issue pointer; ticket closed as Answered, no pending-work promise."}
+{"n":87,"uid":"815244321:1","label":"OK","key":null,"kind":null,"reason":"Bare related list item; no state claim."}
+{"n":88,"uid":"233144738:2","label":"OK","key":null,"kind":null,"reason":"Release notes for 2.2.2 mention a feature with fix version 2.2 on the same line; consistent."}
+{"n":89,"uid":"1032258616:0","label":"OK","key":null,"kind":null,"reason":"Example of a past occurrence; no state claim."}
+{"n":90,"uid":"1354498386:9","label":"OK","key":null,"kind":null,"reason":"Lists as resolved in 8.19.19; Jira fix version is 8.19.19."}
+{"n":91,"uid":"1168854697:0","label":"STALE","key":"JRASERVER-45878","kind":"says-open-but-fixed","reason":"Jira 9.2 docs call it an open issue being tracked, but it was fixed in 9.1.0."}
+{"n":92,"uid":"1295680557:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; no state claim."}
+{"n":93,"uid":"1185453338:0","label":"OK","key":null,"kind":null,"reason":"Link to the issue tracker for known issues; no claim about this ticket's state."}
+{"n":94,"uid":"321257915:0","label":"OK","key":null,"kind":null,"reason":"Says might be related; no state claim."}
+{"n":95,"uid":"958759383:0","label":"OK","key":null,"kind":null,"reason":"Diagnostic check against a bug; no explicit open claim."}
+{"n":96,"uid":"1376028184:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example key format."}
+{"n":97,"uid":"1360661228:0","label":"OK","key":null,"kind":null,"reason":"Explains how leftover data arose from the bug; no explicit open claim."}
+{"n":98,"uid":"935372625:0","label":"OK","key":null,"kind":null,"reason":"Describes an ApacheDS limitation; consistent with Not a bug."}
+{"n":99,"uid":"966062089:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; no state claim."}
+{"n":100,"uid":"1528535106:0","label":"OK","key":null,"kind":null,"reason":"Bitbucket 9.5 docs; fixes in 9.4.13 and 10.0.2 bracket 9.5 with none in its line, so the workaround still applies."}
+{"n":101,"uid":"1189793806:8","label":"OK","key":null,"kind":null,"reason":"Advisory describes the issue the patch fixes; ticket is fixed, no contradicted state claim."}
+{"n":102,"uid":"233144738:1","label":"OK","key":null,"kind":null,"reason":"Release notes say supported; CWD-1836 fixed in 2.2, same line as 2.2.2."}
+{"n":103,"uid":"1573489093:0","label":"OK","key":null,"kind":null,"reason":"Known-issue pointer with no promise of pending work; ticket Timed out, so not-fixed remains true."}
+{"n":104,"uid":"1086408107:0","label":"OK","key":null,"kind":null,"reason":"Pointer-only reference to CWD-1505."}
+{"n":105,"uid":"800858763:0","label":"OK","key":null,"kind":null,"reason":"Bamboo 5.9 docs; BAM-4213 implemented only in 7.1.0, so limitation is correct for 5.9 readers."}
+{"n":106,"uid":"1354498386:8","label":"OK","key":null,"kind":null,"reason":"Dynamic resolved-issues heading for 8.19.20; fix 8.19.19 is on the same line, so readers of 8.19.20 have it."}
+{"n":107,"uid":"1216971387:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 9.1.0, matching Jira fix version 9.1.0."}
+{"n":108,"uid":"838545880:1","label":"OK","key":null,"kind":null,"reason":"Security advisory lists CWD-1889; fixed in 2.0.4 as advised."}
+{"n":109,"uid":"1056672473:1","label":"OK","key":null,"kind":null,"reason":"Pointer to workaround details only (ticket Tracked Elsewhere)."}
+{"n":110,"uid":"966062089:1","label":"OK","key":null,"kind":null,"reason":"Listed as CLOSED; Jira shows Closed/Done."}
+{"n":111,"uid":"402031589:0","label":"OK","key":null,"kind":null,"reason":"Historical statement that Crowd 1.3 reworked client; fixed in 1.3."}
+{"n":112,"uid":"401442314:0","label":"OK","key":null,"kind":null,"reason":"Pointer to issues for an improvement; CWD-3034 fixed."}
+{"n":113,"uid":"1346047767:0","label":"OK","key":null,"kind":null,"reason":"Known-issue pointer without pending-work promise; Timed out keeps not-fixed true."}
+{"n":114,"uid":"1055688675:3","label":"OK","key":null,"kind":null,"reason":"Bare key in a references list."}
+{"n":115,"uid":"1027129937:3","label":"OK","key":null,"kind":null,"reason":"Pointer only (see KEY) for a JDK recommendation."}
+{"n":116,"uid":"1189793806:9","label":"OK","key":null,"kind":null,"reason":"Instruction to download attachment from the ticket; no state claim."}
+{"n":117,"uid":"233144738:0","label":"UNSURE","key":null,"kind":null,"reason":"Says implemented (HttpOnly tokens) but CWD-1848 is resolved as Duplicate."}
+{"n":118,"uid":"838545880:0","label":"OK","key":null,"kind":null,"reason":"Security advisory lists CWD-1888; fixed in 2.0.4."}
+{"n":119,"uid":"1455428014:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked in the ticket, invites comments; ticket closed Won't Fix 2025-08-14."}
+{"n":120,"uid":"976163054:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":121,"uid":"1189793897:0","label":"OK","key":null,"kind":null,"reason":"Release notes say fixed; fix versions include 5.9."}
+{"n":122,"uid":"1055688675:2","label":"OK","key":null,"kind":null,"reason":"Bare key in references list."}
+{"n":123,"uid":"1027129937:2","label":"OK","key":null,"kind":null,"reason":"Confluence 7.9 docs; fix is 7.14.0, so the problem applies to 7.9 readers."}
+{"n":124,"uid":"1167722157:1","label":"OK","key":null,"kind":null,"reason":"Pointer for more details only."}
+{"n":125,"uid":"982323986:2","label":"OK","key":null,"kind":null,"reason":"Confluence 7.2 docs; fix 7.3.2 is a later line, so correct for 7.2."}
+{"n":126,"uid":"819987891:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 2.0.4; Jira fix 2.0.4."}
+{"n":127,"uid":"1189793897:1","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in 5.9.10; Jira fix 5.9.10."}
+{"n":128,"uid":"1055688675:1","label":"STALE","key":"JRASERVER-72045","kind":"says-open-but-fixed","reason":"KB says re-index is very slow on recent versions due to this bug; fixed in 8.13.6/8.16.0."}
+{"n":129,"uid":"1167722157:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 5.7; Jira fix 5.7.0."}
+{"n":130,"uid":"732399753:0","label":"OK","key":null,"kind":null,"reason":"Cause statement only; no claim about ticket state."}
+{"n":131,"uid":"998644535:0","label":"OK","key":null,"kind":null,"reason":"Says 3.5.1/3.6.1/3.7.0 and prior affected; consistent with fixes 3.5.2/3.6.2/3.7.1."}
+{"n":132,"uid":"982323986:3","label":"OK","key":null,"kind":null,"reason":"Pointer only (see KEY) for a JDK recommendation."}
+{"n":133,"uid":"376833061:0","label":"STALE","key":"JRASERVER-29091","kind":"says-tracked-but-closed-unfixed","reason":"Says request is being tracked and asks for votes; closed Won't Fix."}
+{"n":134,"uid":"1189793897:2","label":"OK","key":null,"kind":null,"reason":"Says erroneously marked fixed in 5.9.2, fixed in 5.9.3; Jira fix 5.9.3."}
+{"n":135,"uid":"998654391:0","label":"OK","key":null,"kind":null,"reason":"Generic pointer to known issues; no claim about this key."}
+{"n":136,"uid":"1055688675:0","label":"OK","key":null,"kind":null,"reason":"Diagnosis citing the bug as a cause; no state claim."}
+{"n":137,"uid":"819987816:0","label":"STALE","key":"CWD-1283","kind":"says-open-but-fixed","reason":"Crowd 2.8 docs ask to vote for the improvement request; implemented in Crowd 2.4."}
+{"n":138,"uid":"955160009:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":139,"uid":"1188767780:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked in the ticket, invites comments; ticket closed Won't Fix."}
+{"n":140,"uid":"938867314:0","label":"STALE","key":"BAM-1963","kind":"says-open-but-fixed","reason":"Bamboo 6.2 docs say screens currently do not list all LDAP users/groups; fixed in 6.2.0."}
+{"n":141,"uid":"1142438291:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 8.1.2, 8.2.0; matches Jira."}
+{"n":142,"uid":"1167722157:2","label":"OK","key":null,"kind":null,"reason":"Says fixed in 5.9; fix versions include 5.9."}
+{"n":143,"uid":"218268372:0","label":"OK","key":null,"kind":null,"reason":"Pointer to an improvement request, no state claim; ticket Answered."}
+{"n":144,"uid":"1385108933:0","label":"OK","key":null,"kind":null,"reason":"Known-issue pointer without pending-work promise; Timed out keeps not-fixed true."}
+{"n":145,"uid":"943975658:0","label":"OK","key":null,"kind":null,"reason":"Related bug pointer only."}
+{"n":146,"uid":"1721011360:0","label":"OK","key":null,"kind":null,"reason":"Advice to apply the ticket workaround for large tables; does not claim the bug is unfixed."}
+{"n":147,"uid":"1155154024:0","label":"STALE","key":"CONFSERVER-66530","kind":"says-open-but-fixed","reason":"KB says versions 7.4.5 and above hit the bug, unscoped; fixed in 8.5.25/9.2.7/9.5.3."}
+{"n":148,"uid":"1822591565:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":149,"uid":"940685879:0","label":"OK","key":null,"kind":null,"reason":"Pointer-only reference to CWD-1505."}
+{"n":150,"uid":"913477224:0","label":"OK","key":null,"kind":null,"reason":"Bare key in related list."}
+{"n":151,"uid":"980469774:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 5.7; Jira fix 5.7.0."}
+{"n":152,"uid":"779171243:2","label":"OK","key":null,"kind":null,"reason":"Pointer to workaround instructions for a historical upgrade bug."}
+{"n":153,"uid":"1082270798:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":154,"uid":"829919505:0","label":"OK","key":null,"kind":null,"reason":"Says IPv6 supported in 7.11.0+; Jira fix 7.11.0."}
+{"n":155,"uid":"376836952:0","label":"OK","key":null,"kind":null,"reason":"Historical: work was tracked in CWD-3366, which is fixed."}
+{"n":156,"uid":"953647754:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; Won't Fix does not contradict it."}
+{"n":157,"uid":"949757279:0","label":"OK","key":null,"kind":null,"reason":"BAM-12443 used as an example issue key."}
+{"n":158,"uid":"779171837:0","label":"OK","key":null,"kind":null,"reason":"Known-bug claim with no pending-work promise; ticket closed unfixed (Not a bug)."}
+{"n":159,"uid":"1652919185:0","label":"STALE","key":"CWD-1238","kind":"says-tracked-but-closed-unfixed","reason":"Asks readers to vote for the work; ticket closed Low Engagement."}
+{"n":160,"uid":"289276761:8","label":"OK","key":null,"kind":null,"reason":"Advisory describes the issue the patch fixes; ticket fixed."}
+{"n":161,"uid":"980469774:1","label":"OK","key":null,"kind":null,"reason":"Pointer for more details only."}
+{"n":162,"uid":"779171243:1","label":"OK","key":null,"kind":null,"reason":"Pointer to a historical upgrade bug."}
+{"n":163,"uid":"1354498386:1","label":"OK","key":null,"kind":null,"reason":"Listed as resolved in 8.19.28; Jira fix 8.19.28."}
+{"n":164,"uid":"819988313:0","label":"OK","key":null,"kind":null,"reason":"Pointer-only reference to CWD-1505."}
+{"n":165,"uid":"1319249481:0","label":"STALE","key":"JSDCLOUD-8217","kind":"says-open-but-fixed","reason":"Cloud KB says only Support can toggle reCAPTCHA and admin control is a feature request; suggestion fixed 2025-12-30."}
+{"n":166,"uid":"1044102018:0","label":"OK","key":null,"kind":null,"reason":"JSD 4.2.3 (Jira 8.2.3) notes say fix pending; fix 8.3.1 is a later line, correct for these readers."}
+{"n":167,"uid":"722144761:0","label":"OK","key":null,"kind":null,"reason":"Says customised headers came in 7.0.0 via BAM-13311; matches fix 7.0.0."}
+{"n":168,"uid":"953647754:1","label":"OK","key":null,"kind":null,"reason":"Listed as CLOSED; Jira Closed/Done."}
+{"n":169,"uid":"779159221:0","label":"OK","key":null,"kind":null,"reason":"Bare key under a heading, no state claim."}
+{"n":170,"uid":"779171837:1","label":"OK","key":null,"kind":null,"reason":"Describes the bug as a cause; no claim it is unfixed."}
+{"n":171,"uid":"1027138332:0","label":"OK","key":null,"kind":null,"reason":"Known-issue pointer without pending-work promise; Timed out keeps not-fixed true."}
+{"n":172,"uid":"289276761:9","label":"OK","key":null,"kind":null,"reason":"Instruction to download attachment from the ticket; no state claim."}
+{"n":173,"uid":"1044118450:0","label":"OK","key":null,"kind":null,"reason":"Cause statement; the solution section scopes the fix correctly."}
+{"n":174,"uid":"1055688675:4","label":"OK","key":null,"kind":null,"reason":"Bare key in references list."}
+{"n":175,"uid":"980469774:2","label":"OK","key":null,"kind":null,"reason":"Says fixed in 5.9; fix versions include 5.9."}
+{"n":176,"uid":"949757183:1","label":"OK","key":null,"kind":null,"reason":"BAM-1234 is a build-result example."}
+{"n":177,"uid":"779171243:0","label":"OK","key":null,"kind":null,"reason":"Cause statement for a historical upgrade bug."}
+{"n":178,"uid":"1103079253:0","label":"STALE","key":"JSDCLOUD-1835","kind":"says-open-but-fixed","reason":"Cloud KB says moving or retyping requires a manual Request Type update due to the missing feature; suggestion fixed 2024-07."}
+{"n":179,"uid":"1354498386:0","label":"OK","key":null,"kind":null,"reason":"Describes effect of the resolution; fixed in 8.19.12."}
+{"n":180,"uid":"1319249481:1","label":"STALE","key":"JSDCLOUD-11177","kind":"says-open-but-fixed","reason":"Cloud KB lists per-customer reCAPTCHA disable as a pending feature request; fixed 2026-02-18."}
+{"n":181,"uid":"402031697:0","label":"UNSURE","key":null,"kind":null,"reason":"Says open feature request but CWD-1348 resolved as Duplicate."}
+{"n":182,"uid":"1026042085:0","label":"OK","key":null,"kind":null,"reason":"Pointer for more information only."}
+{"n":183,"uid":"788728837:0","label":"OK","key":null,"kind":null,"reason":"Historical statement that a constraint was added in BSERV-5244; fixed."}
+{"n":184,"uid":"970619405:1","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":185,"uid":"1556384666:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":186,"uid":"779171837:2","label":"OK","key":null,"kind":null,"reason":"Pointer to workarounds; ticket Not a bug, no pending-work promise."}
+{"n":187,"uid":"834220865:0","label":"STALE","key":"BAM-7320","kind":"says-open-but-fixed","reason":"KB says quiet periods block manual builds, citing BAM-7320; fixed in 6.2.2."}
+{"n":188,"uid":"981146072:0","label":"OK","key":null,"kind":null,"reason":"Bare key with summary; ticket Done."}
+{"n":189,"uid":"1044118450:1","label":"OK","key":null,"kind":null,"reason":"Correctly scopes fix to 8.0.3, 8.1.1 or later."}
+{"n":190,"uid":"1489807157:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked in the ticket, invites comments; ticket closed Won't Fix."}
+{"n":191,"uid":"1026535776:0","label":"OK","key":null,"kind":null,"reason":"Generic pointer to known issues; no claim about this key."}
+{"n":192,"uid":"949757183:0","label":"OK","key":null,"kind":null,"reason":"BAM-1234 is a build-result example."}
+{"n":193,"uid":"1236445894:0","label":"OK","key":null,"kind":null,"reason":"BAM-12443 used as an example issue key."}
+{"n":194,"uid":"1130369121:0","label":"OK","key":null,"kind":null,"reason":"Pointer-only reference to CWD-1505."}
+{"n":195,"uid":"280068500:1","label":"OK","key":null,"kind":null,"reason":"Bare key in related content list."}
+{"n":196,"uid":"1354498386:3","label":"OK","key":null,"kind":null,"reason":"Dynamic resolved-issues heading for 8.19.26; fix 8.19.24 is on the same line, so 8.19.26 readers have it."}
+{"n":197,"uid":"200213840:0","label":"UNSURE","key":null,"kind":null,"reason":"Asks to vote for BAM-2070 but it is resolved as Duplicate."}
+{"n":198,"uid":"788728837:1","label":"OK","key":null,"kind":null,"reason":"Historical, says fixed; Jira fixed in 4.0.0."}
+{"n":199,"uid":"1041075386:1","label":"OK","key":null,"kind":null,"reason":"XML comment referencing keys; no state claim."}
+{"n":200,"uid":"970619405:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is only an example of key format."}
+{"n":201,"uid":"978209185:0","label":"UNSURE","key":null,"kind":null,"reason":"Open feature request claim, but CWD-1348 closed as Duplicate; work moved elsewhere."}
+{"n":202,"uid":"834220865:1","label":"UNSURE","key":null,"kind":null,"reason":"Tracked improvement claim, but BAM-19670 closed as Duplicate."}
+{"n":203,"uid":"838545301:1","label":"OK","key":null,"kind":null,"reason":"Beta 4 release notes list fix for CWD-1996; Jira fix versions include 2.1.0-beta4."}
+{"n":204,"uid":"849054610:0","label":"OK","key":null,"kind":null,"reason":"Pointer to CWD-1974, fixed in 2.0.6 as the release notes say."}
+{"n":205,"uid":"330796533:0","label":"OK","key":null,"kind":null,"reason":"Bare bug reference with summary in a troubleshooting list; no state claim."}
+{"n":206,"uid":"994320022:0","label":"UNSURE","key":null,"kind":null,"reason":"Open feature request claim, but CWD-1348 closed as Duplicate."}
+{"n":207,"uid":"280068500:0","label":"OK","key":null,"kind":null,"reason":"Bare related-content list item."}
+{"n":208,"uid":"1354498386:2","label":"OK","key":null,"kind":null,"reason":"Key only in a resolved-issues link; BSERV-20287 is fixed in 8.19.27 anyway."}
+{"n":209,"uid":"947176129:0","label":"OK","key":null,"kind":null,"reason":"Bamboo 6.4 docs; BAM-4213 implemented only in 7.1.0, so the limitation holds for 6.4."}
+{"n":210,"uid":"1035239484:2","label":"OK","key":null,"kind":null,"reason":"7.11 known issue; CONFSERVER-60515 fixed in 7.12.0 and backports, none in the 7.11 line."}
+{"n":211,"uid":"720420612:0","label":"OK","key":null,"kind":null,"reason":"Cited as an example of a rendering error; no state claim."}
+{"n":212,"uid":"1142255539:0","label":"OK","key":null,"kind":null,"reason":"Known issue still unfixed (Timed out); no promise of pending work."}
+{"n":213,"uid":"1206560732:0","label":"STALE","key":"JSDCLOUD-10643","kind":"says-open-but-fixed","reason":"Cloud page says the 50-object limit still applies, but JSDCLOUD-10643 is Fixed for Cloud."}
+{"n":214,"uid":"336168759:0","label":"OK","key":null,"kind":null,"reason":"Known-issue list scoped by page text \"being fixed in Bamboo 2.5\"; BAM-4900 fixed in 2.5 M7."}
+{"n":215,"uid":"1026041581:0","label":"OK","key":null,"kind":null,"reason":"See-also pointer only."}
+{"n":216,"uid":"1041075386:0","label":"STALE","key":"JRASERVER-71248","kind":"fixed-version-mismatch","reason":"Says the suggestion was resolved with changes from Jira 8.12.0; Jira fix version is 8.14.0."}
+{"n":217,"uid":"1167688937:0","label":"OK","key":null,"kind":null,"reason":"Jira 9.3 docs; JRASERVER-64886 fixed only in 9.12.23/10.3.5."}
+{"n":218,"uid":"1026054831:0","label":"STALE","key":"CWD-2783","kind":"says-open-but-fixed","reason":"KB says AD clustering not supported, see suggestion CWD-2783, which is Fixed in Crowd 3.5.1."}
+{"n":219,"uid":"949757611:2","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.9 matches the fix versions."}
+{"n":220,"uid":"1402420698:0","label":"STALE","key":"JRACLOUD-8875","kind":"says-open-but-fixed","reason":"Cloud KB offers a workaround for feature request JRACLOUD-8875, which is Fixed."}
+{"n":221,"uid":"894238035:0","label":"OK","key":null,"kind":null,"reason":"Historical description of behavior before 5.9."}
+{"n":222,"uid":"1188768530:0","label":"OK","key":null,"kind":null,"reason":"Known issue still unfixed (Timed out); no promise of pending work."}
+{"n":223,"uid":"838545301:0","label":"OK","key":null,"kind":null,"reason":"Release includes fix for CWD-1996; matches 2.1.0-beta4 fix version."}
+{"n":224,"uid":"1141483495:0","label":"OK","key":null,"kind":null,"reason":"Pointer to known issues search; no state claim on BSERV-12382."}
+{"n":225,"uid":"160792817:0","label":"OK","key":null,"kind":null,"reason":"Refers to the workaround in the ticket; no state claim."}
+{"n":226,"uid":"836601834:0","label":"OK","key":null,"kind":null,"reason":"Possible root cause pointer; no state claim."}
+{"n":227,"uid":"1354498386:5","label":"OK","key":null,"kind":null,"reason":"Resolved issues link for 8.19.24; BSERV-20192 fixed in 8.19.24."}
+{"n":228,"uid":"1035239484:1","label":"OK","key":null,"kind":null,"reason":"7.11 known issue; CONFSERVER-66547 fixed only in 8.0.0."}
+{"n":229,"uid":"1108685513:0","label":"OK","key":null,"kind":null,"reason":"Says it was recorded as a bug; Won't Fix does not contradict that."}
+{"n":230,"uid":"336168759:1","label":"OK","key":null,"kind":null,"reason":"Page says these bugs are fixed in Bamboo 2.5; BAM-4890 fixed in 2.5."}
+{"n":231,"uid":"1026041581:1","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 2.1-2.3.2; CWD-2646 fixed in 2.3.3."}
+{"n":232,"uid":"1333823642:1","label":"OK","key":null,"kind":null,"reason":"Pointer to workaround details only."}
+{"n":233,"uid":"947176810:1","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format, not a reference."}
+{"n":234,"uid":"1103435237:0","label":"OK","key":null,"kind":null,"reason":"Partially fixed in 9.3.0 matches the fix version."}
+{"n":235,"uid":"949757611:1","label":"OK","key":null,"kind":null,"reason":"Pointer for details; page itself says fixed in 5.9."}
+{"n":236,"uid":"849055555:0","label":"UNSURE","key":null,"kind":null,"reason":"Page says integration not officially supported, but suggestion CWD-125 \"Provide Lotus Domino Support\" is Fixed; unclear if that meant official support."}
+{"n":237,"uid":"1031833044:0","label":"OK","key":null,"kind":null,"reason":"Cause explanation pointing to the ticket; no state claim."}
+{"n":238,"uid":"693900442:0","label":"STALE","key":"CWD-3654","kind":"says-open-but-fixed","reason":"KB says this is being tracked, but CWD-3654 was Fixed in Crowd 3.2.0."}
+{"n":239,"uid":"894238035:1","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.7 matches fix version 5.7.0."}
+{"n":240,"uid":"838545301:3","label":"OK","key":null,"kind":null,"reason":"Pointer for test instructions."}
+{"n":241,"uid":"954254917:0","label":"OK","key":null,"kind":null,"reason":"Fixed versions stated match Jira."}
+{"n":242,"uid":"715361981:0","label":"OK","key":null,"kind":null,"reason":"Pointer; no-fix behavior consistent with Low Engagement closure."}
+{"n":243,"uid":"1354498386:4","label":"OK","key":null,"kind":null,"reason":"Key is only in a resolved-issues link URL; the 8.19 line includes the fix."}
+{"n":244,"uid":"1035239484:0","label":"OK","key":null,"kind":null,"reason":"Page scopes the issue to 7.11.0 and 7.11.1; fix in 7.11.2."}
+{"n":245,"uid":"1005346009:0","label":"OK","key":null,"kind":null,"reason":"Jira 8.9 docs; JRASERVER-64886 fixed only in 9.12.23/10.3.5."}
+{"n":246,"uid":"1131091764:0","label":"OK","key":null,"kind":null,"reason":"Pattern taken from the ticket; no state claim."}
+{"n":247,"uid":"907282258:0","label":"STALE","key":"CWD-1053","kind":"says-open-but-fixed","reason":"Crowd 3.0 docs say clustering unsupported, vote for CWD-1053; it was Fixed in 3.0.0."}
+{"n":248,"uid":"1041075386:2","label":"OK","key":null,"kind":null,"reason":"XML comment reference only."}
+{"n":249,"uid":"1415745109:0","label":"OK","key":null,"kind":null,"reason":"ApacheDS limitation consistent with Not a bug resolution."}
+{"n":250,"uid":"938867370:2","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.9 matches the fix versions."}
+{"n":251,"uid":"947176810:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":252,"uid":"289276761:2","label":"OK","key":null,"kind":null,"reason":"Advisory table entry; fixed in 3.1 matches."}
+{"n":253,"uid":"949757611:0","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.7 matches."}
+{"n":254,"uid":"894238035:2","label":"OK","key":null,"kind":null,"reason":"Pointer for details."}
+{"n":255,"uid":"1019391967:0","label":"OK","key":null,"kind":null,"reason":"Known issue still unfixed (Timed out); no promise of pending work."}
+{"n":256,"uid":"838545301:2","label":"OK","key":null,"kind":null,"reason":"Feedback request on fix that shipped in beta4."}
+{"n":257,"uid":"1036061499:1","label":"STALE","key":"JRACLOUD-74815","kind":"says-open-but-fixed","reason":"Cloud KB warns users of the bug as current, but JRACLOUD-74815 is Fixed."}
+{"n":258,"uid":"402031637:0","label":"OK","key":null,"kind":null,"reason":"New SOAP methods in 1.2 match fix version 1.2 for both keys."}
+{"n":259,"uid":"949756577:0","label":"OK","key":null,"kind":null,"reason":"Bamboo 6.5 docs; BAM-4213 implemented only in 7.1.0."}
+{"n":260,"uid":"1354498386:7","label":"OK","key":null,"kind":null,"reason":"Resolved issues link for 8.19.21; fix version includes 8.19.21."}
+{"n":261,"uid":"1108685513:2","label":"OK","key":null,"kind":null,"reason":"Historical cause statement."}
+{"n":262,"uid":"1082271330:0","label":"OK","key":null,"kind":null,"reason":"Pointer to known issues search; no state claim."}
+{"n":263,"uid":"938867370:1","label":"OK","key":null,"kind":null,"reason":"Pointer for details."}
+{"n":264,"uid":"289276761:3","label":"OK","key":null,"kind":null,"reason":"Advisory table entry; fixed in 3.1 matches."}
+{"n":265,"uid":"329982379:0","label":"OK","key":null,"kind":null,"reason":"Diagnosis of cause; resolution on same page says upgrade to 6.1.3."}
+{"n":266,"uid":"894238035:3","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.9 matches."}
+{"n":267,"uid":"1387599655:0","label":"OK","key":null,"kind":null,"reason":"Says bug was fixed; Jira Fixed."}
+{"n":268,"uid":"744332111:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":269,"uid":"1527942743:0","label":"STALE","key":"JRASERVER-45878","kind":"says-open-but-fixed","reason":"Jira 10.4 docs call it an open tracked issue; fixed in 9.1.0."}
+{"n":270,"uid":"935581268:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":271,"uid":"1354498386:6","label":"OK","key":null,"kind":null,"reason":"Resolved issues link for 8.19.23; fix version includes 8.19.23."}
+{"n":272,"uid":"868985574:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":273,"uid":"1085204099:0","label":"OK","key":null,"kind":null,"reason":"Removed in Crowd 2.3 matches fix version 2.3."}
+{"n":274,"uid":"838545088:0","label":"OK","key":null,"kind":null,"reason":"New SOAP methods in 1.2 match fix version 1.2."}
+{"n":275,"uid":"1093993505:0","label":"OK","key":null,"kind":null,"reason":"Related-bug pointer; no state claim."}
+{"n":276,"uid":"938867370:0","label":"OK","key":null,"kind":null,"reason":"Fixed in Bamboo 5.7 matches."}
+{"n":277,"uid":"289276761:0","label":"OK","key":null,"kind":null,"reason":"Advisory table entry; fixed in 2.7.4/3.0 matches."}
+{"n":278,"uid":"329982379:1","label":"OK","key":null,"kind":null,"reason":"Upgrade to 6.1.3 matches fix version."}
+{"n":279,"uid":"1354498386:10","label":"OK","key":null,"kind":null,"reason":"Key only appears in a JQL link URL for the 8.19.18 resolved-issues filter; no claim about BSERV-19772."}
+{"n":280,"uid":"1415744983:0","label":"OK","key":null,"kind":null,"reason":"Pointer only."}
+{"n":281,"uid":"1097179080:0","label":"OK","key":null,"kind":null,"reason":"Bamboo 9.1+ matches fix version 9.1.0."}
+{"n":282,"uid":"1085204099:1","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 2.1-2.3.2; fixed in 2.3.3."}
+{"n":283,"uid":"1376028178:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":284,"uid":"289276761:1","label":"OK","key":null,"kind":null,"reason":"Advisory table entry; fixed in 3.1 matches."}
+{"n":285,"uid":"218278913:0","label":"OK","key":null,"kind":null,"reason":"Advisory scopes the vulnerability to up to 2.0.4; fixed in 2.0.5."}
+{"n":286,"uid":"1086408496:0","label":"UNSURE","key":null,"kind":null,"reason":"Open feature request claim, but CWD-1348 closed as Duplicate."}
+{"n":287,"uid":"1087509207:0","label":"OK","key":null,"kind":null,"reason":"Removed from version 7 matches fix 7.0.1."}
+{"n":288,"uid":"1026535276:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":289,"uid":"1354498386:11","label":"OK","key":null,"kind":null,"reason":"Key only appears in a JQL link URL for the 8.19.17 resolved-issues filter; no claim about BSERV-19772."}
+{"n":290,"uid":"849054714:11","label":"OK","key":null,"kind":null,"reason":"Listed in 2.0 release fixes; fix version 2.0."}
+{"n":291,"uid":"232554665:0","label":"STALE","key":"BAM-8020","kind":"says-tracked-but-closed-unfixed","reason":"Says BAM-8020 tracks the implementation, but it was closed Won't Fix."}
+{"n":292,"uid":"998654961:0","label":"OK","key":null,"kind":null,"reason":"BAM-123 is an example key format."}
+{"n":293,"uid":"211652606:0","label":"OK","key":null,"kind":null,"reason":"Pointer for further information."}
+{"n":294,"uid":"1345620608:1","label":"OK","key":null,"kind":null,"reason":"Known issue still true; Timed out, no pending-work promise."}
+{"n":295,"uid":"849054559:0","label":"OK","key":null,"kind":null,"reason":"Pointer only."}
+{"n":296,"uid":"289276761:6","label":"OK","key":null,"kind":null,"reason":"Patch for 2.4-3.1; fix 3.1.1/3.2 consistent."}
+{"n":297,"uid":"1431538416:0","label":"OK","key":null,"kind":null,"reason":"BAM-1234 is an example build key."}
+{"n":298,"uid":"1354498386:12","label":"OK","key":null,"kind":null,"reason":"Resolved issues link for 8.19.16; fix version includes 8.19.16."}
+{"n":299,"uid":"849054714:10","label":"OK","key":null,"kind":null,"reason":"Listed in 2.0 release fixes; fix version 2.0."}
+{"n":300,"uid":"1050546370:0","label":"OK","key":null,"kind":null,"reason":"Jira 8.15 docs; JRASERVER-64886 fixed only in 9.12.23/10.3.5."}
+{"n":301,"uid":"1189793898:0","label":"OK","key":null,"kind":null,"reason":"Known issue on 5.10 EAP notes; fix is 5.14.0, later than the page version."}
+{"n":302,"uid":"644580497:0","label":"OK","key":null,"kind":null,"reason":"Pointer to bug with advice to use 5.6.3+, consistent with fix version 5.6.3."}
+{"n":303,"uid":"319389981:0","label":"OK","key":null,"kind":null,"reason":"Pointer to related bug; page says upgrade to 4.3.7, matching fix version."}
+{"n":304,"uid":"859530122:0","label":"OK","key":null,"kind":null,"reason":"Pointer to improvement request for workarounds; no state claim."}
+{"n":305,"uid":"289276761:7","label":"OK","key":null,"kind":null,"reason":"Advisory patch attachment reference; ticket is fixed."}
+{"n":306,"uid":"947176821:0","label":"OK","key":null,"kind":null,"reason":"Example issue key in a usage scenario; no state claim."}
+{"n":307,"uid":"1431538416:1","label":"OK","key":null,"kind":null,"reason":"Example build result key; no state claim."}
+{"n":308,"uid":"827359135:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":309,"uid":"940683020:0","label":"OK","key":null,"kind":null,"reason":"Pointer to LDAP bug as reason for unsupported JDK; no pending-work claim."}
+{"n":310,"uid":"849054714:13","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; Jira fix version 2.0."}
+{"n":311,"uid":"744330508:0","label":"OK","key":null,"kind":null,"reason":"For-details pointer on Bamboo 5.8 page; fix 7.1.0 is later than page version."}
+{"n":312,"uid":"1416826462:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":313,"uid":"938022587:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":314,"uid":"289276761:4","label":"OK","key":null,"kind":null,"reason":"Advisory lists vulnerability fixed; ticket fixed."}
+{"n":315,"uid":"940683020:1","label":"OK","key":null,"kind":null,"reason":"Shown as closed/fixed, matching Jira Done."}
+{"n":316,"uid":"981146624:0","label":"OK","key":null,"kind":null,"reason":"Pointer to security ticket for more info; no open claim on it."}
+{"n":317,"uid":"894742709:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":318,"uid":"1217304530:0","label":"OK","key":null,"kind":null,"reason":"See-pointer on Jira 9.6 page; fixes 9.12.23/10.3.5 are later lines."}
+{"n":319,"uid":"849054714:12","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; Jira fix version 2.0."}
+{"n":320,"uid":"819988268:1","label":"OK","key":null,"kind":null,"reason":"Bare related-topics list item; no state claim."}
+{"n":321,"uid":"1540728635:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":322,"uid":"1345620608:2","label":"STALE","key":"CONFCLOUD-76360","kind":"says-open-but-fixed","reason":"Listed as known issue with no workaround, but the Cloud ticket is Fixed."}
+{"n":323,"uid":"869174866:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":324,"uid":"966045558:0","label":"OK","key":null,"kind":null,"reason":"Example issue key in a usage scenario; no state claim."}
+{"n":325,"uid":"939491418:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":326,"uid":"1101929259:1","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":327,"uid":"967874484:1","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 2.1-2.3.2; fix 2.3.3 is consistent."}
+{"n":328,"uid":"289276761:5","label":"OK","key":null,"kind":null,"reason":"Advisory lists fixed versions 3.1.1/3.2 matching Jira."}
+{"n":329,"uid":"289277743:1","label":"OK","key":null,"kind":null,"reason":"Says Zephyr team tracks it; Jira Answered (third-party) does not contradict."}
+{"n":330,"uid":"1402420727:0","label":"OK","key":null,"kind":null,"reason":"Cause pointer describing behaviour; no open claim."}
+{"n":331,"uid":"978209607:0","label":"OK","key":null,"kind":null,"reason":"For-more-information pointer; no state claim on the ticket."}
+{"n":332,"uid":"940685886:0","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 1.2.0 with patch; fixed in 1.2.1, consistent."}
+{"n":333,"uid":"849054714:15","label":"UNSURE","key":null,"kind":null,"reason":"Listed as a 2.0 bug fix; Jira has fix version 2.0 but resolution Cannot Reproduce."}
+{"n":334,"uid":"819988268:0","label":"STALE","key":"CWD-1192","kind":"says-tracked-but-closed-unfixed","reason":"Invites votes on the request, but Jira closed it as Won't Fix."}
+{"n":335,"uid":"974385342:0","label":"OK","key":null,"kind":null,"reason":"For-details pointer on Bamboo 6.9 page; fix 7.1.0 is later."}
+{"n":336,"uid":"1431245915:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked and invites comments, but ticket closed Won't Fix."}
+{"n":337,"uid":"1282245371:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Says known issue tracked and invites comments, but ticket closed Won't Fix."}
+{"n":338,"uid":"907281942:0","label":"UNSURE","key":null,"kind":null,"reason":"Claims an open feature request, but ticket closed as Duplicate."}
+{"n":339,"uid":"1299917406:0","label":"OK","key":null,"kind":null,"reason":"For-further-information pointer; no state claim."}
+{"n":340,"uid":"1252333372:1","label":"OK","key":null,"kind":null,"reason":"Bare bug key in a list; no state claim."}
+{"n":341,"uid":"1101929259:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":342,"uid":"181536632:0","label":"OK","key":null,"kind":null,"reason":"Pointer to bug documenting upgrade problem; no state claim."}
+{"n":343,"uid":"967874484:0","label":"OK","key":null,"kind":null,"reason":"Removal in Crowd 2.3 matches fix version 2.3."}
+{"n":344,"uid":"289277743:0","label":"OK","key":null,"kind":null,"reason":"Scoped to versions before 6.1.1; fix version 6.1.1 consistent."}
+{"n":345,"uid":"1063562508:0","label":"OK","key":null,"kind":null,"reason":"Cause statement naming the bug; no explicit open claim."}
+{"n":346,"uid":"1124187012:0","label":"UNSURE","key":null,"kind":null,"reason":"Says bug can be followed there, but ticket closed as Duplicate."}
+{"n":347,"uid":"296094716:0","label":"STALE","key":"JRASERVER-12813","kind":"says-tracked-but-closed-unfixed","reason":"Says feature request is tracked, but it was closed Won't Fix."}
+{"n":348,"uid":"849054714:14","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; Jira fix version 2.0."}
+{"n":349,"uid":"1540722845:1","label":"OK","key":null,"kind":null,"reason":"Pointer to ticket for workaround details; no state claim."}
+{"n":350,"uid":"800858535:0","label":"STALE","key":"BAM-13588","kind":"says-open-but-fixed","reason":"Says deployments currently need manual elastic agent start on 5.9 page; fixed in 5.6.0."}
+{"n":351,"uid":"1185452759:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":352,"uid":"1299917406:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it, but ticket closed Obsolete."}
+{"n":353,"uid":"1050547196:0","label":"OK","key":null,"kind":null,"reason":"Known issue with no pending-work promise; ticket Timed out unfixed, so still true."}
+{"n":354,"uid":"1252333372:0","label":"STALE","key":"JRACLOUD-85646","kind":"says-open-but-fixed","reason":"Presents feature request as tracking impact (open), but the Cloud request is Fixed."}
+{"n":355,"uid":"1188775599:0","label":"OK","key":null,"kind":null,"reason":"Pointer; page says feature from 9.5.0, matching fix version."}
+{"n":356,"uid":"438993638:0","label":"STALE","key":"CONFSERVER-74738","kind":"says-open-but-fixed","reason":"Calls it an open bug to watch and vote for, but fixed in 8.3.0."}
+{"n":357,"uid":"974386058:0","label":"OK","key":null,"kind":null,"reason":"Example issue key in a usage scenario; no state claim."}
+{"n":358,"uid":"849054714:17","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; fix versions include 2.0."}
+{"n":359,"uid":"1047534091:0","label":"OK","key":null,"kind":null,"reason":"Pointer to related upgrade bug; no state claim."}
+{"n":360,"uid":"402031642:0","label":"STALE","key":"CWD-931","kind":"says-tracked-but-closed-unfixed","reason":"Says redesign planned and invites comments on request, but closed Won't Fix."}
+{"n":361,"uid":"819988247:0","label":"STALE","key":"CWD-931","kind":"says-tracked-but-closed-unfixed","reason":"Says redesign planned and invites comments on request, but closed Won't Fix."}
+{"n":362,"uid":"1236445569:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":363,"uid":"819988033:25","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; fix versions include 2.0."}
+{"n":364,"uid":"974366114:0","label":"STALE","key":"JSWSERVER-20133","kind":"says-open-but-fixed","reason":"Says no workaround yet with open bug report on a KB page, but fixed in 8.4.2."}
+{"n":365,"uid":"1276870882:0","label":"OK","key":null,"kind":null,"reason":"Security bulletin listing; ticket fixed."}
+{"n":366,"uid":"849054714:16","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; Jira fix version 2.0."}
+{"n":367,"uid":"1141501863:0","label":"OK","key":null,"kind":null,"reason":"Says a fix was implemented; Cloud ticket Fixed."}
+{"n":368,"uid":"1047534091:1","label":"OK","key":null,"kind":null,"reason":"Says fixed in 8.16, matching fix version 8.16.0."}
+{"n":369,"uid":"938866946:1","label":"OK","key":null,"kind":null,"reason":"Example build result key; no state claim."}
+{"n":370,"uid":"858687647:3","label":"OK","key":null,"kind":null,"reason":"Patch attachment reference; ticket fixed."}
+{"n":371,"uid":"1097183668:0","label":"OK","key":null,"kind":null,"reason":"Generic pointer to known issues; no state claim."}
+{"n":372,"uid":"1027124802:1","label":"OK","key":null,"kind":null,"reason":"Scoped to versions where bug is not fixed; consistent with fixes 8.5.19/9.2.1."}
+{"n":373,"uid":"974361523:0","label":"OK","key":null,"kind":null,"reason":"See-pointer; no state claim."}
+{"n":374,"uid":"1014681935:0","label":"OK","key":null,"kind":null,"reason":"For-further-information pointer; no state claim."}
+{"n":375,"uid":"976759277:1","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 2.1-2.3.2; fix 2.3.3 is consistent."}
+{"n":376,"uid":"849054714:19","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; fix versions include 2.0."}
+{"n":377,"uid":"860044928:0","label":"OK","key":null,"kind":null,"reason":"Names the bug and mentions the patch; no open claim contradicted."}
+{"n":378,"uid":"894649837:0","label":"STALE","key":"CWD-1283","kind":"says-open-but-fixed","reason":"Crowd 2.11 page asks to vote and watch the request, but it was fixed in 2.4."}
+{"n":379,"uid":"938866946:0","label":"OK","key":null,"kind":null,"reason":"Example build result key; no state claim."}
+{"n":380,"uid":"1236445563:0","label":"OK","key":null,"kind":null,"reason":"Example issue key format; no state claim."}
+{"n":381,"uid":"894648759:0","label":"OK","key":null,"kind":null,"reason":"See-pointer; no state claim."}
+{"n":382,"uid":"859447384:0","label":"OK","key":null,"kind":null,"reason":"Bare bug ticket reference in Cause; no state claim."}
+{"n":383,"uid":"858687647:2","label":"OK","key":null,"kind":null,"reason":"Patch attachment reference; ticket fixed."}
+{"n":384,"uid":"156862102:5","label":"OK","key":null,"kind":null,"reason":"Bare ticket URL; no state claim."}
+{"n":385,"uid":"894238136:0","label":"OK","key":null,"kind":null,"reason":"For-details pointer on Bamboo 5.15 page; fix 7.1.0 is later."}
+{"n":386,"uid":"957497342:0","label":"OK","key":null,"kind":null,"reason":"Plain not-available claim with suggestion closed Won't Do; still true."}
+{"n":387,"uid":"1189793809:0","label":"OK","key":null,"kind":null,"reason":"Advisory lists affected versions up to 2.7.3; fixed 2.7.4/3.0."}
+{"n":388,"uid":"815574185:0","label":"OK","key":null,"kind":null,"reason":"Pointer to bug page for resolutions; no open claim."}
+{"n":389,"uid":"833931378:0","label":"OK","key":null,"kind":null,"reason":"Says fixed in 6.5, matching fix version 6.5.0."}
+{"n":390,"uid":"1027124802:0","label":"OK","key":null,"kind":null,"reason":"Mentions step prevents a reported bug; no explicit open-state claim."}
+{"n":391,"uid":"1224769967:0","label":"OK","key":null,"kind":null,"reason":"Says closed as not a bug, matching Jira."}
+{"n":392,"uid":"996647226:0","label":"STALE","key":"CWD-5310","kind":"says-open-but-fixed","reason":"Says MFA exclusion is not possible, but Jira fixed it in Crowd 7.1.0."}
+{"n":393,"uid":"604537586:0","label":"OK","key":null,"kind":null,"reason":"Historical cause of missed notifications; no open claim."}
+{"n":394,"uid":"317195619:0","label":"OK","key":null,"kind":null,"reason":"Says resolved; Jira Fixed in 2.6.2."}
+{"n":395,"uid":"935581510:0","label":"OK","key":null,"kind":null,"reason":"Example issue key in a usage scenario; no state claim."}
+{"n":396,"uid":"1014681935:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it, but ticket closed Obsolete."}
+{"n":397,"uid":"1035242274:1","label":"OK","key":null,"kind":null,"reason":"Historical statement that bug was identified; ticket fixed."}
+{"n":398,"uid":"976759277:0","label":"OK","key":null,"kind":null,"reason":"See-also pointer; no state claim."}
+{"n":399,"uid":"849054714:18","label":"OK","key":null,"kind":null,"reason":"Listed as fixed in Crowd 2.0; Jira fix version 2.0."}
+{"n":400,"uid":"740263412:0","label":"OK","key":null,"kind":null,"reason":"Bare improvement ticket reference; no state claim."}
+{"n":401,"uid":"858687647:1","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":402,"uid":"1114800953:2","label":"OK","key":null,"kind":null,"reason":"Says the chance is lower in 9.0, which fits the 9.1.0 fix."}
+{"n":403,"uid":"1267336472:0","label":"STALE","key":"JSDCLOUD-12598","kind":"says-open-but-fixed","reason":"Says MS Teams can connect to only one site with a feature request open, but the Cloud suggestion is Fixed."}
+{"n":404,"uid":"1031177421:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":405,"uid":"819988033:26","label":"OK","key":null,"kind":null,"reason":"Release-notes fix listing that matches the 2.0 fix version."}
+{"n":406,"uid":"218267721:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":407,"uid":"1079351744:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":408,"uid":"686862334:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":409,"uid":"858687647:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":410,"uid":"935580853:0","label":"OK","key":null,"kind":null,"reason":"For Bamboo 6.1 readers BAM-4213 is not fixed (7.1.0)."}
+{"n":411,"uid":"1402668831:0","label":"STALE","key":"JRACLOUD-83097","kind":"says-tracked-but-closed-unfixed","reason":"Promises a workaround until the reported problem is resolved, but the ticket closed as Timed out."}
+{"n":412,"uid":"1103077363:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":413,"uid":"1595115204:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; also not fixed for 10.7 (fixes are 10.3.12 and 11.1.1)."}
+{"n":414,"uid":"819988033:21","label":"OK","key":null,"kind":null,"reason":"Release-notes fix listing that matches the 2.0 fix version."}
+{"n":415,"uid":"1141978928:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":416,"uid":"847745683:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":417,"uid":"1455423564:1","label":"STALE","key":"BSERV-19668","kind":"says-open-but-fixed","reason":"Calls the bug request OPEN, but it was fixed in 9.5.0."}
+{"n":418,"uid":"1295385298:0","label":"STALE","key":"JRACLOUD-77845","kind":"says-open-but-fixed","reason":"Says the Cloud API bug blocks clearing read-only fields until implemented, but JRACLOUD-77845 is Fixed."}
+{"n":419,"uid":"894743222:0","label":"OK","key":null,"kind":null,"reason":"BAM-1963 was fixed in 6.2.0, after Bamboo 6.0."}
+{"n":420,"uid":"858687647:7","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":421,"uid":"156862102:6","label":"OK","key":null,"kind":null,"reason":"Historical upgrade advice that is still consistent."}
+{"n":422,"uid":"1018785774:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":423,"uid":"1114800953:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":424,"uid":"819988418:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":425,"uid":"819988033:20","label":"OK","key":null,"kind":null,"reason":"Release-notes fix listing that matches the 2.0 fix version."}
+{"n":426,"uid":"777026935:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":427,"uid":"1455428724:0","label":"STALE","key":"JRASERVER-45878","kind":"says-open-but-fixed","reason":"Jira 10.1 docs call it an open tracked issue, but it was fixed in 9.1.0."}
+{"n":428,"uid":"1455423564:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":429,"uid":"1573489120:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; also not fixed for 10.6."}
+{"n":430,"uid":"1014682377:1","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":431,"uid":"858687647:6","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":432,"uid":"156862102:1","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":433,"uid":"1209862436:0","label":"OK","key":null,"kind":null,"reason":"A see-KEY cause note with no explicit state claim."}
+{"n":434,"uid":"947176312:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":435,"uid":"1114800953:1","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":436,"uid":"819988418:1","label":"OK","key":null,"kind":null,"reason":"Says Crowd 2.1-2.3.2 is affected, which fits the 2.3.3 fix."}
+{"n":437,"uid":"819988033:23","label":"OK","key":null,"kind":null,"reason":"Release-notes fix listing that matches the 2.0 fix version."}
+{"n":438,"uid":"1455428760:0","label":"OK","key":null,"kind":null,"reason":"Pointer only; also not fixed for 10.1."}
+{"n":439,"uid":"845943102:2","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":440,"uid":"1216583279:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":441,"uid":"958762098:0","label":"STALE","key":"CWD-1283","kind":"says-open-but-fixed","reason":"Crowd 3.2 docs ask readers to vote on an open improvement that was fixed in 2.4."}
+{"n":442,"uid":"1014682377:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":443,"uid":"858687647:5","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":444,"uid":"156862102:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":445,"uid":"864653761:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":446,"uid":"779171704:0","label":"OK","key":null,"kind":null,"reason":"An as-described-in note with no explicit state claim."}
+{"n":447,"uid":"947176312:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it, but BAM-3323 closed as Obsolete."}
+{"n":448,"uid":"1236602274:1","label":"OK","key":null,"kind":null,"reason":"Already scoped to 9.2.x and older, which fits the 9.3.0 fix."}
+{"n":449,"uid":"819988033:22","label":"OK","key":null,"kind":null,"reason":"Release-notes fix listing that matches the 2.0 fix version."}
+{"n":450,"uid":"845943102:3","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":451,"uid":"938866789:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":452,"uid":"687210711:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":453,"uid":"1063557905:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":454,"uid":"1299918567:0","label":"OK","key":null,"kind":null,"reason":"Bare KEY-summary reference."}
+{"n":455,"uid":"858687647:4","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":456,"uid":"156862102:3","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":457,"uid":"1189793735:2","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":458,"uid":"1236602274:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":459,"uid":"1416827047:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":460,"uid":"845943102:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":461,"uid":"1442845826:0","label":"STALE","key":"JRASERVER-45878","kind":"says-open-but-fixed","reason":"Jira 10.0 docs call it an open tracked issue, but it was fixed in 9.1.0."}
+{"n":462,"uid":"1540851980:1","label":"OK","key":null,"kind":null,"reason":"Says Crowd 2.1-2.3.2 is affected, which fits the 2.3.3 fix."}
+{"n":463,"uid":"1299917762:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":464,"uid":"949242294:2","label":"STALE","key":"CONFSERVER-79111","kind":"says-open-but-fixed","reason":"Calls CONFSERVER-79111 an unresolved bug, but it was fixed in 8.3.0."}
+{"n":465,"uid":"1318890731:0","label":"STALE","key":"JRASERVER-45878","kind":"says-open-but-fixed","reason":"Jira 9.11 docs call it an open tracked issue, but it was fixed in 9.1.0."}
+{"n":466,"uid":"1388152197:1","label":"OK","key":null,"kind":null,"reason":"Says Crowd 2.1-2.3.2 is affected, which fits the 2.3.3 fix."}
+{"n":467,"uid":"1031179145:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":468,"uid":"156862102:2","label":"STALE","key":"JRASERVER-39114","kind":"says-open-but-fixed","reason":"Says it affects Jira 6.2 and higher with no upper bound, but it was fixed in 6.3.3."}
+{"n":469,"uid":"1189793735:1","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":470,"uid":"1369443698:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":471,"uid":"1318889802:0","label":"OK","key":null,"kind":null,"reason":"Not fixed on the 9.11 line, so the pointer is correct."}
+{"n":472,"uid":"845943102:1","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":473,"uid":"980468897:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it, but BAM-3323 closed as Obsolete."}
+{"n":474,"uid":"1540851980:0","label":"OK","key":null,"kind":null,"reason":"A see-also pointer."}
+{"n":475,"uid":"949242294:1","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":476,"uid":"1353587987:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Calls it a known issue being tracked and invites comments, but it closed as Won't Fix."}
+{"n":477,"uid":"1388152197:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":478,"uid":"1031179145:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it, but BAM-3323 closed as Obsolete."}
+{"n":479,"uid":"990553584:0","label":"OK","key":null,"kind":null,"reason":"Fixed in 9.1.0, so it is still open for Jira 8.6 readers."}
+{"n":480,"uid":"1189793735:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":481,"uid":"1069029125:0","label":"STALE","key":"JSDCLOUD-9964","kind":"says-open-but-fixed","reason":"Describes a current limitation with a feature request raised, but the Cloud suggestion is Fixed."}
+{"n":482,"uid":"323393116:0","label":"OK","key":null,"kind":null,"reason":"Scoped to Confluence 5.0 and the fix is mentioned."}
+{"n":483,"uid":"980468897:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":484,"uid":"894237981:0","label":"OK","key":null,"kind":null,"reason":"BAM-1963 was fixed in 6.2.0, after Bamboo 5.15."}
+{"n":485,"uid":"1055691194:0","label":"STALE","key":"CWD-1238","kind":"says-tracked-but-closed-unfixed","reason":"Asks readers to vote for CWD-1238, but it closed as Low Engagement."}
+{"n":486,"uid":"779171258:2","label":"STALE","key":"BSERV-8258","kind":"says-open-but-fixed","reason":"Says the 1.8.0_65 embedded JRE will ship soon, but BSERV-8258 is Done."}
+{"n":487,"uid":"949242294:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":488,"uid":"1415745288:1","label":"OK","key":null,"kind":null,"reason":"Says Crowd 2.1-2.3.2 is affected, which fits the 2.3.3 fix."}
+{"n":489,"uid":"1167721110:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it, but BAM-3323 closed as Obsolete."}
+{"n":490,"uid":"959803079:0","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":491,"uid":"1189793808:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":492,"uid":"779171258:1","label":"OK","key":null,"kind":null,"reason":"Says the Java update holds the fix, not Bitbucket."}
+{"n":493,"uid":"1319568735:0","label":"OK","key":null,"kind":null,"reason":"Just says a feature request exists; makes no promise of pending work."}
+{"n":494,"uid":"949242294:7","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":495,"uid":"979416344:0","label":"OK","key":null,"kind":null,"reason":"Says the bug was raised, with no state claim."}
+{"n":496,"uid":"1415745288:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":497,"uid":"909642529:0","label":"OK","key":null,"kind":null,"reason":"States Won't Fix, which matches Jira."}
+{"n":498,"uid":"1167721110:0","label":"OK","key":null,"kind":null,"reason":"Pointer or historical statement that matches the Jira state."}
+{"n":499,"uid":"959803079:1","label":"OK","key":null,"kind":null,"reason":"Example issue key, not a claim about the ticket."}
+{"n":500,"uid":"1217202738:0","label":"OK","key":null,"kind":null,"reason":"An as-reported-in note with no explicit state claim."}
+{"n":501,"uid":"402031464:0","label":"OK","key":null,"kind":null,"reason":"Crowd 2.6 docs say clustering is unsupported; CWD-1053 was fixed in 3.0.0, a later line, so still true for 2.6 readers."}
+{"n":502,"uid":"140181770:0","label":"OK","key":null,"kind":null,"reason":"Bare \"see also\" pointer."}
+{"n":503,"uid":"1055690316:0","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 1.2.0; CWD-638 fixed in 1.2.1, consistent."}
+{"n":504,"uid":"1189793808:1","label":"OK","key":null,"kind":null,"reason":"Security advisory lists BAM-5708, fixed in 2.5.5 on the advisory date."}
+{"n":505,"uid":"411109270:0","label":"OK","key":null,"kind":null,"reason":"Release-notes pointer to CWD-3034, which is implemented."}
+{"n":506,"uid":"779171258:0","label":"OK","key":null,"kind":null,"reason":"Bare \"See KEY - summary\" pointer."}
+{"n":507,"uid":"949242294:6","label":"OK","key":null,"kind":null,"reason":"Bare related-ticket list item."}
+{"n":508,"uid":"938023032:0","label":"OK","key":null,"kind":null,"reason":"\"See CWD-4444 for details\" is a pointer; the known Java issue claim is not a tracked-work claim."}
+{"n":509,"uid":"858687430:1","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":510,"uid":"1652918630:1","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 2.1-2.3.2; CWD-2646 fixed in 2.3.3, consistent."}
+{"n":511,"uid":"298978076:0","label":"OK","key":null,"kind":null,"reason":"Fixed in 9.2.1 and 8.5.19 matches Jira."}
+{"n":512,"uid":"1385108213:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Called a known issue tracked in the ticket, inviting comments, but Jira closed it as Won't Fix."}
+{"n":513,"uid":"838545415:0","label":"OK","key":null,"kind":null,"reason":"Implemented in Crowd 1.3 matches Jira."}
+{"n":514,"uid":"1082271274:0","label":"OK","key":null,"kind":null,"reason":"Bare list item; the fix stated is in Git for Windows, consistent with Done."}
+{"n":515,"uid":"894237715:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":516,"uid":"1044092450:0","label":"OK","key":null,"kind":null,"reason":"RC for 7.12 contains the fix; Jira fix 7.12.0."}
+{"n":517,"uid":"1086404314:0","label":"OK","key":null,"kind":null,"reason":"\"We also have a feature request\" is a pointer to a raised request, not a state claim."}
+{"n":518,"uid":"949242294:5","label":"OK","key":null,"kind":null,"reason":"Bare related-ticket list item."}
+{"n":519,"uid":"974386047:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":520,"uid":"938023032:1","label":"OK","key":null,"kind":null,"reason":"Bare key after a statement that the issue is fixed upstream."}
+{"n":521,"uid":"858687430:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":522,"uid":"1652918630:0","label":"OK","key":null,"kind":null,"reason":"Removed in Crowd 2.3 matches the fix version 2.3."}
+{"n":523,"uid":"1026040836:2","label":"OK","key":null,"kind":null,"reason":"Bare reference list item."}
+{"n":524,"uid":"298978076:1","label":"OK","key":null,"kind":null,"reason":"Says implemented via the feature request; fixed in 8.0.0, matching the 8.x heading."}
+{"n":525,"uid":"1573488372:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Called a known issue tracked in the ticket, but Jira closed it as Won't Fix."}
+{"n":526,"uid":"946616030:0","label":"OK","key":null,"kind":null,"reason":"Bare related-ticket pointer."}
+{"n":527,"uid":"1107629804:0","label":"STALE","key":"JSDCLOUD-10421","kind":"says-open-but-fixed","reason":"Cloud KB says the feature may not work due to a known bug (with a workaround); the Cloud bug is now Fixed."}
+{"n":528,"uid":"1311473907:0","label":"OK","key":null,"kind":null,"reason":"Related ticket on a security advisory."}
+{"n":529,"uid":"849055112:1","label":"OK","key":null,"kind":null,"reason":"Scoped to Crowd 2.1-2.3.2; CWD-2646 fixed in 2.3.3, consistent."}
+{"n":530,"uid":"894237715:1","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":531,"uid":"296096549:0","label":"OK","key":null,"kind":null,"reason":"Pointer describing the behaviour; no state claim."}
+{"n":532,"uid":"828768308:0","label":"OK","key":null,"kind":null,"reason":"BAM-1234 is an example build key."}
+{"n":533,"uid":"989761613:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":534,"uid":"949242294:4","label":"OK","key":null,"kind":null,"reason":"Bare related-ticket list item."}
+{"n":535,"uid":"974386047:1","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":536,"uid":"1026040836:3","label":"OK","key":null,"kind":null,"reason":"Bare reference list item."}
+{"n":537,"uid":"974389070:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":538,"uid":"298978076:2","label":"STALE","key":"CONFSERVER-82741","kind":"says-open-but-fixed","reason":"Says the macro does not render in all versions 7.13+ due to the bug, but it was fixed in 7.13.17, 7.19.9 and 8.3.0."}
+{"n":539,"uid":"1472432180:0","label":"OK","key":null,"kind":null,"reason":"The key is a link target for the BSERV project known-issues list, not a claim about this ticket's state."}
+{"n":540,"uid":"1489802520:0","label":"OK","key":null,"kind":null,"reason":"Conditional workaround pointer; Bitbucket 9.4 line partly unfixed (fix 9.4.13), no explicit open claim."}
+{"n":541,"uid":"849055112:0","label":"OK","key":null,"kind":null,"reason":"Bare \"see also\" pointer."}
+{"n":542,"uid":"1608122466:0","label":"OK","key":null,"kind":null,"reason":"Bare \"See KEY\" pointer."}
+{"n":543,"uid":"959802574:1","label":"STALE","key":"BAM-3323","kind":"says-tracked-but-closed-unfixed","reason":"Says Atlassian is working to address it via BAM-3323, but it was closed as Obsolete."}
+{"n":544,"uid":"828768308:1","label":"OK","key":null,"kind":null,"reason":"BAM-1234 is an example build key."}
+{"n":545,"uid":"779171503:0","label":"STALE","key":"BSERV-2536","kind":"says-open-but-fixed","reason":"KB says Bitbucket is currently configured to fail and a bug was raised to correct it; Jira fixed it in 1.2.2/1.3.0."}
+{"n":546,"uid":"894649697:0","label":"OK","key":null,"kind":null,"reason":"Security advisory lists CWD-1888, fixed in 2.0.4."}
+{"n":547,"uid":"966045547:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":548,"uid":"994321463:1","label":"STALE","key":"BSERV-12206","kind":"says-open-but-fixed","reason":"Says the ticket tracks progress toward an automatic fix in later versions; Jira fixed it in 6.6.5-7.0.0."}
+{"n":549,"uid":"1595114455:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Called a known issue tracked in the ticket, but Jira closed it as Won't Fix."}
+{"n":550,"uid":"959802574:0","label":"OK","key":null,"kind":null,"reason":"\"See the following issues for further information\" is a pointer only."}
+{"n":551,"uid":"1431769888:0","label":"OK","key":null,"kind":null,"reason":"The key is a link target for the BSERV project known-issues list, not a claim about this ticket's state."}
+{"n":552,"uid":"1189503756:0","label":"STALE","key":"JSDCLOUD-10707","kind":"says-open-but-fixed","reason":"Says Forms does not support attachments yet and support is coming; the Cloud suggestion is now Fixed."}
+{"n":553,"uid":"1026040836:1","label":"OK","key":null,"kind":null,"reason":"Bare reference list item."}
+{"n":554,"uid":"894649697:1","label":"OK","key":null,"kind":null,"reason":"Security advisory lists CWD-1889, fixed in 2.0.4."}
+{"n":555,"uid":"966045547:1","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":556,"uid":"1822721879:0","label":"OK","key":null,"kind":null,"reason":"Conditional workaround pointer with no explicit claim that the bug is unfixed."}
+{"n":557,"uid":"994321463:0","label":"OK","key":null,"kind":null,"reason":"Historical statement of the Elasticsearch upgrade, which is Fixed."}
+{"n":558,"uid":"1047558526:0","label":"OK","key":null,"kind":null,"reason":"Bare list item; the fix stated is in Git for Windows, consistent with Done."}
+{"n":559,"uid":"960158617:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":560,"uid":"347341441:0","label":"OK","key":null,"kind":null,"reason":"\"May be running into this issue\": the bug Timed out and is still unfixed; no pending-work promise."}
+{"n":561,"uid":"1013850752:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":562,"uid":"932389394:1","label":"OK","key":null,"kind":null,"reason":"Bare related-ticket list item."}
+{"n":563,"uid":"938866784:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":564,"uid":"1107634093:0","label":"OK","key":null,"kind":null,"reason":"\"Until 8.14\" matches the fix version 8.14.0."}
+{"n":565,"uid":"1540728954:1","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":566,"uid":"968675272:0","label":"OK","key":null,"kind":null,"reason":"Bare list item; the fix stated is in Git for Windows, consistent with Done."}
+{"n":567,"uid":"1189793806:10","label":"OK","key":null,"kind":null,"reason":"Advisory lists BAM-10031, fixed in 3.2.3/3.3, consistent."}
+{"n":568,"uid":"1699121455:0","label":"OK","key":null,"kind":null,"reason":"BAM-12443 is a hypothetical example issue."}
+{"n":569,"uid":"1108482539:0","label":"OK","key":null,"kind":null,"reason":"The key is a link target for the BSERV project known-issues list, not a claim about this ticket's state."}
+{"n":570,"uid":"1574013357:0","label":"UNSURE","key":null,"kind":null,"reason":"Says 11.0.3 is affected by BAM-26155; Jira lists 11.0.3 as both an affected and a fix version, so this cannot be settled."}
+{"n":571,"uid":"1822721873:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":572,"uid":"941364245:0","label":"STALE","key":"CWD-4998","kind":"says-open-but-fixed","reason":"Called a known defect tracked under CWD-4998, but it was fixed in 3.1.2/3.2.0."}
+{"n":573,"uid":"975031479:1","label":"OK","key":null,"kind":null,"reason":"Pointer to a workaround in the ticket; no state claim."}
+{"n":574,"uid":"945543946:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":575,"uid":"1540728954:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":576,"uid":"980469435:0","label":"OK","key":null,"kind":null,"reason":"BAM-12443 is a hypothetical example issue."}
+{"n":577,"uid":"312740464:0","label":"OK","key":null,"kind":null,"reason":"\"Covered in the following bug report\" is a pointer; no explicit open claim."}
+{"n":578,"uid":"1574013357:1","label":"OK","key":null,"kind":null,"reason":"Bare key reference on the release-notes page; fix version 11.0.3 is consistent."}
+{"n":579,"uid":"941364245:1","label":"OK","key":null,"kind":null,"reason":"Says the ticket is closed but may have regressed, consistent with Fixed."}
+{"n":580,"uid":"1561363502:0","label":"STALE","key":"JRASERVER-66787","kind":"says-tracked-but-closed-unfixed","reason":"Called a known issue tracked in the ticket, but Jira closed it as Won't Fix."}
+{"n":581,"uid":"803603791:0","label":"OK","key":null,"kind":null,"reason":"Fixed in 9.11.0 and later matches Jira."}
+{"n":582,"uid":"790797424:1","label":"OK","key":null,"kind":null,"reason":"Bare pointer; the next line says to upgrade to 3.6+, matching fix 3.6.0."}
+{"n":583,"uid":"1038518183:0","label":"OK","key":null,"kind":null,"reason":"Hedged \"might be affected\" pointer with no claim that the bug is unfixed."}
+{"n":584,"uid":"970264344:0","label":"OK","key":null,"kind":null,"reason":"Example ticket; no state claim."}
+{"n":585,"uid":"779158622:0","label":"OK","key":null,"kind":null,"reason":"Cause explanation citing the ticket; no state claim."}
+{"n":586,"uid":"1077914464:3","label":"OK","key":null,"kind":null,"reason":"Known issue on Confluence 7.13 docs; fix 7.14.0 is later, so it is correct for 7.13 readers."}
+{"n":587,"uid":"1354498053:0","label":"OK","key":null,"kind":null,"reason":"Similar Won't Fix bug cited for comparison; no tracked claim."}
+{"n":588,"uid":"1141505554:1","label":"OK","key":null,"kind":null,"reason":"\"We have a feature request\" is a pointer to a raised request, not an explicit state claim."}
+{"n":589,"uid":"1527942779:0","label":"OK","key":null,"kind":null,"reason":"Pointer for details and a workaround; Jira 10.4 is not fixed (fixes 10.3.12 backport and 11.1.1)."}
+{"n":590,"uid":"1044105875:0","label":"OK","key":null,"kind":null,"reason":"Bare list item; the fix stated is in Git for Windows, consistent with Done."}
+{"n":591,"uid":"969537108:0","label":"OK","key":null,"kind":null,"reason":"Issue key used only as a format example; no state claim."}
+{"n":592,"uid":"883184902:0","label":"UNSURE","key":null,"kind":null,"reason":"Says capabilities cannot be updated (BAM-4213, fixed 7.1.0), but the Bamboo EAP space version is unknown (page from 2016)."}
+{"n":593,"uid":"959802388:0","label":"OK","key":null,"kind":null,"reason":"Bamboo 6.6 docs; BAM-4213 was fixed in 7.1.0, a later line, so the limitation is true for these readers."}
+{"n":594,"uid":"790797424:0","label":"OK","key":null,"kind":null,"reason":"\"Most likely related to\" pointer; no state claim."}
+{"n":595,"uid":"691011822:0","label":"STALE","key":"JRACLOUD-66545","kind":"says-tracked-but-closed-unfixed","reason":"Says the bug is tracked by JRACLOUD-66545, which was closed as Won't Fix."}
+{"n":596,"uid":"1077914464:2","label":"STALE","key":"CONFSERVER-60120","kind":"says-open-but-fixed","reason":"Listed as a known issue on Confluence 7.13 docs, but it was fixed in earlier lines (7.4.4, 7.6.3, 7.7.2)."}
+{"n":597,"uid":"1141505554:0","label":"STALE","key":"JSDCLOUD-10487","kind":"says-open-but-fixed","reason":"Cloud KB says there is an open feature request; the Cloud suggestion is now Fixed."}
+{"n":598,"uid":"939502387:0","label":"OK","key":null,"kind":null,"reason":"\"Has been raised to address\" is a pointer; the docs issue was fixed."}
+{"n":599,"uid":"1005322757:0","label":"OK","key":null,"kind":null,"reason":"\"Documented on\" pointer; no state claim."}
+{"n":600,"uid":"883184744:0","label":"UNSURE","key":null,"kind":null,"reason":"Says the screens currently do not list all LDAP users (BAM-1963, fixed 6.2.0), but the Bamboo EAP space version is unknown."}
