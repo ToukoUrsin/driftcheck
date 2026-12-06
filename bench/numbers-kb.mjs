@@ -44,6 +44,8 @@ const fetched = JSON.parse(fs.readFileSync(path.join(D, 'fetched.json'), 'utf8')
 const norm = (s) => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 const groupsOf = (xs) => xs.reduce((m, w) => { const k = w.key + '|' + norm(w.sentence); (m.get(k) || m.set(k, []).get(k)).push(w); return m; }, new Map());
 const liveGroups = groupsOf(wall.filter((w) => w.liveStale));
+const votesFile = path.join(C, 'votes.json');
+const votes = fs.existsSync(votesFile) ? JSON.parse(fs.readFileSync(votesFile, 'utf8')) : null;
 const kinds = (xs) => xs.reduce((a, w) => ((a[w.kind] = (a[w.kind] || 0) + 1), a), {});
 console.log(JSON.stringify({
   measured_on_commit: commit + (dirty ? '+uncommitted' : ''),
@@ -61,6 +63,7 @@ console.log(JSON.stringify({
       distinct_statements: liveGroups.size, distinct_work_items: new Set(live.map((w) => w.key)).size, distinct_kinds: kinds([...liveGroups.values()].map((g) => g[0])),
       copied_to_more_than_one_place: [...liveGroups.values()].filter((g) => g.length > 1).length,
       most_copied: [...liveGroups.values()].sort((a, b) => b.length - a.length).slice(0, 5).map((g) => ({ key: g[0].key, places: g.length, sentence: g[0].sentence })),
+      votes_on_these_work_items: votes ? { work_items: votes.work_items, votes: votes.votes, watchers: votes.watchers, fetched_at: votes.fetched_at, source: votes.source, note: 'Votes and watchers on jira.atlassian.com for the work items the live statements cite (bench/votes-kb.mjs).' } : null,
       distinct_method: 'A distinct statement is one work item plus one sentence (case and spacing ignored); the same sentence copied into several doc versions counts once.',
       method: 'Articles still on confluence.atlassian.com count as live. Articles Atlassian moved to support.atlassian.com count only if the live copy still cites the same work item and at least 80% of the sentence\'s words.' },
   },

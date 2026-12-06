@@ -1,0 +1,653 @@
+{
+ "fetched_at": "2026-12-06",
+ "source": "jira.atlassian.com REST (public)",
+ "work_items": 161,
+ "votes": 7694,
+ "watchers": 7099,
+ "items": {
+  "JRASERVER-75342": {
+   "votes": 51,
+   "watchers": 76
+  },
+  "JRASERVER-74820": {
+   "votes": 83,
+   "watchers": 51
+  },
+  "JRASERVER-74524": {
+   "votes": 11,
+   "watchers": 22
+  },
+  "JRASERVER-74348": {
+   "votes": 11,
+   "watchers": 22
+  },
+  "JRASERVER-73769": {
+   "votes": 31,
+   "watchers": 43
+  },
+  "JRASERVER-71479": {
+   "votes": 5,
+   "watchers": 8
+  },
+  "JRASERVER-71373": {
+   "votes": 26,
+   "watchers": 58
+  },
+  "JRASERVER-69388": {
+   "votes": 77,
+   "watchers": 89
+  },
+  "JRASERVER-62379": {
+   "votes": 220,
+   "watchers": 205
+  },
+  "JRASERVER-62072": {
+   "votes": 61,
+   "watchers": 101
+  },
+  "JRASERVER-61819": {
+   "votes": 15,
+   "watchers": 11
+  },
+  "JRASERVER-60810": {
+   "votes": 145,
+   "watchers": 132
+  },
+  "JRASERVER-60604": {
+   "votes": 18,
+   "watchers": 52
+  },
+  "JRASERVER-46026": {
+   "votes": 47,
+   "watchers": 69
+  },
+  "JRASERVER-45878": {
+   "votes": 110,
+   "watchers": 94
+  },
+  "JRASERVER-41675": {
+   "votes": 264,
+   "watchers": 207
+  },
+  "JRASERVER-38065": {
+   "votes": 1,
+   "watchers": 6
+  },
+  "JRASERVER-37644": {
+   "votes": 1,
+   "watchers": 25
+  },
+  "JRASERVER-36940": {
+   "votes": 0,
+   "watchers": 11
+  },
+  "JRASERVER-36857": {
+   "votes": 4,
+   "watchers": 27
+  },
+  "JRASERVER-35342": {
+   "votes": 0,
+   "watchers": 4
+  },
+  "JRASERVER-33663": {
+   "votes": 2,
+   "watchers": 12
+  },
+  "JRASERVER-33595": {
+   "votes": 3,
+   "watchers": 6
+  },
+  "JRASERVER-32750": {
+   "votes": 11,
+   "watchers": 25
+  },
+  "JRASERVER-31464": {
+   "votes": 2,
+   "watchers": 5
+  },
+  "JRASERVER-31261": {
+   "votes": 1,
+   "watchers": 4
+  },
+  "JRASERVER-31238": {
+   "votes": 7,
+   "watchers": 19
+  },
+  "JRASERVER-30260": {
+   "votes": 0,
+   "watchers": 2
+  },
+  "JRASERVER-30237": {
+   "votes": 0,
+   "watchers": 11
+  },
+  "JRASERVER-29091": {
+   "votes": 189,
+   "watchers": 143
+  },
+  "JRASERVER-28941": {
+   "votes": 277,
+   "watchers": 171
+  },
+  "JRASERVER-28758": {
+   "votes": 64,
+   "watchers": 50
+  },
+  "JRASERVER-28069": {
+   "votes": 1,
+   "watchers": 7
+  },
+  "JRASERVER-27796": {
+   "votes": 7,
+   "watchers": 25
+  },
+  "JRASERVER-27438": {
+   "votes": 124,
+   "watchers": 103
+  },
+  "JRASERVER-26448": {
+   "votes": 19,
+   "watchers": 27
+  },
+  "JRASERVER-25329": {
+   "votes": 2,
+   "watchers": 5
+  },
+  "JRASERVER-17593": {
+   "votes": 372,
+   "watchers": 243
+  },
+  "JRASERVER-12813": {
+   "votes": 61,
+   "watchers": 45
+  },
+  "JRASERVER-1648": {
+   "votes": 174,
+   "watchers": 110
+  },
+  "JSWSERVER-26255": {
+   "votes": 5,
+   "watchers": 14
+  },
+  "JSWSERVER-25050": {
+   "votes": 18,
+   "watchers": 35
+  },
+  "JSWSERVER-24811": {
+   "votes": 59,
+   "watchers": 59
+  },
+  "JSWSERVER-21960": {
+   "votes": 8,
+   "watchers": 18
+  },
+  "JSWSERVER-20815": {
+   "votes": 54,
+   "watchers": 76
+  },
+  "JSWSERVER-20133": {
+   "votes": 1,
+   "watchers": 26
+  },
+  "JSWSERVER-13163": {
+   "votes": 9,
+   "watchers": 26
+  },
+  "JSWSERVER-10243": {
+   "votes": 40,
+   "watchers": 50
+  },
+  "JSWSERVER-10140": {
+   "votes": 24,
+   "watchers": 23
+  },
+  "JSDSERVER-15438": {
+   "votes": 4,
+   "watchers": 7
+  },
+  "JSDSERVER-14090": {
+   "votes": 27,
+   "watchers": 21
+  },
+  "JSDSERVER-12193": {
+   "votes": 1,
+   "watchers": 6
+  },
+  "JSDSERVER-6269": {
+   "votes": 14,
+   "watchers": 25
+  },
+  "JSDSERVER-5977": {
+   "votes": 31,
+   "watchers": 27
+  },
+  "JSDSERVER-943": {
+   "votes": 3,
+   "watchers": 3
+  },
+  "JRASERVER-77638": {
+   "votes": 7,
+   "watchers": 10
+  },
+  "JRASERVER-74326": {
+   "votes": 16,
+   "watchers": 31
+  },
+  "JRASERVER-66787": {
+   "votes": 43,
+   "watchers": 54
+  },
+  "JRASERVER-65595": {
+   "votes": 20,
+   "watchers": 43
+  },
+  "JRASERVER-62455": {
+   "votes": 90,
+   "watchers": 94
+  },
+  "JRASERVER-47568": {
+   "votes": 23,
+   "watchers": 51
+  },
+  "JRASERVER-43495": {
+   "votes": 55,
+   "watchers": 67
+  },
+  "JRASERVER-37496": {
+   "votes": 0,
+   "watchers": 2
+  },
+  "JRASERVER-36135": {
+   "votes": 206,
+   "watchers": 211
+  },
+  "CONFSERVER-60515": {
+   "votes": 12,
+   "watchers": 23
+  },
+  "CONFSERVER-50030": {
+   "votes": 6,
+   "watchers": 7
+  },
+  "CONFSERVER-43358": {
+   "votes": 1,
+   "watchers": 3
+  },
+  "CONFSERVER-35177": {
+   "votes": 21,
+   "watchers": 32
+  },
+  "CONFSERVER-34649": {
+   "votes": 12,
+   "watchers": 33
+  },
+  "CONFSERVER-33994": {
+   "votes": 5,
+   "watchers": 10
+  },
+  "CONFSERVER-33693": {
+   "votes": 2,
+   "watchers": 5
+  },
+  "CONFSERVER-33467": {
+   "votes": 2,
+   "watchers": 14
+  },
+  "CONFSERVER-32861": {
+   "votes": 4,
+   "watchers": 10
+  },
+  "CONFSERVER-29166": {
+   "votes": 18,
+   "watchers": 24
+  },
+  "CONFSERVER-27826": {
+   "votes": 2,
+   "watchers": 3
+  },
+  "CONFSERVER-27527": {
+   "votes": 0,
+   "watchers": 2
+  },
+  "CONFSERVER-25189": {
+   "votes": 18,
+   "watchers": 28
+  },
+  "CONFSERVER-18770": {
+   "votes": 38,
+   "watchers": 28
+  },
+  "CONFSERVER-16765": {
+   "votes": 17,
+   "watchers": 16
+  },
+  "CONFSERVER-5254": {
+   "votes": 31,
+   "watchers": 42
+  },
+  "CONFSERVER-99116": {
+   "votes": 4,
+   "watchers": 34
+  },
+  "CONFSERVER-98444": {
+   "votes": 3,
+   "watchers": 15
+  },
+  "CONFSERVER-82579": {
+   "votes": 45,
+   "watchers": 38
+  },
+  "CONFSERVER-79111": {
+   "votes": 31,
+   "watchers": 31
+  },
+  "CONFSERVER-74738": {
+   "votes": 6,
+   "watchers": 4
+  },
+  "CONFSERVER-66547": {
+   "votes": 19,
+   "watchers": 28
+  },
+  "CONFSERVER-60152": {
+   "votes": 3,
+   "watchers": 36
+  },
+  "CONFSERVER-60120": {
+   "votes": 11,
+   "watchers": 47
+  },
+  "CONFSERVER-59298": {
+   "votes": 28,
+   "watchers": 38
+  },
+  "CONFSERVER-59016": {
+   "votes": 32,
+   "watchers": 55
+  },
+  "CONFSERVER-58526": {
+   "votes": 1,
+   "watchers": 12
+  },
+  "CONFSERVER-57895": {
+   "votes": 6,
+   "watchers": 12
+  },
+  "CONFSERVER-53197": {
+   "votes": 10,
+   "watchers": 27
+  },
+  "CONFSERVER-51594": {
+   "votes": 69,
+   "watchers": 59
+  },
+  "CONFSERVER-38233": {
+   "votes": 146,
+   "watchers": 175
+  },
+  "CONFSERVER-37625": {
+   "votes": 0,
+   "watchers": 5
+  },
+  "CONFSERVER-34751": {
+   "votes": 32,
+   "watchers": 46
+  },
+  "CONFSERVER-34177": {
+   "votes": 30,
+   "watchers": 32
+  },
+  "CONFSERVER-33554": {
+   "votes": 0,
+   "watchers": 13
+  },
+  "CONFSERVER-31868": {
+   "votes": 14,
+   "watchers": 32
+  },
+  "CONFSERVER-29309": {
+   "votes": 1,
+   "watchers": 12
+  },
+  "CONFSERVER-28564": {
+   "votes": 19,
+   "watchers": 42
+  },
+  "CONFSERVER-28115": {
+   "votes": 167,
+   "watchers": 79
+  },
+  "CONFSERVER-26485": {
+   "votes": 4,
+   "watchers": 13
+  },
+  "CONFSERVER-25278": {
+   "votes": 17,
+   "watchers": 19
+  },
+  "CONFSERVER-23073": {
+   "votes": 19,
+   "watchers": 34
+  },
+  "CONFSERVER-22296": {
+   "votes": 108,
+   "watchers": 85
+  },
+  "CONFSERVER-19089": {
+   "votes": 0,
+   "watchers": 1
+  },
+  "CONFSERVER-7324": {
+   "votes": 9,
+   "watchers": 9
+  },
+  "BSERV-13879": {
+   "votes": 12,
+   "watchers": 24
+  },
+  "BSERV-13613": {
+   "votes": 10,
+   "watchers": 14
+  },
+  "BSERV-13368": {
+   "votes": 0,
+   "watchers": 0
+  },
+  "BSERV-12267": {
+   "votes": 19,
+   "watchers": 36
+  },
+  "BSERV-12229": {
+   "votes": 1,
+   "watchers": 10
+  },
+  "BSERV-12056": {
+   "votes": 22,
+   "watchers": 40
+  },
+  "BSERV-8258": {
+   "votes": 0,
+   "watchers": 4
+  },
+  "BSERV-5259": {
+   "votes": 2,
+   "watchers": 13
+  },
+  "BSERV-3323": {
+   "votes": 6,
+   "watchers": 17
+  },
+  "BSERV-3238": {
+   "votes": 37,
+   "watchers": 39
+  },
+  "BSERV-2550": {
+   "votes": 338,
+   "watchers": 184
+  },
+  "JSDCLOUD-14174": {
+   "votes": 0,
+   "watchers": 1
+  },
+  "JSDCLOUD-13564": {
+   "votes": 3,
+   "watchers": 8
+  },
+  "JSDCLOUD-12665": {
+   "votes": 7,
+   "watchers": 9
+  },
+  "JSDCLOUD-11516": {
+   "votes": 21,
+   "watchers": 41
+  },
+  "JSDCLOUD-11476": {
+   "votes": 6,
+   "watchers": 18
+  },
+  "JSDCLOUD-10643": {
+   "votes": 153,
+   "watchers": 87
+  },
+  "JSDCLOUD-10626": {
+   "votes": 12,
+   "watchers": 24
+  },
+  "JSDCLOUD-10605": {
+   "votes": 42,
+   "watchers": 30
+  },
+  "JSDCLOUD-9553": {
+   "votes": 27,
+   "watchers": 32
+  },
+  "JSDCLOUD-4038": {
+   "votes": 15,
+   "watchers": 35
+  },
+  "JRACLOUD-83718": {
+   "votes": 11,
+   "watchers": 20
+  },
+  "JRACLOUD-80945": {
+   "votes": 26,
+   "watchers": 28
+  },
+  "JRACLOUD-77845": {
+   "votes": 25,
+   "watchers": 24
+  },
+  "JRACLOUD-71695": {
+   "votes": 287,
+   "watchers": 179
+  },
+  "JRACLOUD-31806": {
+   "votes": 717,
+   "watchers": 479
+  },
+  "JRACLOUD-15900": {
+   "votes": 523,
+   "watchers": 308
+  },
+  "CWD-5310": {
+   "votes": 21,
+   "watchers": 24
+  },
+  "CWD-4998": {
+   "votes": 1,
+   "watchers": 7
+  },
+  "CWD-4585": {
+   "votes": 37,
+   "watchers": 66
+  },
+  "CWD-3654": {
+   "votes": 11,
+   "watchers": 14
+  },
+  "CWD-3606": {
+   "votes": 13,
+   "watchers": 16
+  },
+  "CWD-2783": {
+   "votes": 36,
+   "watchers": 45
+  },
+  "CWD-1942": {
+   "votes": 2,
+   "watchers": 5
+  },
+  "CWD-1283": {
+   "votes": 67,
+   "watchers": 47
+  },
+  "CWD-1263": {
+   "votes": 36,
+   "watchers": 37
+  },
+  "CWD-1238": {
+   "votes": 37,
+   "watchers": 15
+  },
+  "CWD-1192": {
+   "votes": 3,
+   "watchers": 1
+  },
+  "CONFCLOUD-76360": {
+   "votes": 4,
+   "watchers": 16
+  },
+  "BSERV-10920": {
+   "votes": 0,
+   "watchers": 4
+  },
+  "BSERV-2630": {
+   "votes": 0,
+   "watchers": 1
+  },
+  "BAM-25932": {
+   "votes": 0,
+   "watchers": 1
+  },
+  "BAM-25913": {
+   "votes": 0,
+   "watchers": 2
+  },
+  "BAM-21400": {
+   "votes": 39,
+   "watchers": 24
+  },
+  "BAM-16769": {
+   "votes": 111,
+   "watchers": 65
+  },
+  "BAM-16019": {
+   "votes": 2,
+   "watchers": 10
+  },
+  "BAM-11913": {
+   "votes": 6,
+   "watchers": 4
+  },
+  "BAM-8020": {
+   "votes": 4,
+   "watchers": 0
+  },
+  "BAM-3858": {
+   "votes": 4,
+   "watchers": 4
+  },
+  "BAM-3323": {
+   "votes": 18,
+   "watchers": 12
+  },
+  "BAM-1963": {
+   "votes": 2,
+   "watchers": 5
+  },
+  "JSDCLOUD-194": {
+   "votes": 640,
+   "watchers": 352
+  }
+ }
+}
