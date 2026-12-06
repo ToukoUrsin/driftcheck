@@ -46,5 +46,234 @@
     "hit_rate_estimate": 0.917,
     "names_the_wrong_line": true
   },
-  "headline": "On 2,082 public Apache Kafka/Flink wiki pages (710 with checkable statements), Driftcheck found 48 serious statements Jira contradicts on 48 pages (44/48 checked one by one as correct). Of the 710 pages with checkable statements, a 90-day stale-page rule flags 673 (43 hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags 147 (34 hold one)."
+  "headline": "On 2,082 public Apache Kafka/Flink wiki pages (710 with checkable statements), Driftcheck found 48 serious statements Jira contradicts on 48 pages (44/48 checked one by one as correct). Of the 710 pages with checkable statements, a 90-day stale-page rule flags 673 (43 hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags 147 (34 hold one).",
+  "kb": {
+    "measured_on_commit": "aa93400",
+    "data": {
+      "source": "confluence.atlassian.com (Confluence REST, public) + jira.atlassian.com (Jira REST, public)",
+      "fetched_at": "2026-12-06T16:44:17.921Z",
+      "pages": 3536,
+      "issues": 2279
+    },
+    "labels": "Each held-out set: sentences drawn at random from Atlassian doc and KB articles that cite a work item; a rule (rule.md) written by a fresh model agent and committed; every sentence labelled STALE / OK / UNSURE by fresh Claude Opus 5.5 agents that saw the sentence, its page and the ticket, before the method ran on it. UNSURE is excluded.",
+    "baseline": "One plain Claude Opus 5.5 call per sentence, given the same sentence, context and ticket, asked the same question.",
+    "heldout": {
+      "A": {
+        "note": "first held-out set: blind run used method v1; then studied and used to improve the method",
+        "units": 600,
+        "scored": 582,
+        "unsure_excluded": 18,
+        "stale": 86,
+        "driftcheck_blind": {
+          "tp": 35,
+          "fp": 3,
+          "fn": 51,
+          "precision": 0.921,
+          "recall": 0.407,
+          "precision_ci95": [
+            0.875,
+            1
+          ],
+          "recall_ci95": [
+            0.316,
+            0.528
+          ]
+        },
+        "driftcheck_current_commit": {
+          "tp": 70,
+          "fp": 4,
+          "fn": 16,
+          "precision": 0.946,
+          "recall": 0.814,
+          "precision_ci95": [
+            0.877,
+            1
+          ],
+          "recall_ci95": [
+            0.713,
+            0.862
+          ]
+        },
+        "baseline_one_call_opus": {
+          "tp": 81,
+          "fp": 20,
+          "fn": 5,
+          "precision": 0.802,
+          "recall": 0.942,
+          "precision_ci95": [
+            0.72,
+            0.865
+          ],
+          "recall_ci95": [
+            0.896,
+            0.97
+          ]
+        },
+        "driftcheck_and_model_agree": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 51,
+          "precision": 1,
+          "recall": 0.407
+        }
+      },
+      "B": {
+        "note": "second held-out set: blind run used method v2; then studied and used to improve the method",
+        "units": 600,
+        "scored": 590,
+        "unsure_excluded": 10,
+        "stale": 126,
+        "driftcheck_blind": {
+          "tp": 60,
+          "fp": 4,
+          "fn": 66,
+          "precision": 0.938,
+          "recall": 0.476,
+          "precision_ci95": [
+            0.875,
+            0.981
+          ],
+          "recall_ci95": [
+            0.412,
+            0.57
+          ]
+        },
+        "driftcheck_current_commit": {
+          "tp": 83,
+          "fp": 0,
+          "fn": 43,
+          "precision": 1,
+          "recall": 0.659,
+          "precision_ci95": [
+            1,
+            1
+          ],
+          "recall_ci95": [
+            0.571,
+            0.756
+          ]
+        },
+        "baseline_one_call_opus": {
+          "tp": 107,
+          "fp": 51,
+          "fn": 19,
+          "precision": 0.677,
+          "recall": 0.849,
+          "precision_ci95": [
+            0.599,
+            0.73
+          ],
+          "recall_ci95": [
+            0.803,
+            0.882
+          ]
+        },
+        "driftcheck_and_model_agree": {
+          "tp": 56,
+          "fp": 1,
+          "fn": 70,
+          "precision": 0.982,
+          "recall": 0.444
+        }
+      },
+      "C": {
+        "note": "final held-out set: the frozen method (commit 42c2642) run once, blind; never studied before that run",
+        "units": 255,
+        "scored": 250,
+        "unsure_excluded": 5,
+        "stale": 63,
+        "driftcheck_blind": {
+          "tp": 27,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.871,
+          "recall": 0.429,
+          "precision_ci95": [
+            0.784,
+            0.97
+          ],
+          "recall_ci95": [
+            0.324,
+            0.541
+          ]
+        },
+        "driftcheck_current_commit": {
+          "tp": 27,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.871,
+          "recall": 0.429,
+          "precision_ci95": [
+            0.784,
+            0.97
+          ],
+          "recall_ci95": [
+            0.324,
+            0.541
+          ]
+        },
+        "baseline_one_call_opus": {
+          "tp": 44,
+          "fp": 21,
+          "fn": 19,
+          "precision": 0.677,
+          "recall": 0.698,
+          "precision_ci95": [
+            0.576,
+            0.772
+          ],
+          "recall_ci95": [
+            0.627,
+            0.793
+          ]
+        },
+        "driftcheck_and_model_agree": {
+          "tp": 24,
+          "fp": 1,
+          "fn": 39,
+          "precision": 0.96,
+          "recall": 0.381
+        }
+      }
+    },
+    "driftcheck_and_model_agree_all_sets": {
+      "flagged": 117,
+      "correct": 115,
+      "precision": 0.983
+    },
+    "corpus": {
+      "sentences_citing_a_work_item": 5060,
+      "articles_with_such_sentences": 3241,
+      "driftcheck_flags": 418,
+      "articles_flagged": 397,
+      "model_double_check": {
+        "checked": 418,
+        "agree_stale": 369,
+        "ok": 45,
+        "unsure": 4
+      },
+      "wall": {
+        "statements": 369,
+        "articles": 355,
+        "kinds": {
+          "says-open-but-fixed": 233,
+          "says-tracked-but-closed-unfixed": 132,
+          "fixed-version-mismatch": 4
+        }
+      },
+      "live_today": {
+        "statements": 345,
+        "articles": 333,
+        "kinds": {
+          "says-open-but-fixed": 213,
+          "says-tracked-but-closed-unfixed": 128,
+          "fixed-version-mismatch": 4
+        },
+        "moved_to_support_site": 173,
+        "moved_and_still_saying_it": 149,
+        "checked_on": "2026-12-06",
+        "method": "Articles still on confluence.atlassian.com count as live. Articles Atlassian moved to support.atlassian.com count only if the live copy still cites the same work item and at least 80% of the sentence's words."
+      }
+    }
+  }
 }

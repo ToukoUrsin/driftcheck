@@ -1,14 +1,44 @@
 # Driftcheck
 
-Confluence pages say things about Jira work: “DONE”, “ships in 2.4”, “owner: payments team”, “due 12 Dec”. Jira moves on and the page doesn’t. **Driftcheck** is an Atlassian Forge app for Confluence and Jira that finds the statements on a page that Jira contradicts, shows them where people read, and rewrites them in one click.
+Confluence pages and KB articles say things about Jira work: “this is a known bug, tracked at JRASERVER-45878”, “DONE”, “ships in 2.4”. Jira moves on and the page doesn’t. **Driftcheck** is an Atlassian Forge app for Confluence and Jira that finds the statements Jira contradicts, shows them where people read (and where Rovo reads), and fixes them in one click.
 
-- **Live site and public demo:** https://hk-codegeist2026.fly.dev (check any public Apache wiki page against Apache Jira, live)
+Every doc set drifts; Atlassian’s is the largest public one, so that is where we measured it.
+
+- **Live site:** https://hk-codegeist2026.fly.dev (paste any confluence.atlassian.com or support.atlassian.com article; it is checked against jira.atlassian.com, live)
+- **The 345:** https://hk-codegeist2026.fly.dev/wall (every statement still live in Atlassian’s docs that its Jira contradicts, with links to both)
 - **Install on your Atlassian site (Confluence + Jira):** [installation link](https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&product=confluence&product=jira)
-- **Every graded flag:** https://hk-codegeist2026.fly.dev/evidence
+- **Numbers:** [numbers.json](numbers.json) (key `kb` for the Atlassian docs, top level for Apache) · held-out sets: [A](bench/heldout-kb) · [B](bench/heldout-kb-b) · [C](bench/heldout-kb-c) · corpus: [wall.json](bench/corpus-kb/wall.json), [model double-check](bench/corpus-kb/model-check.jsonl), [live check](bench/corpus-kb/live-check.json)
+- **Apache demo (first version):** https://hk-codegeist2026.fly.dev/apache · [every graded Apache flag](https://hk-codegeist2026.fly.dev/evidence)
 
 Built by Touko Ursin with AI agents (Claude).
 
-## The number
+## The Atlassian docs number
+
+Driftcheck read **3,536 public Atlassian doc and KB articles** on confluence.atlassian.com and checked the **5,060 sentences** that cite a work item against jira.atlassian.com. It flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. **345 of those, on 333 articles, are still live today** (2026-12-06): 213 say a bug is open or not fixed while Jira says it was fixed, 128 say it is being tracked while Jira closed it with no fix coming, 4 name the wrong fix version. Atlassian moved 173 of those articles to support.atlassian.com; 149 of the moved copies still say it.
+
+How often is it right? Three held-out sets of sentences drawn at random, each labelled STALE / OK / UNSURE by fresh Claude Opus 5.5 agents (sentence, page and ticket in front of them) under a rule committed before Driftcheck ran. Set C was never looked at before one blind run of the frozen method (commit 42c2642):
+
+| Set C (blind, frozen) | Precision | Recall | Cost |
+|---|---|---|---|
+| **Driftcheck** | **27 of 31 (87%)** | 27 of 63 (43%) | free, deterministic, no model |
+| One Claude Opus 5.5 call per sentence | 44 of 65 (68%) | 44 of 63 (70%) | one model call per sentence |
+| Both agree (how the 345 were built) | undefined of NaN across A+B+C | | one call per flag |
+
+Driftcheck misses more than a model does (it reads only sentences that say a bug is open, tracked, pending or known), and when it flags something it is rarely wrong. All figures, with 95% bootstrap intervals and the blind and current-commit runs of sets A and B, are in [numbers.json](numbers.json) under `kb`, measured on the commit named there.
+
+```sh
+node bench/fetch-atlassian.mjs data/atlassian && node bench/numbers-kb.mjs data/atlassian > kb-numbers.json
+```
+
+## What it does with a KB article
+
+- **Banner:** “This article calls a bug open. Jira says it was fixed.” with the fix version and who still needs the workaround (“Readers on Jira 11.2 have the fix.”).
+- **Add a fixed-in note:** one click puts a dated info note under the stale line and saves a page version saying why. Nothing else on the page changes.
+- **Rovo:** the Driftcheck agent and skill check an article against Jira before passing on its workaround (“Can I trust this KB article, or is the bug it describes fixed?”).
+- **Just resolved in Jira:** when a work item is resolved, the app lists it, so the articles that cite it can be fixed the same day.
+- **Try it on real Atlassian KB articles:** the app page copies eight real articles (with their source links) into a space you choose.
+
+## The Apache number (first version)
 
 On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,727 checkable statements about tickets on issues.apache.org. Driftcheck flags **48 serious contradictions on 48 pages**. Every one was checked against the page and the ticket, one by one, by the builder (an AI agent, Claude) against one written rule, with ambiguous cases counted as wrong: **44 of 48 are right (92%)**; the 4 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json) and on [/evidence](https://hk-codegeist2026.fly.dev/evidence).
 
