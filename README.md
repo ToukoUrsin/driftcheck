@@ -34,7 +34,7 @@ node bench/fetch-atlassian.mjs data/atlassian && node bench/numbers-kb.mjs data/
 
 - **Banner:** “This article calls a bug open. Jira says it was fixed.” with the fix version and who still needs the workaround (“Readers on Jira 11.2 have the fix.”).
 - **Add a fixed-in note:** one click puts a dated info note under the stale line and saves a page version saying why. Nothing else on the page changes.
-- **Rovo:** the Driftcheck agent and skill check an article against Jira before passing on its workaround (“Can I trust this KB article, or is the bug it describes fixed?”).
+- **Rovo:** the Driftcheck agent and skill check an article against Jira before passing on its workaround (“Can I trust this KB article, or is the bug it describes fixed?”). Rovo lists the agent once per installed product (Confluence and Jira); both entries are the same agent.
 - **Just resolved in Jira:** when a work item is resolved, the app lists it, so the articles that cite it can be fixed the same day.
 - **Try it on real Atlassian KB articles:** the app page copies eight real articles (with their source links) into a space you choose.
 
