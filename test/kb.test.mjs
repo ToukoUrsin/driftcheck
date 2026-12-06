@@ -1,0 +1,43 @@
+// Unit tests for the knowledge-base checker (bug-state sentences vs Jira). Run: node --test test/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { judgeKb, pageVersion, fixedInNote } from '../core/kb.js';
+import { keyedSentences } from '../core/kbtext.js';
+import { addNote } from '../src/lib/kbservice.js';
+
+const RE = /\b(JRASERVER|CONFSERVER)-\d+\b/g;
+const t = (key, status, res, fix, date = '2022-07-21T00:00:00.000+0000') => ({ key, fields: { summary: 'S', status: { name: status, statusCategory: { key: status === 'Closed' || status === 'Resolved' ? 'done' : 'new' } }, resolution: res ? { name: res } : null, fixVersions: (fix || []).map((name) => ({ name })), resolutiondate: res ? date : null, issuetype: { name: 'Bug' } } });
+const ART = '<h2>Problem</h2><p>Indexing stops after a restart.</p><h2>Cause</h2><p>This is an open issue being tracked at <a href="https://jira.atlassian.com/browse/JRASERVER-45878">JRASERVER-45878</a>.</p>';
+
+test('space keys map to versions', () => {
+  const v = (s) => { const p = pageVersion(s); return p && p.major + '.' + p.minor; };
+  assert.equal(v('ADMINJIRASERVER112'), '11.2');
+  assert.equal(v('JIRASERVER0810'), '8.10');
+  assert.equal(v('JIRASERVER095'), '9.5');
+});
+
+test('"open issue being tracked" vs a fixed ticket is flagged, with a fixed-in note', () => {
+  const units = keyedSentences(ART, RE);
+  assert.equal(units.length, 1);
+  const f = judgeKb({ ...units[0], space: 'ADMINJIRASERVER112', title: 'Indexing stops' }, { 'JRASERVER-45878': t('JRASERVER-45878', 'Closed', 'Fixed', ['9.1.0']) }, ART);
+  assert.equal(f.length, 1);
+  assert.equal(f[0].kind, 'says-open-but-fixed');
+  assert.match(fixedInNote(f[0]), /9\.1\.0/);
+});
+
+test('a still-open ticket is not flagged', () => {
+  const units = keyedSentences(ART, RE);
+  assert.equal(judgeKb({ ...units[0], space: 'ADMINJIRASERVER112' }, { 'JRASERVER-45878': t('JRASERVER-45878', 'Gathering Impact', null, []) }, ART).length, 0);
+});
+
+test('the article already names the fix version: not flagged', () => {
+  const art = ART.replace('</p>', ' Fixed in 9.1.0.</p>');
+  const units = keyedSentences(art, RE);
+  assert.equal(judgeKb({ ...units[0], space: 'ADMINJIRASERVER112' }, { 'JRASERVER-45878': t('JRASERVER-45878', 'Closed', 'Fixed', ['9.1.0']) }, art).length, 0);
+});
+
+test('addNote puts an info panel after the stale paragraph', () => {
+  const out = addNote(ART, { keys: ['JRASERVER-45878'], context: 'This is an open issue being tracked at JRASERVER-45878.', result: { note: 'Fixed in 9.1.0 (Jira, 21 Jul 2022).' } });
+  assert.ok(out.includes('ac:name="info"'));
+  assert.ok(out.indexOf('ac:name="info"') > out.indexOf('JRASERVER-45878</a>.</p>'));
+});

@@ -16,9 +16,9 @@ const App = () => {
   const n = data.summary.disagree;
   const first = data.rows.find((r) => r.result.verdict === 'disagree');
   return (
-    <SectionMessage appearance="warning" title={'This page says ' + n + (n === 1 ? ' thing' : ' things') + ' Jira disagrees with'}
+    <SectionMessage appearance="warning" title={first.kb ? (first.result.kind === 'says-open-but-fixed' ? 'This article calls a bug open. Jira says it was fixed.' : 'This article says a bug is still being tracked. Jira closed it.') + (n > 1 ? ' (' + n + ' statements)' : '') : 'This page says ' + n + (n === 1 ? ' thing' : ' things') + ' Jira disagrees with'}
       actions={[<SectionMessageAction key="r" onClick={() => setOpen(true)}>Review and fix</SectionMessageAction>, <SectionMessageAction key="d" onClick={() => view.close()}>Dismiss</SectionMessageAction>]}>
-      <Text>{(first.result.key || first.keys[0]) + ': page says "' + first.result.says + '", Jira says ' + first.result.jira + (n > 1 ? ', and ' + (n - 1) + ' more.' : '.')}</Text>
+      <Text>{first.kb ? (first.result.key + ': ' + first.result.jira + '. ' + (first.result.applies || '')) : ((first.result.key || first.keys[0]) + ': page says "' + first.result.says + '", Jira says ' + first.result.jira + (n > 1 ? ', and ' + (n - 1) + ' more.' : '.'))}</Text>
     </SectionMessage>
   );
 };

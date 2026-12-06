@@ -15,7 +15,12 @@ const App = () => {
   const [seedSpace, setSeedSpace] = useState(null);
   const [seed, setSeed] = useState(null);
   const [seeding, setSeeding] = useState(false);
-  useEffect(() => { invoke('pickers').then(setPick); }, []);
+  const [kbSpace, setKbSpace] = useState(null);
+  const [kb, setKb] = useState(null);
+  const [importing, setImporting] = useState(false);
+  const [resolved, setResolved] = useState(null);
+  useEffect(() => { invoke('pickers').then(setPick); invoke('recentlyResolved').then(setResolved); }, []);
+  const runImport = async () => { setImporting(true); setKb(null); setKb(await invoke('importArticles', { spaceKey: kbSpace.value })); setImporting(false); };
 
   const spaceOpts = (pick?.spaces || []).map((s) => ({ label: s.name + ' (' + s.key + ')', value: s.key }));
   const projOpts = (pick?.projects || []).map((p) => ({ label: p.name + ' (' + p.key + ')', value: p.key }));
@@ -37,8 +42,24 @@ const App = () => {
       <Stack space="space.300">
         <Stack space="space.100">
           <Heading size="large">Driftcheck</Heading>
-          <Text>Confluence pages say things about Jira work: "DONE", "ships in 2.4", "owner: payments team", "due 12 Dec". Jira moves on and the page doesn't. Driftcheck reads those statements, checks each one against Jira, and fixes the page in one click.</Text>
+          <Text>Confluence pages say things about Jira work: "DONE", "ships in 2.4", "owner: payments team", "due 12 Dec", "this is a known bug, no fix yet". Jira moves on and the page doesn't. Driftcheck reads those statements, checks each one against Jira, and fixes the page in one click.</Text>
         </Stack>
+        <Box xcss={panel}>
+          <Stack space="space.150">
+            <Heading size="small">Try it on real Atlassian KB articles</Heading>
+            <Text size="small" color="color.text.subtle">Copies a handful of public articles from confluence.atlassian.com (with their source links) into a space you choose. Each one tells readers a bug is open or still tracked; Atlassian's public Jira says otherwise. Open one and the banner shows it. Every doc set drifts; Atlassian's is the largest public one.</Text>
+            <Inline space="space.100" alignBlock="end" shouldWrap>
+              <Box xcss={xcss({ width: '320px' })}><Label labelFor="kbs">Space</Label><Select inputId="kbs" options={spaceOpts} value={kbSpace} onChange={setKbSpace} isLoading={!pick} placeholder="Choose a space" /></Box>
+              <LoadingButton appearance="primary" isDisabled={!kbSpace} isLoading={importing} onClick={runImport}>Import articles</LoadingButton>
+            </Inline>
+            {kb?.error ? <SectionMessage appearance="error" title="Couldn't import"><Text>{kb.error}</Text></SectionMessage> : null}
+            {kb && !kb.error ? (
+              <Stack space="space.050">
+                {kb.pages.map((p) => <Text key={p.id} size="small">{p.pageId ? <Link href={'/wiki/pages/viewpage.action?pageId=' + p.pageId} openNewTab>{p.title}</Link> : null}{p.error ? (p.title || p.id) + ': ' + p.error : p.existed ? ' (already here)' : ''}</Text>)}
+              </Stack>
+            ) : null}
+          </Stack>
+        </Box>
         <Box xcss={panel}>
           <Stack space="space.150">
             <Heading size="small">Check a space</Heading>
@@ -74,6 +95,15 @@ const App = () => {
             ) : null}
           </Stack>
         </Box>
+        {resolved?.items?.length ? (
+          <Box xcss={panel}>
+            <Stack space="space.100">
+              <Heading size="small">Just resolved in Jira</Heading>
+              <Text size="small" color="color.text.subtle">Work items resolved since Driftcheck was installed. Pages and KB articles that cite them may now be out of date: open the work item to see them in the "Docs vs Jira" panel.</Text>
+              {resolved.items.map((i) => <Text key={i.key + i.at} size="small">{i.key + ' · ' + i.resolution + (i.fixVersions?.length ? ' in ' + i.fixVersions.join(', ') : '') + ' · ' + i.summary}</Text>)}
+            </Stack>
+          </Box>
+        ) : null}
         {pick?.error ? <SectionMessage appearance="error"><Text>{pick.error}</Text></SectionMessage> : null}
       </Stack>
     </Box>

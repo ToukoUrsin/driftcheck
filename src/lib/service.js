@@ -5,6 +5,7 @@ import api, { route, assumeTrustedRoute } from '@forge/api';
 import { extractClaims, versionFromTitle } from '../../core/extract.js';
 import { normIssue, check, vnorm } from '../../core/compare.js';
 import { applyFix, fixable } from '../../core/fix.js';
+import { kbRows, addNote } from './kbservice.js';
 
 const FIELDS = ['summary', 'status', 'resolution', 'resolutiondate', 'fixVersions', 'assignee', 'duedate', 'statuscategorychangedate', 'subtasks'];
 
@@ -101,6 +102,8 @@ export async function checkPage(pageId, opts = {}) {
     fixable: fixable(c, c.result),
     issue: c.result.key ? pick(issues[c.result.key]) : c.keys[0] && issues[c.keys[0]] ? pick(issues[c.keys[0]]) : null,
   }));
+  // bug-state sentences ("known bug", "being tracked in", "vote for") vs the work item, public or on this site
+  try { rows.push(...(await kbRows({ title: page.title, spaceKey: opts.spaceKey }, storage, keys, base))); } catch (e) { /* public Jira unreachable: header checks still stand */ }
   const summary = {
     disagree: rows.filter((r) => r.result.verdict === 'disagree').length,
     serious: rows.filter((r) => r.result.verdict === 'disagree' && r.result.severity === 3).length,
@@ -133,6 +136,21 @@ export async function fixClaim(pageId, claimId, expectVersion) {
   }
   const storage = page.body.storage.value;
   const keys = await projectKeys();
+  if (String(claimId).startsWith('kb:')) {
+    const rows = await kbRows({ title: page.title }, storage, keys, await siteBase());
+    const row = rows.find((r) => r.id === claimId);
+    if (!row) return { ok: false, reason: 'That sentence is no longer stale (or no longer on the page).' };
+    const next = addNote(storage, row);
+    if (!next) return { ok: false, reason: 'Could not find where to put the note. Edit the page.' };
+    const summary = 'added a fixed-in note for ' + row.keys[0] + ' (Jira: ' + row.result.jira + ')';
+    const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${pageId}`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ id: String(pageId), status: 'current', title: page.title, body: { representation: 'storage', value: next }, version: { number: page.version.number + 1, message: 'Driftcheck: ' + summary } }),
+    });
+    if (res.status === 403) return { ok: false, reason: "You don't have permission to edit this page." };
+    await json(res, 'page update');
+    return { ok: true, summary, version: page.version.number + 1 };
+  }
   const claims = extractClaims(storage, { title: page.title, titleVersion: versionFromTitle(page.title), projectKeys: keys });
   const claim = claims.find((c) => c.id === claimId);
   if (!claim) return { ok: false, reason: 'That statement is no longer on the page.' };

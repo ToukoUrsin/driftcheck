@@ -3,6 +3,11 @@ import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
 import { checkPage, fixClaim, fixAll, docsForIssue, scanSpace, headline } from './lib/service.js';
 import { seedDemo } from './lib/seed.js';
+import { importArticles } from './lib/kbservice.js';
+import kvs from '@forge/kvs';
+
+// Real public Atlassian articles whose bug-state sentences Jira contradicts (found by the corpus scan, double-checked).
+export const SAMPLE_ARTICLES = ['1688897318', '1822590851', '1346244792', '1319244667', '1108483872', '186515527', '951412236', '1416822839'];
 
 const resolver = new Resolver();
 const errOut = (e) => ({ error: String(e.message || e).slice(0, 300) });
@@ -37,7 +42,26 @@ resolver.define('pickers', async () => {
 resolver.define('seedDemo', async ({ payload, context }) => {
   try { return await seedDemo({ projectKey: payload.projectKey, spaceKey: payload.spaceKey, accountId: context.accountId }); } catch (e) { return errOut(e); }
 });
+resolver.define('importArticles', async ({ payload }) => {
+  try { return await importArticles({ spaceKey: payload.spaceKey, ids: (payload.ids && payload.ids.length ? payload.ids : SAMPLE_ARTICLES).map(String) }); } catch (e) { return errOut(e); }
+});
+resolver.define('recentlyResolved', async () => {
+  try { return { items: ((await kvs.get('resolved')) || []).slice(0, 20) }; } catch (e) { return errOut(e); }
+});
 export const handler = resolver.getDefinitions();
+
+// Jira trigger: a work item was resolved. Remember it, so the KB owner sees which articles citing it to re-check.
+export async function onIssueUpdated(event) {
+  try {
+    const items = event?.changelog?.items || [];
+    const res = items.find((i) => i.field === 'resolution' && i.to);
+    if (!res) return;
+    const is = event.issue || {};
+    const list = (await kvs.get('resolved')) || [];
+    list.unshift({ key: is.key, summary: is.fields?.summary || '', resolution: res.toString || 'Resolved', fixVersions: (is.fields?.fixVersions || []).map((v) => v.name), at: new Date().toISOString() });
+    await kvs.set('resolved', list.slice(0, 50));
+  } catch (e) { /* best effort */ }
+}
 
 // Byline title: "2 statements disagree with Jira" right under the page title.
 export async function bylineProps(payload) {

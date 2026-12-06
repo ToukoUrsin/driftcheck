@@ -6,7 +6,7 @@ import { invoke, router, showFlag } from '@forge/bridge';
 const card = xcss({ borderColor: 'color.border', borderWidth: 'border.width', borderStyle: 'solid', borderRadius: 'border.radius.200', padding: 'space.150', backgroundColor: 'elevation.surface' });
 const quote = xcss({ borderLeftWidth: 'border.width.outline', borderLeftStyle: 'solid', borderLeftColor: 'color.border', paddingLeft: 'space.100' });
 
-const KIND = { status: 'Status', version: 'Release', owner: 'Owner', date: 'Date' };
+const KIND = { status: 'Status', version: 'Release', owner: 'Owner', date: 'Date', 'bug state': 'Bug state' };
 const APPEAR = { done: 'success', indeterminate: 'inprogress', new: 'default', dropped: 'removed', blocked: 'removed' };
 
 export function StatusLozenge({ issue }) {
@@ -38,9 +38,10 @@ export function ClaimCard({ row, onFix, busy, showFix = true }) {
           </Stack>
         </Inline>
         {row.context ? <Box xcss={quote}><Text size="small" color="color.text.subtle">{row.context}</Text></Box> : null}
+        {row.kb && disagree && (r.why || r.applies) ? <Text size="small">{[r.why, r.applies].filter(Boolean).join(' ')}</Text> : null}
         {disagree && showFix ? (
           row.fixable
-            ? <Inline><LoadingButton appearance="primary" spacing="compact" isLoading={busy} onClick={onFix}>Update page to match Jira</LoadingButton></Inline>
+            ? <Inline><LoadingButton appearance="primary" spacing="compact" isLoading={busy} onClick={onFix}>{row.kb ? 'Add a fixed-in note' : 'Update page to match Jira'}</LoadingButton></Inline>
             : <Text size="small" color="color.text.subtlest">This is written in a sentence, so Driftcheck won't rewrite it. Edit the page to fix it.</Text>
         ) : null}
       </Stack>
@@ -85,7 +86,7 @@ export function PageReport({ pageId, compact = false }) {
   if (!data.rows.length) {
     return (
       <SectionMessage appearance="information" title="No statements about Jira work on this page">
-        <Text>Driftcheck reads status lozenges, Status / Release / Owner / Due columns and "Label: value" lines next to Jira work items, plus sentences like "ABC-12 is done" or "shipped in 2.4".</Text>
+        <Text>Driftcheck reads status lozenges, Status / Release / Owner / Due columns and "Label: value" lines next to Jira work items, sentences like "ABC-12 is done" or "shipped in 2.4", and bug-state lines in knowledge-base articles like "this is a known bug tracked in JRASERVER-123".</Text>
       </SectionMessage>
     );
   }
@@ -106,7 +107,7 @@ export function PageReport({ pageId, compact = false }) {
         </TabList>
         <TabPanel>
           <Stack space="space.150">
-            {fixableCount > 1 ? <Inline><LoadingButton isLoading={busy === 'all'} onClick={fixAll}>{'Update all ' + fixableCount + ' to match Jira'}</LoadingButton></Inline> : null}
+            {fixableCount > 1 ? <Inline><LoadingButton isLoading={busy === 'all'} onClick={fixAll}>{'Fix all ' + fixableCount + ' to match Jira'}</LoadingButton></Inline> : null}
             {dis.length > fixableCount ? <Text>{(dis.length - fixableCount) + (dis.length - fixableCount === 1 ? ' is' : ' are') + ' in a sentence or has no single right value, so ' + (dis.length - fixableCount === 1 ? 'it needs' : 'they need') + ' a manual edit.'}</Text> : null}
             {dis.map((r) => <ClaimCard key={r.id} row={r} busy={busy === r.id} onFix={() => fix(r)} />)}
             {!dis.length ? <Text>Nothing to fix.</Text> : null}

@@ -39,8 +39,15 @@ modules:
       description: Finds what your Confluence pages say about Jira work that Jira no longer agrees with.
       icon: resource:icons;driftcheck.svg
       prompt: >
-        You are Driftcheck. Teams write status, release, owner and date statements about Jira work
-        items into Confluence pages, and those pages go stale. You check them against Jira.
+        You are Driftcheck. Confluence pages say things about Jira work items: status, release, owner,
+        date, and in knowledge-base articles whether a bug is still open ("known bug", "being tracked in",
+        "no fix yet", "vote for this"). Jira moves on and the page doesn't. You check them against Jira,
+        including Atlassian's public Jira (jira.atlassian.com) for keys like JRASERVER-123.
+
+        Before you quote, summarise or recommend a knowledge-base article or its workaround to anyone,
+        run check-confluence-page on it. If it reports a bug-state statement that Jira contradicts, do not
+        pass that statement on as current: say what Jira says (for example "fixed in 9.1.0 on 21 Jul 2022;
+        the workaround is only needed below 9.1.0") and link the work item.
 
         Use check-confluence-page when the user gives a page link or id, or is looking at a page.
         Use find-pages-contradicting-work-item when the user names a Jira work item (like ABC-123),
@@ -52,6 +59,7 @@ modules:
         invent statements; only report what the actions return. If a statement has oneClickFix true,
         tell the user they can fix it from the Driftcheck byline on that page.
       conversationStarters:
+        - Can I trust this KB article, or is the bug it describes fixed?
         - Is this page still true according to Jira?
         - Which pages are wrong about a work item?
         - Check a space for pages that drifted from Jira
@@ -82,7 +90,7 @@ modules:
       name: Check a Confluence page against Jira
       function: action-check-page
       actionVerb: GET
-      description: Reads one Confluence page, finds every statement it makes about Jira work items (status, release, owner, due date) and returns which ones Jira contradicts right now.
+      description: Reads a Confluence page and returns its statements about Jira work items (status, release, owner, date, whether a bug is open or tracked) that Jira, including Atlassian's public Jira, contradicts now. Run it before quoting a KB article.
       inputs:
         page:
           title: Page link or id
@@ -111,7 +119,14 @@ modules:
           type: string
           required: true
           description: The Confluence space key, for example ENG.
+  trigger:
+    - key: driftcheck-resolved
+      function: on-issue-updated
+      events:
+        - avi:jira:updated:issue
   function:
+    - key: on-issue-updated
+      handler: index.onIssueUpdated
     - key: resolver
       handler: index.handler
     - key: byline-props
@@ -144,6 +159,12 @@ permissions:
     - write:jira-work
     - manage:jira-project
     - read:jira-user
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: jira.atlassian.com
+        - address: confluence.atlassian.com
 app:
   runtime:
     name: nodejs24.x

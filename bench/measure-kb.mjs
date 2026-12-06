@@ -2,8 +2,8 @@
 // Usage: node bench/measure-kb.mjs METHOD_OUT.jsonl BASELINE_OUT.jsonl > result.json
 import fs from 'node:fs';
 const read = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(JSON.parse);
-const labels = read(new URL('./heldout-kb/labels.jsonl', import.meta.url));
-const [M, B] = process.argv.slice(2);
+const [M, B, LBL = new URL('./heldout-kb/labels.jsonl', import.meta.url).pathname] = process.argv.slice(2);
+const labels = read(LBL);
 const meth = new Map(read(M).map((x) => [x.uid, !!x.flag]));
 const base = new Map(read(B).filter((x) => x.label !== 'ERROR').map((x) => [x.uid, x.label === 'STALE'])); // last answer per unit wins
 const units = labels.filter((l) => l.label !== 'UNSURE');
