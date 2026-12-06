@@ -81,6 +81,21 @@ export async function kbRows(page, storage, siteKeys, base) {
   return rows.filter((r) => !seen.has(r.id) && seen.add(r.id));
 }
 
+/** Add the fixed-in note for each row, one after another, on one storage string. */
+export function applyNotes(storage, rows) {
+  let s = storage;
+  const applied = [], missed = [];
+  for (const r of rows) { const n = addNote(s, r); if (n) { s = n; applied.push(r); } else missed.push(r); }
+  return { storage: s, applied, missed };
+}
+
+/** Page version message for the notes added in one save (same wording as the single note). */
+export function noteSummary(rows) {
+  if (rows.length === 1) return 'added a fixed-in note for ' + rows[0].keys[0] + ' (Jira: ' + rows[0].result.jira + ')';
+  const s = 'added ' + rows.length + ' fixed-in notes: ' + rows.map((r) => r.keys[0] + ' (Jira: ' + r.result.jira + ')').join('; ');
+  return s.length > 230 ? s.slice(0, 227) + '...' : s;
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Insert a dated "fixed in" note right after the block that holds the stale sentence. */
@@ -136,6 +151,16 @@ export function flatten(s) {
   return out.replace(/<ac:parameter[^>]*>[\s\S]*?<\/ac:parameter>/g, '').replace(/<\/?ac:[^>]*>/g, '').replace(/<\/?ri:[^>]*>/g, '');
 }
 
+/** The source banner and title for one article read from confluence.atlassian.com's REST API (pure; shared with the local verifier). */
+export function importedArticle(p) {
+  const src = 'https://confluence.atlassian.com' + p._links.webui;
+  const srcSpace = /\/spaces\/([^/]+)\//.test(src) ? src : 'https://confluence.atlassian.com/spaces/' + p.space.key + '/pages/' + p.id;
+  const live = /https:\/\/support\.atlassian\.com\/[^"<\s]+/.exec(p.body.storage.value || '');
+  const liveNote = live ? '<p>Atlassian has since moved this article to <a href="' + esc(live[0]) + '">support.atlassian.com</a>; check the live copy there.</p>' : '';
+  const head = '<ac:structured-macro ac:name="note" ac:schema-version="1"><ac:rich-text-body><p>Imported from Atlassian\'s public docs: <a href="' + esc(srcSpace) + '">' + esc(p.title) + '</a> (space ' + esc(p.space.key) + ', last edited ' + esc((p.version?.when || '').slice(0, 10)) + '). The work items it cites live on <a href="' + PUBLIC_JIRA + '">jira.atlassian.com</a>.</p>' + liveNote + '</ac:rich-text-body></ac:structured-macro>';
+  return { head, title: p.title.slice(0, 230), body: head + sanitize(p.body.storage.value), flatBody: head + flatten(sanitize(p.body.storage.value)) };
+}
+
 /** Copies Atlassian public KB/doc articles (by page id on confluence.atlassian.com) into a space, each with its source link. */
 export async function importArticles({ spaceKey, ids }) {
   const conf = (path, method = 'GET', body) => api.asUser().requestConfluence(path, { method, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: body ? JSON.stringify(body) : undefined });
@@ -155,17 +180,13 @@ export async function importArticles({ spaceKey, ids }) {
     const r = await fetch('https://confluence.atlassian.com/rest/api/content/' + encodeURIComponent(id) + '?expand=body.storage,space,version', { headers: { Accept: 'application/json' } });
     if (!r.ok) { made.push({ id, error: 'source ' + r.status }); continue; }
     const p = await r.json();
-    const src = 'https://confluence.atlassian.com' + p._links.webui;
-    const srcSpace = /\/spaces\/([^/]+)\//.test(src) ? src : 'https://confluence.atlassian.com/spaces/' + p.space.key + '/pages/' + p.id;
-    const live = /https:\/\/support\.atlassian\.com\/[^"<\s]+/.exec(p.body.storage.value || '');
-    const liveNote = live ? '<p>Atlassian has since moved this article to <a href="' + esc(live[0]) + '">support.atlassian.com</a>; check the live copy there.</p>' : '';
-    const head = '<ac:structured-macro ac:name="note" ac:schema-version="1"><ac:rich-text-body><p>Imported from Atlassian\'s public docs: <a href="' + esc(srcSpace) + '">' + esc(p.title) + '</a> (space ' + esc(p.space.key) + ', last edited ' + esc((p.version?.when || '').slice(0, 10)) + '). The work items it cites live on <a href="' + PUBLIC_JIRA + '">jira.atlassian.com</a>.</p>' + liveNote + '</ac:rich-text-body></ac:structured-macro>';
-    const title = p.title.slice(0, 230);
+    const art = importedArticle(p);
+    const title = art.title;
     const exists = (await (await conf(route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}`)).json()).results?.[0];
     if (exists) { made.push({ id, pageId: exists.id, title, existed: true }); continue; }
-    let c = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId, parentId: parent.id, status: 'current', title, body: { representation: 'storage', value: head + sanitize(p.body.storage.value) } });
+    let c = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId, parentId: parent.id, status: 'current', title, body: { representation: 'storage', value: art.body } });
     // some macros (code blocks with odd parameters) are refused by the cloud editor: retry with every macro flattened to its text
-    if (c.status === 400) c = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId, parentId: parent.id, status: 'current', title, body: { representation: 'storage', value: head + flatten(sanitize(p.body.storage.value)) } });
+    if (c.status === 400) c = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId, parentId: parent.id, status: 'current', title, body: { representation: 'storage', value: art.flatBody } });
     if (!c.ok) { made.push({ id, title, error: 'create ' + c.status + ' ' + (await c.text()).slice(0, 160) }); continue; }
     const np = await c.json();
     made.push({ id, pageId: np.id, title });

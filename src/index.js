@@ -1,13 +1,11 @@
 // Entry points referenced from manifest.yml.
 import Resolver from '@forge/resolver';
 import api, { route } from '@forge/api';
-import { checkPage, fixClaim, fixAll, docsForIssue, scanSpace, headline } from './lib/service.js';
+import { checkPage, fixClaim, fixAll, docsForIssue, scanSpace, headline, listSpacePages, sweepCheck, sweepFix } from './lib/service.js';
 import { seedDemo } from './lib/seed.js';
 import { importArticles } from './lib/kbservice.js';
+import { SAMPLE_ARTICLES, ARTICLE_SETS } from './lib/articles.js';
 import kvs from '@forge/kvs';
-
-// Real public Atlassian articles whose bug-state sentences Jira contradicts (found by the corpus scan, double-checked).
-export const SAMPLE_ARTICLES = ['1688897318', '1822590851', '1346244792', '1319244667', '1108483872', '186515527', '951412236', '1416822839'];
 
 const resolver = new Resolver();
 const errOut = (e) => ({ error: String(e.message || e).slice(0, 300) });
@@ -43,7 +41,24 @@ resolver.define('seedDemo', async ({ payload, context }) => {
   try { return await seedDemo({ projectKey: payload.projectKey, spaceKey: payload.spaceKey, accountId: context.accountId }); } catch (e) { return errOut(e); }
 });
 resolver.define('importArticles', async ({ payload }) => {
-  try { return await importArticles({ spaceKey: payload.spaceKey, ids: (payload.ids && payload.ids.length ? payload.ids : SAMPLE_ARTICLES).map(String) }); } catch (e) { return errOut(e); }
+  try {
+    // a named set (e.g. "wall": 40 articles) is imported in client-driven batches: { set, from, count }
+    if (payload.set && ARTICLE_SETS[payload.set]) {
+      const all = ARTICLE_SETS[payload.set], from = Math.max(0, payload.from | 0), count = Math.min(6, Math.max(1, payload.count | 0 || 4));
+      return { ...(await importArticles({ spaceKey: payload.spaceKey, ids: all.slice(from, from + count) })), total: all.length, from };
+    }
+    return await importArticles({ spaceKey: payload.spaceKey, ids: (payload.ids && payload.ids.length ? payload.ids : SAMPLE_ARTICLES).map(String) });
+  } catch (e) { return errOut(e); }
+});
+// "Fix a whole space": list every page, then the frontend checks (and later notes) them one call at a time
+resolver.define('listSpacePages', async ({ payload }) => {
+  try { return await listSpacePages(String(payload.spaceKey || ''), 500); } catch (e) { return errOut(e); }
+});
+resolver.define('sweepCheck', async ({ payload }) => {
+  try { return await sweepCheck((payload.pageIds || []).slice(0, 3).map(String), Array.isArray(payload.projectKeys) ? payload.projectKeys : null); } catch (e) { return errOut(e); }
+});
+resolver.define('sweepFix', async ({ payload }) => {
+  try { return await sweepFix(String(payload.pageId), payload.version, payload.claimIds, Array.isArray(payload.projectKeys) ? payload.projectKeys : null); } catch (e) { return errOut(e); }
 });
 resolver.define('recentlyResolved', async () => {
   try { return { items: ((await kvs.get('resolved')) || []).slice(0, 20) }; } catch (e) { return errOut(e); }

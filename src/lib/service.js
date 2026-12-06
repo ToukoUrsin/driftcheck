@@ -5,7 +5,8 @@ import api, { route, assumeTrustedRoute } from '@forge/api';
 import { extractClaims, versionFromTitle } from '../../core/extract.js';
 import { normIssue, check, vnorm } from '../../core/compare.js';
 import { applyFix, fixable } from '../../core/fix.js';
-import { kbRows, addNote } from './kbservice.js';
+import { kbRows, applyNotes, noteSummary } from './kbservice.js';
+import { nextCursor, compactCheck } from './sweep.js';
 
 const FIELDS = ['summary', 'status', 'resolution', 'resolutiondate', 'fixVersions', 'assignee', 'duedate', 'statuscategorychangedate', 'subtasks'];
 
@@ -140,16 +141,7 @@ export async function fixClaim(pageId, claimId, expectVersion) {
     const rows = await kbRows({ title: page.title }, storage, keys, await siteBase());
     const row = rows.find((r) => r.id === claimId);
     if (!row) return { ok: false, reason: 'That sentence is no longer stale (or no longer on the page).' };
-    const next = addNote(storage, row);
-    if (!next) return { ok: false, reason: 'Could not find where to put the note. Edit the page.' };
-    const summary = 'added a fixed-in note for ' + row.keys[0] + ' (Jira: ' + row.result.jira + ')';
-    const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${pageId}`, {
-      method: 'PUT', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ id: String(pageId), status: 'current', title: page.title, body: { representation: 'storage', value: next }, version: { number: page.version.number + 1, message: 'Driftcheck: ' + summary } }),
-    });
-    if (res.status === 403) return { ok: false, reason: "You don't have permission to edit this page." };
-    await json(res, 'page update');
-    return { ok: true, summary, version: page.version.number + 1 };
+    return saveNotes(page, [row]);
   }
   const claims = extractClaims(storage, { title: page.title, titleVersion: versionFromTitle(page.title), projectKeys: keys });
   const claim = claims.find((c) => c.id === claimId);
@@ -173,6 +165,20 @@ export async function fixClaim(pageId, claimId, expectVersion) {
   return { ok: true, summary: fx.summary, version: page.version.number + 1 };
 }
 
+/** Put fixed-in notes under the given KB rows and save the page once (one new version, message "Driftcheck: added …"). */
+async function saveNotes(page, rows) {
+  const { storage, applied, missed } = applyNotes(page.body.storage.value, rows);
+  if (!applied.length) return { ok: false, reason: 'Could not find where to put the note. Edit the page.', missed: missed.length };
+  const summary = noteSummary(applied);
+  const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${page.id}`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ id: String(page.id), status: 'current', title: page.title, body: { representation: 'storage', value: storage }, version: { number: page.version.number + 1, message: 'Driftcheck: ' + summary } }),
+  });
+  if (res.status === 403) return { ok: false, reason: "You don't have permission to edit this page." };
+  await json(res, 'page update');
+  return { ok: true, summary, version: page.version.number + 1, added: applied.length, missed: missed.length };
+}
+
 /** Fix every one-click-fixable disagreement on a page, one by one (each is a separate version). */
 export async function fixAll(pageId) {
   const done = [];
@@ -185,6 +191,48 @@ export async function fixAll(pageId) {
     done.push(f.summary);
   }
   return { ok: true, fixed: done };
+}
+
+// ---------- "Fix a whole space": the frontend drives the loop, so no single call nears the Forge time limit ----------
+
+/** Every current page id in a space (cursor pagination, capped), plus the Jira project keys the per-page checks reuse. */
+export async function listSpacePages(spaceKey, cap = 500) {
+  const sp = await json(await api.asUser().requestConfluence(route`/wiki/api/v2/spaces?keys=${spaceKey}`), 'space');
+  const space = sp.results?.[0];
+  if (!space) throw new Error('Space ' + spaceKey + ' not found');
+  const pages = [];
+  let cursor = null, more = false;
+  for (;;) {
+    const path = cursor ? route`/wiki/api/v2/spaces/${space.id}/pages?limit=250&status=current&cursor=${cursor}` : route`/wiki/api/v2/spaces/${space.id}/pages?limit=250&status=current`;
+    const j = await json(await api.asUser().requestConfluence(path), 'page list');
+    for (const p of j.results || []) pages.push({ id: String(p.id), title: p.title });
+    cursor = nextCursor(j._links?.next);
+    if (!cursor) break;
+    if (pages.length >= cap) { more = true; break; }
+  }
+  if (pages.length > cap) more = true;
+  return { spaceKey, spaceName: space.name, pages: pages.slice(0, cap), more, projectKeys: [...(await projectKeys())] };
+}
+
+/** Run the full page check (KB bug-state lines included) on a few pages; one result per page, errors per page. */
+export async function sweepCheck(pageIds, keyList) {
+  const keys = keyList ? new Set(keyList) : await projectKeys();
+  const out = [];
+  await pool(pageIds, 3, async (id) => {
+    try { out.push(compactCheck(await checkPage(id, { projectKeys: keys }))); } catch (e) { out.push({ pageId: String(id), error: String(e.message || e).slice(0, 200) }); }
+  });
+  return { pages: out };
+}
+
+/** Add the fixed-in note for every KB bug-state finding checked on one page, in one new version. Skips a page edited since the check. */
+export async function sweepFix(pageId, expectVersion, claimIds, keyList) {
+  const page = await getPage(pageId);
+  if (expectVersion && page.version?.number !== expectVersion) return { ok: false, skipped: true, reason: 'changed since it was checked' };
+  const keys = keyList ? new Set(keyList) : await projectKeys();
+  const want = new Set(claimIds || []);
+  const rows = (await kbRows({ title: page.title }, page.body.storage.value, keys, await siteBase())).filter((r) => r.result.verdict === 'disagree' && r.fixable && (!want.size || want.has(r.id)));
+  if (!rows.length) return { ok: false, skipped: true, reason: 'no longer stale' };
+  return saveNotes(page, rows);
 }
 
 /** CQL search for pages (ids only). */

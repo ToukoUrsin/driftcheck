@@ -36,7 +36,8 @@ node bench/fetch-atlassian.mjs data/atlassian && node bench/numbers-kb.mjs data/
 - **Add a fixed-in note:** one click puts a dated info note under the stale line and saves a page version saying why. Nothing else on the page changes.
 - **Rovo:** the Driftcheck agent and skill check an article against Jira before passing on its workaround (“Can I trust this KB article, or is the bug it describes fixed?”). Rovo lists the agent once per installed product (Confluence and Jira); both entries are the same agent.
 - **Just resolved in Jira:** when a work item is resolved, the app lists it, so the articles that cite it can be fixed the same day.
-- **Try it on real Atlassian KB articles:** the app page copies eight real articles (with their source links) into a space you choose.
+- **Try it on real Atlassian KB articles:** the app page copies eight real articles (with their source links) into a space you choose, or 40 from the wall (Jira, Jira Service Management, Confluence, Bitbucket, Bamboo, Crowd).
+- **Fix a whole space:** the app page checks every page in a space (up to 500, one short call per page, live counters), lists each statement Jira contradicts, then **Add fixed-in notes to all N articles** puts the same dated note under every stale bug-state line, one page version per article. Pages edited since the check are skipped.
 
 ## The Apache number (first version)
 
@@ -71,7 +72,7 @@ The benchmark imports the same `core/` modules the Forge app runs. Pages and tic
 |---|---|
 | Confluence page banner (`confluence:pageBanner`) | “This page says 6 things Jira disagrees with”, with Review and fix. Hidden when the page agrees. |
 | Confluence byline (`confluence:contentBylineItem`) | “6 statements disagree with Jira”, opens the report: page says vs Jira says, since when, the quoted line, and **Update page to match Jira** / **Update all**. |
-| Confluence app page (`confluence:globalPage`) | **Try it on real Atlassian KB articles** (copies eight real articles, with source links, into a space you pick), check a space (25 most recently edited pages), and **Try it on demo data** (synthetic release page and work items) for the release-plan checks. |
+| Confluence app page (`confluence:globalPage`) | **Try it on real Atlassian KB articles** (copies eight real articles, or 40 from the wall, with source links, into a space you pick), **Fix a whole space** (checks every page, up to 500, then adds fixed-in notes to every stale KB line in one click), and **Try it on demo data** (synthetic release page and work items) for the release-plan checks. |
 | Jira work item panel (`jira:issuePanel`) | “Docs vs Jira”: pages that now say something false about this work item, with the same one-click fix. |
 | Rovo agent + skill (`rovo:agent`, `rovo:skill`) | Ask “is this page still true?”, “which pages contradict PAY-12?”, “scan space ENG”. |
 | MCP (`rovo:mcp`) | The three actions (`check-confluence-page`, `find-pages-contradicting-work-item`, `scan-space-for-drift`) as MCP tools, for outside AI clients once a site admin turns on external MCP access for the app (a Forge preview feature). |
@@ -118,14 +119,14 @@ Support teams and KB owners first: a KB article that says “this is a known bug
 - Shown but not counted as serious: an open umbrella ticket (it has sub-tasks or "umbrella" in its title) that the page calls done or that shipped parts in the page's release, a page saying "merged" about a ticket left open (often open for other branches), a release the Jira project doesn't have (usually renamed, e.g. Kafka 0.8.3 became 0.9.0.0), a rejected proposal whose ticket was done another way, a ticket closed as “Later”, owner and due-date mismatches, releases implied only by a page title.
 - Atlassian docs: recall on blind set C is 27 of 63 (43%); Driftcheck reads only sentences that say a cited bug is open, tracked, pending or known. Labels are from Claude Opus 5.5 agents, not people.
 - Apache: recall is not measured; the precision grades were done by the builder (an AI agent), one written rule, ambiguous counts as wrong.
-- Space scan checks the 25 most recently edited pages per run to stay inside Forge time limits.
+- The Rovo space scan checks the 20 most recently edited pages per run to stay inside Forge time limits. The app page's **Fix a whole space** checks up to 500 pages, one resolver call per page, driven from the browser. Bulk notes cover KB bug-state lines only; status, release, owner and date fixes stay per page.
 - Data Center is not supported; Forge is Cloud only.
 
 ## Development
 
 ```sh
 npm install
-node --test test/core.test.mjs
+node --test test/*.test.mjs
 forge deploy -e development && forge install
 ```
 

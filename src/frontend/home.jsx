@@ -1,7 +1,18 @@
-// Confluence app page: scan a space for pages that drifted from Jira, or build a demo on an empty site.
+// Confluence app page: import real Atlassian KB articles, check and fix a whole space, or build a demo on an empty site.
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Stack, Inline, Box, Heading, Text, Strong, Select, Label, LoadingButton, SectionMessage, DynamicTable, Link, Lozenge, xcss } from '@forge/react';
+import ForgeReconciler, { Stack, Inline, Box, Heading, Text, Strong, Select, Label, Button, LoadingButton, SectionMessage, DynamicTable, Link, xcss } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { tally, noteable } from '../lib/sweep.js';
+
+const WALL_COUNT = 40;
+const errText = (e) => String((e && e.message) || e).slice(0, 200);
+/** Run fn over items with n calls in flight (the frontend drives the loop; each call is one short resolver run). */
+async function pool(items, n, fn) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: Math.min(n, queue.length) }, async () => { while (queue.length) await fn(queue.shift()); }));
+}
+const pageLink = (p) => p.url || '/wiki/pages/viewpage.action?pageId=' + p.pageId;
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 
 const wrap = xcss({ maxWidth: '960px', padding: 'space.300' });
 const panel = xcss({ borderColor: 'color.border', borderWidth: 'border.width', borderStyle: 'solid', borderRadius: 'border.radius.200', padding: 'space.200' });
@@ -9,33 +20,90 @@ const panel = xcss({ borderColor: 'color.border', borderWidth: 'border.width', b
 const App = () => {
   const [pick, setPick] = useState(null);
   const [space, setSpace] = useState(null);
-  const [scan, setScan] = useState(null);
-  const [scanning, setScanning] = useState(false);
+  const [sweep, setSweep] = useState(null);
   const [proj, setProj] = useState(null);
   const [seedSpace, setSeedSpace] = useState(null);
   const [seed, setSeed] = useState(null);
   const [seeding, setSeeding] = useState(false);
   const [kbSpace, setKbSpace] = useState(null);
   const [kb, setKb] = useState(null);
-  const [importing, setImporting] = useState(false);
+  const [importing, setImporting] = useState(null);
   const [resolved, setResolved] = useState(null);
   useEffect(() => { invoke('pickers').then(setPick); invoke('recentlyResolved').then(setResolved); }, []);
-  const runImport = async () => { setImporting(true); setKb(null); setKb(await invoke('importArticles', { spaceKey: kbSpace.value })); setImporting(false); };
+  const runImport = async () => {
+    setImporting('sample'); setKb(null);
+    try { setKb(await invoke('importArticles', { spaceKey: kbSpace.value })); } catch (e) { setKb({ error: errText(e) }); }
+    setImporting(null);
+  };
+  // 40 articles from the wall, in batches of 4 (each batch is one resolver call, well inside the time limit)
+  const runWallImport = async () => {
+    setImporting('wall'); setKb(null);
+    const B = 4, S = { wall: true, done: 0, total: WALL_COUNT, pages: [] };
+    const push = () => setKb({ ...S, pages: [...S.pages] });
+    const batch = async (from) => {
+      let r;
+      try { r = await invoke('importArticles', { spaceKey: kbSpace.value, set: 'wall', from, count: B }); } catch (e) { r = { error: errText(e) }; }
+      if (r.error) { if (from === 0) S.error = r.error; else S.pages.push({ id: 'batch' + from, error: 'batch ' + (from / B + 1) + ': ' + r.error }); } else { S.total = r.total; S.pages.push(...r.pages); }
+      S.done = Math.min(S.total, S.done + B); push();
+    };
+    push();
+    await batch(0); // creates the parent page once, before the parallel batches
+    if (!S.error) { const froms = []; for (let f = B; f < S.total; f += B) froms.push(f); await pool(froms, 3, batch); }
+    setImporting(null);
+  };
 
   const spaceOpts = (pick?.spaces || []).map((s) => ({ label: s.name + ' (' + s.key + ')', value: s.key }));
   const projOpts = (pick?.projects || []).map((p) => ({ label: p.name + ' (' + p.key + ')', value: p.key }));
 
-  const runScan = async () => { setScanning(true); setScan(null); setScan(await invoke('scanSpace', { spaceKey: space.value })); setScanning(false); };
+  // "Fix a whole space": list every page, then check each one through its own resolver call, counters updating as results land
+  const runSweep = async () => {
+    const S = { phase: 'listing', spaceKey: space.value, pages: [], total: 0 };
+    const push = () => setSweep({ ...S, pages: [...S.pages] });
+    push();
+    let list;
+    try { list = await invoke('listSpacePages', { spaceKey: space.value }); } catch (e) { list = { error: errText(e) }; }
+    if (list.error) { S.phase = 'error'; S.error = list.error; push(); return; }
+    Object.assign(S, { phase: 'checking', total: list.pages.length, more: list.more, spaceName: list.spaceName, keys: list.projectKeys });
+    push();
+    await pool(list.pages, 4, async (p) => {
+      let r;
+      try { r = await invoke('sweepCheck', { pageIds: [p.id], projectKeys: S.keys }); } catch (e) { r = { error: errText(e) }; }
+      const res = r.error ? [{ pageId: p.id, error: r.error }] : r.pages;
+      S.pages.push(...res.map((x) => ({ ...x, title: x.title || p.title })));
+      push();
+    });
+    S.phase = 'checked'; push();
+  };
+  const runFix = async () => {
+    const targets = sweep.pages.filter((p) => !p.error && noteable(p.findings).length);
+    const S = { ...sweep, phase: 'fixing', fix: { done: 0, added: 0, noted: 0, changed: 0, gone: 0, errors: 0, problems: [], target: tally(sweep.pages).notes, pages: targets.length } };
+    const push = () => setSweep({ ...S, fix: { ...S.fix, problems: [...S.fix.problems] } });
+    push();
+    await pool(targets, 3, async (p) => {
+      let r;
+      try { r = await invoke('sweepFix', { pageId: p.pageId, version: p.version, claimIds: noteable(p.findings).map((f) => f.id), projectKeys: S.keys }); } catch (e) { r = { error: errText(e) }; }
+      const F = S.fix;
+      if (r.ok) { F.added += r.added; F.noted += 1; if (r.missed) F.problems.push({ id: p.pageId, title: p.title, text: plural(r.missed, 'note', 'notes') + ' had no place to go; edit the page' }); }
+      else if (r.skipped && /changed/.test(r.reason)) { F.changed += 1; F.problems.push({ id: p.pageId, title: p.title, text: 'skipped: edited since it was checked' }); }
+      else if (r.skipped) { F.gone += 1; F.problems.push({ id: p.pageId, title: p.title, text: 'skipped: ' + r.reason }); }
+      else { F.errors += 1; F.problems.push({ id: p.pageId, title: p.title, text: r.reason || r.error || 'failed' }); }
+      F.done += 1; push();
+    });
+    S.phase = 'fixed'; push();
+  };
   const runSeed = async () => { setSeeding(true); setSeed(null); setSeed(await invoke('seedDemo', { projectKey: proj.value, spaceKey: seedSpace.value })); setSeeding(false); };
 
-  const rows = (scan?.pages || []).map((p) => ({
-    key: p.pageId,
+  const t = sweep ? tally(sweep.pages) : null;
+  const sweepRows = (sweep?.pages || []).filter((p) => !p.error).flatMap((p) => p.findings.map((f) => ({
+    key: p.pageId + f.id,
     cells: [
-      { key: 't', content: p.url ? <Link href={p.url} openNewTab>{p.title}</Link> : p.title },
-      { key: 'd', content: p.summary.disagree ? <Lozenge appearance={p.summary.serious ? 'removed' : 'moved'}>{p.summary.disagree + ' disagree'}</Lozenge> : <Lozenge appearance="success">matches</Lozenge> },
-      { key: 'e', content: p.top[0] ? <Text size="small">{(p.top[0].result.key || p.top[0].keys[0]) + ': page "' + p.top[0].result.says + '" · Jira ' + p.top[0].result.jira}</Text> : <Text size="small">{p.summary.agree + (p.summary.agree === 1 ? ' statement checked, true' : ' statements checked, all true')}</Text> },
+      { key: 'a', content: <Link href={pageLink(p)} openNewTab>{p.title}</Link> },
+      { key: 's', content: <Text size="small">{'"' + f.says + '"'}</Text> },
+      { key: 'k', content: f.issueUrl ? <Link href={f.issueUrl} openNewTab>{f.key}</Link> : <Text size="small">{f.key}</Text> },
+      { key: 'j', content: <Text size="small">{f.jira}</Text> },
     ],
-  }));
+  })));
+  const sweepBusy = sweep && ['listing', 'checking', 'fixing'].includes(sweep.phase);
 
   return (
     <Box xcss={wrap}>
@@ -47,12 +115,18 @@ const App = () => {
         <Box xcss={panel}>
           <Stack space="space.150">
             <Heading size="small">Try it on real Atlassian KB articles</Heading>
-            <Text size="small" color="color.text.subtle">Copies a handful of public articles from confluence.atlassian.com (with their source links) into a space you choose. Each one tells readers a bug is open or still tracked; Atlassian's public Jira says otherwise. Open one and the banner shows it. Every doc set drifts; Atlassian's is the largest public one.</Text>
+            <Text size="small" color="color.text.subtle">Copies public articles from confluence.atlassian.com (with their source links) into a space you choose. Each one tells readers a bug is open or still tracked; Atlassian's public Jira says otherwise. Open one and the banner shows it. "From the wall" brings 40 more, across Jira, Jira Service Management, Confluence, Bitbucket, Bamboo and Crowd, so "Fix a whole space" below has a real KB to work on.</Text>
             <Inline space="space.100" alignBlock="end" shouldWrap>
               <Box xcss={xcss({ width: '320px' })}><Label labelFor="kbs">Space</Label><Select inputId="kbs" options={spaceOpts} value={kbSpace} onChange={setKbSpace} isLoading={!pick} placeholder="Choose a space" /></Box>
-              <LoadingButton appearance="primary" isDisabled={!kbSpace} isLoading={importing} onClick={runImport}>Import articles</LoadingButton>
+              <LoadingButton appearance="primary" isDisabled={!kbSpace || (importing && importing !== 'sample')} isLoading={importing === 'sample'} onClick={runImport}>Import articles</LoadingButton>
+              <LoadingButton isDisabled={!kbSpace || (importing && importing !== 'wall')} isLoading={importing === 'wall'} onClick={runWallImport}>{'Import ' + WALL_COUNT + ' real articles from the wall'}</LoadingButton>
             </Inline>
             {kb?.error ? <SectionMessage appearance="error" title="Couldn't import"><Text>{kb.error}</Text></SectionMessage> : null}
+            {kb?.wall && !kb.error ? (() => {
+              const made = kb.pages.filter((p) => p.pageId);
+              const failed = kb.pages.filter((p) => p.error);
+              return <Text><Strong>{'Imported ' + made.length + ' of ' + kb.total}</Strong>{(made.filter((p) => p.existed).length ? ' (' + made.filter((p) => p.existed).length + ' already here)' : '') + (failed.length ? ' · ' + failed.length + ' failed' : '') + (kb.done < kb.total ? ' · working…' : ' · done')}</Text>;
+            })() : null}
             {kb && !kb.error ? (
               <Stack space="space.050">
                 {kb.pages.map((p) => <Text key={p.id} size="small">{p.pageId ? <Link href={'/wiki/pages/viewpage.action?pageId=' + p.pageId} openNewTab>{p.title}</Link> : null}{p.error ? (p.title || p.id) + ': ' + p.error : p.existed ? ' (already here)' : ''}</Text>)}
@@ -62,17 +136,50 @@ const App = () => {
         </Box>
         <Box xcss={panel}>
           <Stack space="space.150">
-            <Heading size="small">Check a space</Heading>
-            <Text size="small" color="color.text.subtle">Checks the 25 most recently edited pages, as you (you only see what you can read).</Text>
+            <Heading size="small">Fix a whole space</Heading>
+            <Text size="small" color="color.text.subtle">Checks every page in the space (up to 500), as you: what each one says about Jira work, against Jira, including Atlassian's public Jira for KB articles. Then one click adds a dated fixed-in note under every stale bug-state line. Nothing changes until you click.</Text>
             <Inline space="space.100" alignBlock="end" shouldWrap>
               <Box xcss={xcss({ width: '320px' })}><Label labelFor="sp">Space</Label><Select inputId="sp" options={spaceOpts} value={space} onChange={setSpace} isLoading={!pick} placeholder="Choose a space" /></Box>
-              <LoadingButton appearance="primary" isDisabled={!space} isLoading={scanning} onClick={runScan}>Check pages</LoadingButton>
+              <LoadingButton appearance="primary" isDisabled={!space || sweepBusy} isLoading={sweep?.phase === 'listing' || sweep?.phase === 'checking'} onClick={runSweep}>Check every article</LoadingButton>
             </Inline>
-            {scan?.error ? <SectionMessage appearance="error"><Text>{scan.error}</Text></SectionMessage> : null}
-            {scan && !scan.error ? (
-              <Stack space="space.100">
-                <Text><Strong>{(scan.pages.filter((p) => p.summary.disagree).length) + ' of ' + scan.scanned + ' pages'}</Strong>{' say something Jira disagrees with. ' + scan.withClaims + ' make statements about Jira work.'}</Text>
-                <DynamicTable head={{ cells: [{ key: 't', content: 'Page' }, { key: 'd', content: 'Against Jira' }, { key: 'e', content: 'Worst statement' }] }} rows={rows} emptyView="No page in this space makes a statement about Jira work." />
+            {sweep?.phase === 'error' ? <SectionMessage appearance="error" title="Couldn't list the pages"><Text>{sweep.error}</Text></SectionMessage> : null}
+            {sweep?.phase === 'listing' ? <Text size="small">Listing the pages in this space…</Text> : null}
+            {sweep && t && sweep.phase !== 'listing' && sweep.phase !== 'error' ? (
+              <Stack space="space.150">
+                <Inline space="space.400" shouldWrap>
+                  <Text>{'Articles checked '}<Strong>{t.checked + ' of ' + sweep.total}</Strong></Text>
+                  <Text>{'Statements Jira contradicts: '}<Strong>{String(t.contradicted)}</Strong></Text>
+                  <Text>{'Articles affected: '}<Strong>{String(t.affected)}</Strong></Text>
+                  {t.errors ? <Text>{"Couldn't check: "}<Strong>{String(t.errors)}</Strong></Text> : null}
+                </Inline>
+                {sweep.more ? <Text size="small" color="color.text.subtlest">This space has more than 500 pages; the first 500 are checked.</Text> : null}
+                {t.contradicted > t.notes ? <Text size="small" color="color.text.subtlest">{plural(t.contradicted - t.notes, 'statement is', 'statements are') + ' not a KB bug-state line (status, release, owner or date): fix those from the page\'s Driftcheck report.'}</Text> : null}
+                {sweepRows.length ? <DynamicTable head={{ cells: [{ key: 'a', content: 'Article' }, { key: 's', content: 'Page says' }, { key: 'k', content: 'Work item' }, { key: 'j', content: 'Jira says' }] }} rows={sweepRows} rowsPerPage={10} /> : null}
+                {sweep.phase === 'checked' && !t.contradicted ? <SectionMessage appearance="success" title="Every page matches Jira"><Text>{'Checked ' + plural(t.checked, 'page', 'pages') + '; nothing Jira contradicts.'}</Text></SectionMessage> : null}
+                {sweep.phase === 'checked' && t.notes ? (
+                  <Inline><Button appearance="primary" onClick={() => setSweep({ ...sweep, phase: 'confirm' })}>{'Add fixed-in notes to all ' + plural(t.noteArticles, 'article', 'articles')}</Button></Inline>
+                ) : null}
+                {sweep.phase === 'confirm' ? (
+                  <SectionMessage appearance="warning" title={'Add ' + plural(t.notes, 'fixed-in note', 'fixed-in notes') + ' on ' + plural(t.noteArticles, 'article', 'articles') + '?'}>
+                    <Text>{'Each article gets a dated note under its stale line, saying what Jira says, and is saved as one new page version (you can roll it back from page history). Articles edited since this check are skipped. Status, release, owner and date statements are not touched.'}</Text>
+                    <Inline space="space.100">
+                      <Button appearance="primary" onClick={runFix}>{'Add ' + plural(t.notes, 'note', 'notes')}</Button>
+                      <Button appearance="subtle" onClick={() => setSweep({ ...sweep, phase: 'checked' })}>Cancel</Button>
+                    </Inline>
+                  </SectionMessage>
+                ) : null}
+                {sweep.fix ? (
+                  <Stack space="space.100">
+                    <Text>{'Notes added: '}<Strong>{sweep.fix.added + ' of ' + sweep.fix.target}</Strong>{' · articles done ' + sweep.fix.done + ' of ' + sweep.fix.pages}</Text>
+                    {sweep.phase === 'fixed' ? (
+                      <SectionMessage appearance={sweep.fix.added ? 'success' : 'warning'}>
+                        <Text>{'Added ' + plural(sweep.fix.added, 'fixed-in note', 'fixed-in notes') + ' on ' + plural(sweep.fix.noted, 'article', 'articles') + '. Each is a page version you can roll back.' + (sweep.fix.changed ? ' Skipped ' + plural(sweep.fix.changed, 'article', 'articles') + ' edited since the check.' : '') + (sweep.fix.gone ? ' ' + plural(sweep.fix.gone, 'article was', 'articles were') + ' no longer stale.' : '') + (sweep.fix.errors ? ' ' + plural(sweep.fix.errors, 'article', 'articles') + ' failed (below).' : '')}</Text>
+                      </SectionMessage>
+                    ) : null}
+                    {sweep.fix.problems.map((p) => <Text key={p.id} size="small">{p.title + ': ' + p.text}</Text>)}
+                  </Stack>
+                ) : null}
+                {(sweep.pages || []).filter((p) => p.error).map((p) => <Text key={'e' + p.pageId} size="small" color="color.text.subtlest">{"Couldn't check " + (p.title || p.pageId) + ': ' + p.error}</Text>)}
               </Stack>
             ) : null}
           </Stack>
