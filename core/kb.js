@@ -1,0 +1,250 @@
+// Knowledge-base claims: what a sentence in a doc or KB article says about a bug's state,
+// and whether the work item on Jira contradicts it for this page's readers (version-aware).
+
+// ---- page version from a versioned doc space key (confluence.atlassian.com conventions) ----
+const SPACE_PRODUCT = [
+  [/^(adminjiraserver|jiracoreserver|jirasoftwareserver|jiraserver|jirasoftware|jiracore)/i, ['JRASERVER', 'JSWSERVER'], 'Jira'],
+  [/^(servicedeskserver|servicemanagementserver)/i, ['JSDSERVER'], 'Jira Service Management'],
+  [/^conf(?=\d)/i, ['CONFSERVER'], 'Confluence'],
+  [/^bamboo(?=\d)/i, ['BAM'], 'Bamboo'],
+  [/^bitbucketserver(?=\d)/i, ['BSERV'], 'Bitbucket'],
+  [/^crowd(?=\d)/i, ['CWD'], 'Crowd'],
+];
+export function pageVersion(spaceKey) {
+  if (!spaceKey) return null;
+  const m = /^([A-Za-z]+?)(\d{2,4})(?:[A-Za-z]*)$/.exec(spaceKey);
+  if (!m) return null;
+  const sp = SPACE_PRODUCT.find(([re]) => re.test(spaceKey));
+  if (!sp) return null;
+  const d = m[2]; let major, minor;
+  if (d[0] === '0') { major = +d[1]; minor = +(d.slice(2) || 0); }
+  else if (d.length === 2) { major = +d[0]; minor = +d[1]; }
+  else if (d.length === 4) { major = +d.slice(0, 2); minor = +d[2]; }
+  else if (/^1[0-2]/.test(d)) { major = +d.slice(0, 2); minor = +d.slice(2); }
+  else { major = +d[0]; minor = +d.slice(1); }
+  return { product: sp[2], projects: sp[1], major, minor, label: sp[2] + ' ' + major + '.' + minor };
+}
+
+// ---- versions ----
+export function parseVer(s) {
+  const m = /(\d+)\.(\d+)(?:\.(\d+))?/.exec(String(s || ''));
+  return m ? [+m[1], +m[2], +(m[3] || 0)] : null;
+}
+export function cmpVer(a, b) { for (let i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0); return 0; }
+
+// ---- Jira side ----
+const FIXED_RES = /^(fixed|done|implemented|resolved|released|delivered)$/i;
+const UNFIXED_RES = /^(won'?t fix|won'?t do|timed out|obsolete|low engagement|not a bug|cannot reproduce|answered|invalid|incomplete|handled by support|not being considered)$/i;
+const MOVED_RES = /^(duplicate|tracked elsewhere)$/i;
+export function ticketState(raw) {
+  if (!raw || !raw.fields) return { known: false };
+  const f = raw.fields;
+  const res = f.resolution?.name || null;
+  const fixVersions = (f.fixVersions || []).map((v) => ({ name: v.name, date: v.releaseDate || null, ver: parseVer(v.name) }));
+  const state = !res ? 'open' : FIXED_RES.test(res) ? 'fixed' : UNFIXED_RES.test(res) ? 'closed-unfixed' : MOVED_RES.test(res) ? 'moved' : 'closed-other';
+  return { known: true, key: raw.key, summary: f.summary, type: f.issuetype?.name, status: f.status?.name, resolution: res, resolved: f.resolutiondate ? f.resolutiondate.slice(0, 10) : null, fixVersions, state };
+}
+
+// ---- the sentence side ----
+// claims that the work item is still unresolved, in the present tense
+const OPEN = [
+  /\b(is|are|'s|it's|issue's|bug's|this's)\s+(currently\s+|still\s+)?(being\s+)?tracked\b/i,
+  /\b(currently|still)\s+(being\s+)?tracked\b/i,
+  /\bbeing\s+tracked\b/i,
+  /\btracked\s+(as|in|under|on|at|by|here|via)\b(?![^.]*\b(was|were|got)\s+(fixed|resolved))/i,
+  /\b(an?|the)\s+open\s+(issue|bug|defect|problem|request)\b/i,
+  /\b(this|there)\s+is\s+(a|an|currently\s+a|currently\s+an)\s+(known\s+)?(bug|issue|defect|problem)\b/i,
+  /\b(a|an|the)\s+known\s+(bug|issue|defect|problem|limitation)\b/i,
+  /\bknown\s+(bug|issue|defect|problem)s?\s+(tracked|reported|logged|raised)\b/i,
+  /\b(has|have)\s+not\s+(yet\s+)?been\s+(fixed|resolved|addressed|implemented)\b/i,
+  /\b(is|are)\s+not\s+(yet\s+)?(fixed|resolved|addressed|implemented|supported)\s+(yet|at\s+the\s+moment|currently)\b/i,
+  /\bno\s+(fix|resolution|solution)\s+(is\s+)?(currently\s+)?(available|yet|at\s+this\s+time)\b/i,
+  /\b(until|before)\s+(this|the|a)\s+(bug|issue|fix|problem|ticket|suggestion|feature)\s+(is|gets|has\s+been)\s+(fixed|resolved|implemented|addressed|released)/i,
+  /\b(awaiting|waiting\s+for)\s+(a\s+)?fix\b/i,
+  /\bplease\s+(vote|watch|monitor|track)\b/i,
+  /\bplease\s+follow\s+(this|the|that)\s+(bug|issue|ticket|suggestion|feature\s+request|request)\b/i,
+  /\bvote\s+(for|on)\s+(this|the|it)\b/i,
+  /\b(watch|follow|monitor)\s+(this|the)\s+(bug|issue|ticket|suggestion|feature\s+request)\b[^.]*\b(updates|progress|fix|status)\b/i,
+  /\bfor\s+(further\s+)?(updates|progress)\b/i,
+  /\b(we\s+are|team\s+is|developers\s+are)\s+(currently\s+)?(working|investigating|looking)\b/i,
+  /\b(there\s+is|we\s+have)\s+(a|an)\s+(open\s+)?(feature\s+request|suggestion|improvement\s+request)\b/i,
+  /\b(feature\s+request|suggestion)\s+(is\s+)?(currently\s+)?(open|being\s+tracked|tracked|raised)\b/i,
+  /\b(is|are)\s+(currently\s+)?not\s+(yet\s+)?(supported|possible|available)\b/i,
+  /\bcurrently\s+(no|not)\b/i,
+  /\b(an?|the)\s+open\s+(feature\s+request|suggestion|improvement(\s+request)?|bug\s+report|ticket)\b/i,
+  /\b(there\s+is|we\s+have)\s+(an?\s+)?(open\s+|known\s+)?(bug(\s+report|\s+ticket)?|feature\s+request|suggestion|improvement(\s+request)?)\b/i,
+  /\bwe\s+have\s+(the\s+)?(below|following)\s+(feature\s+request|suggestion|improvement|bug)/i,
+  /\b(has\s+been|have\s+been|was)\s+(raised|opened|filed|created|logged)\s+to\s+(fix|correct|implement|improve|track|resolve)\b/i,
+  /\bopened\s+an?\s+(improvement|feature)\s+request\b/i,
+  /\bwhen\b[^.]{0,80}\bis\s+(resolved|fixed|implemented)\b/i,
+  /\bwill\s+be\s+(fixed|resolved|provided|providing|shipped|addressed|implemented|available)\b/i,
+  /\b(are|is|'re)\s+going\s+to\s+(ship|fix|provide|implement|release)\b/i,
+  /\bin\s+the\s+near\s+future\b/i,
+  /\bworking\s+(to|towards|on)\s+(address|fix|resolv|improv|a\s+fix|automat)/i,
+  /\b(we\s+are|we're)\s+aware\s+of\s+(this|these|the)\b/i,
+  /\bcurrently,?\s+(we\s+have|there\s+is|being\s+affected|affected|will\s+not|does\s+not|doesn't|cannot|can't)\b/i,
+  /\b(is|are)\s+(also\s+)?(currently\s+)?not\s+(yet\s+)?(supported|possible|available)\b/i,
+  /\bnot\s+support(ed)?\b[^.]{0,60}\byet\b/i,
+  /\b(an?\s+)?unresolved\s+(bug|issue|problem)\b/i,
+  /\bstill\s+(an?\s+)?(open|unresolved)\b/i,
+  /\btracks\s+(the\s+)?(implementation|fix|progress|this|work)\b/i,
+  /\bplease\s+(add\s+a\s+comment|comment)\b[^.]{0,60}\b(request|issue|ticket|suggestion)\b/i,
+  /\bwe\s+are\s+planning\b/i,
+  /\bworkaround\s+for\s+the\s+(feature\s+request|bug|suggestion|issue)\b/i,
+  /\b(be|is|are)\s+aware\s+of\s+(the|this)\s+(bug|issue)\b/i,
+  /\b(affects?|affected|impacts?)\b[^.]{0,40}\b\d+(\.\d+)*\s*(\+|and\s+(higher|later|above|newer))/i,
+  /\b(track|follow|monitor|watch)\b[^.]{0,30}\b(progress|resolution|status|updates)\b/i,
+  /\b(keep\s+watch|voting\s+(and|or)\s+watching|vote\s+(for|on)\b[^.]{0,40}\bto\s+be\s+(resolved|fixed|implemented))/i,
+  /\b(is|are)\s+(currently\s+)?(under\s+review|being\s+(investigated|discussed|reviewed|worked\s+on|considered|addressed))\b/i,
+  /\bwe\s+are\s+(currently\s+)?(tracking|facing|aware)\b/i,
+  /\bin\s+the\s+meantime\b/i,
+  /\b(intends?\s+to|would|will)\s+(improve|change|address|fix|help|enable|resolve|rectif)/i,
+  /\b(a\s+)?feature\s+(is\s+)?open\b/i,
+  /\bonce\s+we\s+(have\s+)?(completed|implemented|fixed|resolved|released)\b/i,
+  /\bwill\s+be\s+(present|rectified|resolved)\b/i,
+  /\bworking\s+on\s+a\s+(permanent\s+)?(fix|solution)\b|\bfor\s+working\s+on\s+a\s+permanent\b/i,
+  /\b(probably|likely|may\s+be)\s+(you'?re\s+)?(running\s+into|hitting|impacted\s+by|affected\s+by)\s+(this|the)\s+(bug|issue)\b/i,
+  /\bwe\s+aim\s+to\s+(have\s+)?(a\s+)?fix\b/i,
+  /\bwhile\b[^.]{0,120}\b(isn'?t|is\s+not|hasn'?t\s+been|has\s+not\s+been)\s+(implemented|fixed|resolved|released)\b/i,
+  /\b(there\s+are|is)\s+(also\s+)?(a\s+)?known\s+(issues?|bugs?|problems?)\b/i,
+  /\b(an?\s+)?existing\s+(suggestion|feature\s+request|improvement\s+request|bug)\b/i,
+  /\brequest\s+the\s+ability\b|\bto\s+request\s+(this|the)\b/i,
+];
+const UNBOUNDED = /\b(affects?|affected|impacts?)\b[^.]{0,40}\b\d+(\.\d+)*\s*(\+|and\s+(higher|later|above|newer))/i;
+const RETRACTED = /\b(erroneously|incorrectly|mistakenly|wrongly)\s+(marked|listed|reported)\b/i;
+const POINTER = /^\s*(please\s+)?(see|refer\s+to|check)\b|for\s+(more\s+)?(information|details)\b/i;
+const NEXT_CLAIM = /\bplease\s+(vote|watch)\b|\bvote\s+(on|for)\s+(this|it)\b|\bwatch\s*list\b|\buntil\s+(these|this|it|the\s+(underlying|bug|issue|request))\b/i;
+// the sentence or its neighbours already note a fix / state
+const NOTED = /\b(fixed|resolved|implemented|addressed|shipped|released|available|introduced|added|delivered|included)\s+(in|on|as\s+of|from|since|with)\b|\bhas\s+been\s+(fixed|resolved|implemented|addressed|released|closed)|\bwas\s+(fixed|resolved|implemented|addressed|closed)|\b(and|or)\s+(later|higher|above|newer)\b|\bupgrade\s+to\b|\bnow\s+(fixed|possible|available|supported)\b|\bas\s+of\s+(jira|confluence|bamboo|bitbucket|crowd|version|v?\d)|\bfix(ed)?\s+version|\bwon'?t\s+fix|\bclosed\s+as\b|\bno\s+longer\b|\bnot\s+reproducible\b|\bdeprecated\b|\bstarting\s+(with\s+|from\s+|in\s+)?(jira|confluence|bamboo|bitbucket|crowd|version|v?\d)|\bhas\s+been\s+tracked\b/i;
+// past-tense or conditional framing: about older versions, not a claim about today
+const SCOPED = /\b(versions?\s+(lower|earlier|older|prior|before|below)|(lower|earlier|older)\s+than|prior\s+to|before\s+(jira|confluence|bamboo|bitbucket|crowd|version|v?\d)|if\s+you\s+are\s+(on|using|running)|affected\s+versions?|affects?\s+(jira|confluence|bamboo|bitbucket|crowd|versions?|v?\d)|up\s+to\s+(version\s+)?\d|\d+\.\d+(\.\d+)?\s*(and|or)\s*(earlier|lower|older|below)|\bwas\s+(a\s+)?(known\s+)?(bug|issue|tracked)|\bwere\s+tracked|\bused\s+to\b|\bhistorically\b)/i;
+const STATED_FIX = /\b(?:fixed|resolved|implemented|addressed|available)\s+(?:in|on|as\s+of|from|since)\s+(?:(?:jira|confluence|bamboo|bitbucket|crowd|jsm|service\s+management|version|data\s+center|server|software|core)\s+)*v?(\d+\.\d+(?:\.\d+)?)/gi;
+
+export function claimOf(sentence) {
+  const s = sentence || '';
+  const open = OPEN.find((re) => re.test(s));
+  const unb = UNBOUNDED.test(s);
+  return { open: !!open, cue: open ? (s.match(open) || [''])[0] : null, noted: unb ? /\b(fixed|resolved)\s+in\b/i.test(s) : NOTED.test(s), scoped: unb ? false : SCOPED.test(s), statedFix: RETRACTED.test(s) ? [] : [...s.matchAll(STATED_FIX)].map((m) => m[1]) };
+}
+
+function lineOf(v) { return v ? v[0] + '.' + v[1] : null; }
+function fixText(st) {
+  const vs = st.fixVersions.filter((v) => v.ver);
+  if (!vs.length) return st.fixVersions.some((v) => /cloud/i.test(v.name)) ? 'fixed in Cloud' : (st.resolution + (st.resolved ? ' on ' + st.resolved : ''));
+  return 'fixed in ' + vs.map((v) => v.name).join(', ') + (st.resolved ? ' (resolved ' + st.resolved + ')' : '');
+}
+// promises of pending work: contradicted when the item is closed without a fix
+const PENDING = /\b(tracked|tracking|tracks|vote|watch|monitor|follow|until|yet|planned|planning|will\s+be|going\s+to|working|investigating|awaiting|waiting|for\s+(further\s+)?(updates|progress)|near\s+future|being\s+affected)\b/i;
+const KNOWN_HEAD = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i;
+const isCloudProj = (p) => /CLOUD$/.test(p);
+const CLOUD_ONLY = /platform\s+notice:?\s*cloud|cloud\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+cloud\s+platform/i;
+const DC_ONLY = /platform\s+notice:?\s*(data\s+center|server)|(data\s+center|server)(\s+and\s+(data\s+center|server))?\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+(data\s+center|server)/i;
+/** 'cloud' | 'dc' | null from the space, title and the page's platform notice */
+export function pagePlatform(space, title, text = '') {
+  if (/^(CLOUDKB|JIRACLOUD|CONFCLOUD|automationkb)/i.test(space || '')) return 'cloud';
+  const head = (text || '').slice(0, 1500);
+  if (CLOUD_ONLY.test(head)) return 'cloud';
+  if (DC_ONLY.test(head)) return 'dc';
+  if (pageVersion(space)) return 'dc';
+  if (/\bcloud\b/i.test(title || '') && !/server|data\s+center/i.test(title || '')) return 'cloud';
+  if (/server|data\s+center/i.test(title || '')) return 'dc';
+  return null;
+}
+/** version of a release-notes / EAP page from its title, in an unversioned space */
+export function titleVersion(space, title) {
+  const m = /^(Jira|Confluence|Bamboo|Bitbucket|Crowd|Jira Service Management)[^\d]{0,40}?(\d+)\.(\d+)(?:\.(\d+))?[^.]*\b(release\s+notes|EAP|upgrade\s+notes)/i.exec(title || '');
+  if (!m) return null;
+  const prod = { jira: ['JRASERVER', 'JSWSERVER'], confluence: ['CONFSERVER'], bamboo: ['BAM'], bitbucket: ['BSERV'], crowd: ['CWD'], 'jira service management': ['JSDSERVER'] }[m[1].toLowerCase()];
+  return prod ? { product: m[1], projects: prod, major: +m[2], minor: +m[3], patch: m[4] != null ? +m[4] : null, label: m[1] + ' ' + m[2] + '.' + m[3] + (m[4] != null ? '.' + m[4] : ''), releaseNotes: true } : null;
+}
+
+/** Is the item fixed for readers of page version pv (same line, or every fix line older)? */
+export function fixedFor(st, pv) {
+  const vers = st.fixVersions.filter((v) => v.ver);
+  if (!pv) return vers.length ? { yes: true, from: vers } : { yes: st.state === 'fixed', from: [] };
+  if (!vers.length) return { yes: null, from: [] };
+  const same = vers.filter((v) => v.ver[0] === pv.major && v.ver[1] === pv.minor);
+  if (same.length) return { yes: true, from: same, sameLine: true };
+  if (vers.every((v) => cmpVer([v.ver[0], v.ver[1], 0], [pv.major, pv.minor, 0]) < 0)) return { yes: true, from: vers };
+  return { yes: false, from: vers };
+}
+
+/**
+ * unit: {sentence, prev, next, keys, space, heading, title}
+ * tickets: {KEY: raw jira issue}
+ * pageText: whole page text (optional) — a full fix version (x.y.z) named anywhere on the page counts as noted
+ * returns one finding per key that Jira contradicts, else []
+ */
+export function judgeKb(unit, tickets, pageText = '') {
+  // the ticket's own summary is quoted in the sentence; its words describe the symptom, not the state
+  let s = unit.sentence || '';
+  for (const k of unit.keys) { const sum = tickets[k]?.fields?.summary; if (sum && sum.length > 8) { const i = s.toLowerCase().indexOf(sum.toLowerCase().slice(0, 60)); if (i >= 0) s = s.slice(0, i) + ' ' + s.slice(i + sum.length); } }
+  let c = claimOf(s);
+  // "tracked in the following bug:" + "KEY - summary": the claim sits in the line before
+  const prevLead = unit.prev && (/:\s*$/.test(unit.prev) || /\b(following|below|here)\b[^.]{0,20}$/i.test(unit.prev)) && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev) ? claimOf(unit.prev) : null;
+  if (!c.open && prevLead && prevLead.open && !prevLead.noted && !prevLead.scoped) c = { ...c, open: true, cue: prevLead.cue, pendingCue: PENDING.test(unit.prev) };
+  if (!c.open && unit.prev && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev) && POINTER.test(s)) { const pc = claimOf(unit.prev); if (pc.open && !pc.noted && !pc.scoped && /\bcurrently\b|\bnot\s+(yet|possible|supported)|\bno\s+workaround\b/i.test(unit.prev)) c = { ...c, open: true, cue: pc.cue }; }
+  if (!c.open && unit.next && !/[A-Z][A-Z0-9]+-\d+/.test(unit.next) && NEXT_CLAIM.test(unit.next)) c = { ...c, open: true, cue: (unit.next.match(NEXT_CLAIM) || [''])[0], pendingCue: true, nextClaim: true };
+  const headOpen = !c.open && KNOWN_HEAD.test(unit.heading || '') && (/^[A-Z][A-Z0-9]+-\d+\b/.test(s.trim()) || POINTER.test(s));
+  if (headOpen) c = { ...c, open: true, cue: unit.heading };
+  if (!c.open && !c.statedFix.length) return [];
+  const pending = c.pendingCue || PENDING.test(c.cue || '') || PENDING.test(s);
+  const pv0 = pageVersion(unit.space) || titleVersion(unit.space, unit.title);
+  const plat = pagePlatform(unit.space, unit.title, pageText);
+  const out = [];
+  for (const key of unit.keys) {
+    const st = ticketState(tickets[key]);
+    if (!st.known || st.state === 'moved' || st.state === 'closed-other') continue;
+    const proj = key.split('-')[0];
+    if (isCloudProj(proj) ? plat === 'dc' : plat === 'cloud') continue; // Cloud ticket on a DC-only page (or the reverse): not comparable
+    const pv = pv0 && pv0.projects.includes(proj) ? pv0 : null;
+    // release notes listing an item fixed in this very release
+    if (pv && pv.releaseNotes && st.fixVersions.some((v) => v.ver && v.ver[0] === pv.major && v.ver[1] === pv.minor && (pv.patch != null ? v.ver[2] === pv.patch : /\b(fixed|resolved|closed)\b/i.test(unit.heading || '')))) continue;
+    // ---- stated fix version vs Jira ----
+    if (c.statedFix.length && !c.open) {
+      if (st.state === 'closed-unfixed' || st.state === 'open') {
+        out.push({ key, kind: 'says-fixed-but-not-fixed', severity: 2, says: 'fixed in ' + c.statedFix[0], jira: st.state === 'open' ? st.status + ' (unresolved)' : 'closed as ' + st.resolution, why: 'The page says ' + key + ' is fixed in ' + c.statedFix[0] + '; Jira ' + (st.state === 'open' ? 'still shows it unresolved (' + st.status + ')' : 'closed it as ' + st.resolution) + '.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });
+        continue;
+      }
+      const vers = st.fixVersions.filter((v) => v.ver);
+      if (st.state === 'fixed' && vers.length) {
+        for (const sv of c.statedFix) {
+          const p = parseVer(sv); if (!p) continue;
+          if (vers.some((v) => cmpVer(v.ver, p) === 0)) continue;
+          const same = vers.filter((v) => v.ver[0] === p[0] && v.ver[1] === p[1]);
+          const earlierThanLine = same.length && same.every((v) => cmpVer(v.ver, p) > 0);
+          const lineMissing = !same.length && vers.every((v) => cmpVer([v.ver[0], v.ver[1], 0], [p[0], p[1], 0]) > 0);
+          if (earlierThanLine || lineMissing) {
+            const real = same.length ? same : vers;
+            out.push({ key, kind: 'fixed-version-mismatch', severity: 1, says: 'fixed in ' + sv, jira: 'fixed in ' + real.map((v) => v.name).join(', '), why: 'The page says ' + key + ' is fixed in ' + sv + '; Jira lists the fix in ' + real.map((v) => v.name).join(', ') + ', so readers on ' + sv + ' still have the bug.', applies: 'Readers on ' + sv + ' up to ' + real[0].name + '.', ticket: st, pageVersion: pv?.label || null });
+            break;
+          }
+        }
+      }
+      continue;
+    }
+    if (!c.open || c.noted || c.scoped) continue;
+    if (!c.nextClaim && NOTED.test(unit.next || '')) continue;
+    if (st.state === 'open') continue;
+    if (st.state === 'fixed') {
+      const vers = st.fixVersions.filter((v) => v.ver);
+      if (pageText && vers.some((v) => /\d+\.\d+\.\d+/.test(v.name) && pageText.includes(v.name))) continue;
+      const ff = fixedFor(st, pv);
+      if (!ff.yes) continue; // correct for this version's readers, or unknown
+      const from = ff.sameLine ? ff.from[0].name : null;
+      out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, jira: fixText(st),
+        why: (pv ? 'This is the ' + pv.label + ' documentation. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.',
+        applies: pv ? 'Readers on ' + pv.label + (from ? ' from ' + from : '') + ' have the fix.' : (vers.length ? 'Readers on ' + vers.map((v) => v.name).join(' / ') + ' or later have the fix; on earlier versions the workaround still applies.' : 'Readers on current releases have the fix.'),
+        ticket: st, pageVersion: pv?.label || null });
+    } else if (st.state === 'closed-unfixed' && pending) {
+      out.push({ key, kind: 'says-tracked-but-closed-unfixed', severity: 2, says: c.cue, jira: 'closed as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : ''), why: 'The article points readers to ' + key + ' as pending work; Jira closed it as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming from it.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });
+    }
+  }
+  return out;
+}
+
+export function fixedInNote(f) {
+  if (f.kind === 'says-open-but-fixed') return 'Update (Driftcheck, ' + new Date().toISOString().slice(0, 10) + '): ' + f.key + ' is ' + f.jira + ' on Jira. ' + (f.applies || '');
+  if (f.kind === 'says-tracked-but-closed-unfixed') return 'Update (Driftcheck, ' + new Date().toISOString().slice(0, 10) + '): ' + f.key + ' was closed as ' + f.ticket.resolution + (f.ticket.resolved ? ' on ' + f.ticket.resolved : '') + '; no fix is planned under it.';
+  return 'Update (Driftcheck): ' + f.why;
+}
