@@ -65,7 +65,7 @@ const App = () => {
     if (list.error) { S.phase = 'error'; S.error = list.error; push(); return; }
     Object.assign(S, { phase: 'checking', total: list.pages.length, more: list.more, spaceName: list.spaceName, keys: list.projectKeys });
     push();
-    await pool(list.pages, 4, async (p) => {
+    await pool(list.pages, 8, async (p) => {
       let r;
       try { r = await invoke('sweepCheck', { pageIds: [p.id], projectKeys: S.keys }); } catch (e) { r = { error: errText(e) }; }
       const res = r.error ? [{ pageId: p.id, error: r.error }] : r.pages;
@@ -79,7 +79,7 @@ const App = () => {
     const S = { ...sweep, phase: 'fixing', fix: { done: 0, added: 0, noted: 0, changed: 0, gone: 0, errors: 0, problems: [], target: tally(sweep.pages).notes, pages: targets.length } };
     const push = () => setSweep({ ...S, fix: { ...S.fix, problems: [...S.fix.problems] } });
     push();
-    await pool(targets, 3, async (p) => {
+    await pool(targets, 8, async (p) => {
       let r;
       try { r = await invoke('sweepFix', { pageId: p.pageId, version: p.version, claimIds: noteable(p.findings).map((f) => f.id), projectKeys: S.keys }); } catch (e) { r = { error: errText(e) }; }
       const F = S.fix;
