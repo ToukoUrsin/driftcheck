@@ -194,7 +194,7 @@ http.createServer(async (req, res) => {
       const ip = String(req.headers['fly-client-ip'] || req.socket.remoteAddress);
       if (limited(ip)) return send(res, 429, { error: 'Too many checks from your address. Wait a minute.' });
       try { return send(res, 200, await checkKbLive(u.searchParams.get('url'))); }
-      catch (e) { return send(res, e.user ? e.status : 502, { error: e.user ? e.message : e.status === 404 ? 'No public page at that address.' : 'Atlassian did not answer in time. Try again in a moment.' }); }
+      catch (e) { return send(res, e.user ? e.status : e.status === 404 ? 404 : 502, { error: e.user ? e.message : e.status === 404 ? 'No public page at that address.' : 'Atlassian did not answer in time. Try again in a moment.' }); }
     }
     if (u.pathname === '/api/check') {
       const ip = String(req.headers['fly-client-ip'] || req.socket.remoteAddress);

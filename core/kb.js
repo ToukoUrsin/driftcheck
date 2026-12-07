@@ -177,6 +177,13 @@ export function fixedFor(st, pv) {
  * pageText: whole page text (optional) — a full fix version (x.y.z) named anywhere on the page counts as noted
  * returns one finding per key that Jira contradicts, else []
  */
+/** "Readers on 9.11.0 or later have the fix (also in 9.4.18 for the 9.4 line)": several fix versions are usually backports, so "a / b or later" would cover releases that never got it. */
+function fixedFrom(vs) {
+  const s = [...vs].sort((a, b) => cmpVer(b.ver, a.ver));
+  const top = s[0], back = s.slice(1).filter((v) => !(v.ver[0] === top.ver[0] && v.ver[1] === top.ver[1]));
+  return 'Readers on ' + top.name + ' or later have the fix' + (back.length ? ' (also in ' + back.map((v) => v.name + ' for the ' + v.ver[0] + '.' + v.ver[1] + ' line').join(', ') + ')' : '') + '; on earlier versions the workaround still applies.';
+}
+
 export function judgeKb(unit, tickets, pageText = '') {
   // the ticket's own summary is quoted in the sentence; its words describe the symptom, not the state
   let s = unit.sentence || '';
@@ -236,7 +243,7 @@ export function judgeKb(unit, tickets, pageText = '') {
       const from = ff.sameLine ? ff.from[0].name : null;
       out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, jira: fixText(st),
         why: (pv ? 'This is the ' + pv.label + ' documentation. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.',
-        applies: pv ? 'Readers on ' + pv.label + (from ? ' from ' + from : '') + ' have the fix.' : (vers.length ? 'Readers on ' + shown(vers).map((v) => v.name).join(' / ') + ' or later have the fix; on earlier versions the workaround still applies.' : 'Readers on current releases have the fix.'),
+        applies: pv ? (from ? 'Readers on ' + from + ' or later have the fix.' : 'Readers on ' + pv.label + ' have the fix.') : (vers.length ? fixedFrom(shown(vers)) : 'Readers on current releases have the fix.'),
         ticket: st, pageVersion: pv?.label || null });
     } else if (st.state === 'closed-unfixed' && pending) {
       out.push({ key, kind: 'says-tracked-but-closed-unfixed', severity: 2, says: c.cue, jira: 'closed as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : ''), why: 'The article points readers to ' + key + ' as pending work; Jira closed it as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming from it.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });

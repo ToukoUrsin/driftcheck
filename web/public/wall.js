@@ -16,6 +16,7 @@
     const g = new Map(); for (const x of xs) { const k = gk(x); (g.get(k) || g.set(k, []).get(k)).push(x); }
     const groups = [...g.values()].sort((a, b) => b.length - a.length);
     count.textContent = groups.length + ' of ' + nGroups + ' statements · ' + xs.length + ' of ' + all.length + ' places';
+    if (!groups.length) { list.replaceChildren(mk('li', { class: 'w-empty' }, 'Nothing matches. Try a work item key (e.g. JRASERVER-45878), a product, or clear the filters.')); return; }
     list.replaceChildren(...groups.map((gr) => {
       const li = window.__wallItem(gr[0]);
       if (gr.length > 1) li.append(mk('details', { class: 'w-more' }, mk('summary', {}, 'Live in ' + gr.length + ' places'), mk('ul', {}, ...gr.map((x) => mk('li', {}, mk('a', { href: x.liveUrl || x.url }, (x.spaceName || x.space) + (x.migrated ? ' (support.atlassian.com)' : '')))))));
