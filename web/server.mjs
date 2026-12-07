@@ -142,6 +142,7 @@ async function checkKbLive(input) {
   let page;
   if (src.kind === 'confluence') {
     const p = await get(CAC + '/rest/api/content/' + src.id + '?expand=body.storage,version,space', 9000);
+    if (p.type && !/^(page|blogpost)$/.test(p.type)) throw bad('That number is ' + (p.type === 'attachment' ? 'an attachment (' + deEnt(p.title).slice(0, 60) + ')' : 'a ' + p.type) + ' on confluence.atlassian.com, not an article. Paste the article link from your browser.', 404);
     const storage = p.body?.storage?.value || '';
     const moved = /https:\/\/support\.atlassian\.com\/[^"<\s]+/.exec(storage);
     page = { title: p.title, url: CAC + (p._links?.webui || '/pages/viewpage.action?pageId=' + p.id), space: p.space?.key, lastEdited: (p.version?.when || '').slice(0, 10), storage };
@@ -172,7 +173,7 @@ function limited(ip) {
   return a.length > 200;
 }
 
-const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...extra }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
+const send = (res, code, body, type = 'application/json', extra = {}) => { res.writeHead(code, { 'Content-Type': type, ...(type === 'application/json' ? { 'Cache-Control': 'no-store' } : {}), 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', ...extra }); res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body)); };
 
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');

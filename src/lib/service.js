@@ -130,7 +130,7 @@ async function userNames(ids) {
 const pick = (i) => i && { key: i.key, url: i.url, summary: i.summary, status: i.status, category: i.category, resolution: i.resolution, fixVersions: i.fixVersions.map((v) => v.name), assignee: i.assignee?.name || null, due: i.due };
 
 /** Rewrite one claim to Jira's value. Refuses if the page changed since the user looked at it. */
-export async function fixClaim(pageId, claimId, expectVersion) {
+export async function fixClaim(pageId, claimId, expectVersion, mode = 'note') {
   const page = await getPage(pageId);
   if (expectVersion && page.version?.number !== expectVersion) {
     return { ok: false, reason: 'The page was edited since you checked it. Re-check and try again.' };
@@ -141,7 +141,7 @@ export async function fixClaim(pageId, claimId, expectVersion) {
     const rows = await kbRows({ title: page.title }, storage, keys, await siteBase());
     const row = rows.find((r) => r.id === claimId);
     if (!row) return { ok: false, reason: 'That sentence is no longer stale (or no longer on the page).' };
-    return saveNotes(page, [row]);
+    return saveNotes(page, [row], mode === 'rewrite' ? 'rewrite' : 'note');
   }
   const claims = extractClaims(storage, { title: page.title, titleVersion: versionFromTitle(page.title), projectKeys: keys });
   const claim = claims.find((c) => c.id === claimId);
@@ -165,9 +165,9 @@ export async function fixClaim(pageId, claimId, expectVersion) {
   return { ok: true, summary: fx.summary, version: page.version.number + 1 };
 }
 
-/** Put fixed-in notes under the given KB rows and save the page once (one new version, message "Driftcheck: added …"). */
-async function saveNotes(page, rows) {
-  const { storage, applied, missed } = applyNotes(page.body.storage.value, rows);
+/** Put fixed-in notes under the given KB rows (or rewrite the stale lines, mode "rewrite") and save the page once (one new version). */
+async function saveNotes(page, rows, mode = 'note') {
+  const { storage, applied, missed } = applyNotes(page.body.storage.value, rows, mode);
   if (!applied.length) return { ok: false, reason: 'Could not find where to put the note. Edit the page.', missed: missed.length };
   const summary = noteSummary(applied);
   const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${page.id}`, {
@@ -176,7 +176,7 @@ async function saveNotes(page, rows) {
   });
   if (res.status === 403) return { ok: false, reason: "You don't have permission to edit this page." };
   await json(res, 'page update');
-  return { ok: true, summary, version: page.version.number + 1, added: applied.length, missed: missed.length };
+  return { ok: true, summary, version: page.version.number + 1, added: applied.length, rewrote: applied.filter((r) => r.how === 'rewrote').length, missed: missed.length };
 }
 
 /** Fix every one-click-fixable disagreement on a page, one by one (each is a separate version). */
@@ -225,14 +225,14 @@ export async function sweepCheck(pageIds, keyList) {
 }
 
 /** Add the fixed-in note for every KB bug-state finding checked on one page, in one new version. Skips a page edited since the check. */
-export async function sweepFix(pageId, expectVersion, claimIds, keyList) {
+export async function sweepFix(pageId, expectVersion, claimIds, keyList, mode = 'note') {
   const page = await getPage(pageId);
   if (expectVersion && page.version?.number !== expectVersion) return { ok: false, skipped: true, reason: 'changed since it was checked' };
   const keys = keyList ? new Set(keyList) : await projectKeys();
   const want = new Set(claimIds || []);
   const rows = (await kbRows({ title: page.title }, page.body.storage.value, keys, await siteBase())).filter((r) => r.result.verdict === 'disagree' && r.fixable && (!want.size || want.has(r.id)));
   if (!rows.length) return { ok: false, skipped: true, reason: 'no longer stale' };
-  return saveNotes(page, rows);
+  return saveNotes(page, rows, mode === 'rewrite' ? 'rewrite' : 'note');
 }
 
 /** CQL search for pages (ids only). */

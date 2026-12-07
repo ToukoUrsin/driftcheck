@@ -33,9 +33,9 @@ const App = () => {
   const pages = data.pages || [];
   const wrong = pages.filter((p) => p.rows.some((r) => r.result.verdict === 'disagree'));
   const right = pages.filter((p) => !p.rows.some((r) => r.result.verdict === 'disagree'));
-  const fix = async (p, r) => {
-    setBusy(p.pageId + ':' + r.id);
-    const res = await invoke('fixClaim', { pageId: p.pageId, claimId: r.id, version: p.version });
+  const fix = async (p, r, mode = 'note') => {
+    setBusy(p.pageId + ':' + r.id + ':' + mode);
+    const res = await invoke('fixClaim', { pageId: p.pageId, claimId: r.id, version: p.version, mode });
     setBusy(null);
     showFlag({ id: 'dc-' + r.id, title: res.ok ? 'Page updated' : "Couldn't update the page", description: res.ok ? p.title + ': ' + res.summary : res.reason || res.error, type: res.ok ? 'success' : 'error', isAutoDismiss: true });
     load();
@@ -49,7 +49,7 @@ const App = () => {
       {wrong.map((p) => (
         <Stack key={p.pageId} space="space.100">
           <Heading size="xsmall">{p.url ? <Link href={p.url} openNewTab>{p.title}</Link> : p.title}</Heading>
-          {p.rows.filter((r) => r.result.verdict === 'disagree').map((r) => <ClaimCard key={r.id} row={r} busy={busy === p.pageId + ':' + r.id} onFix={() => fix(p, r)} />)}
+          {p.rows.filter((r) => r.result.verdict === 'disagree').map((r) => <ClaimCard key={r.id} row={r} busy={busy && busy.startsWith(p.pageId + ':' + r.id + ':') ? busy.split(':').pop() : false} onFix={(m) => fix(p, r, m)} />)}
         </Stack>
       ))}
       {right.length ? <Text size="small" color="color.text.subtlest">{'Also correct: ' + right.map((p) => p.title).join(', ')}</Text> : null}

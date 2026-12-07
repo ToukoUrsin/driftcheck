@@ -14,7 +14,7 @@ resolver.define('checkPage', async ({ payload, context }) => {
   try { return await checkPage(payload?.pageId || context.extension?.content?.id); } catch (e) { return errOut(e); }
 });
 resolver.define('fixClaim', async ({ payload }) => {
-  try { return await fixClaim(payload.pageId, payload.claimId, payload.version); } catch (e) { return errOut(e); }
+  try { return await fixClaim(payload.pageId, payload.claimId, payload.version, payload.mode); } catch (e) { return errOut(e); }
 });
 resolver.define('fixAll', async ({ payload }) => {
   try { return await fixAll(payload.pageId); } catch (e) { return errOut(e); }
@@ -68,7 +68,7 @@ resolver.define('sweepCheck', async ({ payload }) => {
   try { return await sweepCheck((payload.pageIds || []).slice(0, 3).map(String), Array.isArray(payload.projectKeys) ? payload.projectKeys : null); } catch (e) { return errOut(e); }
 });
 resolver.define('sweepFix', async ({ payload }) => {
-  try { return await sweepFix(String(payload.pageId), payload.version, payload.claimIds, Array.isArray(payload.projectKeys) ? payload.projectKeys : null); } catch (e) { return errOut(e); }
+  try { return await sweepFix(String(payload.pageId), payload.version, payload.claimIds, Array.isArray(payload.projectKeys) ? payload.projectKeys : null, payload.mode); } catch (e) { return errOut(e); }
 });
 resolver.define('recentlyResolved', async () => {
   try { return { items: ((await kvs.get('resolved')) || []).slice(0, 20) }; } catch (e) { return errOut(e); }

@@ -128,8 +128,10 @@ export function claimOf(sentence) {
 }
 
 function lineOf(v) { return v ? v[0] + '.' + v[1] : null; }
+// OnDemand build lines (6.3-OD-3) mean nothing to readers: name the public releases when there are any
+const shown = (vs) => { const p = vs.filter((v) => !/-OD-|\bOD\d/i.test(v.name)); return p.length ? p : vs; };
 function fixText(st) {
-  const vs = st.fixVersions.filter((v) => v.ver);
+  const vs = shown(st.fixVersions.filter((v) => v.ver));
   if (!vs.length) return st.fixVersions.some((v) => /cloud/i.test(v.name)) ? 'fixed in Cloud' : (st.resolution + (st.resolved ? ' on ' + st.resolved : ''));
   return 'fixed in ' + vs.map((v) => v.name).join(', ') + (st.resolved ? ' (resolved ' + st.resolved + ')' : '');
 }
@@ -234,7 +236,7 @@ export function judgeKb(unit, tickets, pageText = '') {
       const from = ff.sameLine ? ff.from[0].name : null;
       out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, jira: fixText(st),
         why: (pv ? 'This is the ' + pv.label + ' documentation. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.',
-        applies: pv ? 'Readers on ' + pv.label + (from ? ' from ' + from : '') + ' have the fix.' : (vers.length ? 'Readers on ' + vers.map((v) => v.name).join(' / ') + ' or later have the fix; on earlier versions the workaround still applies.' : 'Readers on current releases have the fix.'),
+        applies: pv ? 'Readers on ' + pv.label + (from ? ' from ' + from : '') + ' have the fix.' : (vers.length ? 'Readers on ' + shown(vers).map((v) => v.name).join(' / ') + ' or later have the fix; on earlier versions the workaround still applies.' : 'Readers on current releases have the fix.'),
         ticket: st, pageVersion: pv?.label || null });
     } else if (st.state === 'closed-unfixed' && pending) {
       out.push({ key, kind: 'says-tracked-but-closed-unfixed', severity: 2, says: c.cue, jira: 'closed as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : ''), why: 'The article points readers to ' + key + ' as pending work; Jira closed it as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming from it.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });

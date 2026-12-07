@@ -92,11 +92,11 @@
   </div>
   <div class="shot-row">
     <figure><img src="/shots/kb-fix.webp" width="1440" height="900" alt="The stale line 'This is an open issue being tracked at JRASERVER-45878' with a Driftcheck info note under it: fixed in 9.1.0, readers on Jira 11.2 have the fix" loading="lazy"></figure>
-    <div><h3>Fix it in one click</h3><p>“Add a fixed-in note” puts a dated note right under the stale line, with the fix version from Jira, and saves a page version that says why. Status tables, lozenges, releases, owners and due dates are rewritten in place.</p></div>
+    <div><h3>Fix it in one click</h3><p>“Rewrite the line” swaps a stale bug-state sentence for what Jira says, with the fix version and a dated marker; a sentence that says more gets a dated note under it instead. Each fix saves a page version that says why. Status tables, lozenges, releases, owners and due dates are rewritten in place.</p></div>
   </div>
   <div class="shot-row">
-    <figure><img src="/shots/kb-sweep.webp" width="1440" height="900" alt="Driftcheck app page, Fix a whole space: Added 47 fixed-in notes on 40 articles. Each is a page version you can roll back." loading="lazy"></figure>
-    <div><h3>Fix a whole KB in one pass</h3><p>“Fix a whole space” checks every article in a space against Jira, lists each statement Jira contradicts, and one click adds the fixed-in notes to all of them, each saved as a page version you can roll back. On a test space of 40 real Atlassian articles: 47 notes on 40 articles.</p></div>
+    <figure><img src="/shots/kb-sweep.webp" width="1440" height="900" alt="Driftcheck app page, Fix a whole space: Fixed 47 lines on 40 articles: 12 rewritten to match Jira, 35 with a dated note. Each article is a page version you can roll back." loading="lazy"></figure>
+    <div><h3>Fix a whole KB in one pass</h3><p>“Fix a whole space” checks every article in a space against Jira, lists each statement Jira contradicts, and one click fixes all of them, each article saved as a page version you can roll back. On a test space of 40 real Atlassian articles: 47 stale lines on 40 articles, 12 rewritten and 35 noted; a re-check finds none left.</p></div>
   </div>
   <div class="shot-row">
     <figure><img src="/shots/kb-rovo.webp" width="1440" height="900" alt="Rovo chat with the Driftcheck agent checking a KB article before quoting it" loading="lazy"></figure>
@@ -114,7 +114,7 @@
     <li><strong>Find the claims.</strong> Sentences that cite a work item and say its bug is open, tracked, pending, a known issue, or fixed in a given version; plus status tables, lozenges, “Label: value” lines and release plans on any page.</li>
     <li><strong>Ask Jira, as you.</strong> Your site’s Jira with your permissions, and Atlassian’s public Jira for keys like JRASERVER-123.</li>
     <li><strong>Judge by version.</strong> A page in the Jira 11.2 docs that calls a bug fixed in 9.1.0 open is wrong for every reader of that page. A cross-version KB article gets a note that says who has the fix and who still needs the workaround. Fixed-in-this-release notes, Cloud tickets cited on Data Center pages, and pages that already name the fix are left alone.</li>
-    <li><strong>Fix in place, or say why not.</strong> A dated fixed-in note under the line, or the lozenge, version, mention or date rewritten where it sits. Every change is a page version you can roll back.</li>
+    <li><strong>Fix in place, or say why not.</strong> The stale line rewritten to match Jira (or a dated note under it), or the lozenge, version, mention or date rewritten where it sits. Every change is a page version you can roll back.</li>
   </ol>
   <p class="measure small">No language model runs in the app: the check is deterministic and runs on Atlassian’s Forge platform. The only data that leaves your site is the work-item key, sent to jira.atlassian.com when a page cites a public Atlassian work item.</p>
   <p class="measure small">Also on your own pages: release plans and status tables. <a href="/apache">Tried on 2,082 public Apache wiki pages</a>.</p>

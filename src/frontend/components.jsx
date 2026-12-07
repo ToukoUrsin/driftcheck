@@ -16,6 +16,7 @@ export function StatusLozenge({ issue }) {
 
 /** One statement: what the page says next to what Jira says, and the fix. */
 export function ClaimCard({ row, onFix, busy, showFix = true }) {
+  const rewritable = row.kb && ['says-open-but-fixed', 'says-tracked-but-closed-unfixed'].includes(row.result.kind);
   const r = row.result;
   const key = r.key || row.keys[0];
   const disagree = r.verdict === 'disagree';
@@ -41,7 +42,9 @@ export function ClaimCard({ row, onFix, busy, showFix = true }) {
         {row.kb && disagree && (r.why || r.applies) ? <Text size="small">{[r.why, r.applies].filter(Boolean).join(' ')}</Text> : null}
         {disagree && showFix ? (
           row.fixable
-            ? <Inline><LoadingButton appearance="primary" spacing="compact" isLoading={busy} onClick={onFix}>{row.kb ? 'Add a fixed-in note' : 'Update page to match Jira'}</LoadingButton></Inline>
+            ? (rewritable
+              ? <Inline space="space.100"><LoadingButton appearance="primary" spacing="compact" isLoading={busy === 'rewrite' || busy === true} onClick={() => onFix('rewrite')}>Rewrite the line</LoadingButton><LoadingButton spacing="compact" isLoading={busy === 'note'} onClick={() => onFix('note')}>Add a note instead</LoadingButton></Inline>
+              : <Inline><LoadingButton appearance="primary" spacing="compact" isLoading={!!busy} onClick={() => onFix('note')}>{row.kb ? 'Add a fixed-in note' : 'Update page to match Jira'}</LoadingButton></Inline>)
             : <Text size="small" color="color.text.subtlest">This is written in a sentence, so Driftcheck won't rewrite it. Edit the page to fix it.</Text>
         ) : null}
       </Stack>
@@ -65,9 +68,9 @@ export function PageReport({ pageId, compact = false }) {
   const unk = data.rows.filter((r) => r.result.verdict === 'unknown');
   const fixableCount = dis.filter((r) => r.fixable).length;
 
-  const fix = async (row) => {
-    setBusy(row.id); setNote(null);
-    const res = await invoke('fixClaim', { pageId: data.pageId, claimId: row.id, version: data.version });
+  const fix = async (row, mode = 'note') => {
+    setBusy(row.id + ':' + mode); setNote(null);
+    const res = await invoke('fixClaim', { pageId: data.pageId, claimId: row.id, version: data.version, mode });
     setBusy(null);
     if (res.ok) {
       showFlag({ id: 'dc-fix-' + row.id, title: 'Page updated', description: res.summary, type: 'success', isAutoDismiss: true });
@@ -109,7 +112,7 @@ export function PageReport({ pageId, compact = false }) {
           <Stack space="space.150">
             {fixableCount > 1 ? <Inline><LoadingButton isLoading={busy === 'all'} onClick={fixAll}>{'Fix all ' + fixableCount + ' to match Jira'}</LoadingButton></Inline> : null}
             {dis.length > fixableCount ? <Text>{(dis.length - fixableCount) + (dis.length - fixableCount === 1 ? ' is' : ' are') + ' in a sentence or has no single right value, so ' + (dis.length - fixableCount === 1 ? 'it needs' : 'they need') + ' a manual edit.'}</Text> : null}
-            {dis.map((r) => <ClaimCard key={r.id} row={r} busy={busy === r.id} onFix={() => fix(r)} />)}
+            {dis.map((r) => <ClaimCard key={r.id} row={r} busy={busy && busy.startsWith(r.id + ':') ? busy.slice(r.id.length + 1) : false} onFix={(m) => fix(r, m)} />)}
             {!dis.length ? <Text>Nothing to fix.</Text> : null}
           </Stack>
         </TabPanel>

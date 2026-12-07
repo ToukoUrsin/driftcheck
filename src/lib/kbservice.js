@@ -89,18 +89,84 @@ export async function kbRows(page, storage, siteKeys, base) {
   return rows.filter((r) => !seen.has(r.id) && seen.add(r.id));
 }
 
-/** Add the fixed-in note for each row, one after another, on one storage string. */
-export function applyNotes(storage, rows) {
+/** Add the fixed-in note (mode "note") or rewrite the stale line (mode "rewrite", falling back to a note where the line can't be
+ * rewritten safely) for each row, one after another, on one storage string. */
+export function applyNotes(storage, rows, mode = 'note') {
   let s = storage;
   const applied = [], missed = [];
-  for (const r of rows) { const n = addNote(s, r); if (n) { s = n; applied.push(r); } else missed.push(r); }
+  for (const r of rows) {
+    const w = mode === 'rewrite' ? rewriteLine(s, r) : null;
+    if (w) { s = w; applied.push({ ...r, how: 'rewrote' }); continue; }
+    const n = addNote(s, r); if (n) { s = n; applied.push({ ...r, how: 'noted' }); } else missed.push(r);
+  }
   return { storage: s, applied, missed };
 }
 
-/** Page version message for the notes added in one save (same wording as the single note). */
+/** The stale line rewritten to what Jira says now (plain text), or null for kinds with no safe rewrite. */
+export function correctedLine(row) {
+  const r = row.result || {}, key = r.key || row.keys[0], jira = String(r.jira || '');
+  if (r.kind === 'says-open-but-fixed') {
+    const what = /^fixed\b/i.test(jira) ? jira : 'closed as ' + jira;
+    return key + ' was ' + what + '.' + (r.applies ? ' ' + r.applies : '');
+  }
+  if (r.kind === 'says-tracked-but-closed-unfixed') return key + ' was ' + jira + '; no fix is planned under it.';
+  return null;
+}
+
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const CHAR = { '&': '(?:&amp;|&)', "'": "(?:'|&#39;|&#x27;|&rsquo;|’|&apos;)", '’': "(?:’|&rsquo;|'|&#39;)", '"': '(?:"|&quot;|“|”|&ldquo;|&rdquo;|&#34;)', '“': '(?:“|&ldquo;|")', '”': '(?:”|&rdquo;|")', '<': '&lt;', '>': '&gt;', ' ': '(?:\\s|&nbsp;|&#160;)' };
+const GAP = '(?:\\s|&nbsp;|&#160;|<[^>]+>)*';
+/** Where a sentence (as plain text) sits in storage HTML: tags and spacing may sit between its words. */
+export function findSentence(storage, sentence) {
+  const toks = String(sentence || '').trim().match(/[\p{L}\p{N}_'’-]+|[^\s\p{L}\p{N}_]/gu) || [];
+  if (toks.length < 3) return null;
+  const pat = toks.map((t) => [...t].map((c) => CHAR[c] || reEsc(c)).join('')).join(GAP);
+  const m = new RegExp(pat, 'u').exec(storage);
+  if (!m) return null;
+  return { start: m.index, end: m.index + m[0].length, html: m[0] };
+}
+/** Tags inside a slice of HTML open and close in pairs (so it can be swapped out without breaking the page). */
+function balanced(html) {
+  const st = [];
+  for (const t of html.matchAll(/<(\/?)([a-zA-Z][\w:-]*)[^>]*?(\/?)>/g)) {
+    if (t[3]) continue;
+    if (!t[1]) st.push(t[2]); else if (st.pop() !== t[2]) return false;
+  }
+  return !st.length;
+}
+const today = () => new Date().toISOString().slice(0, 10);
+/** Replace the stale sentence with what Jira says now, with a dated marker; the old wording stays in page history. */
+export function rewriteLine(storage, row) {
+  let line = correctedLine(row);
+  if (!line) return null;
+  // only a line that is just the bug-state statement: a longer sentence (or a lead-in to a list) carries more than the state, so it gets a note
+  let rest = String(row.context || '');
+  // the stale words must be in this sentence (not in a lead-in line or the heading above it)
+  const cue = String(row.result?.says || '').toLowerCase();
+  if (!cue || !rest.toLowerCase().includes(cue)) return null;
+  const sum = row.issue?.summary; const hadSum = sum && sum.length > 8 && rest.includes(sum); if (hadSum) rest = rest.replace(sum, ' ');
+  if (/:\s*$/.test(rest.trim()) || rest.split(/\s+/).filter((w) => /\w{2,}/.test(w)).length > 16) return null;
+  const at = findSentence(storage, row.context);
+  if (!at) return null;
+  // the match may start or end with a dangling tag: keep those outside the swap
+  let { start, end } = at;
+  for (;;) { const m = /^<[^>]+>/.exec(storage.slice(start, end)); if (!m) break; start += m[0].length; }
+  for (;;) { const m = /<[^>]+>$/.exec(storage.slice(start, end)); if (!m) break; end -= m[0].length; }
+  if (!balanced(storage.slice(start, end))) return null;
+  const key = row.result?.key || row.keys[0];
+  // name the bug, so the line still says what it is about
+  if (sum && sum.trim()) { const s = sum.trim(); line = line.replace(key, key + ' (' + (s.length > 90 ? s.slice(0, s.lastIndexOf(' ', 88)) + '…' : s) + ')'); }
+  const link = row.issue?.url ? '<a href="' + esc(row.issue.url) + '">' + esc(key) + '</a>' : esc(key);
+  const html = esc(line).replace(esc(key), link) + ' <em>(Driftcheck, ' + today() + ': rewritten to match Jira; the old wording is in page history.)</em>';
+  return storage.slice(0, start) + html + storage.slice(end);
+}
+
+/** Page version message for the notes added (or lines rewritten) in one save. */
 export function noteSummary(rows) {
-  if (rows.length === 1) return 'added a fixed-in note for ' + rows[0].keys[0] + ' (Jira: ' + rows[0].result.jira + ')';
-  const s = 'added ' + rows.length + ' fixed-in notes: ' + rows.map((r) => r.keys[0] + ' (Jira: ' + r.result.jira + ')').join('; ');
+  const rw = rows.filter((r) => r.how === 'rewrote'), nt = rows.filter((r) => r.how !== 'rewrote');
+  if (rows.length === 1) return (rw.length ? 'rewrote the line about ' : 'added a fixed-in note for ') + rows[0].keys[0] + ' (Jira: ' + rows[0].result.jira + ')';
+  const part = (xs, verb, one, many) => xs.length ? verb + ' ' + xs.length + ' ' + (xs.length === 1 ? one : many) + ': ' + xs.map((r) => r.keys[0] + ' (Jira: ' + r.result.jira + ')').join('; ') : null;
+  const s = [part(rw, 'rewrote', 'line', 'lines'), part(nt, 'added', 'fixed-in note', 'fixed-in notes')].filter(Boolean).join('; ');
   return s.length > 230 ? s.slice(0, 227) + '...' : s;
 }
 

@@ -74,16 +74,16 @@ const App = () => {
     });
     S.phase = 'checked'; push();
   };
-  const runFix = async () => {
+  const runFix = async (mode) => {
     const targets = sweep.pages.filter((p) => !p.error && noteable(p.findings).length);
-    const S = { ...sweep, phase: 'fixing', fix: { done: 0, added: 0, noted: 0, changed: 0, gone: 0, errors: 0, problems: [], target: tally(sweep.pages).notes, pages: targets.length } };
+    const S = { ...sweep, phase: 'fixing', fix: { mode, done: 0, added: 0, rewrote: 0, noted: 0, changed: 0, gone: 0, errors: 0, problems: [], target: tally(sweep.pages).notes, pages: targets.length } };
     const push = () => setSweep({ ...S, fix: { ...S.fix, problems: [...S.fix.problems] } });
     push();
     await pool(targets, 8, async (p) => {
       let r;
-      try { r = await invoke('sweepFix', { pageId: p.pageId, version: p.version, claimIds: noteable(p.findings).map((f) => f.id), projectKeys: S.keys }); } catch (e) { r = { error: errText(e) }; }
+      try { r = await invoke('sweepFix', { pageId: p.pageId, version: p.version, claimIds: noteable(p.findings).map((f) => f.id), projectKeys: S.keys, mode }); } catch (e) { r = { error: errText(e) }; }
       const F = S.fix;
-      if (r.ok) { F.added += r.added; F.noted += 1; if (r.missed) F.problems.push({ id: p.pageId, title: p.title, text: plural(r.missed, 'note', 'notes') + ' had no place to go; edit the page' }); }
+      if (r.ok) { F.added += r.added; F.rewrote += r.rewrote || 0; F.noted += 1; if (r.missed) F.problems.push({ id: p.pageId, title: p.title, text: plural(r.missed, 'note', 'notes') + ' had no place to go; edit the page' }); }
       else if (r.skipped && /changed/.test(r.reason)) { F.changed += 1; F.problems.push({ id: p.pageId, title: p.title, text: 'skipped: edited since it was checked' }); }
       else if (r.skipped) { F.gone += 1; F.problems.push({ id: p.pageId, title: p.title, text: 'skipped: ' + r.reason }); }
       else { F.errors += 1; F.problems.push({ id: p.pageId, title: p.title, text: r.reason || r.error || 'failed' }); }
@@ -137,7 +137,7 @@ const App = () => {
         <Box xcss={panel}>
           <Stack space="space.150">
             <Heading size="small">Fix a whole space</Heading>
-            <Text size="small" color="color.text.subtle">Checks every page in the space (up to 500), as you: what each one says about Jira work, against Jira, including Atlassian's public Jira for KB articles. Then one click adds a dated fixed-in note under every stale bug-state line. Nothing changes until you click.</Text>
+            <Text size="small" color="color.text.subtle">Checks every page in the space (up to 500), as you: what each one says about Jira work, against Jira, including Atlassian's public Jira for KB articles. Then one click fixes every stale bug-state line: a short line is rewritten to match Jira, a longer one gets a dated note under it. Nothing changes until you click.</Text>
             <Inline space="space.100" alignBlock="end" shouldWrap>
               <Box xcss={xcss({ width: '320px' })}><Label labelFor="sp">Space</Label><Select inputId="sp" options={spaceOpts} value={space} onChange={setSpace} isLoading={!pick} placeholder="Choose a space" /></Box>
               <LoadingButton appearance="primary" isDisabled={!space || sweepBusy} isLoading={sweep?.phase === 'listing' || sweep?.phase === 'checking'} onClick={runSweep}>Check every article</LoadingButton>
@@ -157,23 +157,25 @@ const App = () => {
                 {sweepRows.length ? <DynamicTable head={{ cells: [{ key: 'a', content: 'Article' }, { key: 's', content: 'Page says' }, { key: 'k', content: 'Work item' }, { key: 'j', content: 'Jira says' }] }} rows={sweepRows} rowsPerPage={10} /> : null}
                 {sweep.phase === 'checked' && !t.contradicted ? <SectionMessage appearance="success" title="Every page matches Jira"><Text>{'Checked ' + plural(t.checked, 'page', 'pages') + '; nothing Jira contradicts.'}</Text></SectionMessage> : null}
                 {sweep.phase === 'checked' && t.notes ? (
-                  <Inline><Button appearance="primary" onClick={() => setSweep({ ...sweep, phase: 'confirm' })}>{'Add fixed-in notes to all ' + plural(t.noteArticles, 'article', 'articles')}</Button></Inline>
+                  <Inline><Button appearance="primary" onClick={() => setSweep({ ...sweep, phase: 'confirm' })}>{'Fix ' + plural(t.notes, 'stale line', 'stale lines') + ' on ' + plural(t.noteArticles, 'article', 'articles')}</Button></Inline>
                 ) : null}
                 {sweep.phase === 'confirm' ? (
-                  <SectionMessage appearance="warning" title={'Add ' + plural(t.notes, 'fixed-in note', 'fixed-in notes') + ' on ' + plural(t.noteArticles, 'article', 'articles') + '?'}>
-                    <Text>{'Each article gets a dated note under its stale line, saying what Jira says, and is saved as one new page version (you can roll it back from page history). Articles edited since this check are skipped. Status, release, owner and date statements are not touched.'}</Text>
+                  <SectionMessage appearance="warning" title={'Fix ' + plural(t.notes, 'stale line', 'stale lines') + ' on ' + plural(t.noteArticles, 'article', 'articles') + '?'}>
+                    <Text>{'Rewrite: a short stale line is replaced with what Jira says now, marked with today\'s date; a line that says more than the bug state gets a dated note under it instead. Notes only: every stale line stays as written, with a dated note under it.'}</Text>
+                    <Text>{'Each article is saved as one new page version (roll it back from page history). Articles edited since this check are skipped. Status, release, owner and date statements are not touched.'}</Text>
                     <Inline space="space.100">
-                      <Button appearance="primary" onClick={runFix}>{'Add ' + plural(t.notes, 'note', 'notes')}</Button>
+                      <Button appearance="primary" onClick={() => runFix('rewrite')}>{'Rewrite ' + plural(t.notes, 'line', 'lines')}</Button>
+                      <Button onClick={() => runFix('note')}>{'Add ' + plural(t.notes, 'note', 'notes') + ' only'}</Button>
                       <Button appearance="subtle" onClick={() => setSweep({ ...sweep, phase: 'checked' })}>Cancel</Button>
                     </Inline>
                   </SectionMessage>
                 ) : null}
                 {sweep.fix ? (
                   <Stack space="space.100">
-                    <Text>{'Notes added: '}<Strong>{sweep.fix.added + ' of ' + sweep.fix.target}</Strong>{' · articles done ' + sweep.fix.done + ' of ' + sweep.fix.pages}</Text>
+                    <Text>{'Lines fixed: '}<Strong>{sweep.fix.added + ' of ' + sweep.fix.target}</Strong>{(sweep.fix.mode === 'rewrite' ? ' · rewritten ' + sweep.fix.rewrote + ', noted ' + (sweep.fix.added - sweep.fix.rewrote) : '') + ' · articles done ' + sweep.fix.done + ' of ' + sweep.fix.pages}</Text>
                     {sweep.phase === 'fixed' ? (
                       <SectionMessage appearance={sweep.fix.added ? 'success' : 'warning'}>
-                        <Text>{'Added ' + plural(sweep.fix.added, 'fixed-in note', 'fixed-in notes') + ' on ' + plural(sweep.fix.noted, 'article', 'articles') + '. Each is a page version you can roll back.' + (sweep.fix.changed ? ' Skipped ' + plural(sweep.fix.changed, 'article', 'articles') + ' edited since the check.' : '') + (sweep.fix.gone ? ' ' + plural(sweep.fix.gone, 'article was', 'articles were') + ' no longer stale.' : '') + (sweep.fix.errors ? ' ' + plural(sweep.fix.errors, 'article', 'articles') + ' failed (below).' : '')}</Text>
+                        <Text>{(sweep.fix.mode === 'rewrite' ? 'Fixed ' + plural(sweep.fix.added, 'line', 'lines') + ' on ' + plural(sweep.fix.noted, 'article', 'articles') + ': ' + sweep.fix.rewrote + ' rewritten to match Jira, ' + (sweep.fix.added - sweep.fix.rewrote) + ' with a dated note.' : 'Added ' + plural(sweep.fix.added, 'fixed-in note', 'fixed-in notes') + ' on ' + plural(sweep.fix.noted, 'article', 'articles') + '.') + ' Each article is a page version you can roll back.' + (sweep.fix.changed ? ' Skipped ' + plural(sweep.fix.changed, 'article', 'articles') + ' edited since the check.' : '') + (sweep.fix.gone ? ' ' + plural(sweep.fix.gone, 'article was', 'articles were') + ' no longer stale.' : '') + (sweep.fix.errors ? ' ' + plural(sweep.fix.errors, 'article', 'articles') + ' failed (below).' : '')}</Text>
                       </SectionMessage>
                     ) : null}
                     {sweep.fix.problems.map((p) => <Text key={p.id} size="small">{p.title + ': ' + p.text}</Text>)}
