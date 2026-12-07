@@ -124,14 +124,16 @@ async function kbSource(input) {
   if (!s) throw bad('Paste a link to an Atlassian doc or KB article (confluence.atlassian.com or support.atlassian.com).');
   let u = null; try { u = new URL(s); } catch (e) { /* not a URL */ }
   if (u && /(^|\.)support\.atlassian\.com$/i.test(u.hostname)) return { kind: 'support', url: u.origin + u.pathname };
-  let id = /^\d{4,12}$/.test(s) ? s : null;
+  let id = /^\d{4,12}$/.test(s) ? s : null, slugRef = null;
   if (u && /(^|\.)confluence\.atlassian\.com$/i.test(u.hostname)) {
     id = u.searchParams.get('pageId') || (u.pathname.match(/\/pages\/(\d+)/) || [])[1] || (u.pathname.match(/-(\d{6,12})\.html$/) || [])[1] || null;
     const d = u.pathname.match(/\/display\/([A-Za-z0-9]+)\/([^/?#]+)/);
+    const old = u.pathname.match(/^\/([A-Za-z0-9]+)\/([a-z0-9-]+?)-(\d{6,12})\.html$/i);
+    if (old && id === old[3]) { if (!/^\d{4,12}$/.test(id)) id = null; slugRef = { space: old[1].toUpperCase(), slug: old[2].toLowerCase() }; }
     if (!id && d) { const j = await get(CAC + '/rest/api/content?type=page&spaceKey=' + encodeURIComponent(d[1]) + '&title=' + encodeURIComponent(decodeURIComponent(d[2].replace(/\+/g, ' ')))); id = j.results?.[0]?.id; if (!id) throw bad('No public page with that title in space ' + d[1] + '.', 404); }
   } else if (u) throw bad('Only Atlassian docs and KB links work here (confluence.atlassian.com, support.atlassian.com). Install the app to check your own Confluence.');
   if (!id) throw bad('Paste a link to an Atlassian doc or KB article, or a confluence.atlassian.com page id.');
-  return { kind: 'confluence', id };
+  return { kind: 'confluence', id, old: slugRef };
 }
 function articleHtml(html) {
   const m = /<article[^>]*id="maincontent"[^>]*>([\s\S]*?)<\/article>/i.exec(html) || /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);
@@ -141,7 +143,16 @@ async function checkKbLive(input) {
   const src = await kbSource(input);
   let page;
   if (src.kind === 'confluence') {
-    const p = await get(CAC + '/rest/api/content/' + src.id + '?expand=body.storage,version,space', 9000);
+    let p = await get(CAC + '/rest/api/content/' + src.id + '?expand=body.storage,version,space', 9000).catch((e) => { if (src.old) return {}; throw e; });
+    // old doc links (/adminjiraserver/upgrading-jira-applications-938846925.html): the number is no longer the page id, so find the page by its title in that space
+    if (src.old && !/^(page|blogpost)$/.test(p.type || '')) {
+      const words = src.old.slug.replace(/-/g, ' ');
+      const s = await get(CAC + '/rest/api/content/search?limit=10&cql=' + encodeURIComponent('space="' + src.old.space + '" and type=page and title ~ "' + words.replace(/"/g, '') + '"'), 9000).catch(() => ({}));
+      const slug = (t) => deEnt(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const hit = (s.results || []).find((r) => slug(r.title) === src.old.slug);
+      if (hit) p = await get(CAC + '/rest/api/content/' + hit.id + '?expand=body.storage,version,space', 9000);
+      else throw bad('That old-style doc link no longer opens a page on confluence.atlassian.com. Open it in your browser and paste the link it lands on.', 404);
+    }
     if (p.type && !/^(page|blogpost)$/.test(p.type)) throw bad('That number is ' + (p.type === 'attachment' ? 'an attachment (' + deEnt(p.title).slice(0, 60) + ')' : 'a ' + p.type) + ' on confluence.atlassian.com, not an article. Paste the article link from your browser.', 404);
     const storage = p.body?.storage?.value || '';
     const moved = /https:\/\/support\.atlassian\.com\/[^"<\s]+/.exec(storage);
