@@ -7,8 +7,7 @@ Every doc set drifts; Atlassian’s is public, so that is where we measured it.
 - **Live site:** https://hk-codegeist2026.fly.dev (paste any confluence.atlassian.com or support.atlassian.com article; it is checked against jira.atlassian.com, live)
 - **The wall:** https://hk-codegeist2026.fly.dev/wall (all 170 statements still live in Atlassian’s docs that its Jira contradicts, each with every place it appears and links to the article and the work item)
 - **Install on your Atlassian site (Confluence + Jira):** [installation link](https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&product=confluence&product=jira)
-- **Numbers:** [numbers.json](numbers.json) (key `kb` for the Atlassian docs, top level for Apache) · held-out sets: [A](bench/heldout-kb) · [B](bench/heldout-kb-b) · [C](bench/heldout-kb-c) · corpus: [wall.json](bench/corpus-kb/wall.json), [model double-check](bench/corpus-kb/model-check.jsonl), [live check](bench/corpus-kb/live-check.json)
-- **Apache demo (first version):** https://hk-codegeist2026.fly.dev/apache · [every graded Apache flag](https://hk-codegeist2026.fly.dev/evidence)
+- **Numbers:** [numbers.json](numbers.json) (key `kb`; the top level is the [earlier Apache benchmark](#earlier-version-apache-wiki)) · held-out sets: [A](bench/heldout-kb) · [B](bench/heldout-kb-b) · [C](bench/heldout-kb-c) · corpus: [wall.json](bench/corpus-kb/wall.json), [model double-check](bench/corpus-kb/model-check.jsonl), [live check](bench/corpus-kb/live-check.json)
 
 Built by Touko Ursin with AI agents (Claude).
 
@@ -38,33 +37,6 @@ node bench/fetch-atlassian.mjs data/atlassian && node bench/numbers-kb.mjs data/
 - **Just resolved in Jira:** when a work item is resolved, the app lists it, so the articles that cite it can be fixed the same day.
 - **Try it on real Atlassian KB articles:** the app page copies eight real articles (with their source links) into a space you choose, or 40 from the wall (Jira, Jira Service Management, Confluence, Bitbucket, Bamboo, Crowd).
 - **Fix a whole space:** the app page checks every page in a space (up to 500, one short call per page, live counters), lists each statement Jira contradicts, then **Fix N stale lines on M articles** asks once: **Rewrite** (short bug-state lines rewritten to match Jira, the rest noted) or **Add notes only**. One page version per article; pages edited since the check are skipped. On a test space of the 40 real wall articles: 47 lines on 40 articles, 12 rewritten and 35 noted, and a re-check finds every stale line rewritten or noted.
-
-## The Apache number (first version)
-
-On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,727 checkable statements about tickets on issues.apache.org. Driftcheck flags **48 serious contradictions on 48 pages**. Every one was checked against the page and the ticket, one by one, by the builder (an AI agent, Claude) against one written rule, with ambiguous cases counted as wrong: **44 of 48 are right (92%)**; the 4 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json) and on [/evidence](https://hk-codegeist2026.fly.dev/evidence).
-
-How many pages would someone have to open to find those 44 confirmed contradictions? Two naive rules, on the same 710 pages:
-
-| Rule | Pages flagged | Hold a confirmed contradiction | Misses | Names the line |
-|---|---|---|---|---|
-| Page not edited for 90+ days | 673 | 43 (6%) | 1 | no |
-| A ticket on the page changed status after the page was last edited | 147 | 34 (23%) | 10 | no |
-| **Driftcheck** | **48** | **44 (92%)** | n/a | yes |
-
-The ground truth here is Driftcheck's own confirmed flags, so this measures how much reading each rule costs to reach the same findings, not recall. Recall is not measured: there is no list of every false line on these pages.
-
-All figures are in [numbers.json](numbers.json), measured on the commit named inside it. Grading was done by the builder (an AI agent) reading each page statement and Jira issue; ambiguous cases count as wrong.
-
-### Reproduce
-
-```sh
-node bench/fetch-apache.mjs data/apache          # public Confluence REST, ~2k pages
-node bench/fetch-jira.mjs data/apache            # public Jira REST, the tickets those pages mention
-node bench/measure.mjs data/apache 2026-12-03 > data/apache/results.json
-node bench/summarize.mjs data/apache/results.json bench/precision-grades.json > numbers.json
-```
-
-The benchmark imports the same `core/` modules the Forge app runs. Pages and tickets change over time, so a later fetch gives slightly different counts.
 
 ## What it does in Atlassian
 
@@ -117,12 +89,44 @@ Support teams and KB owners first: a KB article that says “this is a known bug
 
 - It checks statements tied to a ticket key. A sentence about work with no key (“checkout ships next week”) is out of scope.
 - Free-text statuses are mapped with rules. Unusual status words land in “can’t check” rather than being guessed.
-- Sometimes the page is right and the flag is not. Of the 4 wrong Apache flags: 1 page keeps a template's ticket and release, 1 new proposal links an old closed ticket as background, 1 ticket's status in Jira is out of date, and 1 is a backport where page and Jira each name a different correct release. Driftcheck shows both sides and only rewrites when a person clicks.
-- Shown but not counted as serious: an open umbrella ticket (it has sub-tasks or "umbrella" in its title) that the page calls done or that shipped parts in the page's release, a page saying "merged" about a ticket left open (often open for other branches), a release the Jira project doesn't have (usually renamed, e.g. Kafka 0.8.3 became 0.9.0.0), a rejected proposal whose ticket was done another way, a ticket closed as “Later”, owner and due-date mismatches, releases implied only by a page title.
+- Sometimes the page is right and the flag is not (for example a backport where page and Jira each name a different correct release). Driftcheck shows both sides and only rewrites when a person clicks.
 - Atlassian docs: recall on blind set C is 27 of 63 (43%); Driftcheck reads only sentences that say a cited bug is open, tracked, pending or known. Labels are from Claude Opus 5.5 agents, not people.
-- Apache: recall is not measured; the precision grades were done by the builder (an AI agent), one written rule, ambiguous counts as wrong.
 - The Rovo space scan checks the 20 most recently edited pages per run to stay inside Forge time limits. The app page's **Fix a whole space** checks up to 500 pages, one resolver call per page, driven from the browser. Bulk notes cover KB bug-state lines only; status, release, owner and date fixes stay per page.
 - Data Center is not supported; Forge is Cloud only.
+
+## Earlier version: Apache wiki
+
+Driftcheck started on a public wiki outside Atlassian. Same `core/`, different data; live at https://hk-codegeist2026.fly.dev/apache.
+
+On **2,082 public Apache wiki pages** (every Kafka release plan and KIP, every Flink FLIP on cwiki.apache.org), 710 pages make 1,727 checkable statements about tickets on issues.apache.org. Driftcheck flags **48 serious contradictions on 48 pages**. Every one was checked against the page and the ticket, one by one, by the builder (an AI agent, Claude) against one written rule, with ambiguous cases counted as wrong: **44 of 48 are right (92%)**; the 4 wrong ones are listed with reasons in [bench/precision-grades.json](bench/precision-grades.json) and on [/evidence](https://hk-codegeist2026.fly.dev/evidence).
+
+How many pages would someone have to open to find those 44 confirmed contradictions? Two naive rules, on the same 710 pages:
+
+| Rule | Pages flagged | Hold a confirmed contradiction | Misses | Names the line |
+|---|---|---|---|---|
+| Page not edited for 90+ days | 673 | 43 (6%) | 1 | no |
+| A ticket on the page changed status after the page was last edited | 147 | 34 (23%) | 10 | no |
+| **Driftcheck** | **48** | **44 (92%)** | n/a | yes |
+
+The ground truth here is Driftcheck's own confirmed flags, so this measures how much reading each rule costs to reach the same findings, not recall. Recall is not measured: there is no list of every false line on these pages.
+
+All figures are in [numbers.json](numbers.json), measured on the commit named inside it. Grading was done by the builder (an AI agent) reading each page statement and Jira issue; ambiguous cases count as wrong.
+
+#### Reproduce
+
+```sh
+node bench/fetch-apache.mjs data/apache          # public Confluence REST, ~2k pages
+node bench/fetch-jira.mjs data/apache            # public Jira REST, the tickets those pages mention
+node bench/measure.mjs data/apache 2026-12-03 > data/apache/results.json
+node bench/summarize.mjs data/apache/results.json bench/precision-grades.json > numbers.json
+```
+
+The benchmark imports the same `core/` modules the Forge app runs. Pages and tickets change over time, so a later fetch gives slightly different counts.
+
+Apache limits:
+- Sometimes the page is right and the flag is not. Of the 4 wrong Apache flags: 1 page keeps a template's ticket and release, 1 new proposal links an old closed ticket as background, 1 ticket's status in Jira is out of date, and 1 is a backport where page and Jira each name a different correct release. Driftcheck shows both sides and only rewrites when a person clicks.
+- Shown but not counted as serious: an open umbrella ticket (it has sub-tasks or "umbrella" in its title) that the page calls done or that shipped parts in the page's release, a page saying "merged" about a ticket left open (often open for other branches), a release the Jira project doesn't have (usually renamed, e.g. Kafka 0.8.3 became 0.9.0.0), a rejected proposal whose ticket was done another way, a ticket closed as “Later”, owner and due-date mismatches, releases implied only by a page title.
+- Apache: recall is not measured; the precision grades were done by the builder (an AI agent), one written rule, ambiguous counts as wrong.
 
 ## Development
 
