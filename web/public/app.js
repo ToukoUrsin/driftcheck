@@ -72,6 +72,8 @@
       if (unk.length) kids.push(el('details', { class: 'unk' }, el('summary', {}, unk.length + ' statement' + (unk.length === 1 ? '' : 's') + ' it can’t check, and why'), el('ul', {}, unk.map((r) => el('li', {}, el('span', { class: 'k' }, r.keys[0] || ''), ' ' + (KIND[r.kind] || '') + ' “' + clean(r.value).slice(0, 60) + '”: ' + (r.result.why || 'not checkable'))))));
     }
     out.replaceChildren(...kids);
+    // on a phone the result lands below the fold: bring it into view
+    if (out.getBoundingClientRect().top > innerHeight - 120) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
   function row(r) {

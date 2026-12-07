@@ -72,5 +72,7 @@
         el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds: '), f.note));
     })));
     out.replaceChildren(...kids);
+    // on a phone the result lands below the fold: bring it into view
+    if (out.getBoundingClientRect().top > innerHeight - 120) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 })();
