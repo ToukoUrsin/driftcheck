@@ -94,11 +94,20 @@ const App = () => {
   const runSeed = async () => { setSeeding(true); setSeed(null); setSeed(await invoke('seedDemo', { projectKey: proj.value, spaceKey: seedSpace.value })); setSeeding(false); };
 
   const t = sweep ? tally(sweep.pages) : null;
+  // the sentence around the stale words (the bare cue alone, e.g. "for updates", doesn't say what the page claims)
+  const around = (q, cue, n = 120) => {
+    const s = String(q || '').replace(/\s+/g, ' ').trim(); if (!s) return '"' + cue + '"';
+    if (s.length <= n) return s;
+    const at = Math.max(0, s.toLowerCase().indexOf(String(cue).toLowerCase()));
+    let from = Math.max(0, Math.min(at - 50, s.length - n)); if (from > 0) from = s.indexOf(' ', from) + 1;
+    let to = Math.min(s.length, from + n); if (to < s.length) to = s.lastIndexOf(' ', to);
+    return (from > 0 ? '… ' : '') + s.slice(from, to) + (to < s.length ? ' …' : '');
+  };
   const sweepRows = (sweep?.pages || []).filter((p) => !p.error).flatMap((p) => p.findings.map((f) => ({
     key: p.pageId + f.id,
     cells: [
       { key: 'a', content: <Link href={pageLink(p)} openNewTab>{p.title}</Link> },
-      { key: 's', content: <Text size="small">{'"' + f.says + '"'}</Text> },
+      { key: 's', content: <Text size="small">{around(f.quote, f.says)}</Text> },
       { key: 'k', content: f.issueUrl ? <Link href={f.issueUrl} openNewTab>{f.key}</Link> : <Text size="small">{f.key}</Text> },
       { key: 'j', content: <Text size="small">{f.jira}</Text> },
     ],
