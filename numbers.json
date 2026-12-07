@@ -339,5 +339,25 @@
       "fix": 7,
       "recheck": 5
     }
+  },
+  "kb_fix_live_film": {
+    "measured_on": "2026-12-07",
+    "app_version": "Forge 3.14.0",
+    "space": "KBS \"Support Knowledge Base\", empty space, 40 wall articles imported through the app",
+    "how": "the uncut take in the demo film; seconds from the screen recording",
+    "articles_imported": 40,
+    "pages_checked": 42,
+    "stale_lines": 47,
+    "articles_with_stale_lines": 40,
+    "rewritten": 12,
+    "noted": 35,
+    "left_after_recheck": 0,
+    "seconds": {
+      "import": 17.7,
+      "check": 6.9,
+      "fix_from_rewrite_click": 5.4,
+      "fix_from_fix_click": 8.6,
+      "recheck": 4.8
+    }
   }
 }
