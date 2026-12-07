@@ -139,8 +139,8 @@ function fixText(st) {
 const PENDING = /\b(tracked|tracking|tracks|vote|watch|monitor|follow|until|yet|planned|planning|will\s+be|going\s+to|working|investigating|awaiting|waiting|for\s+(further\s+)?(updates|progress)|near\s+future|being\s+affected)\b/i;
 const KNOWN_HEAD = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i;
 const isCloudProj = (p) => /CLOUD$/.test(p);
-const CLOUD_ONLY = /platform\s+notice:?\s*cloud|cloud\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+cloud\s+platform/i;
-const DC_ONLY = /platform\s+notice:?\s*(data\s+center|server)|(data\s+center|server)(\s+and\s+(data\s+center|server))?\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+(data\s+center|server)/i;
+const CLOUD_ONLY = /platform\s+notice:?\s*cloud(?!\s+and\s+(data\s+center|server))|cloud\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+cloud\s+platform/i;
+const DC_ONLY = /platform\s+notice:?\s*(data\s+center|server)(?!\s+and\s+cloud)|(data\s+center|server)(\s+and\s+(data\s+center|server))?\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+(data\s+center|server)/i;
 /** 'cloud' | 'dc' | null from the space, title and the page's platform notice */
 export function pagePlatform(space, title, text = '') {
   if (/^(CLOUDKB|JIRACLOUD|CONFCLOUD|automationkb)/i.test(space || '')) return 'cloud';

@@ -1,7 +1,7 @@
 // Unit tests for the knowledge-base checker (bug-state sentences vs Jira). Run: node --test test/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { judgeKb, pageVersion, fixedInNote } from '../core/kb.js';
+import { judgeKb, pageVersion, fixedInNote, pagePlatform } from '../core/kb.js';
 import { keyedSentences } from '../core/kbtext.js';
 import { addNote } from '../src/lib/kbservice.js';
 
@@ -40,4 +40,10 @@ test('addNote puts an info panel after the stale paragraph', () => {
   const out = addNote(ART, { keys: ['JRASERVER-45878'], context: 'This is an open issue being tracked at JRASERVER-45878.', result: { note: 'Fixed in 9.1.0 (Jira, 21 Jul 2022).' } });
   assert.ok(out.includes('ac:name="info"'));
   assert.ok(out.indexOf('ac:name="info"') > out.indexOf('JRASERVER-45878</a>.</p>'));
+});
+
+test('platform notice "Cloud and Data Center" is not a cloud-only page', () => {
+  assert.equal(pagePlatform('JIRAKB', 'Unable to find or add Calendar Gadget in Jira', 'Platform Notice: Cloud and Data Center - This article applies equally to both cloud and data center platforms.'), null);
+  assert.equal(pagePlatform('JIRAKB', 'x', 'Platform Notice: Cloud - This article applies to Atlassian products on the cloud platform.'), 'cloud');
+  assert.equal(pagePlatform('JIRAKB', 'x', 'Platform Notice: Data Center Only - This article only applies to Atlassian products on the Data Center platform.'), 'dc');
 });
