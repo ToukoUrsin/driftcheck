@@ -126,10 +126,12 @@ async function kbSource(input) {
   if (u && /(^|\.)support\.atlassian\.com$/i.test(u.hostname)) return { kind: 'support', url: u.origin + u.pathname };
   let id = /^\d{4,12}$/.test(s) ? s : null, slugRef = null;
   if (u && /(^|\.)confluence\.atlassian\.com$/i.test(u.hostname)) {
-    id = u.searchParams.get('pageId') || (u.pathname.match(/\/pages\/(\d+)/) || [])[1] || (u.pathname.match(/-(\d{6,12})\.html$/) || [])[1] || null;
+    id = u.searchParams.get('pageId') || (u.pathname.match(/\/pages\/(\d+)/) || [])[1] || (u.pathname.match(/-(\d{1,12})\.html$/) || [])[1] || null;
     const d = u.pathname.match(/\/display\/([A-Za-z0-9]+)\/([^/?#]+)/);
-    const old = u.pathname.match(/^\/([A-Za-z0-9]+)\/([a-z0-9-]+?)-(\d{6,12})\.html$/i);
-    if (old && id === old[3]) { if (!/^\d{4,12}$/.test(id)) id = null; slugRef = { space: old[1].toUpperCase(), slug: old[2].toLowerCase() }; }
+    const old = u.pathname.match(/^\/([A-Za-z0-9]+)\/([a-z0-9-]+?)-(\d{1,12})\.html$/i);
+    if (old && id === old[3]) { slugRef = { space: old[1].toUpperCase(), slug: old[2].toLowerCase() }; }
+    // any other doc link: read the page id from the page itself
+    if (!id && !d) { const live = await getHtml(u.href).catch(() => null); id = (live && /ajs-page-id" content="(\d+)"/.exec(live.text) || [])[1] || null; }
     if (!id && d) { const j = await get(CAC + '/rest/api/content?type=page&spaceKey=' + encodeURIComponent(d[1]) + '&title=' + encodeURIComponent(decodeURIComponent(d[2].replace(/\+/g, ' ')))); id = j.results?.[0]?.id; if (!id) throw bad('No public page with that title in space ' + d[1] + '.', 404); }
   } else if (u) throw bad('Only Atlassian docs and KB links work here (confluence.atlassian.com, support.atlassian.com). Install the app to check your own Confluence.');
   if (!id) throw bad('Paste a link to an Atlassian doc or KB article, or a confluence.atlassian.com page id.');
