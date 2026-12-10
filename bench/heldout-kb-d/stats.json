@@ -1,0 +1,12 @@
+{
+ "articles": 1907,
+ "units_all": 601,
+ "distinct_sentences": 589,
+ "inherited_units": 133,
+ "keys": 444,
+ "tickets_fetched": 451,
+ "eligible": 338,
+ "sampled": 338,
+ "sampled_inherited": 85,
+ "seed": 20261210
+}
