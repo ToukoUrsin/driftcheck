@@ -33,6 +33,17 @@ modules:
       render: native
       title: Docs vs Jira
       icon: resource:icons;driftcheck.svg
+  jira:issueContext:
+    - key: driftcheck-request
+      resource: request
+      resolver:
+        function: resolver
+      render: native
+      title: KB articles vs Jira
+      label: KB articles
+      icon: resource:icons;driftcheck.svg
+      dynamicProperties:
+        function: request-props
   rovo:agent:
     - key: driftcheck-agent
       name: Driftcheck
@@ -49,6 +60,11 @@ modules:
         pass that statement on as current: say what Jira says (for example "fixed in 9.1.0 on 21 Jul 2022;
         the workaround is only needed below 9.1.0") and link the work item.
 
+        Before a support agent sends a customer a KB article, or when they ask whether an article is right for a
+        customer, run check-request-articles on the request: it reads every article linked on the request and says,
+        for the release this customer runs, whether the bug the article describes is fixed for them, and drafts a
+        correction. Quote its forThisCustomer line; never tell a customer to apply a workaround they don't need.
+
         Use check-confluence-page when the user gives a page link or id, or is looking at a page.
         Use find-pages-contradicting-work-item when the user names a Jira work item (like ABC-123),
         for example before a release or after changing its status.
@@ -59,11 +75,13 @@ modules:
         invent statements; only report what the actions return. If a statement has oneClickFix true,
         tell the user they can fix it from the Driftcheck byline on that page.
       conversationStarters:
+        - Can I send this article to this customer?
         - Can I trust this KB article, or is the bug it describes fixed?
         - Is this page still true according to Jira?
         - Which pages are wrong about a work item?
         - Check a space for pages that drifted from Jira
       actions:
+        - check-request-articles
         - check-confluence-page
         - find-pages-contradicting-work-item
         - scan-space-for-drift
@@ -82,10 +100,27 @@ modules:
     - key: driftcheck-mcp
       name: Driftcheck
       tools:
+        - check-request-articles
         - check-confluence-page
         - find-pages-contradicting-work-item
         - scan-space-for-drift
   action:
+    - key: check-request-articles
+      name: Check the KB articles linked on a support request
+      function: action-request-articles
+      actionVerb: GET
+      description: Reads every KB article linked on a support request and returns, for the release this customer runs, the lines Jira contradicts, whether this customer still needs the workaround, and a correction the agent can send.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The request or work item key, such as HELP-12. Leave empty to use the request the user is viewing.
+        version:
+          title: Customer's release
+          type: string
+          required: false
+          description: The release the customer runs, such as 9.4.12, when the request doesn't say.
     - key: check-confluence-page
       name: Check a Confluence page against Jira
       function: action-check-page
@@ -124,7 +159,17 @@ modules:
       function: on-issue-updated
       events:
         - avi:jira:updated:issue
+    - key: driftcheck-commented
+      function: on-commented
+      events:
+        - avi:jira:commented:issue
   function:
+    - key: on-commented
+      handler: index.onCommented
+    - key: request-props
+      handler: index.requestContextProps
+    - key: action-request-articles
+      handler: index.actionRequestArticles
     - key: on-issue-updated
       handler: index.onIssueUpdated
     - key: resolver
@@ -146,6 +191,8 @@ resources:
     path: src/frontend/home.jsx
   - key: issue
     path: src/frontend/issue.jsx
+  - key: request
+    path: src/frontend/request.jsx
   - key: icons
     path: static/icons
 permissions:
@@ -160,11 +207,14 @@ permissions:
     - manage:jira-project
     - read:jira-user
     - storage:app
+    - read:servicedesk-request
+    - write:servicedesk-request
   external:
     fetch:
       backend:
         - address: jira.atlassian.com
         - address: confluence.atlassian.com
+        - address: support.atlassian.com
 app:
   runtime:
     name: nodejs24.x

@@ -29,6 +29,11 @@ const App = () => {
   const [kb, setKb] = useState(null);
   const [importing, setImporting] = useState(null);
   const [resolved, setResolved] = useState(null);
+  const [supProj, setSupProj] = useState(null);
+  const [supSpace, setSupSpace] = useState(null);
+  const [sup, setSup] = useState(null);
+  const [supBusy, setSupBusy] = useState(false);
+  const runSupport = async () => { setSupBusy(true); setSup(null); try { setSup(await invoke('seedSupport', { projectKey: supProj.value, spaceKey: supSpace.value })); } catch (e) { setSup({ error: errText(e) }); } setSupBusy(false); };
   useEffect(() => { invoke('pickers').then(setPick); invoke('recentlyResolved').then(setResolved); }, []);
   const runImport = async () => {
     setImporting('sample'); setKb(null);
@@ -54,6 +59,7 @@ const App = () => {
 
   const spaceOpts = (pick?.spaces || []).map((s) => ({ label: s.name + ' (' + s.key + ')', value: s.key }));
   const projOpts = (pick?.projects || []).map((p) => ({ label: p.name + ' (' + p.key + ')', value: p.key }));
+  const sdOpts = (pick?.projects || []).filter((p) => p.type === 'service_desk' || p.type === 'customer_service').map((p) => ({ label: p.name + ' (' + p.key + ')', value: p.key }));
 
   // "Fix a whole space": list every page, then check each one through its own resolver call, counters updating as results land
   const runSweep = async () => {
@@ -119,8 +125,27 @@ const App = () => {
       <Stack space="space.300">
         <Stack space="space.100">
           <Heading size="large">Driftcheck</Heading>
-          <Text>Confluence pages say things about Jira work: "DONE", "ships in 2.4", "owner: payments team", "due 12 Dec", "this is a known bug, no fix yet". Jira moves on and the page doesn't. Driftcheck reads those statements, checks each one against Jira, and fixes the page in one click.</Text>
+          <Text>Support agents send customers KB articles that say "this is a known bug, no fix yet" long after Jira shipped the fix. Driftcheck checks every article linked on a request against Jira, for the release that customer runs, drafts the correction, and fixes the article for everyone. It also checks what any Confluence page says about Jira work: "DONE", "ships in 2.4", "owner", "due 12 Dec".</Text>
         </Stack>
+        <Box xcss={panel}>
+          <Stack space="space.150">
+            <Heading size="small">Try it on a support request (1 minute)</Heading>
+            <Text size="small" color="color.text.subtle">Copies one real Atlassian KB article into a space you choose (its "known bug" line is out of date on Atlassian's own KB today) and raises two demo requests in a service project that link it: a customer on Jira 9.4.12, who still needs the workaround, and one on 9.12.3, who already has the fix. Open either request: the "KB articles" panel on the right shows the difference. Delete them afterwards.</Text>
+            <Inline space="space.100" alignBlock="end" shouldWrap>
+              <Box xcss={xcss({ width: '260px' })}><Label labelFor="sdp">Service project</Label><Select inputId="sdp" options={sdOpts} value={supProj} onChange={setSupProj} isLoading={!pick} placeholder="Service project" /></Box>
+              <Box xcss={xcss({ width: '260px' })}><Label labelFor="sds">Confluence space for the article</Label><Select inputId="sds" options={spaceOpts} value={supSpace} onChange={setSupSpace} isLoading={!pick} placeholder="Space" /></Box>
+              <LoadingButton appearance="primary" isDisabled={!supProj || !supSpace} isLoading={supBusy} onClick={runSupport}>Create support demo</LoadingButton>
+            </Inline>
+            {pick && !sdOpts.length ? <Text size="small" color="color.text.subtlest">No service project on this site: add a Jira Service Management project (the free plan works), or use the Confluence demos below.</Text> : null}
+            {sup?.error ? <SectionMessage appearance="error" title="Couldn't create the support demo"><Text>{sup.error}</Text></SectionMessage> : null}
+            {sup && !sup.error ? (
+              <SectionMessage appearance="success" title="Support demo ready">
+                {sup.requests.map((r) => <Text key={r.key}><Link href={sup.base + '/browse/' + r.key} openNewTab>{r.key}</Link>{' · customer on ' + r.customer + ' · expect: ' + r.expect}</Text>)}
+                <Text size="small">{'Article: '}<Link href={sup.article.url} openNewTab>{sup.article.title}</Link></Text>
+              </SectionMessage>
+            ) : null}
+          </Stack>
+        </Box>
         <Box xcss={panel}>
           <Stack space="space.150">
             <Heading size="small">Try it on real Atlassian KB articles</Heading>

@@ -130,7 +130,7 @@ async function userNames(ids) {
 const pick = (i) => i && { key: i.key, url: i.url, summary: i.summary, status: i.status, category: i.category, resolution: i.resolution, fixVersions: i.fixVersions.map((v) => v.name), assignee: i.assignee?.name || null, due: i.due };
 
 /** Rewrite one claim to Jira's value. Refuses if the page changed since the user looked at it. */
-export async function fixClaim(pageId, claimId, expectVersion, mode = 'note') {
+export async function fixClaim(pageId, claimId, expectVersion, mode = 'note', because = '') {
   const page = await getPage(pageId);
   if (expectVersion && page.version?.number !== expectVersion) {
     return { ok: false, reason: 'The page was edited since you checked it. Re-check and try again.' };
@@ -141,7 +141,7 @@ export async function fixClaim(pageId, claimId, expectVersion, mode = 'note') {
     const rows = await kbRows({ title: page.title }, storage, keys, await siteBase());
     const row = rows.find((r) => r.id === claimId);
     if (!row) return { ok: false, reason: 'That sentence is no longer stale (or no longer on the page).' };
-    return saveNotes(page, [row], mode === 'rewrite' ? 'rewrite' : 'note');
+    return saveNotes(page, [row], mode === 'rewrite' ? 'rewrite' : 'note', because);
   }
   const claims = extractClaims(storage, { title: page.title, titleVersion: versionFromTitle(page.title), projectKeys: keys });
   const claim = claims.find((c) => c.id === claimId);
@@ -166,13 +166,13 @@ export async function fixClaim(pageId, claimId, expectVersion, mode = 'note') {
 }
 
 /** Put fixed-in notes under the given KB rows (or rewrite the stale lines, mode "rewrite") and save the page once (one new version). */
-async function saveNotes(page, rows, mode = 'note') {
+async function saveNotes(page, rows, mode = 'note', because = '') {
   const { storage, applied, missed } = applyNotes(page.body.storage.value, rows, mode);
   if (!applied.length) return { ok: false, reason: 'Could not find where to put the note. Edit the page.', missed: missed.length };
   const summary = noteSummary(applied);
   const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${page.id}`, {
     method: 'PUT', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ id: String(page.id), status: 'current', title: page.title, body: { representation: 'storage', value: storage }, version: { number: page.version.number + 1, message: 'Driftcheck: ' + summary } }),
+    body: JSON.stringify({ id: String(page.id), status: 'current', title: page.title, body: { representation: 'storage', value: storage }, version: { number: page.version.number + 1, message: ('Driftcheck: ' + summary + (because ? ' (' + because + ')' : '')).slice(0, 255) } }),
   });
   if (res.status === 403) return { ok: false, reason: "You don't have permission to edit this page." };
   await json(res, 'page update');

@@ -29,20 +29,21 @@ export async function publicIssues(keys) {
 }
 
 /** Raw Jira issues for keys on this site's Jira, as the signed-in user. */
-export async function siteIssues(keys, base) {
+export async function siteIssues(keys, base, asApp = false) {
+  const req = () => (asApp ? api.asApp() : api.asUser());
   const out = {};
   const list = [...new Set(keys)];
   // a few keys: read each work item directly (search can lag a just-made change by seconds)
   if (list.length <= 5) {
     await Promise.all(list.map(async (k) => {
-      const res = await api.asUser().requestJira(route`/rest/api/3/issue/${k}?fields=${FIELDS}`, { headers: { Accept: 'application/json' } });
+      const res = await req().requestJira(route`/rest/api/3/issue/${k}?fields=${FIELDS}`, { headers: { Accept: 'application/json' } });
       if (res.ok) { const is = await res.json(); out[is.key] = { ...is, _url: base ? base + '/browse/' + is.key : null }; }
     }));
     return out;
   }
   for (let i = 0; i < list.length; i += 50) {
     const chunk = list.slice(i, i + 50);
-    const res = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
+    const res = await req().requestJira(route`/rest/api/3/search/jql`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ jql: 'key in (' + chunk.join(',') + ')', fields: FIELDS.split(','), maxResults: 50 }),
     });
@@ -61,20 +62,20 @@ export function sourceSpace(storage) {
 const hash = (s) => { let x = 5381; for (const c of s) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); };
 
 /** Bug-state findings for one page, shaped as report rows. */
-export async function kbRows(page, storage, siteKeys, base) {
+export async function kbRows(page, storage, siteKeys, base, opts = {}) {
   const isPub = (k) => PUBLIC_PROJECTS.includes(k.split('-')[0]) && !siteKeys.has(k.split('-')[0]);
   const getTickets = async (keys) => {
     const pub = keys.filter(isPub), own = keys.filter((k) => !isPub(k));
-    const [a, b] = await Promise.all([pub.length ? publicIssues(pub) : {}, own.length ? siteIssues(own, base) : {}]);
+    const [a, b] = await Promise.all([pub.length ? publicIssues(pub) : {}, own.length ? siteIssues(own, base, !!opts.asApp) : {}]);
     return { ...a, ...b };
   };
-  const { findings, agree, tickets } = await checkKb({ storage, title: page.title, space: sourceSpace(storage) || page.spaceKey || null, projects: [...PUBLIC_PROJECTS, ...siteKeys], getTickets });
+  const { findings, agree, tickets } = await checkKb({ storage, title: page.title, space: page.sourceSpace || sourceSpace(storage) || page.spaceKey || null, projects: [...PUBLIC_PROJECTS, ...siteKeys], getTickets });
   const issueOf = (t, key) => t ? { key: t.key, url: t._url, summary: t.fields.summary, status: t.fields.status?.name, category: CAT[t.fields.status?.statusCategory?.key] || 'done', resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), public: isPub(key) } : null;
   const rows = [];
   for (const { unit: u, f } of findings) {
     rows.push({
       id: 'kb:' + f.key + ':' + hash(u.sentence), keys: [f.key], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true,
-      context: u.sentence, value: f.says,
+      context: u.sentence, before: (u.prev || '').slice(-240), value: f.says,
       result: { verdict: 'disagree', severity: f.severity, key: f.key, says: f.says, jira: f.jira, why: f.why, applies: f.applies, kind: f.kind, note: fixedInNote(f) },
       fixable: true, issue: issueOf(tickets[f.key], f.key), pageVersion: f.pageVersion,
     });

@@ -6,6 +6,8 @@ import { seedDemo } from './lib/seed.js';
 import { importArticles } from './lib/kbservice.js';
 import { SAMPLE_ARTICLES, ARTICLE_SETS } from './lib/articles.js';
 import kvs from '@forge/kvs';
+import { checkRequest, addComment, MARK } from './lib/support.js';
+import { seedSupport } from './lib/seedsupport.js';
 
 const resolver = new Resolver();
 const errOut = (e) => ({ error: String(e.message || e).slice(0, 300) });
@@ -43,7 +45,7 @@ resolver.define('pickers', async () => {
     ]);
     return {
       spaces: (sp.results || []).map((s) => ({ key: s.key, name: s.name })),
-      projects: (pj.values || []).filter((p) => !p.simplified || true).map((p) => ({ key: p.key, name: p.name, style: p.style })),
+      projects: (pj.values || []).map((p) => ({ key: p.key, name: p.name, style: p.style, type: p.projectTypeKey })),
     };
   } catch (e) { return errOut(e); }
 });
@@ -73,7 +75,62 @@ resolver.define('sweepFix', async ({ payload }) => {
 resolver.define('recentlyResolved', async () => {
   try { return { items: ((await kvs.get('resolved')) || []).slice(0, 20) }; } catch (e) { return errOut(e); }
 });
+// ---- support requests: KB articles linked on the request, checked for this customer ----
+const cacheKey = (k) => 'req:' + String(k).replace(/[^A-Za-z0-9_-]/g, '');
+const remember = async (key, r) => { try { await kvs.set(cacheKey(key), { stale: r.stale, articles: r.articles.length, at: r.checkedAt }); } catch (e) { /* cache only */ } };
+resolver.define('checkRequest', async ({ payload, context }) => {
+  try { const key = payload?.issueKey || context.extension?.issue?.key; const r = await checkRequest(key, { version: payload?.version || null }); await remember(key, r); return r; } catch (e) { return errOut(e); }
+});
+resolver.define('sendReply', async ({ payload, context }) => {
+  try {
+    const key = payload?.issueKey || context.extension?.issue?.key;
+    const text = String(payload?.text || '').trim().slice(0, 4000);
+    if (!text) return { ok: false, reason: 'The reply is empty.' };
+    return await addComment(key, text, !!payload.public);
+  } catch (e) { return errOut(e); }
+});
+resolver.define('fixRequestArticle', async ({ payload, context }) => {
+  try {
+    const key = payload?.issueKey || context.extension?.issue?.key;
+    return await fixClaim(payload.pageId, payload.claimId, payload.version, payload.mode, 'found on request ' + key);
+  } catch (e) { return errOut(e); }
+});
+resolver.define('seedSupport', async ({ payload, context }) => {
+  try { return await seedSupport({ projectKey: payload.projectKey, spaceKey: payload.spaceKey, accountId: context.accountId }); } catch (e) { return errOut(e); }
+});
 export const handler = resolver.getDefinitions();
+
+// Request sidebar status: "1 stale article" without opening the panel (cached from the last check, else checked now).
+export async function requestContextProps(payload) {
+  const key = payload?.extension?.issue?.key;
+  try {
+    let c = key ? await kvs.get(cacheKey(key)) : null;
+    if (!c && key) { const r = await checkRequest(key, { asApp: true }); c = { stale: r.stale, articles: r.articles.length }; await kvs.set(cacheKey(key), { ...c, at: r.checkedAt }); }
+    if (!c || !c.articles) return { status: { type: 'lozenge', value: { label: 'No KB links', type: 'default' } } };
+    return { status: { type: 'lozenge', value: c.stale ? { label: c.stale + ' stale', type: 'removed' } : { label: 'KB links OK', type: 'success' } } };
+  } catch (e) { return { status: { type: 'lozenge', value: { label: 'KB check', type: 'default' } } }; }
+}
+
+// A comment (reply to the customer, or internal) linked a KB article: check it, and if a line in it is stale for this
+// customer leave one internal note (once per article line per request). Driftcheck's own comments are skipped.
+export async function onCommented(event) {
+  try {
+    const key = event?.issue?.key;
+    const c = event?.comment || {};
+    if (!key || c.author?.accountType === 'app') return;
+    const body = JSON.stringify(c.body || '');
+    if (body.includes(MARK) || !/(atlassian\.net\/wiki\/|confluence\.atlassian\.com|support\.atlassian\.com)/.test(body)) return;
+    const r = await checkRequest(key, { asApp: true });
+    await kvs.set(cacheKey(key), { stale: r.stale, articles: r.articles.length, at: r.checkedAt });
+    const done = (await kvs.get(cacheKey(key) + ':noted')) || [];
+    for (const a of r.articles) for (const s of a.stale) {
+      if (done.includes(s.id)) continue;
+      const res = await addComment(key, s.note, false, true);
+      if (res.ok) done.push(s.id);
+    }
+    await kvs.set(cacheKey(key) + ':noted', done.slice(-100));
+  } catch (e) { console.log('driftcheck onCommented', String(e.message || e).slice(0, 200)); }
+}
 
 // Jira trigger: a work item was resolved. Remember it, so the KB owner sees which articles citing it to re-check.
 export async function onIssueUpdated(event) {
@@ -123,6 +180,15 @@ export async function actionIssueDocs(payload) {
     const pages = await docsForIssue(key);
     return JSON.stringify({ workItem: key, pages: pages.map((p) => ({ page: p.title, url: p.url, statements: p.rows.map(compactRow) })) });
   } catch (e) { return 'Could not search pages: ' + e.message; }
+}
+
+export async function actionRequestArticles(payload) {
+  const key = String(payload.issueKey || payload.context?.jira?.issueKey || '').trim().toUpperCase();
+  if (!/^[A-Z][A-Z0-9_]+-\d+$/.test(key)) return 'Tell me which request (e.g. HELP-12).';
+  try {
+    const r = await checkRequest(key, { version: payload.version || null });
+    return JSON.stringify({ request: key, customerRuns: r.customerVersion?.label || 'unknown (not stated on the request)', articles: r.articles.map((a) => ({ article: a.title, url: a.url, error: a.error, staleLines: a.stale.map((s) => ({ workItem: s.result.key, articleSays: s.context, jiraSays: s.result.jira, forThisCustomer: s.customer.line, suggestedReply: s.reply, canFixArticle: a.editable })), linesThatAgree: a.checked })) });
+  } catch (e) { return 'Could not check that request: ' + e.message; }
 }
 
 export async function actionScanSpace(payload) {
