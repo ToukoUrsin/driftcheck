@@ -108,11 +108,45 @@ const OPEN = [
   /\bwhile\b[^.]{0,120}\b(isn'?t|is\s+not|hasn'?t\s+been|has\s+not\s+been)\s+(implemented|fixed|resolved|released)\b/i,
   /\b(there\s+are|is)\s+(also\s+)?(a\s+)?known\s+(issues?|bugs?|problems?)\b/i,
   /\b(an?\s+)?existing\s+(suggestion|feature\s+request|improvement\s+request|bug)\b/i,
+  /\bongoing\s+(bug|issue|problem|feature\s+request|suggestion|improvement\s+request)\b/i,
+  /\bworkaround\s+for\s+(this|that)\s+(bug|issue|problem)\b/i,
+  /\b(is|are)\s+(already\s+)?(raised|opened|filed|logged)\b[^.]{0,40}\bto\s+track\b/i,
+  /\btracks\s+an?\s+(improvement|feature|request|bug)\b/i,
+  /\bwatch\s+and\s+follow\b|\bbecome\s+a\s+watcher\b|\bnotified\s+when\s+a\s+fix(ed)?\s+(version\s+)?is\s+released\b/i,
+  /\b(already\s+)?in\s+review\s+by\b/i,
+  /\b(can|could|may|might)\s+be\s+(resolved|fixed|addressed)\s+in\s+the\s+future\b/i,
+  /\bfor\s+the\s+status\s+of\b/i,
+  /\bfor\s+tracking\s+(this|the)\b|\btracking\s+the\s+(root\s+cause|long[-\s]term\s+fix|fix|permanent\s+fix)\b|\b(that|which)\s+(are|is)\s+tracking\b/i,
+  /\b(cannot|can'?t|unable\s+to)\b[^.]{0,80}\bat\s+this\s+time\b/i,
+  /\bwhile\s+we\s+wait\s+for\b|\bwait(ing)?\s+for\s+(the\s+)?(bug|issue|fix|feature)\b[^.]{0,40}\b(to\s+be|is)\s+(fixed|resolved|implemented)/i,
+  /\bfuture\s+versions?\s+(of\s+\w+\s+)?will\b/i,
+  /\bthere\s+is\s+an?\s+(\w+\s+)?bug\s+(for|about|on)\s+this\b/i,
+  /\byou\s+are\s+(likely\s+|probably\s+)?(affected|impacted)\s+by\s+(the|this)\s+bug\b/i,
+  /\bbug\b[^.]{0,30}\bapplies\b/i,
+  /\b(face|hit|hitting|encounter|facing)\b[^.]{0,30}\bbugs?\s+(listed|below|mentioned)/i,
+  /\binterested\s+in\s+voting\b|\bvoting\s+and\s+following\b|\bwatch\s+and\s+vote\b/i,
+  /\b(features?|requests?|suggestions?)\s+to\s+provide\b[^.]{0,40}\bin\s+the\s+future\b/i,
+  /\brecognized\s+as\s+(the\s+following|a)\s+bug\b/i,  /\bplease\s+(make\s+a\s+)?comment\s+on\b/i,
+  /\bpotentially\s+(include|add|provide|implement)\b/i,
+  /\bfollowing\s+open\s+(feature\s+request|suggestion|bug)\b/i,
+  /\b(it'?s|is|are)\s+not\s+yet\s+(implemented|fixed|resolved|available|supported)\b/i,
+  /\bstill\s+attracting\b/i,
+  /\boutstanding\s+(public\s+)?(suggestion|feature\s+request|bug|issue)\b/i,
+  /\bcurrently\s+in\s+progress\b/i,
+  /\b(is|are|was|has\s+been)\s+(logged|raised|submitted|filed)\s+as\s+an?\s+(feature\s+request|suggestion|bug|improvement)\b/i,
+  /\b(don'?t|do\s+not)\s+(yet\s+)?have\s+a\s+(fix|solution)\b/i,
+  /\b(are|is)\s+in\s+place\s+to\s+address\b/i,
+  /\b(bugs?|issues?)\s+that\s+(are|is)\s+currently\s+(reported|open|tracked|known)\b/i,
+  /\bknown\s+(issues|bugs)\b[^.]*:\s*$/i,
+  /\b(is|are|'s)\s+(caused\s+by|due\s+to)\s+(a|an|the)\s+([\w-]+\s+){0,2}limitation\b/i,
+  /\b(is|are|'s)\s+due\s+to\s+(the|a|an)\s+(public|existing|known|ongoing|current)\s+bug\b/i,
   /\brequest\s+the\s+ability\b|\bto\s+request\s+(this|the)\b/i,
 ];
 const UNBOUNDED = /\b(affects?|affected|impacts?)\b[^.]{0,40}\b\d+(\.\d+)*\s*(\+|and\s+(higher|later|above|newer))/i;
 const RETRACTED = /\b(erroneously|incorrectly|mistakenly|wrongly)\s+(marked|listed|reported)\b/i;
 const POINTER = /^\s*(please\s+)?(see|refer\s+to|check)\b|for\s+(more\s+)?(information|details)\b/i;
+// a watch/vote line after the last item of a list of keys belongs to the list, not to that item: NEXT_CLAIM2 only for a lone key
+const NEXT_CLAIM2 = /\bfor\s+now\b[^.]{0,40}\b(work\s*around|get\s+around)\b|\badd\s+yourself\s+as\s+a\s+watcher\b|\b(click|use)\s+the\s+vote\b|\bvote\s+and\s+watch\b/i;
 const NEXT_CLAIM = /\bplease\s+(vote|watch)\b|\bvote\s+(on|for)\s+(this|it)\b|\bwatch\s*list\b|\buntil\s+(these|this|it|the\s+(underlying|bug|issue|request))\b/i;
 // the sentence or its neighbours already note a fix / state
 const NOTED = /\b(fixed|resolved|implemented|addressed|shipped|released|available|introduced|added|delivered|included)\s+(in|on|as\s+of|from|since|with)\b|\bhas\s+been\s+(fixed|resolved|implemented|addressed|released|closed)|\bwas\s+(fixed|resolved|implemented|addressed|closed)|\b(and|or)\s+(later|higher|above|newer)\b|\bupgrade\s+to\b|\bnow\s+(fixed|possible|available|supported)\b|\bas\s+of\s+(jira|confluence|bamboo|bitbucket|crowd|version|v?\d)|\bfix(ed)?\s+version|\bwon'?t\s+fix|\bclosed\s+as\b|\bno\s+longer\b|\bnot\s+reproducible\b|\bdeprecated\b|\bstarting\s+(with\s+|from\s+|in\s+)?(jira|confluence|bamboo|bitbucket|crowd|version|v?\d)|\bhas\s+been\s+tracked\b/i;
@@ -124,7 +158,7 @@ export function claimOf(sentence) {
   const s = sentence || '';
   const open = OPEN.find((re) => re.test(s));
   const unb = UNBOUNDED.test(s);
-  return { open: !!open, cue: open ? (s.match(open) || [''])[0] : null, noted: unb ? /\b(fixed|resolved)\s+in\b/i.test(s) : NOTED.test(s), scoped: unb ? false : SCOPED.test(s), statedFix: RETRACTED.test(s) ? [] : [...s.matchAll(STATED_FIX)].map((m) => m[1]) };
+  return { open: !!open, cue: open ? (s.match(open) || [''])[0] : null, noted: unb ? /\b(fixed|resolved)\s+in\b/i.test(s) : NOTED.test(s.replace(/\bnot\s+(yet\s+)?(fixed|resolved|implemented|addressed|available|supported|released)\s+(in|on)\b/gi, ' ')), scoped: unb ? false : SCOPED.test(s), statedFix: RETRACTED.test(s) ? [] : [...s.matchAll(STATED_FIX)].map((m) => m[1]) };
 }
 
 function lineOf(v) { return v ? v[0] + '.' + v[1] : null; }
@@ -136,7 +170,7 @@ function fixText(st) {
   return 'fixed in ' + vs.map((v) => v.name).join(', ') + (st.resolved ? ' (resolved ' + st.resolved + ')' : '');
 }
 // promises of pending work: contradicted when the item is closed without a fix
-const PENDING = /\b(tracked|tracking|tracks|vote|watch|monitor|follow|until|yet|planned|planning|will\s+be|going\s+to|working|investigating|awaiting|waiting|for\s+(further\s+)?(updates|progress)|near\s+future|being\s+affected)\b/i;
+const PENDING = /\b(ongoing|future|intends?|tracked|tracking|tracks|vote|watch|monitor|follow|until|yet|planned|planning|will\s+be|going\s+to|working|investigating|awaiting|waiting|for\s+(further\s+)?(updates|progress)|near\s+future|being\s+affected)\b/i;
 const KNOWN_HEAD = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i;
 const isCloudProj = (p) => /CLOUD$/.test(p);
 const CLOUD_ONLY = /platform\s+notice:?\s*cloud(?!\s+and\s+(data\s+center|server))|cloud\s+only\b|applies\s+to\s+atlassian\s+products\s+on\s+the\s+cloud\s+platform/i;
@@ -198,8 +232,12 @@ export function judgeKb(unit, tickets, pageText = '') {
   if (!c.open && prevLead && prevLead.open && !prevLead.noted && !prevLead.scoped) c = { ...c, open: true, cue: prevLead.cue, pendingCue: PENDING.test(unit.prev) };
   if (!c.open && unit.prev && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev) && POINTER.test(s)) { const pc = claimOf(unit.prev); if (pc.open && !pc.noted && !pc.scoped && /\bcurrently\b|\bnot\s+(yet|possible|supported)|\bno\s+workaround\b/i.test(unit.prev)) c = { ...c, open: true, cue: pc.cue }; }
   if (!c.open && unit.next && !/[A-Z][A-Z0-9]+-\d+/.test(unit.next) && NEXT_CLAIM.test(unit.next)) c = { ...c, open: true, cue: (unit.next.match(NEXT_CLAIM) || [''])[0], pendingCue: true, nextClaim: true };
-  const headOpen = !c.open && KNOWN_HEAD.test(unit.heading || '') && (/^[A-Z][A-Z0-9]+-\d+\b/.test(s.trim()) || POINTER.test(s));
-  if (headOpen) c = { ...c, open: true, cue: unit.heading };
+  if (!c.open && unit.next && !/[A-Z][A-Z0-9]+-\d+/.test(unit.next) && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev || '') && NEXT_CLAIM2.test(unit.next)) c = { ...c, open: true, cue: (unit.next.match(NEXT_CLAIM2) || [''])[0], pendingCue: true, nextClaim: true };
+  const BARE = /^\s*(\(?\s*[A-Z][A-Z0-9]+-\d+|https?:\/\/\S+|please\s+refer\s+to\b)/i;
+  if (!c.open && unit.prev && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev) && BARE.test(s)) { const pc = claimOf(unit.prev); if (pc.open && !pc.noted && !pc.scoped && /\b(bugs?|track\w*|ongoing|known|limitation|fix|address)\b/i.test(pc.cue || '')) c = { ...c, open: true, cue: pc.cue, pendingCue: PENDING.test(unit.prev) }; }
+  const labelPrev = unit.prev && unit.prev.split(/\s+/).length <= 5 && !/[.!?]\s*$/.test(unit.prev) && KNOWN_HEAD.test(unit.prev);
+  const headOpen = !c.open && (KNOWN_HEAD.test(unit.heading || '') || labelPrev) && (/^[A-Z][A-Z0-9]+-\d+\b/.test(s.trim()) || POINTER.test(s));
+  if (headOpen) c = { ...c, open: true, cue: labelPrev && !KNOWN_HEAD.test(unit.heading || '') ? unit.prev : unit.heading };
   if (!c.open && !c.statedFix.length) return [];
   const pending = c.pendingCue || PENDING.test(c.cue || '') || PENDING.test(s);
   const pv0 = pageVersion(unit.space) || titleVersion(unit.space, unit.title);
@@ -214,7 +252,7 @@ export function judgeKb(unit, tickets, pageText = '') {
     // release notes listing an item fixed in this very release
     if (pv && pv.releaseNotes && st.fixVersions.some((v) => v.ver && v.ver[0] === pv.major && v.ver[1] === pv.minor && (pv.patch != null ? v.ver[2] === pv.patch : /\b(fixed|resolved|closed)\b/i.test(unit.heading || '')))) continue;
     // ---- stated fix version vs Jira ----
-    if (c.statedFix.length && !c.open) {
+    if (c.statedFix.length && (!c.open || c.noted)) {
       if (st.state === 'closed-unfixed' || st.state === 'open') {
         out.push({ key, kind: 'says-fixed-but-not-fixed', severity: 2, says: 'fixed in ' + c.statedFix[0], jira: st.state === 'open' ? st.status + ' (unresolved)' : 'closed as ' + st.resolution, why: 'The page says ' + key + ' is fixed in ' + c.statedFix[0] + '; Jira ' + (st.state === 'open' ? 'still shows it unresolved (' + st.status + ')' : 'closed it as ' + st.resolution) + '.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });
         continue;
