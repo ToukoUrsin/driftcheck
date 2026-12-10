@@ -184,11 +184,15 @@ function fixedFrom(vs) {
   return 'Readers on ' + top.name + ' or later have the fix' + (back.length ? ' (also in ' + back.map((v) => v.name + ' for the ' + v.ver[0] + '.' + v.ver[1] + ' line').join(', ') + ')' : '') + '; on earlier versions the workaround still applies.';
 }
 
+const INHERIT_OPEN = /\b(has|have|is|are)\s+not\s+(yet\s+)?(been\s+)?(fixed|resolved|addressed|released)\b|\b(until|before|once|when)\s+(the|this|that)\s+(known\s+)?(bug|issue|defect|problem|fix|feature\s+request|suggestion)\s+(is|gets|has\s+been|will\s+be)\s+(fixed|resolved|implemented|addressed|released|available|shipped)\b|\b(please\s+)?(vote|watch)\s+(for\s+|on\s+)?(this|the|that|it)\b|\bbeing\s+tracked\b|\bnot\s+(yet\s+)?(been\s+)?(fixed|resolved)\s+yet\b|\b(no|without\s+a)\s+fix\s+(is\s+)?(available|yet)\b|\bstill\s+(open|unresolved|being\s+worked|under\s+investigation)\b/i;
 export function judgeKb(unit, tickets, pageText = '') {
   // the ticket's own summary is quoted in the sentence; its words describe the symptom, not the state
   let s = unit.sentence || '';
   for (const k of unit.keys) { const sum = tickets[k]?.fields?.summary; if (sum && sum.length > 8) { const i = s.toLowerCase().indexOf(sum.toLowerCase().slice(0, 60)); if (i >= 0) s = s.slice(0, i) + ' ' + s.slice(i + sum.length); } }
   let c = claimOf(s);
+  // a sentence that only points back ("the bug", "this issue"): accept only plain open-state wording, never a stated fix version
+  // (product names differ there: "fixed in JSM 5.11" is Jira 9.11) and never "X will fix the problem" (a remedy, not the bug's state)
+  if (unit.inherited) { if (!INHERIT_OPEN.test(s)) return []; unit = { ...unit, prev: '', next: '' }; c = { ...c, statedFix: [] }; }
   // "tracked in the following bug:" + "KEY - summary": the claim sits in the line before
   const prevLead = unit.prev && (/:\s*$/.test(unit.prev) || /\b(following|below|here)\b[^.]{0,20}$/i.test(unit.prev)) && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev) ? claimOf(unit.prev) : null;
   if (!c.open && prevLead && prevLead.open && !prevLead.noted && !prevLead.scoped) c = { ...c, open: true, cue: prevLead.cue, pendingCue: PENDING.test(unit.prev) };
@@ -237,7 +241,7 @@ export function judgeKb(unit, tickets, pageText = '') {
     if (st.state === 'open') continue;
     if (st.state === 'fixed') {
       const vers = st.fixVersions.filter((v) => v.ver);
-      if (pageText && vers.some((v) => /\d+\.\d+\.\d+/.test(v.name) && pageText.includes(v.name))) continue;
+      if (pageText && vers.some((v) => /\d+\.\d+\.\d+/.test(v.name) && (unit.inherited ? pageText.replace(/Update \(Driftcheck[^\n]*/g, '') : pageText).includes(v.name))) continue;
       const ff = fixedFor(st, pv);
       if (!ff.yes) continue; // correct for this version's readers, or unknown
       const from = ff.sameLine ? ff.from[0].name : null;

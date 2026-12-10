@@ -41,14 +41,24 @@ export function sentences(text) {
   if (cur) out.push(cur);
   return out;
 }
-export function keyedSentences(storage, keyRe) {
+// a key-less sentence that points back at the work item cited just before it ("Since the bug has not been fixed yet, ...")
+export const BACKREF = /\b(the|this|that)\s+(known\s+)?(bug|issue|defect|problem|ticket|feature\s+request|suggestion|fix)\b/i;
+/** follow: also return key-less sentences that refer back ("the bug", "this issue") to the single work item cited in the
+ *  nearest keyed sentence at most 8 blocks above; those units carry inherited: true and the keyed sentence as from. */
+export function keyedSentences(storage, keyRe, { follow = false } = {}) {
   const res = [];
   const blocks = storageToBlocks(storage);
+  let last = null;
   blocks.forEach((b, bi) => {
     const ss = sentences(b.text);
     ss.forEach((sen, si) => {
       const keys = [...new Set([...sen.matchAll(keyRe)].map((m) => m[0]))];
-      if (!keys.length) return;
+      if (!keys.length) {
+        if (follow && last && last.keys.length === 1 && bi - last.bi <= 8 && BACKREF.test(sen) && !/[A-Z][A-Z0-9_]+-\d+/.test(sen) && !/^\s*Update \(Driftcheck\b/.test(sen))
+          res.push({ heading: b.heading, sentence: sen, keys: last.keys, prev: '', next: '', inherited: true, from: last.sentence.slice(0, 400) });
+        return;
+      }
+      last = { keys, bi, sentence: sen };
       // context: the sentence before (same block, else previous block) and after
       const prev = si > 0 ? ss[si - 1] : (blocks[bi - 1]?.text || '');
       const next = si < ss.length - 1 ? ss[si + 1] : (blocks[bi + 1]?.text || '');

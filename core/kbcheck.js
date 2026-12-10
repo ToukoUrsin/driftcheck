@@ -10,11 +10,11 @@ export const PUBLIC_PROJECTS = ['JRASERVER', 'JSWSERVER', 'JSDSERVER', 'CONFSERV
  * projects: project keys to look for; getTickets(keys) -> { KEY: raw REST issue }.
  * Returns { findings: [{ unit, f }], agree: [{ unit, key }], tickets, units }.
  */
-export async function checkKb({ storage, title, space, projects, getTickets }) {
+export async function checkKb({ storage, title, space, projects, getTickets, follow = true }) {
   const projs = [...new Set(projects)].filter((p) => /^[A-Z][A-Z0-9_]+$/.test(p));
   if (!projs.length) return { findings: [], agree: [], tickets: {}, units: [] };
   const re = new RegExp('\\b(' + projs.join('|') + ')-\\d+\\b', 'g');
-  const units = keyedSentences(storage, re);
+  const units = keyedSentences(storage, re, { follow });
   if (!units.length) return { findings: [], agree: [], tickets: {}, units };
   const tickets = await getTickets([...new Set(units.flatMap((u) => u.keys))]);
   const text = storageToBlocks(storage).map((x) => x.text).join('\n');
@@ -23,7 +23,7 @@ export async function checkKb({ storage, title, space, projects, getTickets }) {
   const findings = [], agree = [];
   for (const u of units) {
     if (/^\s*Update \(Driftcheck\b/.test(u.sentence)) continue; // the note itself
-    const found = judgeKb({ ...u, space, title }, tickets, text).filter((f) => !noted.has(f.key));
+    const found = judgeKb({ ...u, space, title }, tickets, text).filter((f) => u.inherited || !noted.has(f.key)); // a dated note under the keyed line does not fix a later line that says the same
     for (const f of found) findings.push({ unit: u, f });
     if (!found.length && claimOf(u.sentence).open) for (const k of u.keys.filter((x) => tickets[x])) agree.push({ unit: u, key: k });
   }
