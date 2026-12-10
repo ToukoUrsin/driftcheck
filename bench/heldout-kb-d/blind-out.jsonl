@@ -1,0 +1,338 @@
+{"uid":"San-error-message-is-displayed-upon-voting-or-accepting-an-answer:0","n":1,"flag":false,"findings":[]}
+{"uid":"Stroubleshoot-missing-issues-in-advanced-roadmaps-for-jira-data-center:1","n":2,"flag":false,"findings":[]}
+{"uid":"Stroubleshoot-missing-issues-in-advanced-roadmaps-for-jira-data-center:2","n":3,"flag":false,"findings":[]}
+{"uid":"Spartial-or-selective-import-of-a-jira-backup-export-into-jira-cloud:0","n":4,"flag":true,"findings":[{"key":"JRACLOUD-31806","kind":"says-open-but-fixed","severity":3,"says":"To request the","jira":"Fixed on 2020-03-10","why":"The article presents JRACLOUD-31806 as unresolved. Jira: Fixed on 2020-03-10.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sfaq-for-cve-2022-26134:0","n":5,"flag":false,"findings":[]}
+{"uid":"Sapplication-fails-to-startup-after-upgrading-oracle-database:0","n":6,"flag":false,"findings":[]}
+{"uid":"Scannot-change-user-password-when-using-ad-with-read-and-write-permissions:2","n":7,"flag":false,"findings":[]}
+{"uid":"Scant-restore-xml-backup-due-to-invalid-encoding:0","n":8,"flag":false,"findings":[]}
+{"uid":"Scant-restore-xml-backup-due-to-invalid-encoding:1","n":9,"flag":false,"findings":[]}
+{"uid":"Scrowd-is-unable-to-find-tables-in-the-database:0","n":10,"flag":false,"findings":[]}
+{"uid":"Sfixing-dangling-memberships-in-crowd:0","n":11,"flag":false,"findings":[]}
+{"uid":"Show-to-list-users-who-are-counted-towards-the-crowd-license:0","n":12,"flag":false,"findings":[]}
+{"uid":"Show-to-re-enable-plugin-upload:0","n":13,"flag":false,"findings":[]}
+{"uid":"Show-to-re-enable-plugin-upload:1","n":14,"flag":false,"findings":[]}
+{"uid":"Sldap-search-fails-with-error-error-code-4-sizelimit-exceeded:0","n":15,"flag":false,"findings":[]}
+{"uid":"Sldap-search-fails-with-error-error-code-4-sizelimit-exceeded:1","n":16,"flag":false,"findings":[]}
+{"uid":"Sldap-search-fails-with-error-error-code-4-sizelimit-exceeded:2","n":17,"flag":false,"findings":[]}
+{"uid":"Sldap-search-fails-with-error-error-code-4-sizelimit-exceeded:3","n":18,"flag":true,"findings":[{"key":"CWD-1655","kind":"fixed-version-mismatch","severity":1,"says":"fixed in 2.0.3","jira":"fixed in 2.2.2","why":"The page says CWD-1655 is fixed in 2.0.3; Jira lists the fix in 2.2.2, so readers on 2.0.3 still have the bug.","applies":"Readers on 2.0.3 up to 2.2.2.","pageVersion":null}]}
+{"uid":"Sunable-to-import-user-or-group-csv-containing-non-ascii-characters:0","n":19,"flag":false,"findings":[]}
+{"uid":"Susers-cant-login-due-to-expired-passwords:0","n":20,"flag":false,"findings":[]}
+{"uid":"Sautomation-for-jira-how-to-automatically-close-sub-tasks-from-a-parent-issue:0","n":21,"flag":false,"findings":[]}
+{"uid":"Sautomation-for-jira-how-to-clear-the-parent-link-field-when-an-issue-is:0","n":22,"flag":true,"findings":[{"key":"JSWSERVER-24811","kind":"says-open-but-fixed","severity":3,"says":"is tracked","jira":"fixed in 10.7.0, 10.3.20 (resolved 2025-06-13)","why":"The article presents JSWSERVER-24811 as unresolved. Jira: fixed in 10.7.0, 10.3.20 (resolved 2025-06-13).","applies":"Readers on 10.7.0 or later have the fix (also in 10.3.20 for the 10.3 line); on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Sautomation-error-no-issue-type-selected:0","n":23,"flag":true,"findings":[{"key":"JRASERVER-72517","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is tracked","jira":"closed as Won't Fix on 2024-01-22","why":"The article points readers to JRASERVER-72517 as pending work; Jira closed it as Won't Fix on 2024-01-22, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Sautomation-error-no-issue-type-selected:1","n":24,"flag":false,"findings":[]}
+{"uid":"Sautomation-error-no-issue-type-selected:2","n":25,"flag":false,"findings":[]}
+{"uid":"Sautomation-error-no-issue-type-selected:3","n":26,"flag":false,"findings":[]}
+{"uid":"Schange-the-system-default-done-resolution-to-a-custom-resolution-value:0","n":27,"flag":false,"findings":[]}
+{"uid":"Show-to-add-organizations-field-in-dashboard-using-automation:1","n":28,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:0","n":29,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:1","n":30,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:2","n":31,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:3","n":32,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:4","n":33,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:5","n":34,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:6","n":35,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:7","n":36,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:8","n":37,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:9","n":38,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:10","n":39,"flag":false,"findings":[]}
+{"uid":"Sretaining-epic-link-in-jira-when-default-issue-security-hides-the-issue-post:11","n":40,"flag":false,"findings":[]}
+{"uid":"Sproblem-communicating-with-stash-when-adding-repository:0","n":41,"flag":false,"findings":[]}
+{"uid":"Sproblem-communicating-with-stash-when-adding-repository:1","n":42,"flag":false,"findings":[]}
+{"uid":"Sarrayindexoutofboundsexception-when-building-with-msbuilder:0","n":43,"flag":false,"findings":[]}
+{"uid":"Sbamboo-elastic-agents-fail-to-start-up-or-get-stuck-in-a-pending-state:0","n":44,"flag":false,"findings":[]}
+{"uid":"Sbamboo-fails-to-add-a-new-repository-with-an-endless-spinning-wheel-animation:0","n":45,"flag":false,"findings":[]}
+{"uid":"Sbamboo-installation-failing-at-the-database-configuration-screen:0","n":46,"flag":false,"findings":[]}
+{"uid":"Sbamboo-scheduled-backups-fail-with-javaioioexception-not-a-file:0","n":47,"flag":true,"findings":[{"key":"BAM-26586","kind":"says-open-but-fixed","severity":3,"says":"is tracked","jira":"fixed in 13.0.1, 12.1.13 (resolved 2026-11-05)","why":"The article presents BAM-26586 as unresolved. Jira: fixed in 13.0.1, 12.1.13 (resolved 2026-11-05).","applies":"Readers on 13.0.1 or later have the fix (also in 12.1.13 for the 12.1 line); on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Sbitbucket-repositories-not-displaying-information-plugin-missing-or-disabled:0","n":48,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-cloud-repository-configuration-fails-in-bamboo-with-api-tokens:0","n":49,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-cloud-repository-configuration-fails-in-bamboo-with-api-tokens:1","n":50,"flag":false,"findings":[]}
+{"uid":"Sgit-lfs-auto-merge-fails-with-bamboo-ssh-proxy-user-session-has-timed-out-idling-after-120000-ms-and-or-lfslocksverify-e:0","n":51,"flag":false,"findings":[]}
+{"uid":"Sgit-lfs-auto-merge-fails-with-bamboo-ssh-proxy-user-session-has-timed-out-idling-after-120000-ms-and-or-lfslocksverify-e:1","n":52,"flag":false,"findings":[]}
+{"uid":"Sgit-lfs-auto-merge-fails-with-bamboo-ssh-proxy-user-session-has-timed-out-idling-after-120000-ms-and-or-lfslocksverify-e:2","n":53,"flag":false,"findings":[]}
+{"uid":"Show-stored-git-caches-speed-up-bamboo-builds:0","n":54,"flag":false,"findings":[]}
+{"uid":"Show-to-archive-bamboo-project-plans-or-deployment-projects:0","n":55,"flag":true,"findings":[{"key":"BAM-17686","kind":"says-open-but-fixed","severity":3,"says":"There is a feature request","jira":"fixed in 5.12.0.2 (resolved 2018-03-14)","why":"The article presents BAM-17686 as unresolved. Jira: fixed in 5.12.0.2 (resolved 2018-03-14).","applies":"Readers on 5.12.0.2 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Show-to-connect-mssql-as-datasource-in-bamboo-6x:0","n":56,"flag":false,"findings":[]}
+{"uid":"Show-to-send-bamboo-build-status-to-github-via-webhook:3","n":57,"flag":false,"findings":[]}
+{"uid":"Sinternal-server-error-when-saving-repository:0","n":58,"flag":false,"findings":[]}
+{"uid":"Sinternal-server-error-when-saving-repository:1","n":59,"flag":false,"findings":[]}
+{"uid":"Smigrate-the-bamboo-configuration-from-mysql-57-to-80:0","n":60,"flag":false,"findings":[]}
+{"uid":"Sprepare-bamboo-data-center-repositories-for-bitbucket-cloud-ssh-hostname-change:0","n":61,"flag":false,"findings":[]}
+{"uid":"Sprepare-bamboo-data-center-repositories-for-bitbucket-cloud-ssh-hostname-change:1","n":62,"flag":false,"findings":[]}
+{"uid":"Sthe-start-bamboo-wrapper-does-not-work-on-solaris-sunos:0","n":63,"flag":false,"findings":[]}
+{"uid":"Sunable-to-add-or-edit-bitbucket-cloud-repository:1","n":64,"flag":false,"findings":[]}
+{"uid":"Sunsuccessful-create-index-error-in-logs-using-mysql:0","n":65,"flag":false,"findings":[]}
+{"uid":"Supgrading-bamboo-data-center-fails-with-exception-specified-key-was-too-long-max-key-length-is-3072-bytes:0","n":66,"flag":false,"findings":[]}
+{"uid":"Supgrading-bamboo-data-center-fails-with-exception-specified-key-was-too-long-max-key-length-is-3072-bytes:1","n":67,"flag":false,"findings":[]}
+{"uid":"Supgrading-bamboo-data-center-fails-with-exception-specified-key-was-too-long-max-key-length-is-3072-bytes:2","n":68,"flag":false,"findings":[]}
+{"uid":"Supgrading-bamboo-data-center-fails-with-exception-specified-key-was-too-long-max-key-length-is-3072-bytes:3","n":69,"flag":false,"findings":[]}
+{"uid":"Saccess-tokens-no-longer-work-as-expected-after-upgrading-bitbucket-data-center:0","n":70,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-server-not-retrieving-users-from-active-directory:0","n":71,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-server-not-retrieving-users-from-active-directory:1","n":72,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-server-not-retrieving-users-from-active-directory:2","n":73,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-server-not-retrieving-users-from-active-directory:3","n":74,"flag":false,"findings":[]}
+{"uid":"Sbitbucket-server-upgrade-fails-with-table-already-exists-error:0","n":75,"flag":true,"findings":[{"key":"BSERV-3461","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"being tracked","jira":"closed as Won't Fix on 2015-05-25","why":"The article points readers to BSERV-3461 as pending work; Jira closed it as Won't Fix on 2015-05-25, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Sfile-sometimes-change-contents-in-bitbucket-data-center-source-view-when-follow-renames-is-enabled:0","n":76,"flag":false,"findings":[]}
+{"uid":"Show-is-the-approximate-repository-size-calculated-in-bitbucket-data-center:0","n":77,"flag":true,"findings":[{"key":"BSERV-13879","kind":"says-open-but-fixed","severity":3,"says":"There is a known issue","jira":"fixed in 8.19.11, 8.9.21, 9.4.0, 9.3.1 (resolved 2024-11-07)","why":"The article presents BSERV-13879 as unresolved. Jira: fixed in 8.19.11, 8.9.21, 9.4.0, 9.3.1 (resolved 2024-11-07).","applies":"Readers on 9.4.0 or later have the fix (also in 9.3.1 for the 9.3 line, 8.19.11 for the 8.19 line, 8.9.21 for the 8.9 line); on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Show-to-configure-captcha-in-bitbucket-data-center:1","n":78,"flag":false,"findings":[]}
+{"uid":"Show-to-disable-default-ssh-algorithms-in-bitbucket-data-center:0","n":79,"flag":false,"findings":[]}
+{"uid":"Sissues-column-on-commit-tab-of-repositories-does-not-show-link-to-jira-issue-keys:1","n":80,"flag":false,"findings":[]}
+{"uid":"Sjre-crashes-with-sigbus-when-restoring-backup:0","n":81,"flag":true,"findings":[{"key":"BSERV-4413","kind":"says-open-but-fixed","severity":3,"says":"is being tracked","jira":"fixed in 3.7.0 (resolved 2015-01-28)","why":"The article presents BSERV-4413 as unresolved. Jira: fixed in 3.7.0 (resolved 2015-01-28).","applies":"Readers on 3.7.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Sjre-crashes-with-sigbus-when-restoring-backup:1","n":82,"flag":true,"findings":[{"key":"BSERV-5244","kind":"says-open-but-fixed","severity":3,"says":"is being tracked","jira":"fixed in 3.10.0 (resolved 2015-06-05)","why":"The article presents BSERV-5244 as unresolved. Jira: fixed in 3.10.0 (resolved 2015-06-05).","applies":"Readers on 3.10.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Smissing-or-duplicate-users-with-get-users-api-from-postgres-in-bitbucket-dc:0","n":83,"flag":false,"findings":[]}
+{"uid":"Sserver-unreachable-timeout-when-merging-or-viewing-diff-of-pull-request:11","n":84,"flag":false,"findings":[]}
+{"uid":"Sunable-to-add-crowd-user-to-local-bitbucket-server-group:0","n":85,"flag":true,"findings":[{"key":"BSERV-2903","kind":"says-open-but-fixed","severity":3,"says":"tracked here","jira":"Fixed on 2017-07-25","why":"The article presents BSERV-2903 as unresolved. Jira: Fixed on 2017-07-25.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sunderstanding-the-pop-up-page-updates-have-been-paused-shown-in-bitbucket:0","n":86,"flag":false,"findings":[]}
+{"uid":"Swhat-happened-to-the-bitbucket-server-war-file:0","n":87,"flag":false,"findings":[]}
+{"uid":"Sxsrf-security-token-missing-error-occurs-in-bitbucket-data-center:0","n":88,"flag":false,"findings":[]}
+{"uid":"S403-error-upon-viewing-jira-charts-in-confluence:0","n":89,"flag":false,"findings":[]}
+{"uid":"S403-error-upon-viewing-jira-charts-in-confluence:1","n":90,"flag":false,"findings":[]}
+{"uid":"Sa-page-exported-to-html-has-more-attachments-than-what-is-uploaded-to-the-page:0","n":91,"flag":true,"findings":[{"key":"CONFCLOUD-73060","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"There is a suggestion","jira":"closed as Won't Fix on 2023-10-23","why":"The article points readers to CONFCLOUD-73060 as pending work; Jira closed it as Won't Fix on 2023-10-23, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Safter-a-space-import-fails-it-cant-be-re-imported:1","n":92,"flag":false,"findings":[]}
+{"uid":"Scannot-add-jira-as-a-trusted-application-due-to-multiple-trusted-applications:0","n":93,"flag":false,"findings":[]}
+{"uid":"Scannot-connect-confluence-to-ms-sql-server-using-force-encryption:0","n":94,"flag":false,"findings":[]}
+{"uid":"Sclearing-a-space-trash-in-confluence-fails-with-dataintegrityviolationexception-on-table-extrnlnks:0","n":95,"flag":false,"findings":[]}
+{"uid":"Sclearing-a-space-trash-in-confluence-fails-with-dataintegrityviolationexception-on-table-extrnlnks:1","n":96,"flag":false,"findings":[]}
+{"uid":"Sclearing-a-space-trash-in-confluence-fails-with-dataintegrityviolationexception-on-table-extrnlnks:2","n":97,"flag":false,"findings":[]}
+{"uid":"Sconfluence-crashes-due-to-outofmemoryerror-java-heap-space-error:0","n":98,"flag":false,"findings":[]}
+{"uid":"Sconfluence-crashes-due-to-outofmemoryerror-java-heap-space-error:1","n":99,"flag":false,"findings":[]}
+{"uid":"Sconfluence-crashes-due-to-outofmemoryerror-java-heap-space-error:2","n":100,"flag":false,"findings":[]}
+{"uid":"Sconfluence-data-center-wont-start-due-to-no-matching-network-interface-found:1","n":101,"flag":false,"findings":[]}
+{"uid":"Sconfluence-dc-resolve-task-report-macro-showing-tasks-from-previous-versions:0","n":102,"flag":false,"findings":[]}
+{"uid":"Sconfluence-dc-resolve-task-report-macro-showing-tasks-from-previous-versions:1","n":103,"flag":false,"findings":[]}
+{"uid":"Sconfluence-experiences-could-not-initialize-class-orgxerialsnappysnappy-error:3","n":104,"flag":false,"findings":[]}
+{"uid":"Sconfluence-fails-to-process-index-queue-automatically:1","n":105,"flag":false,"findings":[]}
+{"uid":"Sconfluence-search-does-not-work-for-period-separated-values:0","n":106,"flag":true,"findings":[{"key":"CONFSERVER-14910","kind":"says-open-but-fixed","severity":3,"says":"There is a feature request","jira":"fixed in 9.5.1 (resolved 2025-07-02)","why":"The article presents CONFSERVER-14910 as unresolved. Jira: fixed in 9.5.1 (resolved 2025-07-02).","applies":"Readers on 9.5.1 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Sconfluence-team-calendar-events-not-displaying-in-outlook:0","n":107,"flag":false,"findings":[]}
+{"uid":"Sconfluence-team-calendar-events-not-displaying-in-outlook:1","n":108,"flag":false,"findings":[]}
+{"uid":"Swhen-rebuilding-the-content-indexing-it-is-marked-as-rebuild-failed-but-it-keeps-progressing-afterwards:0","n":109,"flag":false,"findings":[]}
+{"uid":"Swhen-rebuilding-the-content-indexing-it-is-marked-as-rebuild-failed-but-it-keeps-progressing-afterwards:1","n":110,"flag":false,"findings":[]}
+{"uid":"Sconverted-page-becomes-blank-when-edited:0","n":111,"flag":false,"findings":[]}
+{"uid":"Scpu-usage-spikes-to-100-percent-on-virtual-server-and-confluence-becomes-unavailable:1","n":112,"flag":false,"findings":[]}
+{"uid":"Sthe-differences-between-various-url-formats-for-a-confluence-page:1","n":113,"flag":false,"findings":[]}
+{"uid":"Sthe-differences-between-various-url-formats-for-a-confluence-page:2","n":114,"flag":false,"findings":[]}
+{"uid":"Sdropbox-paper-links-become-text-after-pasting-into-confluence:0","n":115,"flag":true,"findings":[{"key":"CONFCLOUD-73661","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"until the bug","jira":"closed as Cannot Reproduce on 2023-01-06","why":"The article points readers to CONFCLOUD-73661 as pending work; Jira closed it as Cannot Reproduce on 2023-01-06, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Sdropbox-paper-links-become-text-after-pasting-into-confluence:1","n":116,"flag":true,"findings":[{"key":"CONFCLOUD-73661","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"until the bug is fixed","jira":"closed as Cannot Reproduce on 2023-01-06","why":"The article points readers to CONFCLOUD-73661 as pending work; Jira closed it as Cannot Reproduce on 2023-01-06, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Sexporting-a-pdf-file-with-the-insight-macro-enabled-causes-confluence-to-crash:0","n":117,"flag":false,"findings":[]}
+{"uid":"Show-to-change-the-location-of-space-export-files-on-confluence:0","n":118,"flag":false,"findings":[]}
+{"uid":"Show-to-disable-indexing-of-attachments:0","n":119,"flag":false,"findings":[]}
+{"uid":"Show-to-disable-indexing-of-attachments:1","n":120,"flag":false,"findings":[]}
+{"uid":"Show-to-force-links-to-open-in-a-new-window:1","n":121,"flag":false,"findings":[]}
+{"uid":"Show-to-initialize-an-empty-keystore-with-confluence-data-center:0","n":122,"flag":false,"findings":[]}
+{"uid":"Show-to-retrieve-ldap-bind-password-for-confluence-user-management-directories-from-the-database:0","n":123,"flag":true,"findings":[{"key":"CONFSERVER-31605","kind":"says-open-but-fixed","severity":3,"says":"vote for the","jira":"fixed in 8.8.0 (resolved 2024-02-15)","why":"The article presents CONFSERVER-31605 as unresolved. Jira: fixed in 8.8.0 (resolved 2024-02-15).","applies":"Readers on 8.8.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Show-to-view-a-list-of-all-space-creators-and-administrators-for-all-spaces:0","n":124,"flag":false,"findings":[]}
+{"uid":"Sidentifying-pages-with-public-links-enabled-in-confluence-cloud:0","n":125,"flag":false,"findings":[]}
+{"uid":"Slist-of-confluence-server-data-center-active-objects-ao-table-names-and-vendors:1","n":126,"flag":false,"findings":[]}
+{"uid":"Smigrating-confluence-and-jira-from-atlassian-cloud-to-server-breaks-jira-gadgets-on-confluence:3","n":127,"flag":false,"findings":[]}
+{"uid":"Smultiple-warnings-of-isaccessible-access-to-non-public-is-blocked:0","n":128,"flag":false,"findings":[]}
+{"uid":"Spage-navigation-in-a-powerpoint-macro-does-not-work-as-expected:0","n":129,"flag":false,"findings":[]}
+{"uid":"Spage-restrictions-performance-considerations:0","n":130,"flag":false,"findings":[]}
+{"uid":"Spage-tree-loads-indefinitely-after-upgrading-confluence-to-version-855-or-later:0","n":131,"flag":false,"findings":[]}
+{"uid":"Spartialresultexception-after-upgrading-to-confluence-35:0","n":132,"flag":false,"findings":[]}
+{"uid":"Spdf-export-hangs-in-confluence-when-external-image-url-destination-is-not-accessible:0","n":133,"flag":false,"findings":[]}
+{"uid":"Sscheduled-jobs-may-stall-and-fail-to-process-if-one-job-becomes-stuck:2","n":134,"flag":false,"findings":[]}
+{"uid":"Sthe-workbox-notification-window-returns-a-timeoutexception-error-and-stack-trace-when-opened-after-restarting-confluence:2","n":135,"flag":false,"findings":[]}
+{"uid":"Strackbackrdf-dollartrackbackutilsgetcontentidentifierdollarpage-dollarpagetitle-dollartrackbackutilsgetpingurldollarpage:0","n":136,"flag":false,"findings":[]}
+{"uid":"Sunable-to-delete-space-in-confluence-data-center:5","n":137,"flag":false,"findings":[]}
+{"uid":"Sunable-to-upgrade-confluence-due-to-duplicated-users-in-the-database:0","n":138,"flag":false,"findings":[]}
+{"uid":"Sunable-to-upgrade-confluence-due-to-duplicated-users-in-the-database:1","n":139,"flag":false,"findings":[]}
+{"uid":"Supgrade-failed-with-the-error-message-error-cannot-alter-table-content-because-it-has-pending-trigger-events:0","n":140,"flag":false,"findings":[]}
+{"uid":"Supgrade-fails-with-error-that-a-table-has-more-than-one-primary-key-error-message:0","n":141,"flag":false,"findings":[]}
+{"uid":"Supgrade-fails-with-error-that-a-table-has-more-than-one-primary-key-error-message:1","n":142,"flag":false,"findings":[]}
+{"uid":"Supgrade-fails-with-error-that-a-table-has-more-than-one-primary-key-error-message:2","n":143,"flag":false,"findings":[]}
+{"uid":"Supgrade-fails-with-error-that-a-table-has-more-than-one-primary-key-error-message:3","n":144,"flag":false,"findings":[]}
+{"uid":"Supload-attachment-function-does-not-work-in-editing-mode:1","n":145,"flag":false,"findings":[]}
+{"uid":"Sxml-backup-doesnt-create-a-backup-file-with-no-apparent-errors:0","n":146,"flag":false,"findings":[]}
+{"uid":"Scanceling-statement-due-to-user-request-while-updating-tuple-while-dragging-an-issue-in-the-kanban-board:0","n":147,"flag":false,"findings":[]}
+{"uid":"Sa-request-cant-be-viewed-from-the-customer-portal-in-jsm:2","n":148,"flag":false,"findings":[]}
+{"uid":"Sa-request-cant-be-viewed-from-the-customer-portal-in-jsm:3","n":149,"flag":false,"findings":[]}
+{"uid":"Saadsts700016-application-with-identifier-was-not-found-in-the-directory:0","n":150,"flag":false,"findings":[]}
+{"uid":"Sactions-in-jira-fail-due-to-missing-link-detected-in-global-rank-table-error:2","n":151,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:1","n":152,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:2","n":153,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:3","n":154,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:4","n":155,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:5","n":156,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:6","n":157,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:7","n":158,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:8","n":159,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:9","n":160,"flag":false,"findings":[]}
+{"uid":"Sactivity-tab-does-not-loads-after-opening-an-issue-in-jira:10","n":161,"flag":false,"findings":[]}
+{"uid":"Sagent-is-unable-to-access-projects-on-mobile-application:0","n":162,"flag":false,"findings":[]}
+{"uid":"Sagent-is-unable-to-access-projects-on-mobile-application:2","n":163,"flag":false,"findings":[]}
+{"uid":"Sapproval-notification-not-sent-when-a-service-request-is-waiting-for-an-approval:0","n":164,"flag":false,"findings":[]}
+{"uid":"Sassets-receiving-nullpointerexception-when-moving-issues-with-assets-custom-field-with-placeholders:0","n":165,"flag":false,"findings":[]}
+{"uid":"Sassets-ongoing-indexing-import-processes-on-manage-apps-page-belonging-to-old-cluster-nodes:0","n":166,"flag":false,"findings":[]}
+{"uid":"Sassets-in-jira-service-management-data-center-set-or-change-the-import-source-of-assets-objects:0","n":167,"flag":false,"findings":[]}
+{"uid":"Sassets-referenced-custom-field-slow-to-load:0","n":168,"flag":false,"findings":[]}
+{"uid":"Sbackup-restore-fails-when-restoring-activeobjects-in-jira:0","n":169,"flag":false,"findings":[]}
+{"uid":"Sblank-health-check-page-after-upgrading-jira-data-center-to-v10-3-x-or-atst-version-2-13-x:0","n":170,"flag":false,"findings":[]}
+{"uid":"Sblank-health-check-page-after-upgrading-jira-data-center-to-v10-3-x-or-atst-version-2-13-x:1","n":171,"flag":false,"findings":[]}
+{"uid":"Sbroken-issuetype-scheme-under-project-settings-dollar-issuetypeschemename:0","n":172,"flag":false,"findings":[]}
+{"uid":"Sburndown-report-shows-different-story-points-than-other-reports-in-jira-cloud-and-data-center:0","n":173,"flag":false,"findings":[]}
+{"uid":"Show-to-change-the-default-issue-type-displayed-at-the-create-issue-screen-when-a-user-creates-an-issue-for-the-first-tim:0","n":174,"flag":false,"findings":[]}
+{"uid":"Show-to-change-the-default-issue-type-displayed-at-the-create-issue-screen-when-a-user-creates-an-issue-for-the-first-tim:1","n":175,"flag":false,"findings":[]}
+{"uid":"Sclicking-on-add-comment-in-a-jira-service-management-issue-redirects-to-a-new-page:0","n":176,"flag":false,"findings":[]}
+{"uid":"Sclicking-on-add-comment-in-a-jira-service-management-issue-redirects-to-a-new-page:1","n":177,"flag":false,"findings":[]}
+{"uid":"Sclosed-access-service-projects-slow-user-picker-search:0","n":178,"flag":false,"findings":[]}
+{"uid":"Sclosed-access-service-projects-slow-user-picker-search:1","n":179,"flag":false,"findings":[]}
+{"uid":"Scommenting-on-or-transitioning-issues-in-jira-data-center-using-firefox-or-safari-fails-due-to-modified-referrer-policy:0","n":180,"flag":false,"findings":[]}
+{"uid":"Scomments-from-emails-are-added-as-internal-on-the-customer-portal:0","n":181,"flag":false,"findings":[]}
+{"uid":"Sconfluence-spaces-cannot-be-found-while-configuring-a-knowledge-space-in-a-jsm-project:0","n":182,"flag":true,"findings":[{"key":"JSDSERVER-15317","kind":"says-open-but-fixed","severity":3,"says":"the known bug","jira":"fixed in 10.3.10, 11.1.0, 11.0.1 (resolved 2025-09-03)","why":"The article presents JSDSERVER-15317 as unresolved. Jira: fixed in 10.3.10, 11.1.0, 11.0.1 (resolved 2025-09-03).","applies":"Readers on 11.1.0 or later have the fix (also in 11.0.1 for the 11.0 line, 10.3.10 for the 10.3 line); on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Sconfluence-spaces-cannot-be-found-while-configuring-a-knowledge-space-in-a-jsm-project:1","n":183,"flag":false,"findings":[]}
+{"uid":"Sconfluence-spaces-cannot-be-found-while-configuring-a-knowledge-space-in-a-jsm-project:2","n":184,"flag":false,"findings":[]}
+{"uid":"Show-to-copy-issues-using-team-managed-fields-to-another-project:0","n":185,"flag":false,"findings":[]}
+{"uid":"Show-to-copy-issues-using-team-managed-fields-to-another-project:1","n":186,"flag":false,"findings":[]}
+{"uid":"Scsv-import-error-unexpected-failure-occurred-importer-will-stop-immediately-data-may-be-in-an-unstable-state-jira-data-c:1","n":187,"flag":true,"findings":[{"key":"JRASERVER-64595","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"tracked in","jira":"closed as Won't Fix on 2019-09-29","why":"The article points readers to JRASERVER-64595 as pending work; Jira closed it as Won't Fix on 2019-09-29, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Scustom-field-description-is-not-updated-on-the-work-item-view-in-jira-cloud:0","n":188,"flag":false,"findings":[]}
+{"uid":"Sdashboard-gadget-displaying-the-error-no-matching-issues-found:0","n":189,"flag":false,"findings":[]}
+{"uid":"Sdays-remaining-in-sprint-gadget-showing-error-in-the-dashboard:0","n":190,"flag":true,"findings":[{"key":"JSWSERVER-16329","kind":"says-open-but-fixed","severity":3,"says":"the known bug","jira":"fixed in 11.1.0, 11.0.1 (resolved 2025-09-04)","why":"The article presents JSWSERVER-16329 as unresolved. Jira: fixed in 11.1.0, 11.0.1 (resolved 2025-09-04).","applies":"Readers on 11.1.0 or later have the fix (also in 11.0.1 for the 11.0 line); on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Sdiscovery-tool-collector-export-to-cloud-network-troubleshooting-guide:0","n":191,"flag":false,"findings":[]}
+{"uid":"Show-to-display-the-username-correctly-from-the-user-picker-field-via-automation-for-jira-data-center-smart-values:1","n":192,"flag":false,"findings":[]}
+{"uid":"Semoji-not-displaying-in-the-issue-view:0","n":193,"flag":false,"findings":[]}
+{"uid":"Senabling-the-jira-agile-plugin-gives-the-error-the-call-to-the-jira-server-did-not-complete-within-the-timeout-period-we:0","n":194,"flag":true,"findings":[{"key":"JRASERVER-27438","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"please vote","jira":"closed as Won't Fix on 2024-12-11","why":"The article points readers to JRASERVER-27438 as pending work; Jira closed it as Won't Fix on 2024-12-11, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Serror-421-misdirected-request-when-trying-to-access-the-jira-mobile-application-from-an-ios-device:0","n":195,"flag":false,"findings":[]}
+{"uid":"Serror-failure-scenarios-during-import-from-trello-to-jira-cloud:0","n":196,"flag":false,"findings":[]}
+{"uid":"Serror-failure-scenarios-during-import-from-trello-to-jira-cloud:1","n":197,"flag":false,"findings":[]}
+{"uid":"Sfilter-export-only-contains-1000-issues-in-jira-server:0","n":198,"flag":false,"findings":[]}
+{"uid":"Sfind-all-assets-objects-custom-fields-in-jira-service-management-cloud:0","n":199,"flag":true,"findings":[{"key":"JRACLOUD-64995","kind":"says-open-but-fixed","severity":3,"says":"We have a feature request","jira":"Fixed on 2025-08-27","why":"The article presents JRACLOUD-64995 as unresolved. Jira: Fixed on 2025-08-27.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sfix-gadget-titles-showing-as-__msg_gadget-in-jira-data-center:6","n":200,"flag":false,"findings":[]}
+{"uid":"Sobserving-frequent-messages-jiraricheditorcontent-context-supports-only-css-resources-please-review-atlassian-pluginxml-:0","n":201,"flag":false,"findings":[]}
+{"uid":"Sgadget-on-dashboards-are-shown-twice-duplicated-after-upgrade-to-9x:0","n":202,"flag":false,"findings":[]}
+{"uid":"Sgadget-on-dashboards-are-shown-twice-duplicated-after-upgrade-to-9x:1","n":203,"flag":false,"findings":[]}
+{"uid":"Sget-requesttype-jsm-rest-operation-doesnt-fetch-hidden-request-types:0","n":204,"flag":false,"findings":[]}
+{"uid":"Show-assets-discovery-scans-hypervisors:0","n":205,"flag":true,"findings":[{"key":"JSDSERVER-11909","kind":"says-open-but-fixed","severity":3,"says":"is being tracked","jira":"fixed in Discovery 3.1.9 (resolved 2023-06-01)","why":"The article presents JSDSERVER-11909 as unresolved. Jira: fixed in Discovery 3.1.9 (resolved 2023-06-01).","applies":"Readers on Discovery 3.1.9 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Show-recaptcha-works-in-atlassian-cloud-including-jira-jsm-and-confluence:0","n":206,"flag":false,"findings":[]}
+{"uid":"Show-recaptcha-works-in-atlassian-cloud-including-jira-jsm-and-confluence:2","n":207,"flag":false,"findings":[]}
+{"uid":"Show-recaptcha-works-in-atlassian-cloud-including-jira-jsm-and-confluence:3","n":208,"flag":false,"findings":[]}
+{"uid":"Show-to-append-list-of-objects-to-a-reference-assets-object-attribute-using-automation:0","n":209,"flag":false,"findings":[]}
+{"uid":"Show-to-block-label-type-fields-autocomplete-suggestions-and-other-url-requests-in-jira:1","n":210,"flag":false,"findings":[]}
+{"uid":"Show-to-block-label-type-fields-autocomplete-suggestions-and-other-url-requests-in-jira:2","n":211,"flag":false,"findings":[]}
+{"uid":"Show-to-block-label-type-fields-autocomplete-suggestions-and-other-url-requests-in-jira:3","n":212,"flag":false,"findings":[]}
+{"uid":"Show-to-block-label-type-fields-autocomplete-suggestions-and-other-url-requests-in-jira:5","n":213,"flag":false,"findings":[]}
+{"uid":"Show-to-bulk-delete-assets-objects-efficiently:0","n":214,"flag":false,"findings":[]}
+{"uid":"Show-to-change-the-reporter-for-a-jsm-sync:0","n":215,"flag":false,"findings":[]}
+{"uid":"Show-to-check-your-jira-cloud-version:0","n":216,"flag":true,"findings":[{"key":"JRACLOUD-83877","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"Please follow the feature request","jira":"closed as Timed out on 2025-08-12","why":"The article points readers to JRACLOUD-83877 as pending work; Jira closed it as Timed out on 2025-08-12, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Show-to-configure-assets-discovery-on-non-gui-linux:0","n":217,"flag":false,"findings":[]}
+{"uid":"Show-to-delete-duplicated-issue-types-and-resolutions-that-are-created-with-system-default-language:0","n":218,"flag":false,"findings":[]}
+{"uid":"Show-to-delete-duplicated-issue-types-and-resolutions-that-are-created-with-system-default-language:1","n":219,"flag":false,"findings":[]}
+{"uid":"Sdelete-old-jsm-data-unblock-upgrade:0","n":220,"flag":false,"findings":[]}
+{"uid":"Show-to-delete-multiple-comments-from-issues:0","n":221,"flag":false,"findings":[]}
+{"uid":"Show-to-find-the-issues-with-most-data-in-jira-data-center:1","n":222,"flag":false,"findings":[]}
+{"uid":"Show-to-find-the-issues-with-most-data-in-jira-data-center:2","n":223,"flag":false,"findings":[]}
+{"uid":"Sjira-csv-import-sprint-id-must-be-number:0","n":224,"flag":false,"findings":[]}
+{"uid":"Sfix-duplicate-epic-color-fields-jira-project-import:0","n":225,"flag":false,"findings":[]}
+{"uid":"Show-to-hide-elements-in-jira-server-and-data-center-using-css-or-javascript:0","n":226,"flag":false,"findings":[]}
+{"uid":"Show-to-hide-the-option-none-from-select-list-single-and-multiple-choice-and-radio-buttons-custom-fields:0","n":227,"flag":false,"findings":[]}
+{"uid":"Show-to-increase-the-number-of-ehcache-stripes-to-prevent-lock-contention-in-jira-data-center:0","n":228,"flag":false,"findings":[]}
+{"uid":"Show-to-increase-the-number-of-ehcache-stripes-to-prevent-lock-contention-in-jira-data-center:1","n":229,"flag":false,"findings":[]}
+{"uid":"Show-to-make-assignee-as-a-required-field:0","n":230,"flag":false,"findings":[]}
+{"uid":"Show-to-make-assignee-as-a-required-field:1","n":231,"flag":false,"findings":[]}
+{"uid":"Show-to-make-logging-hours-field-mandatory-in-team-managed-project:0","n":232,"flag":false,"findings":[]}
+{"uid":"Show-to-make-worklog-mandatory-in-team-managed-projects-before-transitioning-to-another-status:0","n":233,"flag":true,"findings":[{"key":"JSWCLOUD-17631","kind":"says-open-but-fixed","severity":3,"says":"feature request tracked","jira":"Done on 2022-09-13","why":"The article presents JSWCLOUD-17631 as unresolved. Jira: Done on 2022-09-13.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Show-to-perform-an-app-plugin-reset-in-jira-data-center:1","n":234,"flag":false,"findings":[]}
+{"uid":"Sjira-ssl-no-subject-alternative-dns-name-error:1","n":235,"flag":false,"findings":[]}
+{"uid":"Show-to-restrict-issue-cloning-in-jira:0","n":236,"flag":false,"findings":[]}
+{"uid":"Show-to-import-jira-user-attributes-to-assets-via-csv-with-either-atlassian-account-or-customer-ids:0","n":237,"flag":true,"findings":[{"key":"JSDCLOUD-10487","kind":"says-open-but-fixed","severity":3,"says":"Tracked as","jira":"Fixed on 2026-06-29","why":"The article presents JSDCLOUD-10487 as unresolved. Jira: Fixed on 2026-06-29.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sin-a-team-managed-project-jql-is-not-working-if-it-contains-status-was-statusname:0","n":238,"flag":true,"findings":[{"key":"JRACLOUD-78540","kind":"says-open-but-fixed","severity":3,"says":"a known bug","jira":"Fixed on 2023-05-31","why":"The article presents JRACLOUD-78540 as unresolved. Jira: Fixed on 2023-05-31.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sincreasing-permanent-generation-memory-does-not-work:0","n":239,"flag":false,"findings":[]}
+{"uid":"Sindexing-inconsistency-troubleshooting:0","n":240,"flag":false,"findings":[]}
+{"uid":"Sindexing-inconsistency-troubleshooting:4","n":241,"flag":false,"findings":[]}
+{"uid":"Sissue-with-working-days-tab-in-jira-when-timezone-is-set-to-europe-kiev:2","n":242,"flag":false,"findings":[]}
+{"uid":"Sissue-with-textfield-custom-fields-containing-dot-during-jira-migration:0","n":243,"flag":false,"findings":[]}
+{"uid":"Sissue-with-textfield-custom-fields-containing-dot-during-jira-migration:1","n":244,"flag":false,"findings":[]}
+{"uid":"Sjira-application-logs-are-flooded-by-rest-analytics-endpoint:0","n":245,"flag":false,"findings":[]}
+{"uid":"Sjira-application-logs-are-flooded-by-rest-analytics-endpoint:1","n":246,"flag":false,"findings":[]}
+{"uid":"Sjira-custom-field-description-cant-exceed-255-characters:0","n":247,"flag":true,"findings":[{"key":"JRACLOUD-95360","kind":"says-open-but-fixed","severity":3,"says":"for updates","jira":"Fixed on 2026-02-26","why":"The article presents JRACLOUD-95360 as unresolved. Jira: Fixed on 2026-02-26.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sjira-dashboard-is-rendering-slowly-on-jira-4x:0","n":248,"flag":true,"findings":[{"key":"JRASERVER-19511","kind":"says-open-but-fixed","severity":3,"says":"Please track","jira":"Fixed on 2016-01-19","why":"The article presents JRASERVER-19511 as unresolved. Jira: Fixed on 2016-01-19.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sjira-data-center-11-x-reindex-cannot-change-docvalues-type-from-sorted_numeric-to-sorted_set:0","n":249,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-8-x-to-11-x-upgrade-path-recommendation:0","n":250,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-8-x-to-11-x-upgrade-path-recommendation:1","n":251,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-8-x-to-11-x-upgrade-path-recommendation:2","n":252,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-8-x-to-11-x-upgrade-path-recommendation:3","n":253,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-8-x-to-11-x-upgrade-path-recommendation:4","n":254,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-development-panel-information-is-out-of-sync-with-bitbucket:0","n":255,"flag":false,"findings":[]}
+{"uid":"Sjira-data-center-fails-to-start-after-upgrade-due-to-invalidpropertytypeexception:0","n":256,"flag":false,"findings":[]}
+{"uid":"Sjira-is-unable-to-use-ntlm-authentication:0","n":257,"flag":false,"findings":[]}
+{"uid":"Sjira-node-inaccessible-for-maintenance-but-node-is-not-re-indexing:2","n":258,"flag":false,"findings":[]}
+{"uid":"Sjira-node-inaccessible-for-maintenance-but-node-is-not-re-indexing:3","n":259,"flag":false,"findings":[]}
+{"uid":"Sjira-notifications-batched-and-non-batched-not-sent-anymore-to-users-who-dont-have-application-access-after-jira-upgrade:0","n":260,"flag":false,"findings":[]}
+{"uid":"Sjira-notifications-batched-and-non-batched-not-sent-anymore-to-users-who-dont-have-application-access-after-jira-upgrade:1","n":261,"flag":false,"findings":[]}
+{"uid":"Sjira-notifications-batched-and-non-batched-not-sent-anymore-to-users-who-dont-have-application-access-after-jira-upgrade:2","n":262,"flag":false,"findings":[]}
+{"uid":"Sjira-notifications-batched-and-non-batched-not-sent-anymore-to-users-who-dont-have-application-access-after-jira-upgrade:3","n":263,"flag":false,"findings":[]}
+{"uid":"Sjira-outgoing-mail-server-configuration-without-username-and-password-fails-with-error-no-supported-authentication-mecha:0","n":264,"flag":false,"findings":[]}
+{"uid":"Sjira-service-management-login-free-portal-not-working:0","n":265,"flag":false,"findings":[]}
+{"uid":"Sjira-service-management-satisfaction-report-via-jql-search-and-export:0","n":266,"flag":true,"findings":[{"key":"JSDCLOUD-4749","kind":"says-open-but-fixed","severity":3,"says":"We are tracking","jira":"Fixed on 2026-01-16","why":"The article presents JSDCLOUD-4749 as unresolved. Jira: Fixed on 2026-01-16.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Sjira-services-stop-working-due-to-a-database-network-failure:0","n":267,"flag":false,"findings":[]}
+{"uid":"Sjira-stopped-writing-to-some-log-files-after-upgrade:0","n":268,"flag":false,"findings":[]}
+{"uid":"Sjira-stopped-writing-to-some-log-files-after-upgrade:1","n":269,"flag":false,"findings":[]}
+{"uid":"Sjsm-form-load-time-is-slow:0","n":270,"flag":false,"findings":[]}
+{"uid":"Slimit-users-to-only-browse-issues-assigned-to-reported-by-them-in-jira-cloud:0","n":271,"flag":false,"findings":[]}
+{"uid":"Slimit-users-to-only-browse-issues-assigned-to-reported-by-them-in-jira-cloud:1","n":272,"flag":false,"findings":[]}
+{"uid":"Smissing-slas-in-jira-service-management:0","n":273,"flag":false,"findings":[]}
+{"uid":"Smissing-slas-in-jira-service-management:1","n":274,"flag":false,"findings":[]}
+{"uid":"Smissing-slas-in-jira-service-management:2","n":275,"flag":false,"findings":[]}
+{"uid":"Smissing-slas-in-jira-service-management:3","n":276,"flag":false,"findings":[]}
+{"uid":"Snew-workflow-editor-doesnt-save-transition-changes-if-draft-exists-in-old-workflow-editor:0","n":277,"flag":false,"findings":[]}
+{"uid":"Soptions-to-disable-bundled-insight-plugin-in-jira-service-management-data-center:0","n":278,"flag":false,"findings":[]}
+{"uid":"Soutgoing-requests-made-by-jira-dc-diagnostic-and-support-tools:0","n":279,"flag":false,"findings":[]}
+{"uid":"Sprevent-specific-users-from-executing-workflow-transitions-in-jira:0","n":280,"flag":false,"findings":[]}
+{"uid":"Sproject-import-on-jira-server-might-fail-after-migrating-from-jira-cloud:0","n":281,"flag":false,"findings":[]}
+{"uid":"Sproject-import-on-jira-server-might-fail-after-migrating-from-jira-cloud:1","n":282,"flag":false,"findings":[]}
+{"uid":"Sproject-import-on-jira-server-might-fail-after-migrating-from-jira-cloud:2","n":283,"flag":false,"findings":[]}
+{"uid":"Spython-script-to-fetch-the-jira-audit-log-data-in-csv-format:0","n":284,"flag":false,"findings":[]}
+{"uid":"Squick-add-button-in-backlog-is-not-displaying-all-issue-types-in-jira-cloud:0","n":285,"flag":false,"findings":[]}
+{"uid":"Sreceiving-error-please-provide-a-valid-value-for-field-approvers-when-trying-to-set-a-user-as-approver:0","n":286,"flag":false,"findings":[]}
+{"uid":"Sreindexing-reporting-wrong-numbers-on-jira-with-archived-projects:1","n":287,"flag":false,"findings":[]}
+{"uid":"Sreindexing-reporting-wrong-numbers-on-jira-with-archived-projects:2","n":288,"flag":false,"findings":[]}
+{"uid":"Srepair-field-configuration-scheme-links-in-jira-data-center-jraserver-79561:0","n":289,"flag":false,"findings":[]}
+{"uid":"Srepair-field-configuration-scheme-links-in-jira-data-center-jraserver-79561:1","n":290,"flag":false,"findings":[]}
+{"uid":"Srepair-field-configuration-scheme-links-in-jira-data-center-jraserver-79561:2","n":291,"flag":false,"findings":[]}
+{"uid":"Srepair-field-configuration-scheme-links-in-jira-data-center-jraserver-79561:3","n":292,"flag":false,"findings":[]}
+{"uid":"Sresolve-issues-with-csat-surveys-in-jira-service-management-cloud:1","n":293,"flag":false,"findings":[]}
+{"uid":"Sresolve-issues-with-csat-surveys-in-jira-service-management-cloud:2","n":294,"flag":false,"findings":[]}
+{"uid":"Sresolve-jsm-data-center-queue-issues:0","n":295,"flag":false,"findings":[]}
+{"uid":"Sresolve-jsm-data-center-queue-issues:1","n":296,"flag":false,"findings":[]}
+{"uid":"Srespond-to-customer-and-internal-comment-tabs-missing-from-comment-in-jira-service-management:0","n":297,"flag":true,"findings":[{"key":"JSDSERVER-14915","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is tracked","jira":"closed as Not a bug on 2024-03-12","why":"The article points readers to JSDSERVER-14915 as pending work; Jira closed it as Not a bug on 2024-03-12, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Srest-api-rest-api-2-issue-picker-returns-no-results-when-using-current-search-currentjql:0","n":298,"flag":false,"findings":[]}
+{"uid":"Ssetting-opsgenie-alert-priority-via-a-jira-custom-field:0","n":299,"flag":false,"findings":[]}
+{"uid":"Show-to-share-a-dashboard-or-filter-ie-make-it-public-change-its-viewers-and-editor-permissions:0","n":300,"flag":false,"findings":[]}
+{"uid":"Ssome-jira-users-cannot-be-assigned-tickets-or-be-added-as-watchers-even-though-they-have-the-right-permissions:0","n":301,"flag":false,"findings":[]}
+{"uid":"Ssomethings-gone-wrong-error-on-team-managed-jira-project-board:0","n":302,"flag":true,"findings":[{"key":"JRACLOUD-85646","kind":"says-open-but-fixed","severity":3,"says":"We have a feature request","jira":"Fixed on 2024-06-19","why":"The article presents JRACLOUD-85646 as unresolved. Jira: Fixed on 2024-06-19.","applies":"Readers on current releases have the fix.","pageVersion":null}]}
+{"uid":"Ssomethings-gone-wrong-error-on-team-managed-jira-project-board:1","n":303,"flag":false,"findings":[]}
+{"uid":"Ssql-equivalents-for-workflow-integrity-check-in-jira-data-center:1","n":304,"flag":false,"findings":[]}
+{"uid":"Ssql-equivalents-for-workflow-integrity-check-in-jira-data-center:5","n":305,"flag":false,"findings":[]}
+{"uid":"Sstale-no-heartbeat-nodes-negatively-affect-performance-in-jira-data-center:0","n":306,"flag":false,"findings":[]}
+{"uid":"Sstale-no-heartbeat-nodes-negatively-affect-performance-in-jira-data-center:1","n":307,"flag":false,"findings":[]}
+{"uid":"Sstartup-check-starting-jira:0","n":308,"flag":false,"findings":[]}
+{"uid":"Show-to-restrict-the-creation-of-an-issue-based-on-issuetype:1","n":309,"flag":false,"findings":[]}
+{"uid":"Stemporarily-changing-the-logging-level-doesnt-work-and-no-error-is-shown:1","n":310,"flag":false,"findings":[]}
+{"uid":"Sthe-atlassian-addons-project-access-project-role-in-jira-cloud:0","n":311,"flag":false,"findings":[]}
+{"uid":"Sthe-customer-satisfaction-survey-was-submitted-several-times-for-the-same-request:1","n":312,"flag":false,"findings":[]}
+{"uid":"Sthe-jsm-mail-handler-fails-to-be-configured-successfully-when-using-microsoft-graph-api:1","n":313,"flag":true,"findings":[{"key":"JSDSERVER-14090","kind":"says-open-but-fixed","severity":3,"says":"voting and watching","jira":"fixed in 11.3.2, 10.3.17 (resolved 2026-02-04)","why":"The article presents JSDSERVER-14090 as unresolved. Jira: fixed in 11.3.2, 10.3.17 (resolved 2026-02-04).","applies":"Readers on 11.3.2 or later have the fix (also in 10.3.17 for the 10.3 line); on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Stime-remaining-not-updating-after-changing-original-estimate-in-jira-cloud:0","n":314,"flag":false,"findings":[]}
+{"uid":"Sunable-to-access-insight-reports-page-with-error-failed-to-fetch-report-list:0","n":315,"flag":false,"findings":[]}
+{"uid":"Sunable-to-access-insight-reports-page-with-error-failed-to-fetch-report-list:1","n":316,"flag":false,"findings":[]}
+{"uid":"Sunable-to-render-element-error-in-navigation-bar-after-upgrading-jira-service-management:1","n":317,"flag":false,"findings":[]}
+{"uid":"Sunable-to-see-default-avatar-in-email-notification:0","n":318,"flag":false,"findings":[]}
+{"uid":"Sunable-to-select-card-colors-for-issue-types:0","n":319,"flag":false,"findings":[]}
+{"uid":"Sunable-to-transition-issues-due-to-misconfigured-user-property-custom-field:0","n":320,"flag":true,"findings":[{"key":"JRACLOUD-81459","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is tracked","jira":"closed as Timed out on 2025-05-13","why":"The article points readers to JRACLOUD-81459 as pending work; Jira closed it as Timed out on 2025-05-13, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Sunable-to-transition-issues-due-to-misconfigured-user-property-custom-field:1","n":321,"flag":false,"findings":[]}
+{"uid":"Sunable-to-transition-issues-due-to-misconfigured-user-property-custom-field:2","n":322,"flag":false,"findings":[]}
+{"uid":"Sunable-to-transition-issues-due-to-misconfigured-user-property-custom-field:3","n":323,"flag":false,"findings":[]}
+{"uid":"Sunderstanding-and-managing-lexorank-in-jira-server:0","n":324,"flag":true,"findings":[{"key":"JSWSERVER-13163","kind":"says-open-but-fixed","severity":3,"says":"is tracked","jira":"fixed in 7.2.0 (resolved 2016-08-24)","why":"The article presents JSWSERVER-13163 as unresolved. Jira: fixed in 7.2.0 (resolved 2016-08-24).","applies":"Readers on 7.2.0 or later have the fix; on earlier versions the workaround still applies.","pageVersion":null}]}
+{"uid":"Supdate-status-for-a-workflow-associated-with-huge-number-of-issue-keys-in-jira-cloud:0","n":325,"flag":false,"findings":[]}
+{"uid":"Supdate-the-original-estimate-field-for-jira-issues-in-bulk:0","n":326,"flag":false,"findings":[]}
+{"uid":"Supdate-the-original-estimate-field-for-jira-issues-in-bulk:1","n":327,"flag":false,"findings":[]}
+{"uid":"Suser-custom-fields-are-returning-blank-values-in-the-notifications-received-for-the-users:0","n":328,"flag":false,"findings":[]}
+{"uid":"Show-to-use-request-types-in-workflow-conditions:0","n":329,"flag":false,"findings":[]}
+{"uid":"Show-to-use-request-types-in-workflow-conditions:1","n":330,"flag":false,"findings":[]}
+{"uid":"Svisiting-the-custom-field-page-results-in-a-404-error-page:0","n":331,"flag":false,"findings":[]}
+{"uid":"Swebhooks-are-not-sent-from-jira-service-management-automation-rules:0","n":332,"flag":true,"findings":[{"key":"JSDSERVER-6955","kind":"says-tracked-but-closed-unfixed","severity":2,"says":"is tracked","jira":"closed as Won't Fix on 2022-01-19","why":"The article points readers to JSDSERVER-6955 as pending work; Jira closed it as Won't Fix on 2022-01-19, so no fix is coming from it.","applies":"All readers.","pageVersion":null}]}
+{"uid":"Swebhooks-are-not-sent-from-jira-service-management-automation-rules:1","n":333,"flag":false,"findings":[]}
+{"uid":"Swhen-editing-an-issue-during-transition-not-available-may-be-appended-to-some-custom-field-types:0","n":334,"flag":false,"findings":[]}
+{"uid":"Swhen-editing-an-issue-during-transition-not-available-may-be-appended-to-some-custom-field-types:1","n":335,"flag":false,"findings":[]}
+{"uid":"Swork-items-or-comments-processed-by-jsm-from-emails-are-missing-content-from-the-original-messages:0","n":336,"flag":false,"findings":[]}
+{"uid":"Swork-items-or-comments-processed-by-jsm-from-emails-are-missing-content-from-the-original-messages:2","n":337,"flag":false,"findings":[]}
+{"uid":"Sworkflow-transition-buttons-are-missing-or-the-error-you-dont-have-permission-to-transition-this-issue-is-displayed-in-j:2","n":338,"flag":false,"findings":[]}
