@@ -218,6 +218,8 @@ function fixedFrom(vs) {
   return 'Readers on ' + top.name + ' or later have the fix' + (back.length ? ' (also in ' + back.map((v) => v.name + ' for the ' + v.ver[0] + '.' + v.ver[1] + ' line').join(', ') + ')' : '') + '; on earlier versions the workaround still applies.';
 }
 
+/** title of a guide scoped to one release: "Upgrade Guide from 7.2+ to Jira 7.6", "How to Upgrade Jira Data Center to Version 7.2x" */
+export const RELEASE_GUIDE = /\bupgrade\s+guide\b|\bupgrad(e|ing)\b[^.]{0,60}?\bto\s+(version\s+)?\d+\.\d+/i;
 const INHERIT_OPEN = /\b(has|have|is|are)\s+not\s+(yet\s+)?(been\s+)?(fixed|resolved|addressed|released)\b|\b(until|before|once|when)\s+(the|this|that)\s+(known\s+)?(bug|issue|defect|problem|fix|feature\s+request|suggestion)\s+(is|gets|has\s+been|will\s+be)\s+(fixed|resolved|implemented|addressed|released|available|shipped)\b|\b(please\s+)?(vote|watch)\s+(for\s+|on\s+)?(this|the|that|it)\b|\bbeing\s+tracked\b|\bnot\s+(yet\s+)?(been\s+)?(fixed|resolved)\s+yet\b|\b(no|without\s+a)\s+fix\s+(is\s+)?(available|yet)\b|\bstill\s+(open|unresolved|being\s+worked|under\s+investigation)\b/i;
 export function judgeKb(unit, tickets, pageText = '') {
   // the ticket's own summary is quoted in the sentence; its words describe the symptom, not the state
@@ -237,6 +239,8 @@ export function judgeKb(unit, tickets, pageText = '') {
   if (!c.open && unit.prev && !/[A-Z][A-Z0-9]+-\d+/.test(unit.prev) && BARE.test(s)) { const pc = claimOf(unit.prev); if (pc.open && !pc.noted && !pc.scoped && /\b(bugs?|track\w*|ongoing|known|limitation|fix|address)\b/i.test(pc.cue || '')) c = { ...c, open: true, cue: pc.cue, pendingCue: PENDING.test(unit.prev) }; }
   const labelPrev = unit.prev && unit.prev.split(/\s+/).length <= 5 && !/[.!?]\s*$/.test(unit.prev) && KNOWN_HEAD.test(unit.prev);
   const headOpen = !c.open && (KNOWN_HEAD.test(unit.heading || '') || labelPrev) && (/^[A-Z][A-Z0-9]+-\d+\b/.test(s.trim()) || POINTER.test(s));
+  // a "Known problems" list in an upgrade guide to one release is that release's history, not a claim about today
+  if (headOpen && RELEASE_GUIDE.test(unit.title || '')) return [];
   if (headOpen) c = { ...c, open: true, cue: labelPrev && !KNOWN_HEAD.test(unit.heading || '') ? unit.prev : unit.heading };
   if (!c.open && !c.statedFix.length) return [];
   const pending = c.pendingCue || PENDING.test(c.cue || '') || PENDING.test(s);

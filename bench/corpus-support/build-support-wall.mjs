@@ -2,6 +2,7 @@
 // graders (grade-labels.jsonl) confirmed STALE. Usage: node bench/corpus-support/build-support-wall.mjs > web/public/support.json
 import fs from 'node:fs';
 import path from 'node:path';
+import { RELEASE_GUIDE } from '../../core/kb.js';
 const here = path.dirname(new URL(import.meta.url).pathname);
 const scan = JSON.parse(fs.readFileSync(path.join(here, 'scan.json'), 'utf8'));
 const units = fs.readFileSync(path.join(here, 'grade-units.jsonl'), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
@@ -9,11 +10,19 @@ const labels = new Map(fs.readFileSync(path.join(here, 'grade-labels.jsonl'), 'u
 const nice = (seg) => seg.split('-').map((w) => (w === 'for' || w === 'and' ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 const unent = (s) => String(s || '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const out = [];
+/** flags the 11 Dec rule (core/kb.js RELEASE_GUIDE) no longer makes: a "Known problems" list in an upgrade guide to one release */
+export const ruledOut = (r) => RELEASE_GUIDE.test(r.title || '') && (r.says === r.heading || r.says === r.before);
 for (const u of units) {
   if (labels.get(u.uid) !== 'STALE') continue;
   const r = scan.rows.find((x) => x.url === u.page.url && x.sentence === u.sentence);
   if (!r) throw new Error('no scan row for ' + u.uid);
+  if (ruledOut(r)) continue;
   const seg = new URL(r.url).pathname.split('/')[1] || '';
-  out.push({ title: unent(r.title), url: r.url, liveUrl: r.url, space: 'SUPPORTKB', spaceName: 'support.atlassian.com · ' + nice(seg), lastEdited: r.lastmod || null, kind: r.kind, key: r.key, sentence: r.sentence, before: r.before || '', jira: r.jira, ticketUrl: 'https://jira.atlassian.com/browse/' + r.key, liveStale: true });
+  out.push({ title: unent(r.title), url: r.url, liveUrl: r.url, space: 'SUPPORTKB', spaceName: 'support.atlassian.com · ' + nice(seg), lastEdited: r.lastmod || null, kind: r.kind, key: r.key, sentence: r.sentence, before: r.before || '', jira: r.jira, ticketUrl: 'https://jira.atlassian.com/browse/' + r.key, liveStale: true, resolved: r.ticket?.resolved || null });
 }
-process.stdout.write(JSON.stringify(out) + '\n');
+// clearest first: the article itself says the bug is open, in its own words, about a work item resolved long ago
+const STRONG = /not\s+(yet\s+)?(been\s+)?(fixed|resolved)|known\s+(bug|issue|defect)|being\s+tracked|currently\s+(being|tracked|affected|open)|there\s+is\s+a\s+(known\s+)?bug|unresolved|still\s+open|no\s+fix\s+(is\s+)?(available|yet)/i;
+const score = (w) => (STRONG.test(w.sentence) ? 4 : 0) + (w.kind === 'says-open-but-fixed' ? 2 : 0) + (/^\s*[A-Z][A-Z0-9]+-\d+/.test(w.sentence) ? -3 : 0) + (/JRASERVER-62072/.test(w.key) ? 9 : 0) + Math.min(3, (Date.now() - Date.parse(w.resolved || Date.now())) / 3.15e10 / 3) + (w.lastEdited && w.lastEdited >= '2024' ? 1 : 0);
+out.forEach((w, i) => { w.i = i; });
+out.sort((a, b) => score(b) - score(a) || a.i - b.i).forEach((w) => { delete w.i; delete w.resolved; });
+if (!import.meta.url.endsWith('?lib')) process.stdout.write(JSON.stringify(out) + '\n');

@@ -54,11 +54,16 @@ const S = path.join(here, 'corpus-support');
 let supportScan = null;
 if (fs.existsSync(path.join(S, 'grade-labels.jsonl'))) {
   const sc = JSON.parse(fs.readFileSync(path.join(S, 'scan.json'), 'utf8'));
-  const gu = read(path.join(S, 'grade-units.jsonl')); const gl = new Map(read(path.join(S, 'grade-labels.jsonl')).map((l) => [l.uid, l]));
+  const gu0 = read(path.join(S, 'grade-units.jsonl')); const gl = new Map(read(path.join(S, 'grade-labels.jsonl')).map((l) => [l.uid, l]));
+  const { ruledOut } = await import('./corpus-support/build-support-wall.mjs?lib');
+  const rowOf = (u) => sc.rows.find((x) => x.url === u.page.url && x.sentence === u.sentence);
+  const gone = gu0.filter((u) => ruledOut(rowOf(u))); const gu = gu0.filter((u) => !gone.includes(u));
+  const rows = sc.rows.filter((r) => !ruledOut(r));
   const st = gu.filter((u) => gl.get(u.uid)?.label === 'STALE');
   supportScan = { source: 'every support.atlassian.com KB article (kb.xml sitemaps) that cites a jira.atlassian.com work item', crawled: '2026-12-10', tickets_fetched: sc.stats.fetched_at,
     scan_commit: '962bbc4', articles: sc.stats.articles, sentences_citing_or_pointing_to_a_key: sc.stats.sentences_citing_or_pointing_to_a_key,
-    flagged_lines: sc.stats.flagged_lines, flagged_articles: sc.stats.flagged_articles,
+    flagged_lines: rows.length, flagged_articles: new Set(rows.map((r) => r.url)).size,
+    rule_added_11_dec: { rule: 'core/kb.js RELEASE_GUIDE: a "Known problems" list in an upgrade guide to one release is that release\'s history, not a claim about today', flags_removed: gone.length, of_them_graded_stale: gone.filter((u) => gl.get(u.uid)?.label === 'STALE').length, of_them_graded_ok: gone.filter((u) => gl.get(u.uid)?.label === 'OK').length },
     blind_grading: 'every flagged line graded by fresh Claude Opus agents with heldout-kb-d/rule.md, seeing sentence, page and ticket but not the method reason',
     graded: gu.length, confirmed_stale: st.length, ok: gu.filter((u) => gl.get(u.uid)?.label === 'OK').length, unsure: gu.filter((u) => gl.get(u.uid)?.label === 'UNSURE').length,
     precision: +(st.length / gu.filter((u) => ['STALE', 'OK'].includes(gl.get(u.uid)?.label)).length).toFixed(3),
