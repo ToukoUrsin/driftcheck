@@ -61,6 +61,11 @@ const OPEN = [
   /\bno\s+(fix|resolution|solution)\s+(is\s+)?(currently\s+)?(available|yet|at\s+this\s+time)\b/i,
   /\b(until|before)\s+(this|the|a)\s+(bug|issue|fix|problem|ticket|suggestion|feature)\s+(is|gets|has\s+been)\s+(fixed|resolved|implemented|addressed|released)/i,
   /\b(awaiting|waiting\s+for)\s+(a\s+)?fix\b/i,
+  // IT known-error pages (Atlassian's ITSM known errors template: the workaround "while the error is active", "solutions in progress")
+  /\b([Uu]ntil|UNTIL|[Bb]efore)\s+[A-Z][A-Z0-9]+-\d+\s+(is|gets|has\s+been)\s+(fixed|resolved|implemented|addressed|released|closed|done)\b/,
+  /\b(permanent\s+)?(fix|solution|resolution)\s+(is|are)\s+(currently\s+|still\s+)?(in\s+progress|being\s+(worked\s+on|developed|rolled\s+out|tested))\b/i,
+  /\bin\s+progress\s+(under|in)\s+[A-Z][A-Z0-9]+-\d+/,
+  /\b(this\s+is\s+an?|an?\s+active|an?\s+open)\s+known\s+error\b/i,
   /\bplease\s+(vote|watch|monitor|track)\b/i,
   /\bplease\s+follow\s+(this|the|that)\s+(bug|issue|ticket|suggestion|feature\s+request|request)\b/i,
   /\bvote\s+(for|on)\s+(this|the|it)\b/i,
@@ -166,7 +171,7 @@ function lineOf(v) { return v ? v[0] + '.' + v[1] : null; }
 const shown = (vs) => { const p = vs.filter((v) => !/-OD-|\bOD\d/i.test(v.name)); return p.length ? p : vs; };
 function fixText(st) {
   const vs = shown(st.fixVersions.filter((v) => v.ver));
-  if (!vs.length) return st.fixVersions.some((v) => /cloud/i.test(v.name)) ? 'fixed in Cloud' : (st.resolution + (st.resolved ? ' on ' + st.resolved : ''));
+  if (!vs.length) return st.fixVersions.some((v) => /cloud/i.test(v.name)) ? 'fixed in Cloud' : ((/^fixed$/i.test(st.resolution || '') ? 'fixed' : 'resolved' + (st.resolution && !/^(done|resolved)$/i.test(st.resolution) ? ' (' + st.resolution + ')' : '')) + (st.resolved ? ' on ' + st.resolved : ''));
   return 'fixed in ' + vs.map((v) => v.name).join(', ') + (st.resolved ? ' (resolved ' + st.resolved + ')' : '');
 }
 // promises of pending work: contradicted when the item is closed without a fix
@@ -289,7 +294,7 @@ export function judgeKb(unit, tickets, pageText = '') {
       const from = ff.sameLine ? ff.from[0].name : null;
       out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, jira: fixText(st),
         why: (pv ? 'This is the ' + pv.label + ' documentation. ' : headOpen ? 'The article lists ' + key + ' under \u201c' + String(c.cue).trim() + '\u201d. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.', listed: headOpen || undefined,
-        applies: pv ? (from ? 'Readers on ' + from + ' or later have the fix.' : 'Readers on ' + pv.label + ' have the fix.') : (vers.length ? fixedFrom(shown(vers)) : 'Readers on current releases have the fix.'),
+        applies: pv ? (from ? 'Readers on ' + from + ' or later have the fix.' : 'Readers on ' + pv.label + ' have the fix.') : (vers.length ? fixedFrom(shown(vers)) : 'Jira gives no release for the fix; check that it has reached the reader before dropping the workaround.'),
         ticket: st, pageVersion: pv?.label || null });
     } else if (st.state === 'closed-unfixed' && pending) {
       out.push({ key, kind: 'says-tracked-but-closed-unfixed', severity: 2, says: c.cue, jira: 'closed as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : ''), why: 'The article points readers to ' + key + ' as pending work; Jira closed it as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming from it.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });

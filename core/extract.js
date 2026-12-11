@@ -245,6 +245,10 @@ export function extractClaims(storage, opts = {}) {
         const m = p.re.exec(after);
         if (!m) continue;
         if (NEG.test(after.slice(0, m.index + 1))) continue;
+        // "Until KEY is resolved, ..." says the work is still open; "once / when / if KEY is resolved" says nothing about today
+        const pre = sent.slice(0, sent.indexOf(keys[0]));
+        if (p.kind === 'status' && /\b(until|till|before)\s*$/i.test(pre) && /^\S+\s+(is|gets|has\s+been)\b/i.test(after)) { add(keys, 'status', { value: 'open' }, 'prose', own); continue; }
+        if (/\b(once|when|if|unless|as\s+soon\s+as)\s*$/i.test(pre) && /^\S+\s+(is|gets|has\s+been)\b/i.test(after)) continue;
         const read = p.kind === 'date' ? { value: m[1], iso: parseDate(m[1]), loc: textLoc(own, m[1]) } : { value: m[1], loc: p.kind === 'version' ? textLoc(own, m[1]) : null, done: !!p.done };
         if (p.kind === 'date' && !read.iso) continue;
         add(keys, p.kind, read, 'prose', own);

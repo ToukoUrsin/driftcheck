@@ -106,9 +106,10 @@ const shownVers = (names) => (names || []).map((n) => ({ name: n, ver: parseVer(
  */
 export function forCustomer(f, cv) {
   const st = f.ticket || {};
-  if (f.kind === 'says-tracked-but-closed-unfixed') return { status: 'no-fix-coming', upgradeTo: null, line: 'Atlassian closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming under it.' };
+  if (f.kind === 'says-tracked-but-closed-unfixed') return { status: 'no-fix-coming', upgradeTo: null, line: (/^(JRA|JSW|JSD|CONF|BSERV|BAM|CWD|FE|CRUC|BCLOUD)/.test(f.key) ? 'Atlassian' : 'Jira shows that the team') + ' closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming under it.' };
   const vers = (st.fixVersions || []).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
-  if (!vers.length) return { status: 'unknown', upgradeTo: null, line: f.key + ' is ' + f.jira + '.' };
+  // internal work items (an IT problem record) carry no release: the fix is rolled out, not installed by the customer
+  if (!vers.length) return { status: 'unknown', upgradeTo: null, line: 'Jira names no release for the fix, so check that it has reached this user before dropping the workaround.' };
   const asked = cv;
   cv = releaseFor(f, cv);
   // Jira Agile add-on releases (JSWSERVER fixed in 6.x and earlier) are not Jira releases

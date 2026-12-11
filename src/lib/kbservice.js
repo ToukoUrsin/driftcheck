@@ -107,7 +107,7 @@ export function applyNotes(storage, rows, mode = 'note') {
 export function correctedLine(row) {
   const r = row.result || {}, key = r.key || row.keys[0], jira = String(r.jira || '');
   if (r.kind === 'says-open-but-fixed') {
-    const what = /^fixed\b/i.test(jira) ? jira : 'closed as ' + jira;
+    const what = /^(fixed|resolved)\b/i.test(jira) ? jira : 'closed as ' + jira;
     return key + ' was ' + what + '.' + (r.applies ? ' ' + r.applies : '');
   }
   if (r.kind === 'says-tracked-but-closed-unfixed') return key + ' was ' + jira + '; no fix is planned under it.';

@@ -107,3 +107,12 @@ test('open umbrella or merged-only tickets are minor; a row naming Jira’s rele
   const [own] = check([{ kind: 'owner', keys: ['HD-1'], value: 'Inigo' }], issues);
   assert.equal(own.result.verdict, 'agree');
 });
+
+test('a known-error page: "Status: Known error" and "Until KEY is resolved" are open claims; "once KEY is resolved" is none', () => {
+  const html = '<table><tbody><tr><th>Problem ticket</th><td>ITSM-7</td></tr><tr><th>Status</th><td>Known error</td></tr></tbody></table><p>Until ITSM-7 is resolved, ask the user to reconnect.</p><p>Once ITSM-7 is resolved, remove this page.</p>';
+  const iss = { 'ITSM-7': issue('ITSM-7', 'done', 'Resolved', null) };
+  const res = check(extractClaims(html, { projectKeys: new Set(['ITSM']) }), iss, '2026-12-11');
+  assert.equal(res.length, 2);
+  assert.ok(res.every((r) => r.result.verdict === 'disagree'));
+  assert.equal(claimCategory('Known error'), 'indeterminate');
+});

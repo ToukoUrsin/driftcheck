@@ -67,3 +67,13 @@ test('an open-sounding line whose fix release the page names elsewhere is not fl
   assert.equal(r.agree[0].why, 'names-fix');
   assert.deepEqual(r.agree[0].versions, ['8.20.10', '8.22.3', '9.0.0']);
 });
+
+test('IT known-error pages (Atlassian\'s ITSM known errors template) against a resolved problem record', async () => {
+  const { checkKb } = await import('../core/kbcheck.js');
+  const html = '<h2>Workaround</h2><p>Until ITSM-7 is resolved, ask the user to reconnect.</p><h2>Solutions in progress</h2><p>A permanent fix is in progress under ITSM-7: rolling out VPN client 5.2.</p><p>Once ITSM-7 is resolved, remove this page.</p>';
+  const tk = { 'ITSM-7': { key: 'ITSM-7', fields: { summary: 'VPN drops', status: { name: 'Resolved', statusCategory: { key: 'done' } }, resolution: { name: 'Done' }, fixVersions: [], resolutiondate: '2026-11-20T10:00:00.000+0000', issuetype: { name: 'Problem' } } } };
+  const r = await checkKb({ storage: html, title: 'Known error: VPN drops', space: 'IT', projects: ['ITSM'], getTickets: async () => tk });
+  assert.equal(r.findings.length, 2);
+  assert.equal(r.findings[0].f.jira, 'resolved on 2026-11-20');
+  assert.match(r.findings[0].f.applies, /no release/);
+});

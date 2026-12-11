@@ -6,7 +6,7 @@ const WORDS = [
   ['dropped', /\b(cancel+ed|won'?t (do|fix)|wontfix|dropped|discarded|rejected|abandoned|descoped|out of scope|deferred|obsolete|superseded|withdrawn|not doing)\b/],
   ['blocked', /\b(blocked|on hold|paused|stuck|waiting on)\b/],
   ['done', /\b(done|complete|completed|finished|fixed|resolved|merged|shipped|released|closed|landed|deployed|delivered|live|implemented|adopted|ready|green)\b/],
-  ['indeterminate', /\b(in progress|wip|ongoing|started|in review|review|in dev|in development|doing|testing|in qa|qa|being worked on|active|implementing|under implementation)\b/],
+  ['indeterminate', /\b(in progress|wip|ongoing|started|in review|review|in dev|in development|doing|testing|in qa|qa|being worked on|active|implementing|under implementation|known error|investigating|under investigation|root cause analysis|awaiting fix|fix pending|workaround in place)\b/],
   ['new', /\b(to ?do|not started|open|planned|backlog|new|proposed|draft|under discussion|discussion|voting|idea|pending|todo|unstarted|not yet)\b/],
 ];
 export function claimCategory(value) {
