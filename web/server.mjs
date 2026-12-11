@@ -181,6 +181,8 @@ async function checkKbLive(input, customer) {
     findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), customer: cv ? { ...forCustomer(f, cv), release: releaseFor(f, cv)?.label || null } : null, reply: replyText({ title: deEnt(deEnt(page.title)), f, cv }), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) }))
       .reduce((gs, x) => { const g = gs.find((y) => y.key === x.key); if (g) (g.also = g.also || []).push({ says: x.says, sentence: x.sentence, before: x.before, heading: x.heading }); else gs.push(x); return gs; }, []),
     agree: agree.map(({ unit, key }) => ({ key, sentence: unit.sentence, ticket: tk(key) })),
+    // every cited work item, with what Driftcheck made of it, so none goes unaccounted for
+    items: [...new Set(units.flatMap((u) => u.keys))].map((k) => ({ ...tk(k), verdict: findings.some(({ f }) => f.key === k) ? 'contradicted' : agree.some((a) => a.key === k) ? 'agrees' : 'no-claim' })),
   };
 }
 

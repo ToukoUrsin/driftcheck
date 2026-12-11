@@ -120,6 +120,7 @@ table.claims{width:100%;border-collapse:collapse;font-size:.93rem}
 }
 @media (max-width:640px){
   .check{flex-direction:column}
+  .check #go{order:9}
   .claims thead{display:none}
   .claims tr{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
   .claims td{border:0;padding:.1rem 0}
@@ -154,4 +155,4 @@ details.unk .k{font:500 .82rem var(--mono);color:var(--ink)}
 .check{flex-wrap:wrap}
 .check .cust-label{flex-basis:100%;font-size:.9rem;color:#4a4f57;margin-top:.1rem}
 .check .cust-label span{color:#767a82}
-.check input.cust-in{flex:0 0 auto;width:280px;max-width:100%}
+.check input.cust-in{flex:0 0 auto;width:360px;max-width:100%}

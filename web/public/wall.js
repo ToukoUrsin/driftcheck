@@ -5,7 +5,7 @@
   const mk = (t, a = {}, ...k) => { const n = document.createElement(t); for (const [x, v] of Object.entries(a)) n.setAttribute(x, v); n.append(...k); return n; };
   let all = [], nGroups = 0;
   fetch(list.dataset.src || '/wall.json').then((r) => r.json()).then((w) => {
-    all = w.filter((x) => x.liveStale).sort((a, b) => (b.lastEdited || '').localeCompare(a.lastEdited || ''));
+    all = w.filter((x) => x.liveStale); if (!list.dataset.src) all.sort((a, b) => (b.lastEdited || '').localeCompare(a.lastEdited || '')); // /support: the file's order, clearest first
     nGroups = new Set(all.map(gk)).size;
     for (const p of [...new Set(all.map(product))].sort()) prod.append(new Option(p, p));
     draw();
@@ -14,7 +14,7 @@
     const qq = q.value.trim().toLowerCase();
     const xs = all.filter((x) => (!prod.value || product(x) === prod.value) && (!kind.value || x.kind === kind.value) && (!qq || (x.title + ' ' + x.key + ' ' + x.sentence + ' ' + (x.spaceName || '')).toLowerCase().includes(qq)));
     const g = new Map(); for (const x of xs) { const k = gk(x); (g.get(k) || g.set(k, []).get(k)).push(x); }
-    const groups = [...g.values()].sort((a, b) => b.length - a.length);
+    const groups = [...g.values()]; if (!list.dataset.src) groups.sort((a, b) => b.length - a.length);
     count.textContent = list.dataset.src ? xs.length + ' of ' + all.length + ' lines' : groups.length + ' of ' + nGroups + ' statements · ' + xs.length + ' of ' + all.length + ' places';
     if (!groups.length) { list.replaceChildren(mk('li', { class: 'w-empty' }, 'Nothing matches. Try a work item key (e.g. JRASERVER-45878), a product, or clear the filters.')); return; }
     list.replaceChildren(...groups.map((gr) => {

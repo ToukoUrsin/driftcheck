@@ -1,3 +1,5 @@
+// the line before is shown only when the claim sits there: a lead-in ending in ':' or a bare key under it; never code or another key
+function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/(?<=[.:!?])\s/).slice(-1)[0]; return (/:\s*$/.test(t) || /^\s*\(?[A-Z][A-Z0-9]+-\d+/.test(s)) && !/[A-Z][A-Z0-9]+-\d+/.test(t) && !/\b\w+_\w+\b|[{};=]/.test(t) && t.length < 200 ? t + ' ' : ''; }
 (() => {
   document.documentElement.classList.add('js');
   const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (v != null) n.setAttribute(k, v); } for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : String(k)); return n; };
@@ -17,7 +19,7 @@
     for (const id of pick) { const x = w.find((y) => y.pageId === id && y.liveStale); if (x) wl.append(wallItem(x)); }
   }).catch(() => {});
   function wallItem(x) {
-    const lead = x.before && x.sentence.length < 90 ? x.before.split(/(?<=[.:!?])\s/).slice(-1)[0] + ' ' : '';
+    const lead = leadOf(x.before, x.sentence);
     return el('li', {},
       el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · edited ' + fmt(x.lastEdited) : '')),
       el('span', { class: 'w-title' }, el('a', { href: x.liveUrl || x.url }, x.title)),
@@ -65,7 +67,7 @@
       el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last edited ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
     if (!j.findings.length) kids.push(el('p', {}, j.cited ? 'Nothing Jira contradicts: ' + (j.agree.length ? j.agree.length + ' bug-state sentence' + (j.agree.length === 1 ? '' : 's') + ' checked, and Jira agrees (the bug is still open, or the article already names the fix).' : 'no sentence here says a cited bug is open, tracked or pending in words Driftcheck reads.') : 'This article cites no work item on Atlassian’s public Jira, so there is nothing to check.'));
     else kids.push(el('div', { class: 'kbres' }, j.findings.map((f) => {
-      const lead = f.before && f.sentence.length < 90 ? f.before.split(/(?<=[.:!?])\s/).slice(-1)[0] + ' ' : '';
+      const lead = leadOf(f.before, f.sentence);
       return el('article', { class: 'kbcard' },
         el('p', { class: 'says' }, el('span', { class: 'tag ' + (KIND[f.kind] || ['', ''])[1] }, (KIND[f.kind] || [f.kind])[0]), '“', ...said((lead + f.sentence).trim()), '”', f.heading ? el('span', { class: 'lead' }, ' · under “' + f.heading + '”') : null),
         ...(f.also || []).map((a) => el('p', { class: 'says' }, el('span', { class: 'lead' }, 'And later: '), '“', ...said(clip(a.sentence, 220, f.key)), '”', a.heading ? el('span', { class: 'lead' }, ' · under “' + a.heading + '”') : null)),
@@ -75,6 +77,7 @@
         el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds to the article: '), f.note),
         f.reply ? el('div', { class: 'replybox' }, el('b', {}, 'The reply the app writes for ' + (j.customerVersion ? 'this customer' : 'the customer') + ': '), el('span', { class: 'reply-text' }, f.reply), copyBtn(f.reply)) : null);
     })));
+    if (j.items && j.items.length > 1) kids.push(el('details', { class: 'items' }, el('summary', {}, 'All ' + j.items.length + ' cited work items'), el('ul', {}, j.items.map((t) => el('li', {}, el('a', { class: 'key', href: t.url }, t.key), ' ' + (t.status ? t.status + (t.resolution ? ' · ' + t.resolution : '') + (t.fixVersions && t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : '') : 'not readable on Jira') + ' · ', el('span', { class: 'v-' + t.verdict }, { contradicted: 'the article contradicts Jira (above)', agrees: 'the article agrees with Jira', 'no-claim': 'cited without saying it is open or fixed: nothing to check' }[t.verdict]))))));
     out.replaceChildren(...kids);
     // on a phone the result lands below the fold: bring it into view
     if (out.getBoundingClientRect().top > innerHeight - 120) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

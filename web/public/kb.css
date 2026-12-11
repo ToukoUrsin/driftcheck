@@ -53,3 +53,4 @@ table.ev{border-collapse:collapse;min-width:640px;width:100%;font-size:.95rem}
 .kbcard .replybox{margin-top:.6rem;padding:.55rem .75rem;border-radius:6px;background:#fff;border:1px solid #d9d4c9;font-size:.9rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:baseline}
 .kbcard .replybox .reply-text{flex:1 1 100%}
 .kbcard .copy{font:600 .85rem var(--sans);padding:.3rem .7rem;border-radius:6px;border:1px solid #cfcabf;background:#faf8f3;cursor:pointer}
+.items{margin-top:1rem;font-size:.92rem}.items summary{cursor:pointer;color:#4a4f57}.items ul{margin:.5rem 0 0;padding-left:1.1rem}.items li{margin:.25rem 0}.items .key{font-weight:600;margin-right:.2rem}.items .v-contradicted{color:#a3251c}
