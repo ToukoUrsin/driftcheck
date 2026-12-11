@@ -77,3 +77,14 @@ test('a Cloud customer: Data Center fix releases do not apply; a fixed Cloud wor
   assert.equal(customerVersion('We plan to migrate to cloud next year'), null);
   assert.equal(customerVersion('Jira Data Center 9.4.12, moving to cloud later').name, '9.4.12');
 });
+
+test('Cloud and no-release replies speak to the customer, not the agent', () => {
+  const f = { kind: 'says-open-but-fixed', key: 'JRASERVER-62072', jira: 'fixed in 9.4.18, 9.11.0', says: 'has not been fixed yet', ticket: { resolution: 'Fixed', resolved: '2023-08-30', fixVersions: [{ name: '9.11.0', ver: [9, 11, 0] }] } };
+  const cv = customerVersion('we are on Jira Cloud');
+  const r = replyText({ title: 'Mail queue', f, cv });
+  assert.doesNotMatch(r, /Ask whether|The customer is/);
+  assert.match(r, /You're on Jira Cloud/);
+  assert.match(forCustomer(f, cv).line, /Ask whether/);
+  const it = { kind: 'says-open-but-fixed', key: 'ITS-1', jira: 'resolved', says: 'until ITS-1 is resolved', ticket: { resolution: 'Done', resolved: '2026-12-01', fixVersions: [] } };
+  assert.doesNotMatch(replyText({ title: 'VPN', f: it, cv: null }), /this user/);
+});

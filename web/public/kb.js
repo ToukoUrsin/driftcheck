@@ -29,7 +29,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
   function wallItem(x) {
     const lead = leadOf(x.before, x.sentence);
     return el('li', {},
-      el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · edited ' + fmt(x.lastEdited) : '')),
+      el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · updated ' + fmt(x.lastEdited) : '')),
       el('span', { class: 'w-title' }, el('a', { href: x.liveUrl || x.url }, x.title)),
       el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), '“', ...said(clip((lead + x.sentence).trim(), 220, x.key)), '”'),
       el('span', { class: 'w-jira' }, 'Jira: ', el('a', { class: 'key', href: x.ticketUrl }, x.key), ' ', el('b', {}, x.jira)));
@@ -73,7 +73,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
   function render(j, ms) {
     const kids = [el('div', { class: 'res-head' }, el('h3', {}, el('a', { href: j.movedTo || j.url }, j.title))),
       j.releaseUnread ? el('p', { class: 'unread' }, 'Driftcheck couldn’t read a release from “' + j.customerAsked + '”, so nothing below is specific to this customer. Write it like “Jira 9.12.3” or “Confluence Cloud”.') : null,
-      el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last edited ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
+      el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last updated ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
     if (!j.findings.length) {
       const unread = (j.items || []).filter((t) => t.verdict === 'resolved-unread');
       kids.push(el('p', {}, !j.cited ? 'This article cites no work item on Atlassian’s public Jira, so there is nothing to check.'
