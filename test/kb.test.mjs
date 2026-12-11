@@ -58,3 +58,12 @@ test('an upgrade guide to one release: its Known problems list is history, not a
   assert.equal(judgeKb({ ...unit, title: 'Upgrade Guide from 7.2+ to Jira 7.6' }, tickets).length, 0);
   assert.equal(judgeKb({ ...unit, title: 'Reindex fails with a protocol violation error' }, tickets).length, 1);
 });
+
+test('an open-sounding line whose fix release the page names elsewhere is not flagged, and says why', async () => {
+  const { checkKb } = await import('../core/kbcheck.js');
+  const html = '<h2>Solution</h2><p>Please track JRASERVER-73257 for a fix.</p><p>Plugin 6.0.1 comes bundled with Jira 9.0.0, 8.22.3, 8.20.10.</p>';
+  const r = await checkKb({ storage: html, title: 'T', space: 'SUPPORTKB', projects: ['JRASERVER'], getTickets: async () => ({ 'JRASERVER-73257': t('JRASERVER-73257', 'Closed', 'Fixed', ['8.20.10', '8.22.3', '9.0.0']) }) });
+  assert.equal(r.findings.length, 0);
+  assert.equal(r.agree[0].why, 'names-fix');
+  assert.deepEqual(r.agree[0].versions, ['8.20.10', '8.22.3', '9.0.0']);
+});

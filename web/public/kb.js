@@ -1,5 +1,13 @@
 // the line before is shown only when the claim sits there: a lead-in ending in ':' or a bare key under it; never code or another key
-function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/(?<=[.:!?])\s/).slice(-1)[0]; return (/:\s*$/.test(t) || /^\s*\(?[A-Z][A-Z0-9]+-\d+/.test(s)) && !/[A-Z][A-Z0-9]+-\d+/.test(t) && !/\b\w+_\w+\b|[{};=]/.test(t) && t.length < 200 ? t + ' ' : ''; }
+const AGREE = {
+  open: () => 'still open on Jira: the article is right',
+  'names-fix': (a) => 'Jira: ' + (a.ticket.status || 'closed') + ', fixed in ' + (a.ticket.fixVersions || []).join(', ') + '. The article names ' + a.versions.join(', ') + ' elsewhere, so it is not counted as wrong; read it to be sure',
+  noted: (a) => 'Jira: fixed in ' + (a.ticket.fixVersions || []).join(', ') + '; the line or the next one already mentions a fix or an upgrade',
+  scoped: () => 'the line is about older versions',
+  version: () => 'Jira’s fix does not reach the version this page documents',
+  'closed-other': (a) => 'Jira closed it as ' + (a.ticket.resolution || 'other') + ', not as unfixed',
+};
+function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/(?<=[.:!?])\s/).slice(-1)[0]; return (/:\s*$/.test(t) || (/^\s*\(?[A-Z][A-Z0-9]+-\d+/.test(s) && /[.!?]\s*$/.test(t))) && !/[A-Z][A-Z0-9]+-\d+/.test(t) && !/\b\w+_\w+\b|[{};=]/.test(t) && t.length < 200 ? t + ' ' : ''; }
 (() => {
   document.documentElement.classList.add('js');
   const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') n.className = v; else if (v != null) n.setAttribute(k, v); } for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : String(k)); return n; };
@@ -65,11 +73,19 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
   function render(j, ms) {
     const kids = [el('div', { class: 'res-head' }, el('h3', {}, el('a', { href: j.movedTo || j.url }, j.title))),
       el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last edited ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
-    if (!j.findings.length) kids.push(el('p', {}, j.cited ? 'Nothing Jira contradicts: ' + (j.agree.length ? j.agree.length + ' bug-state sentence' + (j.agree.length === 1 ? '' : 's') + ' checked, and Jira agrees (the bug is still open, or the article already names the fix).' : 'no sentence here says a cited bug is open, tracked or pending in words Driftcheck reads.') : 'This article cites no work item on Atlassian’s public Jira, so there is nothing to check.'));
+    if (!j.findings.length) {
+      const unread = (j.items || []).filter((t) => t.verdict === 'resolved-unread');
+      kids.push(el('p', {}, !j.cited ? 'This article cites no work item on Atlassian’s public Jira, so there is nothing to check.'
+        : 'Driftcheck found no line it can show is out of date.' + (j.agree.length ? ' It read ' + (j.agree.length === 1 ? 'a line that calls' : 'lines that call') + ' a cited bug open or pending; why ' + (j.agree.length === 1 ? 'it was' : 'they were') + ' not counted:' : unread.length ? ' No sentence here reads to it as calling a cited bug open, tracked or pending.' : '')));
+      const seen = new Set();
+      const ag = j.agree.filter((a) => !seen.has(a.key + a.why) && seen.add(a.key + a.why));
+      if (ag.length) kids.push(el('ul', { class: 'agree' }, ag.map((a) => el('li', {}, el('a', { class: 'key', href: a.ticket.url }, a.key), ' “' + clip(a.sentence, 160, a.key) + '” · ', el('span', { class: 'v-' + (a.why === 'open' ? 'agrees' : 'not-counted') }, AGREE[a.why] ? AGREE[a.why](a) : 'not counted')))));
+      if (unread.length) kids.push(el('p', { class: 'unread' }, 'Jira shows ' + unread.map((t) => t.key + ' fixed' + (t.fixVersions && t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : '')).join('; ') + '. Driftcheck reads only some ways of saying a bug is open, so give the article a quick read.'));
+    }
     else kids.push(el('div', { class: 'kbres' }, j.findings.map((f) => {
       const lead = leadOf(f.before, f.sentence);
       return el('article', { class: 'kbcard' },
-        el('p', { class: 'says' }, el('span', { class: 'tag ' + (KIND[f.kind] || ['', ''])[1] }, (KIND[f.kind] || [f.kind])[0]), '“', ...said((lead + f.sentence).trim()), '”', f.heading ? el('span', { class: 'lead' }, ' · under “' + f.heading + '”') : null),
+        el('p', { class: 'says' }, el('span', { class: 'tag ' + (KIND[f.kind] || ['', ''])[1] }, f.listed ? 'Listed as known' : (KIND[f.kind] || [f.kind])[0]), '“', ...said((lead + f.sentence).trim()), '”', f.heading ? el('span', { class: 'lead' }, ' · under “' + f.heading + '”') : null),
         ...(f.also || []).map((a) => el('p', { class: 'says' }, el('span', { class: 'lead' }, 'And later: '), '“', ...said(clip(a.sentence, 220, f.key)), '”', a.heading ? el('span', { class: 'lead' }, ' · under “' + a.heading + '”') : null)),
         el('p', { class: 'jira' }, 'Jira: ', el('a', { class: 'key', href: f.ticket.url }, f.key), el('span', {}, f.ticket.summary || ''), el('span', { class: 'st' }, f.jira)),
         el('p', { class: 'why' }, f.why + ' ' + (f.applies || '')),
@@ -77,7 +93,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
         el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds to the article: '), f.note),
         f.reply ? el('div', { class: 'replybox' }, el('b', {}, 'The reply the app writes for ' + (j.customerVersion ? 'this customer' : 'the customer') + ': '), el('span', { class: 'reply-text' }, f.reply), copyBtn(f.reply)) : null);
     })));
-    if (j.items && j.items.length > 1) kids.push(el('details', { class: 'items' }, el('summary', {}, 'All ' + j.items.length + ' cited work items'), el('ul', {}, j.items.map((t) => el('li', {}, el('a', { class: 'key', href: t.url }, t.key), ' ' + (t.status ? t.status + (t.resolution ? ' · ' + t.resolution : '') + (t.fixVersions && t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : '') : 'not readable on Jira') + ' · ', el('span', { class: 'v-' + t.verdict }, { contradicted: 'the article contradicts Jira (above)', agrees: 'the article agrees with Jira', 'no-claim': 'cited without saying it is open or fixed: nothing to check' }[t.verdict]))))));
+    if (j.items && j.items.length > 1) kids.push(el('details', { class: 'items' }, el('summary', {}, 'All ' + j.items.length + ' cited work items'), el('ul', {}, j.items.map((t) => el('li', {}, el('a', { class: 'key', href: t.url }, t.key), ' ' + (t.status ? t.status + (t.resolution ? ' · ' + t.resolution : '') + (t.fixVersions && t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : '') : 'not readable on Jira') + ' · ', el('span', { class: 'v-' + t.verdict }, { contradicted: 'the article contradicts Jira (above)', agrees: 'still open on Jira: the article is right', 'not-counted': 'reads as open, not counted (see above)', 'resolved-unread': 'fixed on Jira; no line read as calling it open', 'no-claim': 'cited without saying it is open or fixed: nothing to check' }[t.verdict]))))));
     out.replaceChildren(...kids);
     // on a phone the result lands below the fold: bring it into view
     if (out.getBoundingClientRect().top > innerHeight - 120) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

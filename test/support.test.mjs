@@ -48,3 +48,11 @@ test('a fix only on newer lines: says no release of the customer line has it', (
   assert.equal(r.upgradeTo, '9.4.0');
   assert.match(r.line, /No 8\.20\.x release has the fix/);
 });
+
+test('a still-affected customer reads what changed first, not "out of date"; a Known problems list is named as a list', () => {
+  const f = { ...fixed('JRASERVER-62379', ['9.4.11', '9.10.0'], '2023-07-11'), says: 'Known problems' };
+  const r = replyText({ title: 'Periodic full reindex', f, cv: customerVersion('Jira 8.20.5') });
+  assert.match(r, /^An update to "Periodic full reindex": it lists JRASERVER-62379 under \u201cKnown problems\u201d, but Jira shows it fixed in 9\.4\.11/);
+  assert.doesNotMatch(r, /out of date/);
+  assert.match(r, /workaround still applies until you upgrade; 9\.4\.11 or later fixes it/);
+});

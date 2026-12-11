@@ -288,7 +288,7 @@ export function judgeKb(unit, tickets, pageText = '') {
       if (!ff.yes) continue; // correct for this version's readers, or unknown
       const from = ff.sameLine ? ff.from[0].name : null;
       out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, jira: fixText(st),
-        why: (pv ? 'This is the ' + pv.label + ' documentation. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.',
+        why: (pv ? 'This is the ' + pv.label + ' documentation. ' : headOpen ? 'The article lists ' + key + ' under \u201c' + String(c.cue).trim() + '\u201d. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.', listed: headOpen || undefined,
         applies: pv ? (from ? 'Readers on ' + from + ' or later have the fix.' : 'Readers on ' + pv.label + ' have the fix.') : (vers.length ? fixedFrom(shown(vers)) : 'Readers on current releases have the fix.'),
         ticket: st, pageVersion: pv?.label || null });
     } else if (st.state === 'closed-unfixed' && pending) {

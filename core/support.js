@@ -137,10 +137,13 @@ export function forCustomer(f, cv) {
 export function replyText({ title, f, cv }) {
   const fc = forCustomer(f, cv);
   const art = title ? '"' + String(title).replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d') + '"' : 'the article we linked';
-  const said = f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : 'describes ' + f.key + ' as still open';
+  const listed = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i.test(f.says || '') && String(f.says).split(/\s+/).length <= 5;
+  const said = f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : listed ? 'lists ' + f.key + ' under \u201c' + String(f.says).trim() + '\u201d' : 'describes ' + f.key + ' as still open';
   const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira shows it ' + f.jira + '.';
   const tail = f.kind === 'says-tracked-but-closed-unfixed' ? ' The workaround in the article is the long-term answer.' : ' ' + fc.line;
-  return 'A correction to ' + art + ': it ' + said + ', but that is out of date. ' + jira + tail;
+  // a customer who still needs the workaround should not read "out of date" first: say what changed, then what applies to them
+  if (f.kind === 'says-tracked-but-closed-unfixed') return 'A correction to ' + art + ': it ' + said + ', but that is out of date. ' + jira + tail;
+  return 'An update to ' + art + ': it ' + said + ', but ' + jira + tail;
 }
 
 const STATUS_WORDS = { 'has-fix': 'Already fixed for this customer', 'needs-upgrade': 'Still affected', 'unknown': '' };
