@@ -126,7 +126,8 @@ export async function onCommented(event) {
     const done = (await kvs.get(cacheKey(key) + ':noted')) || [];
     // only the articles this comment links: an article already handled earlier on the request gets no second note
     const inThis = articleLinks(adfText(c.body)).map((a) => a.pageId || a.url);
-    for (const a of r.articles.filter((x) => inThis.some((k) => k === x.pageId || k === x.link || (x.url && (String(x.url).startsWith(k) || String(k).startsWith(x.url))))))) for (const s of a.stale) {
+    const linked = (x) => inThis.some((k) => k === x.pageId || k === x.link || (!!x.url && (String(x.url).startsWith(k) || String(k).startsWith(x.url))));
+    for (const a of r.articles.filter(linked)) for (const s of a.stale) {
       if (done.includes(s.id)) continue;
       const res = await addComment(key, s.note, false, true);
       if (res.ok) done.push(s.id);
