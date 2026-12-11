@@ -51,12 +51,30 @@ export function adfText(node) {
   return s;
 }
 
+/** The product a public work item belongs to (its fix versions are that product's releases), or null for keys of your own Jira. */
+export function productOfKey(key) {
+  const p = String(key || '').split('-')[0].toUpperCase();
+  return ({ JRASERVER: 'Jira', JRACLOUD: 'Jira', JSWSERVER: 'Jira', JSWCLOUD: 'Jira', JSDSERVER: 'Jira Service Management', JSDCLOUD: 'Jira Service Management', CONFSERVER: 'Confluence', CONFCLOUD: 'Confluence', BSERV: 'Bitbucket', BCLOUD: 'Bitbucket', BAM: 'Bamboo', CWD: 'Crowd', FE: 'Fisheye', CRUC: 'Crucible' })[p] || null;
+}
+/** The customer's release of the product this finding is about: { ver, name, label } or null when they named only other products. */
+export function releaseFor(f, cv) {
+  if (!cv) return null;
+  const prod = productOfKey(f.key);
+  const all = cv.all || [cv];
+  if (!prod) return all[0];
+  const exact = all.find((x) => x.product === prod);
+  if (exact) return exact;
+  // Jira Agile (JSWSERVER before 7.0) had its own release numbers; Jira Software 7+ shares Jira's
+  const bare = all.find((x) => !x.product);
+  return bare || null;
+}
+
 const PRODUCTS = [
   ['Jira Service Management', /\b(jira\s+service\s+(management|desk)|jsm|jsd)\b/i],
   ['Jira', /\bjira(\s+(software|core|data\s+center|server|dc))*\b/i],
   ['Confluence', /\bconfluence(\s+(data\s+center|server|dc))*\b/i],
   ['Bitbucket', /\bbitbucket(\s+(data\s+center|server|dc))*\b/i],
-  ['Bamboo', /\bbamboo\b/i], ['Crowd', /\bcrowd\b/i],
+  ['Bamboo', /\bbamboo\b/i], ['Crowd', /\bcrowd\b/i], ['Fisheye', /\bfisheye\b/i], ['Crucible', /\bcrucible\b/i],
 ];
 /**
  * The release the customer says they run: "We're on Jira 9.12.4", "Confluence Data Center 8.5.3", "version: 9.12.4".
@@ -64,12 +82,15 @@ const PRODUCTS = [
  */
 export function customerVersion(text, fieldVersions = []) {
   const t = String(text || '');
-  const re = /\b(jira(?:\s+(?:software|core|service\s+management|service\s+desk))?|confluence|bitbucket|bamboo|crowd|jsm)(?:\s+(?:data\s+center|server|dc))?\s*(?:\(?\s*(?:version|v\.?|ver\.?)\s*)?(\d{1,2}\.\d{1,2}(?:\.\d{1,3})?)\b/gi;
+  const re = /\b(jira(?:\s+(?:software|core|service\s+management|service\s+desk))?|confluence|bitbucket|bamboo|crowd|fisheye|crucible|jsm)(?:\s+(?:data\s+center|server|dc))?\s*(?:\(?\s*(?:version|v\.?|ver\.?)\s*)?(\d{1,2}\.\d{1,2}(?:\.\d{1,3})?)\b/gi;
+  // every product the customer names with a release ("Jira 9.12.3 with Bitbucket 8.19.5"): a finding is judged against its own product's
+  const all = [];
   for (const m of t.matchAll(re)) {
     const prod = PRODUCTS.find(([, r]) => r.test(m[1]))?.[0] || m[1];
     const ver = parseVer(m[2]);
-    if (ver && ver[0] >= 2 && ver[0] <= 30) return { product: prod, ver, name: m[2], label: prod + ' ' + m[2] };
+    if (ver && ver[0] >= 2 && ver[0] <= 30 && !all.some((x) => x.product === prod)) all.push({ product: prod, ver, name: m[2], label: prod + ' ' + m[2] });
   }
+  if (all.length) return { ...all[0], all, label: all.map((x) => x.label).join(', ') };
   const m = /\b(?:version|running|on|upgraded\s+to)\s*:?\s*v?(\d{1,2}\.\d{1,2}\.\d{1,3})\b/i.exec(t);
   if (m) return { product: null, ver: parseVer(m[1]), name: m[1], label: m[1] };
   const fv = (fieldVersions || []).map((v) => (typeof v === 'string' ? v : v?.name)).find((n) => parseVer(n));
@@ -88,9 +109,15 @@ export function forCustomer(f, cv) {
   if (f.kind === 'says-tracked-but-closed-unfixed') return { status: 'no-fix-coming', upgradeTo: null, line: 'Atlassian closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming under it.' };
   const vers = (st.fixVersions || []).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
   if (!vers.length) return { status: 'unknown', upgradeTo: null, line: f.key + ' is ' + f.jira + '.' };
-  if (!cv || !cv.ver) {
+  const asked = cv;
+  cv = releaseFor(f, cv);
+  // Jira Agile add-on releases (JSWSERVER fixed in 6.x and earlier) are not Jira releases
+  const agileOnly = /^JSWSERVER-/i.test(f.key) && vers.every((x) => x.ver[0] < 7);
+  if (!cv || !cv.ver || agileOnly) {
     const s = [...vers].sort((a, b) => cmpVer(a.ver, b.ver));
-    return { status: 'unknown', upgradeTo: null, line: 'The fix is in ' + s.map((v) => v.name).join(', ') + '; on earlier releases the workaround still applies.' };
+    const prod = productOfKey(f.key) || 'the product';
+    const why = asked && (!cv || agileOnly) ? 'The customer named ' + asked.label + ', not their ' + (agileOnly ? 'Jira Agile' : prod) + ' release. ' : '';
+    return { status: 'unknown', upgradeTo: null, line: why + 'The fix is in ' + (agileOnly ? 'Jira Agile ' : '') + s.map((v) => v.name).join(', ') + '; on earlier releases the workaround still applies.' };
   }
   const v = cv.ver;
   const same = vers.filter((x) => x.ver[0] === v[0] && x.ver[1] === v[1]).sort((a, b) => cmpVer(a.ver, b.ver));
@@ -107,7 +134,7 @@ export function forCustomer(f, cv) {
 /** The reply an agent can send the customer about one stale line in an article they were sent. */
 export function replyText({ title, f, cv }) {
   const fc = forCustomer(f, cv);
-  const art = title ? '"' + title + '"' : 'the article we linked';
+  const art = title ? '"' + String(title).replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d') + '"' : 'the article we linked';
   const said = f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : 'describes ' + f.key + ' as still open';
   const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira shows it ' + f.jira + '.';
   const tail = f.kind === 'says-tracked-but-closed-unfixed' ? ' The workaround in the article is the long-term answer.' : ' ' + fc.line;
@@ -118,7 +145,7 @@ const STATUS_WORDS = { 'has-fix': 'Already fixed for this customer', 'needs-upgr
 /** Short internal note for the request when a reply linked an article with a stale line. */
 export function internalNote({ title, url, f, cv, sentence }) {
   const fc = forCustomer(f, cv);
-  return 'Driftcheck: the article "' + (title || url) + '" linked on this request says "' + String(sentence || f.says).slice(0, 220) + '". ' +
+  return 'Driftcheck: the article "' + String(title || url).replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d') + '" linked on this request says "' + String(sentence || f.says).slice(0, 220) + '". ' +
     (f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira: ' + f.key + ' ' + f.jira + '.') + (cv && f.kind !== 'says-tracked-but-closed-unfixed' ? ' ' + (STATUS_WORDS[fc.status] ? STATUS_WORDS[fc.status] + ': ' : '') + fc.line : '') +
     ' Open the Driftcheck panel on this request to send a correction or fix the article.';
 }

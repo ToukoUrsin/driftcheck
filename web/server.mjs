@@ -9,7 +9,7 @@ import { extractClaims, versionFromTitle } from '../core/extract.js';
 import { normIssue, check, vnorm } from '../core/compare.js';
 import { checkKb, PUBLIC_PROJECTS } from '../core/kbcheck.js';
 import { fixedInNote } from '../core/kb.js';
-import { customerVersion, forCustomer, replyText } from '../core/support.js';
+import { customerVersion, forCustomer, replyText, releaseFor } from '../core/support.js';
 const NOT_FOUND = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Driftcheck</title><link rel="stylesheet" href="/style.css"><main style="padding:4rem 1.5rem;max-width:40rem;margin:auto"><h1>Nothing at this address</h1><p><a href="/">Driftcheck home</a> · <a href="/#try">check an Atlassian article</a> · <a href="/wall">the wall</a></p></main>';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -177,7 +177,9 @@ async function checkKbLive(input, customer) {
     customerVersion: cv ? cv.label : null, customerAsked: customer || null,
     title: deEnt(deEnt(page.title)), url: page.url, space: page.space, lastEdited: page.lastEdited || null, movedTo: page.movedTo || null, checkedAt: new Date().toISOString(),
     cited: [...new Set(units.flatMap((u) => u.keys))].length,
-    findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), customer: cv ? forCustomer(f, cv) : null, reply: replyText({ title: deEnt(deEnt(page.title)), f, cv }), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) })),
+    // one card per work item: a later line about the same bug ("not fixed yet") is shown on the same card
+    findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), customer: cv ? { ...forCustomer(f, cv), release: releaseFor(f, cv)?.label || null } : null, reply: replyText({ title: deEnt(deEnt(page.title)), f, cv }), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) }))
+      .reduce((gs, x) => { const g = gs.find((y) => y.key === x.key); if (g) (g.also = g.also || []).push({ says: x.says, sentence: x.sentence, before: x.before, heading: x.heading }); else gs.push(x); return gs; }, []),
     agree: agree.map(({ unit, key }) => ({ key, sentence: unit.sentence, ticket: tk(key) })),
   };
 }

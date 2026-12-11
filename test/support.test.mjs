@@ -1,0 +1,43 @@
+// What a stale line means for one customer's release, per product. Run: node --test test/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { customerVersion, forCustomer, replyText, productOfKey } from '../core/support.js';
+import { parseVer } from '../core/kb.js';
+
+const fixed = (key, vers, resolved = '2024-07-30') => ({ kind: 'says-open-but-fixed', key, jira: 'fixed in ' + vers.join(', ') + ' (resolved ' + resolved + ')', ticket: { state: 'fixed', resolution: 'Fixed', resolved, fixVersions: vers.map((n) => ({ name: n, ver: parseVer(n) })) } });
+
+test('a customer on the bug fix line before the fix is still affected; after it, already fixed', () => {
+  const f = fixed('JRASERVER-62072', ['9.4.18', '9.11.0']);
+  assert.equal(forCustomer(f, customerVersion('We run Jira Data Center 9.4.12, two nodes')).status, 'needs-upgrade');
+  assert.equal(forCustomer(f, customerVersion('We run Jira Data Center 9.4.12')).upgradeTo, '9.4.18');
+  assert.equal(forCustomer(f, customerVersion('We are on Jira 9.12.3')).status, 'has-fix');
+});
+
+test('each finding is judged against the release of its own product', () => {
+  const cv = customerVersion('Jira 9.12.3 with Bitbucket Data Center 8.19.5');
+  assert.equal(cv.all.length, 2);
+  assert.equal(forCustomer(fixed('BSERV-13613', ['9.3.0']), cv).status, 'needs-upgrade');
+  assert.equal(forCustomer(fixed('JRASERVER-76117', ['9.4.25', '9.12.12', '9.13.0']), cv).status, 'needs-upgrade');
+  assert.equal(forCustomer(fixed('JRASERVER-62072', ['9.4.18', '9.11.0']), cv).status, 'has-fix');
+});
+
+test('a release of another product says nothing about this one', () => {
+  const r = forCustomer(fixed('BSERV-13613', ['9.3.0']), customerVersion('We run Jira Data Center 9.12.3'));
+  assert.equal(r.status, 'unknown');
+  assert.match(r.line, /not their Bitbucket release/);
+});
+
+test('Jira Agile add-on versions are not Jira releases', () => {
+  const r = forCustomer(fixed('JSWSERVER-10140', ['6.4.0.3']), customerVersion('Jira 6.3.4'));
+  assert.equal(r.status, 'unknown');
+});
+
+test('a bare release number applies to the article\'s product', () => {
+  assert.equal(forCustomer(fixed('CONFSERVER-29309', ['5.1.5']), customerVersion('version 5.1.2')).status, 'needs-upgrade');
+  assert.equal(productOfKey('CONFSERVER-29309'), 'Confluence');
+});
+
+test('a title in quotes is not quoted twice', () => {
+  const t = replyText({ title: '"Smudge error" when cloning a repository', f: fixed('BSERV-13613', ['9.3.0']), cv: null });
+  assert.ok(!t.includes('""'));
+});

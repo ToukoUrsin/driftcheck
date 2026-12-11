@@ -8,6 +8,7 @@ import { SAMPLE_ARTICLES, ARTICLE_SETS } from './lib/articles.js';
 import kvs from '@forge/kvs';
 import { checkRequest, addComment, MARK } from './lib/support.js';
 import { seedSupport } from './lib/seedsupport.js';
+import { articleLinks, adfText } from '../core/support.js';
 
 const resolver = new Resolver();
 const errOut = (e) => ({ error: String(e.message || e).slice(0, 300) });
@@ -123,7 +124,9 @@ export async function onCommented(event) {
     const r = await checkRequest(key, { asApp: true });
     await kvs.set(cacheKey(key), { stale: r.stale, articles: r.articles.length, at: r.checkedAt });
     const done = (await kvs.get(cacheKey(key) + ':noted')) || [];
-    for (const a of r.articles) for (const s of a.stale) {
+    // only the articles this comment links: an article already handled earlier on the request gets no second note
+    const inThis = articleLinks(adfText(c.body)).map((a) => a.pageId || a.url);
+    for (const a of r.articles.filter((x) => inThis.some((k) => k === x.pageId || String(x.url).startsWith(k) || String(k).startsWith(x.url)))) for (const s of a.stale) {
       if (done.includes(s.id)) continue;
       const res = await addComment(key, s.note, false, true);
       if (res.ok) done.push(s.id);
@@ -187,7 +190,7 @@ export async function actionRequestArticles(payload) {
   if (!/^[A-Z][A-Z0-9_]+-\d+$/.test(key)) return 'Tell me which request (e.g. HELP-12).';
   try {
     const r = await checkRequest(key, { version: payload.version || null });
-    return JSON.stringify({ request: key, customerRuns: r.customerVersion?.label || 'unknown (not stated on the request)', articles: r.articles.map((a) => ({ article: a.title, url: a.url, error: a.error, staleLines: a.stale.map((s) => ({ workItem: s.result.key, articleSays: s.context, jiraSays: s.result.jira, forThisCustomer: s.customer.line, suggestedReply: s.reply, canFixArticle: a.editable })), linesThatAgree: a.checked })) });
+    return JSON.stringify({ request: key, customerRuns: r.customerVersion?.label || 'unknown (not stated on the request)', articles: r.articles.map((a) => ({ article: a.title, url: a.url, error: a.error, staleLines: a.stale.map((s) => ({ workItem: s.result.key, articleSays: s.quotes || [s.quote || s.context], staleWords: s.result.says, jiraSays: s.result.jira, forThisCustomer: s.customer.line, suggestedReply: s.reply, canFixArticle: a.editable })), linesThatAgree: a.checked })) });
   } catch (e) { return 'Could not check that request: ' + e.message; }
 }
 

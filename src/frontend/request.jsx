@@ -33,7 +33,7 @@ function StaleLine({ issueKey, article, s, onDone }) {
     <Box xcss={card}>
       <Stack space="space.100">
         <Text size="small" color="color.text.subtlest">The article says</Text>
-        <Box xcss={quote}><Text>{s.quote || s.context}</Text></Box>
+        {(s.quotes || [s.quote || s.context]).map((q, i) => <Box key={i} xcss={quote}><Text>{q}</Text></Box>)}
         <Inline space="space.075" alignBlock="center" shouldWrap>
           <Text size="small" color="color.text.subtlest">Jira says</Text>
           {s.issue?.url ? <Link href={s.issue.url} openNewTab>{r.key}</Link> : <Strong>{r.key}</Strong>}

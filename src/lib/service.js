@@ -139,9 +139,10 @@ export async function fixClaim(pageId, claimId, expectVersion, mode = 'note', be
   const keys = await projectKeys();
   if (String(claimId).startsWith('kb:')) {
     const rows = await kbRows({ title: page.title }, storage, keys, await siteBase());
-    const row = rows.find((r) => r.id === claimId);
-    if (!row) return { ok: false, reason: 'That sentence is no longer stale (or no longer on the page).' };
-    return saveNotes(page, [row], mode === 'rewrite' ? 'rewrite' : 'note', because);
+    const ids = String(claimId).split('|');
+    const hit = rows.filter((r) => ids.includes(r.id));
+    if (!hit.length) return { ok: false, reason: 'That sentence is no longer stale (or no longer on the page).' };
+    return saveNotes(page, hit, mode === 'rewrite' ? 'rewrite' : 'note', because);
   }
   const claims = extractClaims(storage, { title: page.title, titleVersion: versionFromTitle(page.title), projectKeys: keys });
   const claim = claims.find((c) => c.id === claimId);

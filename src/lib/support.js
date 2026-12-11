@@ -93,13 +93,18 @@ export async function checkRequest(issueKey, opts = {}) {
         const says = String(r.result.says || '').toLowerCase();
         const quote = !says || r.context.toLowerCase().includes(says) || !r.before ? r.context : r.before.replace(/^.*?(?=[^.!?]*$)/, '').trim() + ' ' + r.context;
         return { ...r, quote, customer: forCustomer(f, cv), reply: replyText({ title: art.title, f, cv }), note: internalNote({ title: art.title, url: art.url, f, cv, sentence: quote }) };
-      });
+      }).reduce((gs, s) => {
+        // one card per work item: two lines about the same bug ("tracked in KEY" and later "not fixed yet") get one reply and one fix
+        const g = gs.find((x) => x.result.key === s.result.key);
+        if (g) { g.quotes.push(s.quote); g.ids.push(s.id); g.id = g.ids.join('|'); } else gs.push({ ...s, quotes: [s.quote], ids: [s.id] });
+        return gs;
+      }, []);
       articles.push({ source: a.source, url: art.url, title: art.title, pageId: art.pageId || null, version: art.version || null, editable: art.editable, linkedIn: where ? { author: where.author, public: where.public, created: where.created } : { author: 'request', public: true }, stale, checked: rows.filter((r) => r.result.verdict === 'agree').length });
     } catch (e) {
       articles.push({ source: a.source, url: a.url, title: a.url, error: String(e.message || e).slice(0, 160), stale: [], checked: 0 });
     }
   }
-  return { key: req.key, summary: req.summary, customerVersion: cv, versionFrom: opts.version ? 'you' : cv ? 'request' : null, articles, stale: articles.reduce((n, a) => n + a.stale.length, 0), checkedAt: new Date().toISOString() };
+  return { key: req.key, summary: req.summary, customerVersion: cv, versionFrom: opts.version ? 'you' : cv ? 'request' : null, articles, stale: articles.reduce((n, a) => n + a.stale.reduce((k, s) => k + s.ids.length, 0), 0), checkedAt: new Date().toISOString() };
 }
 
 const adfPara = (text) => ({ type: 'doc', version: 1, content: String(text).split(/\n{2,}/).map((p) => ({ type: 'paragraph', content: [{ type: 'text', text: p }] })) });
