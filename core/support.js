@@ -114,10 +114,11 @@ export function replyText({ title, f, cv }) {
   return 'A correction to ' + art + ': it ' + said + ', but that is out of date. ' + jira + tail;
 }
 
+const STATUS_WORDS = { 'has-fix': 'Already fixed for this customer', 'needs-upgrade': 'Still affected', 'unknown': '' };
 /** Short internal note for the request when a reply linked an article with a stale line. */
 export function internalNote({ title, url, f, cv, sentence }) {
   const fc = forCustomer(f, cv);
   return 'Driftcheck: the article "' + (title || url) + '" linked on this request says "' + String(sentence || f.says).slice(0, 220) + '". ' +
-    (f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira: ' + f.key + ' ' + f.jira + '.') + (cv ? ' For this customer (' + cv.label + '): ' + fc.status.replace(/-/g, ' ') + '.' : '') +
+    (f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira: ' + f.key + ' ' + f.jira + '.') + (cv && f.kind !== 'says-tracked-but-closed-unfixed' ? ' ' + (STATUS_WORDS[fc.status] ? STATUS_WORDS[fc.status] + ': ' : '') + fc.line : '') +
     ' Open the Driftcheck panel on this request to send a correction or fix the article.';
 }
