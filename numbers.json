@@ -48,7 +48,7 @@
   },
   "headline": "On 2,082 public Apache Kafka/Flink wiki pages (710 with checkable statements), Driftcheck found 48 serious statements Jira contradicts on 48 pages (44/48 checked one by one as correct). Of the 710 pages with checkable statements, a 90-day stale-page rule flags 673 (43 hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags 147 (34 hold one).",
   "kb": {
-    "measured_on_commit": "9c0ce47",
+    "measured_on_commit": "d93891e",
     "data": {
       "source": "confluence.atlassian.com (Confluence REST, public) + jira.atlassian.com (Jira REST, public)",
       "fetched_at": "2026-12-06T16:44:17.921Z",
