@@ -184,8 +184,10 @@ export function replyText({ title, f, cv }) {
   const t0 = String(title || '').replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d');
   const art = t0 && t0.length <= 60 ? '"' + t0 + '"' : 'the article we sent you';
   const listed = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i.test(f.says || '') && String(f.says).split(/\s+/).length <= 5;
-  const said = f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : listed ? 'lists ' + f.key + ' under \u201c' + String(f.says).trim() + '\u201d' : 'describes ' + f.key + ' as still open';
-  const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira shows it ' + f.jira + '.';
+  // a line that names a fix version: say what it claims, never "still open"
+  const statedFix = f.kind === 'fixed-version-mismatch' || f.kind === 'says-fixed-but-not-fixed';
+  const said = statedFix ? 'says ' + f.key + ' is ' + String(f.says).trim() : f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : listed ? 'lists ' + f.key + ' under \u201c' + String(f.says).trim() + '\u201d' : 'describes ' + f.key + ' as still open';
+  const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : f.kind === 'fixed-version-mismatch' ? 'Jira lists the fix in ' + String(f.jira).replace(/^fixed in /, '') + '.' : 'Jira shows it ' + f.jira + '.';
   // fc.line is for the agent; fc.reply (when set) is the same point said to the customer
   const tail = f.kind === 'says-tracked-but-closed-unfixed' ? NOFIX_TAIL[noFixWhy((f.ticket || {}).resolution)] : ' ' + (fc.reply || fc.line);
   // a customer who still needs the workaround should not read "out of date" first: say what changed, then what applies to them

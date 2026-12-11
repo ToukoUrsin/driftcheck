@@ -36,7 +36,7 @@ export function storageToBlocks(storage) {
 }
 // inline tags (a heading split as Resol<span>ution</span>) join without a space; other tags are word breaks
 const INLINE = /<\/?(span|strong|em|b|i|u|code|sup|sub|mark|font|ac:emoticon)\b[^>]*>/gi;
-function clean(h) { return decode(h.replace(INLINE, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); }
+function clean(h) { return decode(h.replace(/<!--[\s\S]*?-->/g, '').replace(INLINE, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); }
 export function sentences(text) {
   // split on . ! ? followed by space + capital, but not inside version numbers or "e.g."
   const out = []; let cur = '';

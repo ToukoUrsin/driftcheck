@@ -113,3 +113,10 @@ test('a Data Center customer and a Cloud work item: no fix claim, a platform war
   assert.doesNotMatch(r.reply, /Look for/);
   assert.equal(forCustomer(cl, null).status, 'check-rollout');
 });
+
+test('a wrong fix version is quoted as a fix version, not as "still open"', () => {
+  const f = { key: 'CWD-1655', kind: 'fixed-version-mismatch', says: 'fixed in 2.0.3', jira: 'fixed in 2.2.2', ticket: { state: 'fixed', resolution: 'Fixed', fixVersions: [{ name: '2.2.2', ver: [2, 2, 2] }] } };
+  const r = replyText({ title: 'LDAP Search Fails', f, cv: customerVersion('Crowd 2.1.0') });
+  assert.match(r, /says CWD-1655 is fixed in 2\.0\.3, but Jira lists the fix in 2\.2\.2\./);
+  assert.doesNotMatch(r, /still open/);
+});

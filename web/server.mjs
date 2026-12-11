@@ -140,7 +140,8 @@ async function kbSource(input) {
 }
 function articleHtml(html) {
   const m = /<article[^>]*id="maincontent"[^>]*>([\s\S]*?)<\/article>/i.exec(html) || /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);
-  return (m ? m[1] : html).replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ');
+  // React splits text nodes with <!-- --> ("Resol<!-- -->ution"): drop comments without a word break
+  return (m ? m[1] : html).replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ');
 }
 async function checkKbLive(input, customer) {
   const src = await kbSource(input);

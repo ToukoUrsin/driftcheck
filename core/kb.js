@@ -276,7 +276,7 @@ export function judgeKb(unit, tickets, pageText = '') {
           const lineMissing = !same.length && vers.every((v) => cmpVer([v.ver[0], v.ver[1], 0], [p[0], p[1], 0]) > 0);
           if (earlierThanLine || lineMissing) {
             const real = same.length ? same : vers;
-            out.push({ key, kind: 'fixed-version-mismatch', severity: 1, says: 'fixed in ' + sv, jira: 'fixed in ' + real.map((v) => v.name).join(', '), why: 'The page says ' + key + ' is fixed in ' + sv + '; Jira lists the fix in ' + real.map((v) => v.name).join(', ') + ', so readers on ' + sv + ' still have the bug.', applies: 'Readers on ' + sv + ' up to ' + real[0].name + '.', ticket: st, pageVersion: pv?.label || null });
+            out.push({ key, kind: 'fixed-version-mismatch', severity: 1, says: 'fixed in ' + sv, jira: 'fixed in ' + real.map((v) => v.name).join(', '), why: 'The page says ' + key + ' is fixed in ' + sv + '; Jira lists the fix in ' + real.map((v) => v.name).join(', ') + ', so readers on ' + sv + ' still have the bug.', applies: 'Readers on ' + sv + ' or later, before ' + [...real].sort((a, b) => cmpVer(a.ver, b.ver))[0].name + ', still have it.', ticket: st, pageVersion: pv?.label || null });
             break;
           }
         }

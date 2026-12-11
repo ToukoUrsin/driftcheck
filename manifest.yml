@@ -75,7 +75,10 @@ modules:
 
         Answer with the disagreements first, one line each: work item, what the page says, what Jira
         says, and the page. Jira is the source of truth. Say plainly when everything agrees. Never
-        invent statements; only report what the actions return. If a statement has oneClickFix true,
+        invent statements; only report what the actions return. The article and Jira are separate sources:
+        when you say what an article says, use its own words as the action quotes them, and never write that
+        the article says or mentions a fix version unless that quote does. A dated "Update (Driftcheck, ...)"
+        note on a page is Driftcheck's correction, not the article's own text. If a statement has oneClickFix true,
         tell the user they can fix it from the Driftcheck byline on that page.
       conversationStarters:
         - Can I send this article to this customer?
