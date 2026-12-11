@@ -194,7 +194,7 @@ export async function actionRequestArticles(payload) {
   if (!/^[A-Z][A-Z0-9_]+-\d+$/.test(key)) return 'Tell me which request (e.g. HELP-12).';
   try {
     const r = await checkRequest(key, { version: payload.version || null });
-    return JSON.stringify({ request: key, customerRuns: r.customerVersion?.label || 'unknown (not stated on the request)', articles: r.articles.map((a) => ({ article: a.title, url: a.url, error: a.error, staleLines: a.stale.map((s) => ({ workItem: s.result.key, articleSays: s.quotes || [s.quote || s.context], staleWords: s.result.says, jiraSays: s.result.jira, forThisCustomer: s.customer.line, suggestedReply: s.reply, canFixArticle: a.editable })), linesThatAgree: a.checked })) });
+    return JSON.stringify({ request: key, customerRuns: r.customerVersion?.label || 'unknown (not stated on the request)', articles: r.articles.map((a) => ({ article: a.title, url: a.url, error: a.error, staleLines: a.stale.map((s) => ({ workItem: s.result.key, articleSays: s.quotes || [s.quote || s.context], staleWords: s.result.says, jiraSays: s.result.jira, forThisCustomer: s.customer.line, suggestedReply: s.reply, canFixArticle: a.editable })), otherCitedWorkItems: (a.cited || []).map((c) => ({ workItem: c.key, jiraSays: c.jira, forThisCustomer: c.customer.line, customerStatus: c.customer.status })), linesThatAgree: a.checked })) });
   } catch (e) { return 'Could not check that request: ' + e.message; }
 }
 

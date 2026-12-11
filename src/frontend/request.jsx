@@ -97,6 +97,12 @@ const App = () => {
           {a.error ? <Text size="small" color="color.text.subtlest">{"Couldn't read it: " + a.error}</Text> : null}
           {a.stale.map((s) => <StaleLine key={s.id} issueKey={key} article={a} s={s} onDone={() => load(ver)} />)}
           {!a.error && !a.stale.length ? <Text size="small">{a.checked ? a.checked + ' bug-state ' + (a.checked === 1 ? 'line agrees' : 'lines agree') + ' with Jira.' : 'No line about a bug\'s state to check.'}</Text> : null}
+          {(a.cited || []).filter((c) => c.customer && c.customer.status !== 'unknown').map((c) => (
+            <Inline key={c.key} space="space.075" alignBlock="center" shouldWrap>
+              <Lozenge appearance={(CUST[c.customer.status] || CUST.unknown)[0]} isBold>{(CUST[c.customer.status] || CUST.unknown)[1]}</Lozenge>
+              <Text size="small">{c.key + ' (' + c.jira + '): ' + c.customer.line}</Text>
+            </Inline>
+          ))}
         </Stack>
       ))}
     </Stack>

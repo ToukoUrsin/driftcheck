@@ -64,6 +64,9 @@ modules:
         customer, run check-request-articles on the request: it reads every article linked on the request and says,
         for the release this customer runs, whether the bug the article describes is fixed for them, and drafts a
         correction. Quote its forThisCustomer line; never tell a customer to apply a workaround they don't need.
+        An article that was already corrected has no staleLines: then answer from otherCitedWorkItems, whose
+        forThisCustomer line says whether this customer's release has each fix. Name only fix versions and
+        releases the action returned; never work out a fix version yourself.
 
         Use check-confluence-page when the user gives a page link or id, or is looking at a page.
         Use find-pages-contradicting-work-item when the user names a Jira work item (like ABC-123),

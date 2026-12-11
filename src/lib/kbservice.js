@@ -87,7 +87,11 @@ export async function kbRows(page, storage, siteKeys, base, opts = {}) {
       result: { verdict: 'agree', key: k, says: 'cites ' + k, jira: (t.fields.status?.name || '') + (t.fields.resolution ? ' (' + t.fields.resolution.name + ')' : '') }, fixable: false, issue: issueOf(t, k) });
   }
   const seen = new Set();
-  return rows.filter((r) => !seen.has(r.id) && seen.add(r.id));
+  const out = rows.filter((r) => !seen.has(r.id) && seen.add(r.id));
+  // every work item the page cites, read from Jira (also the ones no line calls open: a support agent still needs to know
+  // whether this customer's release has the fix after the article was corrected)
+  out.tickets = Object.entries(tickets || {}).map(([k, t]) => issueOf(t, k)).filter(Boolean);
+  return out;
 }
 
 /** Add the fixed-in note (mode "note") or rewrite the stale line (mode "rewrite", falling back to a note where the line can't be

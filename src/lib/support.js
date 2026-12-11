@@ -99,7 +99,13 @@ export async function checkRequest(issueKey, opts = {}) {
         if (g) { g.quotes.push(s.quote); g.ids.push(s.id); g.id = g.ids.join('|'); } else gs.push({ ...s, quotes: [s.quote], ids: [s.id] });
         return gs;
       }, []);
-      articles.push({ source: a.source, link: a.url, url: art.url || a.url, title: art.title, pageId: art.pageId || null, version: art.version || null, editable: art.editable, linkedIn: where ? { author: where.author, public: where.public, created: where.created } : { author: 'request', public: true }, stale, checked: rows.filter((r) => r.result.verdict === 'agree').length });
+      // the other work items it cites that Jira shows closed: what each means for this customer's release
+      const cited = (rows.tickets || []).filter((t) => t.resolution && t.category === 'done' && !stale.some((s) => s.result.key === t.key)).map((t) => {
+        const fixed = /^(fixed|done|resolved|deployed|released)$/i.test(t.resolution);
+        const f = { kind: fixed ? 'says-open-but-fixed' : 'says-tracked-but-closed-unfixed', key: t.key, jira: (fixed ? 'fixed' : 'closed as ' + t.resolution) + (t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : ''), ticket: { state: fixed ? 'fixed' : 'closed-unfixed', resolution: t.resolution, resolved: null, fixVersions: t.fixVersions.map((n) => ({ name: n, ver: parseVer(n) })) } };
+        return { key: t.key, summary: t.summary, jira: f.jira, customer: forCustomer(f, cv) };
+      });
+      articles.push({ source: a.source, link: a.url, url: art.url || a.url, title: art.title, pageId: art.pageId || null, version: art.version || null, editable: art.editable, linkedIn: where ? { author: where.author, public: where.public, created: where.created } : { author: 'request', public: true }, stale, cited, checked: rows.filter((r) => r.result.verdict === 'agree').length });
     } catch (e) {
       articles.push({ source: a.source, link: a.url, url: a.url, title: a.url, error: String(e.message || e).slice(0, 160), stale: [], checked: 0 });
     }
