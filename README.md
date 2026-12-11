@@ -109,6 +109,10 @@ Support teams first: the agent on a request sees, before replying, whether the a
 - The Rovo space scan checks the 20 most recently edited pages per run to stay inside Forge time limits. The app page's **Fix a whole space** checks up to 500 pages, one resolver call per page, driven from the browser. Bulk notes cover KB bug-state lines only; status, release, owner and date fixes stay per page.
 - The app runs on Atlassian Cloud (Forge). The customer’s own product, the release a request names, can be any release, Server or Data Center.
 
+## Another vendor: CloudBees' knowledge base
+
+Untuned, on CloudBees' public CI knowledge base checked against the public Jenkins Jira (239 articles citing a work item): 14 lines flagged, **4 confirmed stale** by blind grader agents, e.g. "There is an open issue to remove unsafe ciphers: JENKINS-39805", fixed in 2016. The other 10 are the method's weak spot there: Jenkins plugin fixes are not recorded as fix versions in Jira, so Driftcheck can't see that the article already names the fix. Details: [bench/corpus-cloudbees](bench/corpus-cloudbees).
+
 ## Earlier version: Apache wiki
 
 Driftcheck started on a public wiki outside Atlassian. Same `core/`, different data; live at https://hk-codegeist2026.fly.dev/apache.
