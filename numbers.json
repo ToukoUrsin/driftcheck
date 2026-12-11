@@ -48,7 +48,7 @@
   },
   "headline": "On 2,082 public Apache Kafka/Flink wiki pages (710 with checkable statements), Driftcheck found 48 serious statements Jira contradicts on 48 pages (44/48 checked one by one as correct). Of the 710 pages with checkable statements, a 90-day stale-page rule flags 673 (43 hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags 147 (34 hold one).",
   "kb": {
-    "measured_on_commit": "fa0a0da",
+    "measured_on_commit": "8086dd9",
     "data": {
       "source": "confluence.atlassian.com (Confluence REST, public) + jira.atlassian.com (Jira REST, public)",
       "fetched_at": "2026-12-06T16:44:17.921Z",
@@ -302,18 +302,24 @@
       "scan_commit": "962bbc4",
       "articles": 1907,
       "sentences_citing_or_pointing_to_a_key": 3068,
-      "flagged_lines": 247,
-      "flagged_articles": 223,
+      "flagged_lines": 242,
+      "flagged_articles": 221,
+      "rule_added_11_dec": {
+        "rule": "core/kb.js RELEASE_GUIDE: a \"Known problems\" list in an upgrade guide to one release is that release's history, not a claim about today",
+        "flags_removed": 5,
+        "of_them_graded_stale": 3,
+        "of_them_graded_ok": 2
+      },
       "blind_grading": "every flagged line graded by fresh Claude Opus agents with heldout-kb-d/rule.md, seeing sentence, page and ticket but not the method reason",
-      "graded": 247,
-      "confirmed_stale": 214,
-      "ok": 32,
+      "graded": 242,
+      "confirmed_stale": 211,
+      "ok": 30,
       "unsure": 1,
-      "precision": 0.87,
-      "confirmed_articles": 192,
-      "confirmed_work_items": 193,
+      "precision": 0.876,
+      "confirmed_articles": 191,
+      "confirmed_work_items": 190,
       "confirmed_kinds": {
-        "says-open-but-fixed": 157,
+        "says-open-but-fixed": 154,
         "says-tracked-but-closed-unfixed": 53,
         "fixed-version-mismatch": 4
       }
