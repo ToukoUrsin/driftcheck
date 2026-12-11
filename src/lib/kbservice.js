@@ -164,6 +164,13 @@ export function rewriteLine(storage, row) {
 
 /** Page version message for the notes added (or lines rewritten) in one save. */
 export function noteSummary(rows) {
+  // several lines about one work item: name it once
+  const byKey = new Map();
+  for (const r of rows) { const k = r.keys[0] + '|' + (r.how === 'rewrote' ? 'r' : 'n'); if (!byKey.has(k)) byKey.set(k, { ...r, n: 0 }); byKey.get(k).n++; }
+  if (byKey.size < rows.length) {
+    const s = [...byKey.values()].map((r) => (r.how === 'rewrote' ? 'rewrote ' + (r.n > 1 ? r.n + ' lines' : 'the line') + ' about ' : 'added ' + (r.n > 1 ? r.n + ' fixed-in notes' : 'a fixed-in note') + ' for ') + r.keys[0] + ' (Jira: ' + r.result.jira + ')').join('; ');
+    return s.length > 230 ? s.slice(0, 227) + '...' : s;
+  }
   const rw = rows.filter((r) => r.how === 'rewrote'), nt = rows.filter((r) => r.how !== 'rewrote');
   if (rows.length === 1) return (rw.length ? 'rewrote the line about ' : 'added a fixed-in note for ') + rows[0].keys[0] + ' (Jira: ' + rows[0].result.jira + ')';
   const part = (xs, verb, one, many) => xs.length ? verb + ' ' + xs.length + ' ' + (xs.length === 1 ? one : many) + ': ' + xs.map((r) => r.keys[0] + ' (Jira: ' + r.result.jira + ')').join('; ') : null;
@@ -179,7 +186,11 @@ export function addNote(storage, row) {
   const words = row.context.replace(/\s+/g, ' ').split(' ').filter((w) => w.length > 3 && !w.includes(key)).slice(0, 4);
   // find the occurrence of the key whose surrounding block contains the sentence's words
   let at = -1, from = 0;
-  for (;;) {
+  // the sentence itself, found in the page: its block gets the note (a line that only points back to the bug, "since the bug
+  // has not been fixed yet", has no key in it, and the key's first mention may be the import banner)
+  const hit = findSentence(storage, row.context);
+  if (hit) at = hit.start;
+  for (; at < 0;) {
     const i = storage.indexOf(key, from); if (i < 0) break;
     const blockStart = Math.max(storage.lastIndexOf('<p', i), storage.lastIndexOf('<li', i), storage.lastIndexOf('<td', i));
     const close = /<\/(p|li|td)>/g; close.lastIndex = i; const m = close.exec(storage);
