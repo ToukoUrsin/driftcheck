@@ -72,6 +72,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
   function copyBtn(t) { const b = el('button', { type: 'button', class: 'copy' }, 'Copy'); b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); }); return b; }
   function render(j, ms) {
     const kids = [el('div', { class: 'res-head' }, el('h3', {}, el('a', { href: j.movedTo || j.url }, j.title))),
+      j.releaseUnread ? el('p', { class: 'unread' }, 'Driftcheck couldn’t read a release from “' + j.customerAsked + '”, so nothing below is specific to this customer. Write it like “Jira 9.12.3” or “Confluence Cloud”.') : null,
       el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last edited ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
     if (!j.findings.length) {
       const unread = (j.items || []).filter((t) => t.verdict === 'resolved-unread');
@@ -94,7 +95,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
         f.reply ? el('div', { class: 'replybox' }, el('b', {}, 'The reply the app writes for ' + (j.customerVersion ? 'this customer' : 'the customer') + ': '), el('span', { class: 'reply-text' }, f.reply), copyBtn(f.reply)) : null);
     })));
     if (j.items && j.items.length > 1) kids.push(el('details', { class: 'items' }, el('summary', {}, 'All ' + j.items.length + ' cited work items'), el('ul', {}, j.items.map((t) => el('li', {}, el('a', { class: 'key', href: t.url }, t.key), ' ' + (t.status ? t.status + (t.resolution ? ' · ' + t.resolution : '') + (t.fixVersions && t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : '') : 'not readable on Jira') + ' · ', el('span', { class: 'v-' + t.verdict }, { contradicted: 'the article contradicts Jira (above)', agrees: 'still open on Jira: the article is right', 'not-counted': 'reads as open, not counted (see above)', 'resolved-unread': 'fixed on Jira; no line read as calling it open', 'no-claim': 'cited without saying it is open or fixed: nothing to check' }[t.verdict]))))));
-    out.replaceChildren(...kids);
+    out.replaceChildren(...kids.filter(Boolean));
     // on a phone the result lands below the fold: bring it into view
     if (out.getBoundingClientRect().top > innerHeight - 120) out.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }

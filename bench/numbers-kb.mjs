@@ -69,6 +69,19 @@ if (fs.existsSync(path.join(S, 'grade-labels.jsonl'))) {
     precision: +(st.length / gu.filter((u) => ['STALE', 'OK'].includes(gl.get(u.uid)?.label)).length).toFixed(3),
     confirmed_articles: new Set(st.map((u) => u.page.url)).size, confirmed_work_items: new Set(st.map((u) => gl.get(u.uid).key)).size,
     confirmed_kinds: kinds(st.map((u) => ({ kind: gl.get(u.uid).kind }))) };
+  const stf = path.join(S, 'stakes.json');
+  if (fs.existsSync(stf)) { const s = JSON.parse(fs.readFileSync(stf, 'utf8')); supportScan.stakes = { method: 'bench/stakes.mjs: votes, watchers and comments posted after the resolution date, on jira.atlassian.com, for the work items the confirmed lines cite, by kind', fetched_at: s.fetched_at, kinds: s.kinds }; }
+}
+const vendorScans = {};
+for (const [name, dir] of [['cloudbees', 'corpus-cloudbees'], ['mariadb', 'corpus-mariadb']]) {
+  const V = path.join(here, dir);
+  if (!fs.existsSync(path.join(V, 'grade-labels.jsonl'))) continue;
+  const sc = JSON.parse(fs.readFileSync(path.join(V, 'scan.json'), 'utf8')); const gl = read(path.join(V, 'grade-labels.jsonl'));
+  vendorScans[name] = { method: 'bench/vendor-scan.mjs with core/kbcheck.js unchanged (never tuned on these docs); every flag graded blind by a fresh Claude Opus agent with heldout-kb-d/rule.md',
+    fetched_at: sc.stats.fetched_at, jira: sc.stats.jira, articles: sc.stats.articles, articles_with_a_state_claim: sc.stats.articles_with_a_state_claim ?? null,
+    sentences_citing_or_pointing_to_a_key: sc.stats.sentences_citing_or_pointing_to_a_key, flagged_lines: sc.stats.flagged_lines, flagged_articles: sc.stats.flagged_articles,
+    graded: gl.length, confirmed_stale: gl.filter((l) => l.label === 'STALE').length, ok: gl.filter((l) => l.label === 'OK').length, unsure: gl.filter((l) => l.label === 'UNSURE').length,
+    confirmed_work_items: [...new Set(gl.filter((l) => l.label === 'STALE').map((l) => l.key))] };
 }
 console.log(JSON.stringify({
   measured_on_commit: commit + (dirty ? '+uncommitted' : ''),
@@ -77,6 +90,7 @@ console.log(JSON.stringify({
   baseline: 'One plain Claude Opus 5.5 call per sentence, given the same sentence, context and ticket, asked the same question.',
   heldout: sets,
   support_kb_scan: supportScan,
+  vendor_scans: vendorScans,
   driftcheck_and_model_agree_all_sets: { flagged: agreeAll.tp + agreeAll.fp, correct: agreeAll.tp, precision: +(agreeAll.tp / (agreeAll.tp + agreeAll.fp)).toFixed(3) },
   corpus: {
     sentences_citing_a_work_item: meth.length, articles_with_such_sentences: new Set(meth.map((x) => x.uid.split(':')[0])).size,

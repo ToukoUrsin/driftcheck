@@ -24,6 +24,8 @@ A customer writes in: their Jira stopped sending email. The support engineer fin
 
 On 10 Dec 2026 Driftcheck read **the 1,907 articles on support.atlassian.com that cite a work item** on jira.atlassian.com: 3,068 sentences that cite or point back at a key. It flagged 242 lines. Fresh Claude Opus agents graded every flag blind (sentence, article and ticket in front of them, rule written before): **211 confirmed stale, on 191 articles**; 30 not stale, 1 unsure (on 11 Dec a rule was added and applied to this scan: the "Known problems" list in an upgrade guide to one release is that release's history, so 5 such flags on two upgrade guides are no longer made). 154 call a fixed bug open, 53 point to work Atlassian closed with no fix, 4 name the wrong fix version. The oldest still calls FE-195 a known issue; Fisheye fixed it in 1.4.3, in February 2008.
 
+**Who it costs.** The 136 fixed bugs those articles still call open carry **14,848 votes and 9,838 watchers** on jira.atlassian.com, and 278 comments posted after Jira marked them fixed (on 79 of them). On JRASERVER-62072, the bug in Atlassian’s mail-queue article ([support.atlassian.com](https://support.atlassian.com/jira/kb/jira-service-managements-notifications-are-piling-up-in-the-mail-queue-due-to-the-bug-jraserver-62072/)), admins wrote: "We have to reset the service every couple of weeks to get the emails flowing again" ([Nov 2022](https://jira.atlassian.com/browse/JRASERVER-62072?focusedCommentId=3205928)), "restarting node is our daily routine for now :)" ([Sep 2023](https://jira.atlassian.com/browse/JRASERVER-62072?focusedCommentId=3341522), 25 days after Jira marked it fixed in 9.11.0) and "the latest 9.4.12 did not include this fix right?" ([Nov 2023](https://jira.atlassian.com/browse/JRASERVER-62072?focusedCommentId=3378444)). That last question, which release has the fix, is what Driftcheck answers per customer. The article was last edited in March 2025 and still says to restart. (Counts: bench/stakes.mjs, in numbers.json.)
+
 How often is it right? Set D: 338 sentences drawn at random from support.atlassian.com articles Driftcheck had never been tuned on, labelled STALE / OK / UNSURE by fresh Claude Opus 5.5 agents under a rule committed to git before Driftcheck or the baseline ran (labels: commit [ce65fda](https://github.com/ToukoUrsin/driftcheck/commit/ce65fda); the blind run came after, in [193a99f](https://github.com/ToukoUrsin/driftcheck/commit/193a99f)). If labels from the same model family as the baseline lean anywhere, they lean toward the baseline, not Driftcheck.
 
 | Set D (blind) | Precision | Recall | Cost |
@@ -108,11 +110,13 @@ Support teams first: the agent on a request sees, before replying, whether the a
 - Sometimes the page is right and the flag is not (for example a backport where page and Jira each name a different correct release). Driftcheck shows both sides and only rewrites when a person clicks.
 - Recall on blind set D (support.atlassian.com) is 33 of 63 (52%), on set C (confluence.atlassian.com) 27 of 63 (43%); Driftcheck reads only sentences that say a cited bug is open, tracked, pending or known. Labels are from Claude Opus 5.5 agents, not people.
 - The Rovo space scan checks the 20 most recently edited pages per run to stay inside Forge time limits. The app page's **Fix a whole space** checks up to 500 pages, one resolver call per page, driven from the browser. Bulk notes cover KB bug-state lines only; status, release, owner and date fixes stay per page.
-- The app runs on Atlassian Cloud (Forge). The customer’s own product, the release a request names, can be any release, Server or Data Center.
+- The app runs on Atlassian Cloud (Forge). The customer’s own product, the release a request names, can be any release, Server or Data Center; for a customer on Cloud, Data Center fix releases are not applied to their site.
 
-## Another vendor: CloudBees' knowledge base
+## Other vendors: CloudBees' knowledge base and MariaDB's docs
 
 Untuned, on CloudBees' public CI knowledge base checked against the public Jenkins Jira (239 articles citing a work item): 14 lines flagged, **4 confirmed stale** by blind grader agents, e.g. "There is an open issue to remove unsafe ciphers: JENKINS-39805", fixed in 2016. The other 10 are the method's weak spot there: Jenkins plugin fixes are not recorded as fix versions in Jira, so Driftcheck can't see that the article already names the fix. Details: [bench/corpus-cloudbees](bench/corpus-cloudbees).
+
+Untuned, on MariaDB's public documentation checked against jira.mariadb.org (377 pages citing a work item, release notes left out): 5 lines flagged, **1 confirmed stale**: "Leaf certificates issued by intermediate CAs are not supported by Galera, see MDEV-35812", fixed in October 2026. Those docs rarely say whether a bug is open (54 of 377 pages do), so there is little to find. Details: [bench/corpus-mariadb](bench/corpus-mariadb).
 
 ## Earlier version: Apache wiki
 

@@ -56,3 +56,24 @@ test('a still-affected customer reads what changed first, not "out of date"; a K
   assert.doesNotMatch(r, /out of date/);
   assert.match(r, /workaround still applies until you upgrade; 9\.4\.11 or later fixes it/);
 });
+
+const unfixed = (key, resolution) => ({ kind: 'says-tracked-but-closed-unfixed', key, jira: 'closed (' + resolution + ')', ticket: { state: 'closed', resolution, resolved: '2016-03-01', fixVersions: [] } });
+test('a work item closed as Obsolete is not sold to the customer as a permanent workaround', () => {
+  const f = unfixed('CONFSERVER-33994', 'Obsolete');
+  assert.match(forCustomer(f, null).line, /may no longer apply/);
+  const r = replyText({ title: 'Tool tips', f, cv: null });
+  assert.doesNotMatch(r, /long-term answer/);
+  assert.match(replyText({ title: 'X', f: unfixed('JRASERVER-1', "Won't Fix"), cv: null }), /long-term answer/);
+});
+
+test('a Cloud customer: Data Center fix releases do not apply; a fixed Cloud work item does', () => {
+  const cv = customerVersion('we are on the latest cloud');
+  assert.equal(cv.cloud, true);
+  const dc = forCustomer(fixed('JRASERVER-36940', ['8.0.0']), customerVersion('We use Jira Cloud'));
+  assert.equal(dc.status, 'unknown');
+  assert.match(dc.line, /Data Center work item/);
+  const cl = { kind: 'says-open-but-fixed', key: 'JRACLOUD-1234', jira: 'fixed', ticket: { state: 'fixed', resolution: 'Fixed', resolved: '2024-01-02', fixVersions: [] } };
+  assert.equal(forCustomer(cl, cv).status, 'has-fix');
+  assert.equal(customerVersion('We plan to migrate to cloud next year'), null);
+  assert.equal(customerVersion('Jira Data Center 9.4.12, moving to cloud later').name, '9.4.12');
+});

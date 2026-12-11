@@ -91,6 +91,12 @@ export function customerVersion(text, fieldVersions = []) {
     if (ver && ver[0] >= 2 && ver[0] <= 30 && !all.some((x) => x.product === prod)) all.push({ product: prod, ver, name: m[2], label: prod + ' ' + m[2] });
   }
   if (all.length) return { ...all[0], all, label: all.map((x) => x.label).join(', ') };
+  // "we're on Jira Cloud", "latest cloud": Cloud has no release number; its fixes arrive without an upgrade
+  if (/\bcloud\b/i.test(t) && !/\b(data\s+center|server|migrat\w*)\b/i.test(t)) {
+    const prod = PRODUCTS.find(([, r]) => r.test(t))?.[0] || null;
+    const c = { product: prod, ver: null, cloud: true, name: 'Cloud', label: (prod ? prod + ' ' : '') + 'Cloud' };
+    return { ...c, all: [c] };
+  }
   const m = /\b(?:version|running|on|upgraded\s+to)\s*:?\s*v?(\d{1,2}\.\d{1,2}\.\d{1,3})\b/i.exec(t);
   if (m) return { product: null, ver: parseVer(m[1]), name: m[1], label: m[1] };
   const fv = (fieldVersions || []).map((v) => (typeof v === 'string' ? v : v?.name)).find((n) => parseVer(n));
@@ -106,7 +112,17 @@ const shownVers = (names) => (names || []).map((n) => ({ name: n, ver: parseVer(
  */
 export function forCustomer(f, cv) {
   const st = f.ticket || {};
-  if (f.kind === 'says-tracked-but-closed-unfixed') return { status: 'no-fix-coming', upgradeTo: null, line: (/^(JRA|JSW|JSD|CONF|BSERV|BAM|CWD|FE|CRUC|BCLOUD)/.test(f.key) ? 'Atlassian' : 'Jira shows that the team') + ' closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming under it.' };
+  if (f.kind === 'says-tracked-but-closed-unfixed') {
+    const who = (/^(JRA|JSW|JSD|CONF|BSERV|BAM|CWD|FE|CRUC|BCLOUD)/.test(f.key) ? 'Atlassian' : 'Jira shows that the team') + ' closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '');
+    const why = noFixWhy(st.resolution);
+    return { status: 'no-fix-coming', upgradeTo: null, line: who + (why === 'obsolete' ? ': no fix is coming under it, and it may no longer apply to current releases.' : why === 'not-reproduced' ? ': no fix was made under it.' : why === 'unreviewed' ? ' without a fix, so none is coming under it.' : ', so no fix is coming under it.') };
+  }
+  // a Cloud customer: Data Center fix versions say nothing about their site; a Cloud work item fixed means their site has it
+  const c0 = cv && (releaseFor(f, cv) || cv);
+  if (c0 && c0.cloud) {
+    if (/^(JRASERVER|JSWSERVER|JSDSERVER|CONFSERVER|BSERV|BAM|CWD|FE|CRUC)-/i.test(f.key)) return { status: 'unknown', upgradeTo: null, line: 'The customer is on ' + c0.label + ', and ' + f.key + ' is a Data Center work item: its fix releases don\'t apply to a Cloud site. Ask whether they still see the problem before sending the workaround.' };
+    if (/^(fixed|done)$/i.test(st.resolution || '')) return { status: 'has-fix', upgradeTo: null, line: 'The customer is on ' + c0.label + ', which gets fixes without an upgrade; Jira shows ' + f.key + ' fixed' + (st.resolved ? ' on ' + st.resolved : '') + ', so the workaround shouldn\'t be needed.' };
+  }
   const vers = (st.fixVersions || []).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
   // internal work items (an IT problem record) carry no release: the fix is rolled out, not installed by the customer
   if (!vers.length) return { status: 'check-rollout', upgradeTo: null, line: 'Jira names no release for the fix, so check that it has reached this user before dropping the workaround.' };
@@ -134,6 +150,16 @@ export function forCustomer(f, cv) {
   return { status: 'needs-upgrade', upgradeTo: to ? to.name : null, line: 'You run ' + cv.label + ', which doesn\'t have the fix yet: the workaround still applies' + (to ? ', and ' + to.name + ' or later fixes it' : '') + '.' };
 }
 
+/** Why a work item was closed without a fix: 'wont-fix' (a decision), 'obsolete', 'not-reproduced' or 'unreviewed' (timed out). */
+export function noFixWhy(res) {
+  const r = String(res || '');
+  if (/obsolete/i.test(r)) return 'obsolete';
+  if (/timed out|low engagement|not being considered/i.test(r)) return 'unreviewed';
+  if (/cannot reproduce|incomplete|answered|handled by support|not a bug|invalid/i.test(r)) return 'not-reproduced';
+  return 'wont-fix';
+}
+const NOFIX_TAIL = { 'wont-fix': ' The workaround in the article is the long-term answer.', obsolete: ' If it still happens on your release, the workaround in the article remains the way around it.', 'not-reproduced': ' If it still happens for you, the workaround in the article remains the way around it.', unreviewed: ' The workaround in the article remains the way around it.' };
+
 /** The reply an agent can send the customer about one stale line in an article they were sent. */
 export function replyText({ title, f, cv }) {
   const fc = forCustomer(f, cv);
@@ -141,7 +167,7 @@ export function replyText({ title, f, cv }) {
   const listed = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i.test(f.says || '') && String(f.says).split(/\s+/).length <= 5;
   const said = f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : listed ? 'lists ' + f.key + ' under \u201c' + String(f.says).trim() + '\u201d' : 'describes ' + f.key + ' as still open';
   const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira shows it ' + f.jira + '.';
-  const tail = f.kind === 'says-tracked-but-closed-unfixed' ? ' The workaround in the article is the long-term answer.' : ' ' + fc.line;
+  const tail = f.kind === 'says-tracked-but-closed-unfixed' ? NOFIX_TAIL[noFixWhy((f.ticket || {}).resolution)] : ' ' + fc.line;
   // a customer who still needs the workaround should not read "out of date" first: say what changed, then what applies to them
   if (f.kind === 'says-tracked-but-closed-unfixed') return 'A correction to ' + art + ': it ' + said + ', but that is out of date. ' + jira + tail;
   return 'An update to ' + art + ': it ' + said + ', but ' + jira + tail;

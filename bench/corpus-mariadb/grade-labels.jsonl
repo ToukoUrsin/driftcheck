@@ -1,0 +1,5 @@
+{"n":1,"uid":"m1","label":"OK","key":"MDEV-13103","reason":"This is a historical report of a 2017 test run of 10.3.3-beta, and MDEV-13103 was still open then (it was fixed in 10.3.8), so the statement is still true."}
+{"n":2,"uid":"m2","label":"OK","key":"MDEV-37600","reason":"The sentence says the feature is available through MDEV-37600, and Jira agrees: the item is Fixed with fix version 11.4.9."}
+{"n":3,"uid":"m3","label":"OK","key":"MDEV-21870","reason":"MDEV-21870 deprecated innodb_scrub_log and made the server ignore it, so 'redo log scrubbing is not supported' is what the fix itself did."}
+{"n":4,"uid":"m4","label":"OK","key":"MDEV-27199","reason":"'Tracked under' only points to the change here; the next sentence already describes it as in effect from 10.8, which matches Jira (Fixed in 10.8.1)."}
+{"n":5,"uid":"m5","label":"STALE","kind":"says-open-but-fixed","key":"MDEV-35812","reason":"The live page's Limitations section says, with no version scope, that Galera does not support leaf certificates from intermediate CAs, but MDEV-35812 is Fixed in 10.6.28, 10.11.19, 11.4.13, 11.8.9, 12.3.3 and 13.0.2."}

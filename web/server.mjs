@@ -174,7 +174,7 @@ async function checkKbLive(input, customer) {
   const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
   const cv = customer ? customerVersion(customer) || customerVersion('version ' + customer) : null;
   return {
-    customerVersion: cv ? cv.label : null, customerAsked: customer || null,
+    customerVersion: cv ? cv.label : null, customerAsked: customer || null, releaseUnread: !!customer && !cv,
     title: deEnt(deEnt(page.title)), url: page.url, space: page.space, lastEdited: page.lastEdited || null, movedTo: page.movedTo || null, checkedAt: new Date().toISOString(),
     cited: [...new Set(units.flatMap((u) => u.keys))].length,
     // one card per work item: a later line about the same bug ("not fixed yet") is shown on the same card

@@ -1,0 +1,7 @@
+# A database vendor's docs: MariaDB documentation vs the MariaDB Jira
+
+- Source (11 Dec 2026): the public MariaDB documentation repository (github.com/mariadb-corporation/mariadb-docs, published at mariadb.com/docs), without release notes and changelogs (they record history, like upgrade guides): 377 pages cite a work item on jira.mariadb.org (MDEV, MXS, MCOL and connector projects; 571 work items, 569 readable). The pages themselves are not committed (they are MariaDB's text).
+- bench/vendor-scan.mjs ran the Forge app's KB check (core/kbcheck.js, unchanged, never tuned on these docs) over every page: scan.json. 1,747 sentences cite or point back at a key; 54 pages state a work item's state; 5 lines on 5 pages flagged.
+- Each flag was graded blind by a fresh Claude Opus agent with bench/heldout-kb-d/rule.md: grade-labels.jsonl. **1 confirmed stale, 4 not.**
+- The 1: "Leaf certificates issued by intermediate CAs are not supported by Galera, see MDEV-35812" (MariaDB Enterprise Operator TLS page); Jira shows MDEV-35812 fixed in 10.6.28, 10.11.19, 11.4.13, 11.8.9, 12.3.3 and 13.0.2 (resolved 13 Oct 2026).
+- Why the 4 were wrong: a 2017 test report (history), a sentence that names the fix as available, a "not supported" that is what the fix itself did (MDEV-21870 removed the option), and "tracked under" used as a pointer next to a sentence that already gives the release. These docs rarely state a bug's state at all (54 of 377 pages), so there is little to check; Atlassian's support KB states it far more often.
