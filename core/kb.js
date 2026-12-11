@@ -295,7 +295,7 @@ export function judgeKb(unit, tickets, pageText = '') {
 }
 
 export function fixedInNote(f) {
-  if (f.kind === 'says-open-but-fixed') return 'Update (Driftcheck, ' + new Date().toISOString().slice(0, 10) + '): ' + f.key + ' is ' + f.jira + ' on Jira. ' + (f.applies || '');
+  if (f.kind === 'says-open-but-fixed') return 'Update (Driftcheck, ' + new Date().toISOString().slice(0, 10) + '): Jira shows ' + f.key + ' ' + f.jira.charAt(0).toLowerCase() + f.jira.slice(1) + '. ' + (f.applies || '');
   if (f.kind === 'says-tracked-but-closed-unfixed') return 'Update (Driftcheck, ' + new Date().toISOString().slice(0, 10) + '): ' + f.key + ' was closed as ' + f.ticket.resolution + (f.ticket.resolved ? ' on ' + f.ticket.resolved : '') + '; no fix is planned under it.';
   return 'Update (Driftcheck): ' + f.why;
 }
