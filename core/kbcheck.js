@@ -19,11 +19,15 @@ export async function checkKb({ storage, title, space, projects, getTickets, fol
   const tickets = await getTickets([...new Set(units.flatMap((u) => u.keys))]);
   const text = storageToBlocks(storage).map((x) => x.text).join('\n');
   // keys that already carry a Driftcheck note on this page: the reader sees what Jira says, so the page is fixed for them
-  const noted = new Set([...text.matchAll(/Update \(Driftcheck[^)]*\):[^\n]*/g)].flatMap((m) => m[0].match(re) || []));
+  const notes = [...text.matchAll(/Update \(Driftcheck[^)]*\):[^\n]*/g)].map((m) => ({ at: m.index, keys: m[0].match(re) || [] }));
+  const noted = new Set(notes.flatMap((n) => n.keys));
+  // a later line that points back at the bug is fixed only by a note right after it (same block or the next one)
+  const notedAfter = (u, key) => { const i = text.indexOf(u.sentence.slice(0, 60)); if (i < 0) return false; const end = i + u.sentence.length;
+    return notes.some((n) => n.keys.includes(key) && n.at >= end - 5 && (text.slice(end, n.at).match(/\n/g) || []).length <= 1); };
   const findings = [], agree = [];
   for (const u of units) {
     if (/^\s*Update \(Driftcheck\b/.test(u.sentence)) continue; // the note itself
-    const found = judgeKb({ ...u, space, title }, tickets, text).filter((f) => u.inherited || !noted.has(f.key)); // a dated note under the keyed line does not fix a later line that says the same
+    const found = judgeKb({ ...u, space, title }, tickets, text).filter((f) => (u.inherited ? !notedAfter(u, f.key) : !noted.has(f.key))); // a dated note under the keyed line does not fix a later line that says the same
     for (const f of found) findings.push({ unit: u, f });
     if (!found.length && claimOf(u.sentence).open) for (const k of u.keys.filter((x) => tickets[x])) agree.push({ unit: u, key: k });
   }

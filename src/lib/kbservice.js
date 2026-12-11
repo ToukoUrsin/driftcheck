@@ -192,6 +192,9 @@ export function addNote(storage, row) {
   const close = /<\/(p|li|td)>/g; close.lastIndex = at; const m = close.exec(storage);
   if (!m) return null;
   const note = row.result.note;
+  // the same block already carries a Driftcheck note for this key (two stale lines in one paragraph): one note covers both
+  const after = storage.slice(m.index + m[0].length, m.index + m[0].length + 900), before = storage.slice(Math.max(0, m.index - 900), m.index);
+  if ((/^<ac:structured-macro ac:name="info"/.test(after) && /^[\s\S]*?Update \(Driftcheck[^<]*/.exec(after)?.[0].includes(key)) || new RegExp('<em>Update \\(Driftcheck[^<]*' + reEsc(key) + '[^<]*</em>$').test(before)) return storage;
   if (m[1] === 'p' && !/<(li|td)\b[^>]*>(?:(?!<\/(li|td)>)[\s\S])*$/.test(storage.slice(0, at))) {
     const panel = '<ac:structured-macro ac:name="info" ac:schema-version="1"><ac:rich-text-body><p>' + esc(note) + '</p></ac:rich-text-body></ac:structured-macro>';
     return storage.slice(0, m.index + m[0].length) + panel + storage.slice(m.index + m[0].length);

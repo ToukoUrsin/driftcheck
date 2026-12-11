@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>192 support.atlassian.com articles that Atlassian's Jira contradicts · Driftcheck</title>
+<meta name="description" content="Every line on support.atlassian.com that Driftcheck flagged and blind graders confirmed: the article tells customers a bug is open or tracked while jira.atlassian.com says it was fixed or closed.">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/kb.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
+  <nav aria-label="Sections"><a class="nav-keep" href="/#try">Try it</a><a href="/wall">Product docs</a><a href="/#evidence">Evidence</a><a class="btn btn-small" href="/#install">Install</a></nav>
+</header>
+<main>
+<section>
+  <h1 style="max-width:24ch">192 support articles Atlassian’s Jira contradicts</h1>
+  <p class="lede">Lines in Atlassian’s support knowledge base (support.atlassian.com) that tell a customer a bug is open, being tracked or not fixed yet, while the work item on jira.atlassian.com says it was fixed, or closed with no fix coming. Driftcheck read all 1,907 articles that cite a work item on 10 Dec 2026 and flagged 247 lines; fresh Claude Opus agents graded each one blind, and these 214 lines on 192 articles are the ones they confirmed.</p>
+  <p class="small measure">Each entry links the live article and the work item, so you can check it yourself. The graders rejected 32 of the 247 flags; a few wrong ones may remain. Data: <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> (key kb.support_kb_scan) · <a href="https://github.com/ToukoUrsin/driftcheck/tree/main/bench/corpus-support">scan and grades</a>.</p>
+  <div class="filters">
+    <label for="f-prod" class="vh">Product</label><select id="f-prod"><option value="">All products</option></select>
+    <label for="f-kind" class="vh">Kind</label><select id="f-kind"><option value="">All kinds</option><option value="says-open-but-fixed">Says open, Jira says fixed</option><option value="says-tracked-but-closed-unfixed">Says tracked, Jira closed it unfixed</option><option value="fixed-version-mismatch">Names the wrong fix version</option></select>
+    <label for="f-q" class="vh">Search</label><input id="f-q" type="search" placeholder="Search title or key">
+    <span class="count" id="f-count"></span>
+  </div>
+  <ol id="wall-all" class="wall-list" data-src="/support.json"></ol>
+</section>
+</main>
+<footer class="foot"><p>Built by Touko Ursin with AI agents (Claude). Quoted from confluence.atlassian.com, support.atlassian.com and jira.atlassian.com, with links. Not affiliated with Atlassian.</p><p><a href="/">Driftcheck</a> · <a href="/privacy">Privacy</a> · <a href="https://github.com/ToukoUrsin/driftcheck">GitHub</a></p></footer>
+<script src="/kb.js"></script>
+<script src="/wall.js" defer></script>
+</body>
+</html>

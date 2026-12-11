@@ -1,29 +1,41 @@
 # Driftcheck
 
-Confluence pages and KB articles say things about Jira work: “this is a known bug, tracked at JRASERVER-45878”, “DONE”, “ships in 2.4”. Jira moves on and the page doesn’t. **Driftcheck** is an Atlassian Forge app for Confluence and Jira that finds the statements Jira contradicts, shows them where people read (and where Rovo reads), and fixes them in one click.
+A customer writes in: their Jira stopped sending email. The support engineer finds Atlassian’s own article for it, [Jira/Service Management’s notifications are piling up in the mail queue due to the bug JRASERVER-62072](https://support.atlassian.com/jira/kb/jira-service-managements-notifications-are-piling-up-in-the-mail-queue-due-to-the-bug-jraserver-62072/). Its solution still opens with “Since the bug has not been fixed yet … re-start the Jira application”. [JRASERVER-62072](https://jira.atlassian.com/browse/JRASERVER-62072) was fixed in 9.4.18 and 9.11.0 on 30 Aug 2023; 61 customers voted for that fix. A customer on 9.12.3 who restarts Jira has wasted an outage window; a customer on 9.4.12 still needs the workaround and an upgrade to 9.4.18.
 
-Every doc set drifts; Atlassian’s is public, so that is where we measured it.
+**Driftcheck** is an Atlassian Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and against the release the customer runs, says what applies to them (still affected, already fixed, no fix coming), writes the correction for the reply, and fixes the article for everyone in one click.
 
-- **Live site:** https://hk-codegeist2026.fly.dev (paste any confluence.atlassian.com or support.atlassian.com article; it is checked against jira.atlassian.com, live)
-- **The wall:** https://hk-codegeist2026.fly.dev/wall (all 170 statements still live in Atlassian’s docs that its Jira contradicts, each with every place it appears and links to the article and the work item)
+- **Live site:** https://hk-codegeist2026.fly.dev (paste any support.atlassian.com or confluence.atlassian.com article and, if you like, the customer’s release; it is checked against jira.atlassian.com, live, and the reply is written)
+- **The 192:** https://hk-codegeist2026.fly.dev/support (every line on support.atlassian.com that Jira contradicts and blind graders confirmed, linked to the article and the work item)
+- **Product docs:** https://hk-codegeist2026.fly.dev/wall (170 statements in confluence.atlassian.com docs, live in 345 places)
 - **Install on your Atlassian site (Confluence + Jira):** [installation link](https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&product=confluence&product=jira)
-- **Numbers:** [numbers.json](numbers.json) (key `kb`; the top level is the [earlier Apache benchmark](#earlier-version-apache-wiki)) · held-out sets: [A](bench/heldout-kb) · [B](bench/heldout-kb-b) · [C](bench/heldout-kb-c) · corpus: [wall.json](bench/corpus-kb/wall.json), [model double-check](bench/corpus-kb/model-check.jsonl), [live check](bench/corpus-kb/live-check.json)
+- **Numbers:** [numbers.json](numbers.json) (key `kb`; the top level is the [earlier Apache benchmark](#earlier-version-apache-wiki)) · held-out sets: [A](bench/heldout-kb) · [B](bench/heldout-kb-b) · [C](bench/heldout-kb-c) · [D](bench/heldout-kb-d) · support scan: [bench/corpus-support](bench/corpus-support)
 
-Built by Touko Ursin with AI agents (Claude).
+## On a support request (Jira Service Management)
 
-## The Atlassian docs number
+- **KB articles vs Jira** (a `jira:issueContext` panel on every request): reads the KB articles the request and its comments link, checks each line that cites a work item against jira.atlassian.com or your own Jira, and reads the customer’s release from the request (“We run Jira Data Center 9.4.12”). For each stale line it says **Still affected** (and which release fixes it), **Already fixed** (the workaround won’t help) or **No fix coming**.
+- **The reply is written:** a correction for this customer, editable, sent with **Send to customer** (a public comment) or **Add as internal note**.
+- **Fix the article for everyone:** **Rewrite the line** or **Add a dated note**, saved as a Confluence page version that says why.
+- **Comment trigger:** when anyone pastes a stale article into a comment, Driftcheck adds an internal note before the agent quotes it.
+- **Rovo and MCP:** the action `check-request-articles` lets the Driftcheck Rovo agent answer “can I send this article to this customer?”; the same actions are MCP tools.
+- **Try it:** on the app’s home page, **Create support demo** copies a real Atlassian article into a test space and raises two labelled synthetic requests (customers on 9.4.12 and 9.12.3) that link it.
 
-Driftcheck read **3,536 public Atlassian doc and KB articles** on confluence.atlassian.com and checked the **5,060 sentences** that cite a work item against jira.atlassian.com. It flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. **345 of those, on 333 articles, are still live today** (2026-12-06): 213 say a bug is open or not fixed while Jira says it was fixed, 128 say it is being tracked while Jira closed it with no fix coming, 4 name the wrong fix version. Atlassian moved 173 of those articles to support.atlassian.com; 149 of the moved copies still say it. Many of the 345 are one sentence copied into every version of a product’s docs (one Crowd sentence is live in 31 doc versions, the CSV line in 29): they are **170 distinct statements** about 161 work items. Customers have cast 7,694 votes on those 161 work items on jira.atlassian.com ([votes.json](bench/corpus-kb/votes.json)).
+## The support.atlassian.com number
 
-How often is it right? Three held-out sets of sentences drawn at random, each labelled STALE / OK / UNSURE by fresh Claude Opus 5.5 agents (sentence, page and ticket in front of them) under a rule committed before Driftcheck ran. Set C was never looked at before one blind run of the frozen method (commit 42c2642):
+On 10 Dec 2026 Driftcheck read **all 1,907 articles on support.atlassian.com that cite a work item** on jira.atlassian.com: 3,068 sentences that cite or point back at a key. It flagged 247 lines. Fresh Claude Opus agents graded every flag blind (sentence, article and ticket in front of them, rule written before): **214 confirmed stale, on 192 articles**; 32 not stale, 1 unsure. 157 call a fixed bug open, 53 point to work Atlassian closed with no fix, 4 name the wrong fix version. The oldest still calls FE-195 a known issue; Fisheye fixed it in 1.4.3, in February 2008.
 
-| Set C (blind, frozen) | Precision | Recall | Cost |
+How often is it right? Set D: 338 sentences drawn at random from support.atlassian.com articles Driftcheck had never been tuned on, labelled STALE / OK / UNSURE by fresh Claude Opus 5.5 agents under a rule committed to git before Driftcheck or the baseline ran.
+
+| Set D (blind) | Precision | Recall | Cost |
 |---|---|---|---|
-| **Driftcheck** | **27 of 31 (87%)** | 27 of 63 (43%) | free, deterministic, no model |
-| One Claude Opus 5.5 call per sentence | 44 of 65 (68%) | 44 of 63 (70%) | one model call per sentence |
-| Both agree (how the 345 were built) | 115 of 117 (98%) across A+B+C | 115 of 275 (42%) across A+B+C | one call per flag |
+| **Driftcheck** | **33 of 35 (94%)** | 33 of 63 (52%) | free, deterministic, no model |
+| One Claude Opus 5.5 call per sentence | 57 of 75 (76%) | 57 of 63 (90%) | one model call per sentence |
+| Both agree | 147 of 151 (97%) across A–D | | one call per flag |
 
-Driftcheck misses more than a model does (it reads only sentences that say a bug is open, tracked, pending or known), and when it flags something it is rarely wrong. All figures, with 95% bootstrap intervals and the blind and current-commit runs of sets A and B, are in [numbers.json](numbers.json) under `kb`, measured on the commit named there.
+Driftcheck misses more than a model does (it reads only sentences that say a bug is open, tracked, pending or known), and when it flags something it is rarely wrong. That is what a support agent needs before telling a customer “your article is out of date”. All figures, with 95% bootstrap intervals, the blind and current-commit runs and the earlier sets, are in [numbers.json](numbers.json) under `kb`, measured on the commit named there.
+
+## The Atlassian product docs number
+
+Driftcheck also read **3,536 doc and KB articles** on confluence.atlassian.com and checked the **5,060 sentences** that cite a work item. **345 stale lines, on 333 articles, were still live** on 2026-12-06: **170 distinct statements** about 161 work items, many copied into every version of a product’s docs. Customers have cast 7,694 votes on those 161 work items ([votes.json](bench/corpus-kb/votes.json)). Earlier held-out set C (blind, frozen): Driftcheck 27 of 31 (87%), one Opus call per sentence 44 of 65 (68%).
 
 ```sh
 node bench/fetch-atlassian.mjs data/atlassian && node bench/numbers-kb.mjs data/atlassian > kb-numbers.json
@@ -45,18 +57,21 @@ node bench/fetch-atlassian.mjs data/atlassian && node bench/numbers-kb.mjs data/
 | Confluence page banner (`confluence:pageBanner`) | “This page says 6 things Jira disagrees with”, with Review and fix. Hidden when the page agrees. |
 | Confluence byline (`confluence:contentBylineItem`) | “6 statements disagree with Jira”, opens the report: page says vs Jira says, since when, the quoted line, and **Update page to match Jira** / **Update all**. |
 | Confluence app page (`confluence:globalPage`) | **Try it on real Atlassian KB articles** (copies eight real articles, or 40 from the wall, with source links, into a space you pick), **Fix a whole space** (checks every page, up to 500, then rewrites or notes every stale KB line in one click), and **Try it on demo data** (synthetic release page and work items) for the release-plan checks. |
+| Jira Service Management request (`jira:issueContext`) | “KB articles vs Jira”: every linked KB article checked against Jira and the customer’s release (Still affected / Already fixed / No fix coming), the correction written, **Send to customer** or **Add as internal note**, and **Rewrite the line** / **Add a dated note** on the article. |
+| Comment trigger (`avi:jira:commented:issue`) | When a comment links a KB article Jira contradicts, an internal note says so. |
 | Jira work item panel (`jira:issuePanel`) | “Docs vs Jira”: pages that now say something false about this work item, with the same one-click fix. |
 | Rovo agent + skill (`rovo:agent`, `rovo:skill`) | Ask “is this page still true?”, “which pages contradict PAY-12?”, “scan space ENG”. |
-| MCP (`rovo:mcp`) | The three actions (`check-confluence-page`, `find-pages-contradicting-work-item`, `scan-space-for-drift`) as MCP tools, for outside AI clients once a site admin turns on external MCP access for the app (a Forge preview feature). |
+| MCP (`rovo:mcp`) | The four actions (`check-request-articles`, `check-confluence-page`, `find-pages-contradicting-work-item`, `scan-space-for-drift`) as MCP tools, for outside AI clients once a site admin turns on external MCP access for the app (a Forge preview feature). |
 
 ### Install
 
 1. Open the [installation link](https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&product=confluence&product=jira), pick your site, and select **both Confluence and Jira**.
-2. In Confluence, open **Apps › Driftcheck › Try it on real Atlassian KB articles**, pick a space and click **Import articles**. Eight real Atlassian doc and KB articles are copied in, each with its source link.
-3. Open one (e.g. “Commonly asked CSV questions and known issues”): the banner shows what Atlassian’s Jira says. **Review and fix › Rewrite the line**. In Rovo, pick the Driftcheck agent (Rovo lists it once per installed product; both are the same agent) and ask “Can I trust this KB article, or is the bug it describes fixed?”.
-4. A whole KB: **Import 40 real articles from the wall** into an empty space, then **Fix a whole space › Check every article › Fix N stale lines › Rewrite**. Check again: every stale line is rewritten or noted.
-5. Your own Jira: write a page that says “This is a known bug, tracked in KEY-1” for a work item in one of your projects, resolve the work item with a fix version, then open the page (banner) or the work item (Docs vs Jira panel). We do this with Driftcheck’s own bugs: project DCK and the article “Known issues in Driftcheck” on our test site (DCK-1, fixed in 3.7.0).
-6. Optional: **Try it on demo data** creates 7 work items labelled “Driftcheck demo” and a release page that has drifted from them on purpose; open a work item to see the Docs vs Jira panel.
+2. Support (needs Jira Service Management): in Confluence, open **Apps › Driftcheck › Try it on a support request › Create support demo**. It copies a real Atlassian KB article into a test space and raises two labelled synthetic requests in a service project you pick, one from a customer on Jira 9.4.12 and one on 9.12.3. Open each request: **KB articles vs Jira** says Still affected on one and Already fixed on the other, with the reply written. **Send to customer**, then **Rewrite the line** to fix the article.
+3. In Confluence, open **Apps › Driftcheck › Try it on real Atlassian KB articles**, pick a space and click **Import articles**. Eight real Atlassian doc and KB articles are copied in, each with its source link.
+4. Open one (e.g. “Commonly asked CSV questions and known issues”): the banner shows what Atlassian’s Jira says. **Review and fix › Rewrite the line**. In Rovo, pick the Driftcheck agent (Rovo lists it once per installed product; both are the same agent) and ask “Can I trust this KB article, or is the bug it describes fixed?”.
+5. A whole KB: **Import 40 real articles from the wall** into an empty space, then **Fix a whole space › Check every article › Fix N stale lines › Rewrite**. Check again: every stale line is rewritten or noted.
+6. Your own Jira: write a page that says “This is a known bug, tracked in KEY-1” for a work item in one of your projects, resolve the work item with a fix version, then open the page (banner) or the work item (Docs vs Jira panel). We do this with Driftcheck’s own bugs: project DCK and the article “Known issues in Driftcheck” on our test site (DCK-1, fixed in 3.7.0).
+7. Optional: **Try it on demo data** creates 7 work items labelled “Driftcheck demo” and a release page that has drifted from them on purpose; open a work item to see the Docs vs Jira panel.
 
 ## How it works
 
@@ -78,21 +93,21 @@ test/        node --test test/core.test.mjs
 
 ## Who it's for
 
-Support teams and KB owners first: a KB article that says “this is a known bug, tracked at …” sends customers and agents (human or Rovo) to a workaround long after Jira shipped the fix. Then release managers and anyone reading a status page: the Jira macro shows a ticket's live status, but the words people typed around it (a Status column, "ships in 2.4", "due 12 Dec") don't move. Driftcheck checks those words.
+Support teams first: the agent on a request sees, before replying, whether the article they are about to send is still true for this customer’s release. Then KB owners: a KB article that says “this is a known bug, tracked at …” sends customers and agents (human or Rovo) to a workaround long after Jira shipped the fix. Then release managers and anyone reading a status page: the Jira macro shows a ticket's live status, but the words people typed around it (a Status column, "ships in 2.4", "due 12 Dec") don't move. Driftcheck checks those words.
 
 ## Real and synthetic data
 
 - **Real:** the Atlassian numbers, the wall and the live check use public articles on confluence.atlassian.com and support.atlassian.com and work items on jira.atlassian.com; the Apache demo uses cwiki.apache.org and issues.apache.org. Nothing is changed there; the site only reads. The Confluence and Rovo screens in the video and on the site show real Atlassian articles copied into a test site by the importer.
-- **Synthetic:** the “Try it on demo data” page and work items are made up and labelled “Driftcheck demo”. The Jira “Docs vs Jira” panel screenshot on the site and in the video uses Driftcheck’s own real project (DCK) and support article instead.
+- **Synthetic:** the “Try it on demo data” page and work items are made up and labelled “Driftcheck demo”. The support requests made by **Create support demo** (and shown in the video and on the site) are synthetic customers, labelled “[Driftcheck demo]” and “Demo request made by Driftcheck (synthetic customer)”; the KB article they link is a real Atlassian article and JRASERVER-62072 is real. The Jira “Docs vs Jira” panel screenshot on the site and in the video uses Driftcheck’s own real project (DCK) and support article instead.
 
 ## Limits
 
 - It checks statements tied to a ticket key. A sentence about work with no key (“checkout ships next week”) is out of scope.
 - Free-text statuses are mapped with rules. Unusual status words land in “can’t check” rather than being guessed.
 - Sometimes the page is right and the flag is not (for example a backport where page and Jira each name a different correct release). Driftcheck shows both sides and only rewrites when a person clicks.
-- Atlassian docs: recall on blind set C is 27 of 63 (43%); Driftcheck reads only sentences that say a cited bug is open, tracked, pending or known. Labels are from Claude Opus 5.5 agents, not people.
+- Recall on blind set D (support.atlassian.com) is 33 of 63 (52%), on set C (confluence.atlassian.com) 27 of 63 (43%); Driftcheck reads only sentences that say a cited bug is open, tracked, pending or known. Labels are from Claude Opus 5.5 agents, not people.
 - The Rovo space scan checks the 20 most recently edited pages per run to stay inside Forge time limits. The app page's **Fix a whole space** checks up to 500 pages, one resolver call per page, driven from the browser. Bulk notes cover KB bug-state lines only; status, release, owner and date fixes stay per page.
-- Data Center is not supported; Forge is Cloud only.
+- The app runs on Atlassian Cloud (Forge). The customer’s own product, the release a request names, can be any release, Server or Data Center.
 
 ## Earlier version: Apache wiki
 

@@ -28,7 +28,7 @@
 
   // ---------- live check ----------
   const form = document.getElementById('check'); if (!form) return;
-  const input = document.getElementById('page'), go = document.getElementById('go'), out = document.getElementById('out'), ex = document.getElementById('examples');
+  const input = document.getElementById('page'), cust = document.getElementById('cust'), go = document.getElementById('go'), out = document.getElementById('out'), ex = document.getElementById('examples');
   let seq = 0, ctl = null;
   fetch('/kb-featured.json').then((r) => r.json()).then((f) => {
     for (const p of f.pages) {
@@ -49,7 +49,7 @@
     out.replaceChildren(el('p', { class: 'status' }, 'Reading the article and asking jira.atlassian.com…'));
     const t0 = performance.now();
     try {
-      const r = await fetch('/api/kb?url=' + encodeURIComponent(v), { signal: ctl.signal });
+      const cv = cust && cust.value.trim(); const r = await fetch('/api/kb?url=' + encodeURIComponent(v) + (cv ? '&customer=' + encodeURIComponent(cv) : ''), { signal: ctl.signal });
       const j = await r.json().catch(() => ({ error: 'Unexpected answer from the server.' }));
       if (my !== seq) return;
       if (!r.ok || j.error) throw new Error(j.error || ('Error ' + r.status));
@@ -59,6 +59,7 @@
       out.replaceChildren(el('p', { class: 'err' }, e.message || 'Something went wrong. Try again.'));
     } finally { if (my === seq) { go.disabled = false; go.textContent = 'Check article'; } }
   }
+  function copyBtn(t) { const b = el('button', { type: 'button', class: 'copy' }, 'Copy'); b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); }); return b; }
   function render(j, ms) {
     const kids = [el('div', { class: 'res-head' }, el('h3', {}, el('a', { href: j.movedTo || j.url }, j.title))),
       el('p', { class: 'res-meta' }, 'Checked live in ' + (ms / 1000).toFixed(1) + ' s' + (j.lastEdited ? ' · last edited ' + fmt(j.lastEdited) : '') + (j.movedTo ? ' · Atlassian moved it to support.atlassian.com; this is the live copy' : '') + ' · cites ' + j.cited + ' work item' + (j.cited === 1 ? '' : 's') + ' on Atlassian’s public Jira')];
@@ -69,7 +70,9 @@
         el('p', { class: 'says' }, el('span', { class: 'tag ' + (KIND[f.kind] || ['', ''])[1] }, (KIND[f.kind] || [f.kind])[0]), '“', ...said((lead + f.sentence).trim()), '”', f.heading ? el('span', { class: 'lead' }, ' · under “' + f.heading + '”') : null),
         el('p', { class: 'jira' }, 'Jira: ', el('a', { class: 'key', href: f.ticket.url }, f.key), el('span', {}, f.ticket.summary || ''), el('span', { class: 'st' }, f.jira)),
         el('p', { class: 'why' }, f.why + ' ' + (f.applies || '')),
-        el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds: '), f.note));
+        f.customer ? el('p', { class: 'cust cust-' + f.customer.status }, el('b', {}, ({ 'has-fix': 'Already fixed', 'needs-upgrade': 'Still affected', 'no-fix-coming': 'No fix coming', unknown: 'Check the release' })[f.customer.status] + ' · ' + j.customerVersion + ': '), f.customer.line) : null,
+        el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds to the article: '), f.note),
+        f.reply ? el('div', { class: 'replybox' }, el('b', {}, 'The reply the app writes for ' + (j.customerVersion ? 'this customer' : 'the customer') + ': '), el('span', { class: 'reply-text' }, f.reply), copyBtn(f.reply)) : null);
     })));
     out.replaceChildren(...kids);
     // on a phone the result lands below the fold: bring it into view

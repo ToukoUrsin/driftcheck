@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Driftcheck: Atlassian's docs say these bugs are open. Atlassian's Jira says they're fixed or closed.</title>
-<meta name="description" content="Driftcheck is a Forge app for Confluence and Jira. It checks what pages say about Jira work against Jira. Run on Atlassian's own public docs and KB: 170 statements Atlassian's Jira contradicts, live in 345 places on 333 articles.">
+<title>Driftcheck: support articles that Jira contradicts, caught before your customer reads them</title>
+<meta name="description" content="Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and the customer's release, writes the reply and fixes the article. On Atlassian's own support KB: 192 of 1,907 articles that cite a Jira work item say something Jira contradicts.">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -16,7 +16,7 @@
   <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
   <nav aria-label="Sections">
     <a class="nav-keep" href="#try">Try it</a>
-    <a class="nav-keep" href="/wall">The wall</a>
+    <a class="nav-keep" href="/support">The 192</a>
     <a href="#evidence">Evidence</a>
     <a href="#inside">In Atlassian</a>
     <a href="https://github.com/ToukoUrsin/driftcheck">Code</a>
@@ -27,42 +27,50 @@
 <main>
 <section class="hero">
   <div class="hero-text">
-    <h1>Atlassian’s docs say these bugs are still open. Atlassian’s Jira says they were fixed, or closed with no fix coming.</h1>
-    <p class="lede">Driftcheck is a Forge app for Confluence and Jira. It reads what a page says about Jira work, checks it against Jira, and fixes the page in one click. Every doc set drifts; Atlassian’s is public, so we measured it there.</p>
-    <ul class="stats" aria-label="Results on Atlassian's public docs">
-      <li><b>3,536</b> public Atlassian doc and KB articles read</li>
-      <li><b>170</b> stale statements, live in 345 places on 333 articles (copied across doc versions)</li>
-      <li><b>27 of 31</b> Driftcheck flags right in a final blind test</li>
+    <h1>Atlassian’s own KB still tells customers to restart Jira for a bug fixed in 2023.</h1>
+    <p class="lede">Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and against the release this customer runs, writes the reply, and fixes the article for everyone in one click.</p>
+    <ul class="stats" aria-label="Results on Atlassian's public support knowledge base">
+      <li><b>1,907</b> support.atlassian.com articles that cite a Jira work item, read</li>
+      <li><b>192</b> of them still say something Jira contradicts (214 lines, each confirmed blind)</li>
+      <li><b>33 of 35</b> Driftcheck flags right in a blind test; one frontier-model call per sentence: 57 of 75</li>
     </ul>
-    <p class="cta"><a class="btn" href="#try">Check an Atlassian article</a><a class="link" href="/wall">See all 170</a></p>
+    <p class="cta"><a class="btn" href="#try">Check an article for a customer</a><a class="link" href="/support">See all 192</a></p>
   </div>
-  <figure class="specimen kb-spec" aria-label="A real stale statement in Atlassian's Jira 11.2 docs, its work item, and the note Driftcheck adds">
+  <figure class="specimen kb-spec" aria-label="A real stale line on support.atlassian.com, its work item, and what Driftcheck tells a customer on Jira 9.4.12">
     <div class="doc">
-      <p class="doc-crumb">confluence.atlassian.com › Administering Jira 11.2 applications</p>
-      <p class="doc-title">Commonly asked CSV questions and known issues</p>
-      <p class="doc-h">Known Issues</p>
-      <p class="doc-line">This is an <span class="old">open issue being tracked</span> at <span class="key">JRASERVER-45878</span>.</p>
-      <div class="ticket" aria-hidden="false"><span class="key">JRASERVER-45878</span><span class="tk-sum">CSV importer doesn’t import ‘Select List (cascading)’ field data correctly</span><span class="tk-state">Closed · Fixed in 9.1.0 · 21 Jul 2022</span></div>
-      <div class="note"><b>Update (Driftcheck):</b> JRASERVER-45878 is fixed in 9.1.0 (resolved 2022-07-21) on Jira. Readers on Jira 11.2 have the fix.</div>
+      <p class="doc-crumb">support.atlassian.com › Jira › Knowledge base</p>
+      <p class="doc-title">Jira/Service Management’s notifications are piling up in the mail queue due to the bug JRASERVER-62072</p>
+      <p class="doc-h">Solution</p>
+      <p class="doc-line"><span class="old">Since the bug has not been fixed yet</span>, the only way to ensure that the Mail Queue Service can be automatically scheduled again is to re-start the Jira application.</p>
+      <div class="ticket" aria-hidden="false"><span class="key">JRASERVER-62072</span><span class="tk-sum">Database connectivity issue causes scheduled jobs to break</span><span class="tk-state">Closed · Fixed in 9.4.18, 9.11.0 · 30 Aug 2023 · 61 votes</span></div>
+      <div class="note"><b>For a customer on Jira 9.4.12:</b> still affected; the workaround applies and 9.4.18 or later fixes it. <b>On 9.12.3:</b> already fixed, a restart won’t help.</div>
     </div>
-    <figcaption>A real page in <a href="https://confluence.atlassian.com/spaces/ADMINJIRASERVER112/pages/1688897318/Commonly+asked+CSV+questions+and+known+issues">Atlassian’s Jira 11.2 docs</a> (last edited 3 Dec 2025), checked against <a href="https://jira.atlassian.com/browse/JRASERVER-45878">JRASERVER-45878</a> on 6 Dec 2026. Jira 11.2 readers are told a bug fixed three major versions earlier is still open.</figcaption>
+    <figcaption>A real article on <a href="https://support.atlassian.com/jira/kb/jira-service-managements-notifications-are-piling-up-in-the-mail-queue-due-to-the-bug-jraserver-62072/">support.atlassian.com</a>, checked against <a href="https://jira.atlassian.com/browse/JRASERVER-62072">JRASERVER-62072</a> on 11 Dec 2026. 61 customers voted for that fix and 101 watch it.</figcaption>
   </figure>
 </section>
 
 <section id="try" class="try">
-  <h2>Check any Atlassian article, live</h2>
-  <p class="measure">Paste a link to an Atlassian doc or KB article (confluence.atlassian.com or support.atlassian.com). The server reads the article and asks jira.atlassian.com, with the same code the app runs.</p>
+  <h2>Check an article for a customer, live</h2>
+  <p class="measure">Paste a link to an Atlassian KB or doc article (support.atlassian.com or confluence.atlassian.com) and, if you like, the release your customer runs. The server reads the article and asks jira.atlassian.com, with the same code the app runs on a support request, and writes the reply.</p>
   <form id="check" class="check" autocomplete="off">
     <label for="page" class="vh">Atlassian article link</label>
     <input id="page" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://support.atlassian.com/jira/kb/…  or  https://confluence.atlassian.com/…">
     <button class="btn" type="submit" id="go">Check article</button>
+    <label for="cust" class="cust-label">Your customer runs <span>(optional)</span></label>
+    <input id="cust" name="customer" type="text" spellcheck="false" autocapitalize="off" placeholder="e.g. Jira 9.4.12" class="cust-in">
   </form>
   <ul id="examples" class="examples" aria-label="Example articles"></ul>
   <div id="out" class="out" aria-live="polite"></div>
 </section>
 
+<section id="support" class="wall-teaser">
+  <h2>192 support.atlassian.com articles say something Jira contradicts</h2>
+  <p class="measure">On 10 Dec 2026 Driftcheck read all 1,907 articles on support.atlassian.com that cite a work item on jira.atlassian.com (3,068 sentences that cite or point back at a key) and flagged 247 lines. Fresh Claude Opus agents graded every flag blind, with the sentence, the article and the ticket in front of them and a rule written before: 214 confirmed stale, 32 not, 1 unsure. 157 call a fixed bug open, 53 point to work Atlassian closed with no fix, 4 name the wrong fix version. The oldest still calls FE-195 a known issue; Fisheye fixed it in 1.4.3, in February 2008.</p>
+  <p><a class="btn" href="/support">See all 192, linked to the article and the work item</a></p>
+</section>
+
 <section id="wall" class="wall-teaser">
-  <h2>170 statements Atlassian’s Jira contradicts, live in 345 places today</h2>
+  <h2>And in Atlassian’s product docs: 170 statements, live in 345 places</h2>
   <p class="measure">Driftcheck read 5,060 sentences that cite a work item on Atlassian’s public Jira and flagged 418. A second, independent check (one Claude Opus 5.5 call per flag, given the sentence, the article and the ticket) agreed on 369. 345 of those are still live: on confluence.atlassian.com, or on support.atlassian.com where Atlassian moved the article and the sentence came with it. Many are the same sentence copied into every version of a product’s docs: one Crowd sentence sits in 31 versions, the CSV line above in 29. That makes 170 distinct statements. Customers have cast 7,694 votes on the 161 work items they cite on jira.atlassian.com.</p>
   <ol id="wall-list" class="wall-list" aria-label="Examples from the list"></ol>
   <p><a class="btn" href="/wall">See all 170, with every place they appear</a></p>
@@ -70,6 +78,15 @@
 
 <section id="evidence" class="evidence">
   <h2>How often it’s right, measured blind</h2>
+  <div class="tbl-wrap"><table class="ev">
+    <thead><tr><th></th><th>Driftcheck, blind (set D, support.atlassian.com)</th><th>One Claude Opus 5.5 call per sentence (set D)</th></tr></thead>
+    <tbody>
+      <tr><th>Flags that are right</th><td><b>33 of 35</b> (94%)</td><td>57 of 75 (76%)</td></tr>
+      <tr><th>Stale sentences found</th><td>33 of 63 (52%)</td><td>57 of 63 (90%)</td></tr>
+      <tr><th>Cost</th><td>Free, deterministic, no model</td><td>One model call per sentence</td></tr>
+    </tbody>
+  </table></div>
+  <p class="measure">Set D: 338 sentences drawn at random from support.atlassian.com pages Driftcheck had never been tuned on, labelled by fresh Claude Opus 5.5 agents under a rule committed to git before the method or the baseline ran. Earlier sets A–C, from confluence.atlassian.com:</p>
   <p class="measure">Three held-out sets of sentences drawn at random from these articles. For each set a fresh agent wrote the labelling rule and fresh Claude Opus 5.5 agents labelled every sentence (stale or not, with the page and the ticket in front of them), and the labels were committed to git before Driftcheck ran on them. Set C was the final test: the method was frozen first and run on it once.</p>
   <div class="tbl-wrap"><table class="ev">
     <thead><tr><th></th><th>Driftcheck, frozen, blind (set C)</th><th>One Claude Opus 5.5 call per sentence (set C)</th><th>Both agree (sets A+B+C)</th></tr></thead>
@@ -85,7 +102,11 @@
 
 <section id="inside" class="inside">
   <h2>Where it shows up in Atlassian</h2>
-  <p class="measure small">Screens from a test site, on real Atlassian articles copied in by the app’s “Try it on real Atlassian KB articles” button (each keeps its source link).</p>
+  <p class="measure small">Screens from a test site, on real Atlassian articles copied in by the app’s demo buttons (each keeps its source link).</p>
+  <div class="shot-row">
+    <figure><img src="/shots/jsm-request.webp" width="1440" height="900" alt="Jira Service Management request ENGS-32, a labelled synthetic demo customer on Jira 9.4.12, with the KB articles vs Jira panel: the linked article says the bug has not been fixed; Jira says fixed in 9.4.18 and 9.11.0; Still affected; the reply sent to the customer" loading="lazy"><figcaption class="small">A labelled synthetic request, made by the app’s “Create support demo” button.</figcaption></figure>
+    <div><h3>On the support request, before the agent answers</h3><p>“KB articles vs Jira” sits on every request. It reads the articles the request and its comments link, checks each against Jira and against the release the customer wrote they run, and says what applies to them: still affected, already fixed, or no fix coming. The correction is written; one click sends it to the customer or adds it as an internal note, one more fixes the article. When someone pastes a stale article into a comment, the app adds an internal note.</p></div>
+  </div>
   <div class="shot-row">
     <figure><img src="/shots/kb-banner.webp" width="1440" height="900" alt="Confluence page with a Driftcheck banner: This article calls a bug open. Jira says it was fixed." loading="lazy"></figure>
     <div><h3>On the article, before anyone follows it</h3><p>A banner says the bug the article calls open was fixed, in which version, and who still needs the workaround. The byline under the title says how many statements disagree.</p></div>

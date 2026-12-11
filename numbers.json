@@ -48,7 +48,7 @@
   },
   "headline": "On 2,082 public Apache Kafka/Flink wiki pages (710 with checkable statements), Driftcheck found 48 serious statements Jira contradicts on 48 pages (44/48 checked one by one as correct). Of the 710 pages with checkable statements, a 90-day stale-page rule flags 673 (43 hold a confirmed contradiction), and a ticket-changed-after-the-page rule flags 147 (34 hold one).",
   "kb": {
-    "measured_on_commit": "8231373",
+    "measured_on_commit": "9c0ce47",
     "data": {
       "source": "confluence.atlassian.com (Confluence REST, public) + jira.atlassian.com (Jira REST, public)",
       "fetched_at": "2026-12-06T16:44:17.921Z",
@@ -139,18 +139,18 @@
           ]
         },
         "driftcheck_current_commit": {
-          "tp": 83,
+          "tp": 91,
           "fp": 0,
-          "fn": 43,
+          "fn": 35,
           "precision": 1,
-          "recall": 0.659,
+          "recall": 0.722,
           "precision_ci95": [
             1,
             1
           ],
           "recall_ci95": [
-            0.571,
-            0.756
+            0.651,
+            0.813
           ]
         },
         "baseline_one_call_opus": {
@@ -177,7 +177,7 @@
         }
       },
       "C": {
-        "note": "final held-out set: the frozen method (commit 42c2642) run once, blind; never studied before that run",
+        "note": "third held-out set: the frozen method (commit 42c2642) run once, blind; studied after that run and used to improve the method",
         "units": 255,
         "scored": 250,
         "unsure_excluded": 5,
@@ -198,18 +198,18 @@
           ]
         },
         "driftcheck_current_commit": {
-          "tp": 27,
+          "tp": 42,
           "fp": 4,
-          "fn": 36,
-          "precision": 0.871,
-          "recall": 0.429,
+          "fn": 21,
+          "precision": 0.913,
+          "recall": 0.667,
           "precision_ci95": [
-            0.784,
-            0.97
+            0.84,
+            0.98
           ],
           "recall_ci95": [
-            0.324,
-            0.541
+            0.571,
+            0.787
           ]
         },
         "baseline_one_call_opus": {
@@ -234,12 +234,94 @@
           "precision": 0.96,
           "recall": 0.381
         }
+      },
+      "D": {
+        "note": "fourth held-out set, fresh from support.atlassian.com (sentences never seen in A-C pages): blind run at commit 4ddba15 (with back-references); then studied",
+        "units": 338,
+        "scored": 332,
+        "unsure_excluded": 6,
+        "stale": 63,
+        "driftcheck_blind": {
+          "tp": 33,
+          "fp": 2,
+          "fn": 30,
+          "precision": 0.943,
+          "recall": 0.524,
+          "precision_ci95": [
+            0.881,
+            1
+          ],
+          "recall_ci95": [
+            0.406,
+            0.631
+          ]
+        },
+        "driftcheck_current_commit": {
+          "tp": 47,
+          "fp": 2,
+          "fn": 16,
+          "precision": 0.959,
+          "recall": 0.746,
+          "precision_ci95": [
+            0.917,
+            1
+          ],
+          "recall_ci95": [
+            0.632,
+            0.804
+          ]
+        },
+        "baseline_one_call_opus": {
+          "tp": 57,
+          "fp": 18,
+          "fn": 6,
+          "precision": 0.76,
+          "recall": 0.905,
+          "precision_ci95": [
+            0.645,
+            0.851
+          ],
+          "recall_ci95": [
+            0.829,
+            0.955
+          ]
+        },
+        "driftcheck_and_model_agree": {
+          "tp": 32,
+          "fp": 2,
+          "fn": 31,
+          "precision": 0.941,
+          "recall": 0.508
+        }
+      }
+    },
+    "support_kb_scan": {
+      "source": "every support.atlassian.com KB article (kb.xml sitemaps) that cites a jira.atlassian.com work item",
+      "crawled": "2026-12-10",
+      "tickets_fetched": "2026-12-11T00:00:55.456Z",
+      "scan_commit": "962bbc4",
+      "articles": 1907,
+      "sentences_citing_or_pointing_to_a_key": 3068,
+      "flagged_lines": 247,
+      "flagged_articles": 223,
+      "blind_grading": "every flagged line graded by fresh Claude Opus agents with heldout-kb-d/rule.md, seeing sentence, page and ticket but not the method reason",
+      "graded": 247,
+      "confirmed_stale": 214,
+      "ok": 32,
+      "unsure": 1,
+      "precision": 0.87,
+      "confirmed_articles": 192,
+      "confirmed_work_items": 193,
+      "confirmed_kinds": {
+        "says-open-but-fixed": 157,
+        "says-tracked-but-closed-unfixed": 53,
+        "fixed-version-mismatch": 4
       }
     },
     "driftcheck_and_model_agree_all_sets": {
-      "flagged": 117,
-      "correct": 115,
-      "precision": 0.983
+      "flagged": 151,
+      "correct": 147,
+      "precision": 0.974
     },
     "corpus": {
       "sentences_citing_a_work_item": 5060,

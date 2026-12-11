@@ -13,10 +13,11 @@ const PAGE = '<h2>Application Caching</h2><p>The Crowd development team has open
 test('after its fixed-in notes are added, a page checks clean', async () => {
   const run = (storage) => checkKb({ storage, title: 'Application Caching', space: 'CROWD', projects: ['CWD'], getTickets });
   const a = await run(PAGE);
-  assert.equal(a.findings.length, 1);
+  assert.equal(a.findings.length, 2); // the keyed line and the "Please vote" line that points back at it
   const rows = a.findings.map(({ unit: u, f }) => ({ keys: [f.key], context: u.sentence, result: { note: fixedInNote(f), jira: f.jira } }));
   const { storage, applied } = applyNotes(PAGE, rows);
-  assert.equal(applied.length, 1);
+  assert.equal(applied.length, 2);
+  assert.equal(storage.split('Update (Driftcheck').length - 1, 1); // one note under the paragraph covers both lines
   const b = await run(storage);
   assert.equal(b.findings.length, 0);
 });

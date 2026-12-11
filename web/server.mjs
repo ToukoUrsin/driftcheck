@@ -9,6 +9,7 @@ import { extractClaims, versionFromTitle } from '../core/extract.js';
 import { normIssue, check, vnorm } from '../core/compare.js';
 import { checkKb, PUBLIC_PROJECTS } from '../core/kbcheck.js';
 import { fixedInNote } from '../core/kb.js';
+import { customerVersion, forCustomer, replyText } from '../core/support.js';
 const NOT_FOUND = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Driftcheck</title><link rel="stylesheet" href="/style.css"><main style="padding:4rem 1.5rem;max-width:40rem;margin:auto"><h1>Nothing at this address</h1><p><a href="/">Driftcheck home</a> · <a href="/#try">check an Atlassian article</a> · <a href="/wall">the wall</a></p></main>';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -141,7 +142,7 @@ function articleHtml(html) {
   const m = /<article[^>]*id="maincontent"[^>]*>([\s\S]*?)<\/article>/i.exec(html) || /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html);
   return (m ? m[1] : html).replace(/<(script|style|noscript|svg)\b[\s\S]*?<\/\1>/gi, ' ');
 }
-async function checkKbLive(input) {
+async function checkKbLive(input, customer) {
   const src = await kbSource(input);
   let page;
   if (src.kind === 'confluence') {
@@ -171,10 +172,12 @@ async function checkKbLive(input) {
   }
   const { findings, agree, tickets, units } = await checkKb({ storage: page.storage, title: page.title, space: page.space, projects: PUBLIC_PROJECTS, getTickets: publicTickets });
   const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
+  const cv = customer ? customerVersion(customer) || customerVersion('version ' + customer) : null;
   return {
+    customerVersion: cv ? cv.label : null, customerAsked: customer || null,
     title: deEnt(deEnt(page.title)), url: page.url, space: page.space, lastEdited: page.lastEdited || null, movedTo: page.movedTo || null, checkedAt: new Date().toISOString(),
     cited: [...new Set(units.flatMap((u) => u.keys))].length,
-    findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) })),
+    findings: findings.map(({ unit, f }) => ({ key: f.key, kind: f.kind, severity: f.severity, says: f.says, jira: f.jira, why: f.why, applies: f.applies, note: fixedInNote(f), customer: cv ? forCustomer(f, cv) : null, reply: replyText({ title: deEnt(deEnt(page.title)), f, cv }), sentence: unit.sentence, before: (unit.prev || '').slice(-220), heading: unit.heading, ticket: tk(f.key) })),
     agree: agree.map(({ unit, key }) => ({ key, sentence: unit.sentence, ticket: tk(key) })),
   };
 }
@@ -195,7 +198,7 @@ http.createServer(async (req, res) => {
     if (u.pathname === '/api/kb') {
       const ip = String(req.headers['fly-client-ip'] || req.socket.remoteAddress);
       if (limited(ip)) return send(res, 429, { error: 'Too many checks from your address. Wait a minute.' });
-      try { return send(res, 200, await checkKbLive(u.searchParams.get('url'))); }
+      try { return send(res, 200, await checkKbLive(u.searchParams.get('url'), (u.searchParams.get('customer') || '').trim().slice(0, 80) || null)); }
       catch (e) { return send(res, e.user ? e.status : e.status === 404 ? 404 : 502, { error: e.user ? e.message : e.status === 404 ? 'No public page at that address.' : 'Atlassian did not answer in time. Try again in a moment.' }); }
     }
     if (u.pathname === '/api/check') {
@@ -212,7 +215,7 @@ http.createServer(async (req, res) => {
     }
     let f = path.normalize(decodeURIComponent(u.pathname)).replace(/^(\.\.[/\\])+/, '');
     if (f === '/' ) f = '/index.html';
-    if (f === '/privacy' || f === '/terms' || f === '/evidence' || f === '/wall' || f === '/apache') f += '.html';
+    if (f === '/privacy' || f === '/terms' || f === '/evidence' || f === '/wall' || f === '/apache' || f === '/support') f += '.html';
     const full = path.join(PUB, f);
     if (!full.startsWith(PUB)) return send(res, 404, NOT_FOUND, 'text/html; charset=utf-8');
     const data = await fs.readFile(full);
