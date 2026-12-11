@@ -120,3 +120,23 @@ test('a wrong fix version is quoted as a fix version, not as "still open"', () =
   assert.match(r, /says CWD-1655 is fixed in 2\.0\.3, but Jira lists the fix in 2\.2\.2\./);
   assert.doesNotMatch(r, /still open/);
 });
+
+test('a release line without a patch level ("9.4 LTS") is read, and the answer asks for the patch level', () => {
+  const cv = customerVersion('Our Jira is on 9.4 LTS');
+  assert.equal(cv.label, 'Jira 9.4');
+  const r = forCustomer(fixed('JRASERVER-62072', ['9.4.18', '9.11.0'], '2023-08-30'), cv);
+  assert.equal(r.status, 'unknown');
+  assert.match(r.reply, /fix is in 9\.4\.18/);
+  assert.match(r.reply, /Which 9\.4\.x release/);
+  assert.equal(forCustomer(fixed('JRASERVER-62072', ['9.4.18', '9.11.0'], '2023-08-30'), customerVersion('We are on Jira 9.12')).status, 'has-fix');
+  assert.equal(customerVersion('version: 9.4 LTS').name, '9.4');
+});
+
+test('a fixed bug that leaves bad data behind: the upgrade stops it, the repair steps may still be needed', () => {
+  const f = fixed('CONFSERVER-25189', ['7.13.0']);
+  f.ticket.summary = 'Confluence Page View Restriction is not Inherited when Ancestor CONFANCESTORS Table Gets out of Sync';
+  const r = forCustomer(f, customerVersion('Confluence 7.19.2'));
+  assert.equal(r.status, 'has-fix');
+  assert.match(r.line, /shouldn't happen again; data the bug already changed may still need the repair steps/);
+  assert.doesNotMatch(r.line, /workaround isn't needed/);
+});

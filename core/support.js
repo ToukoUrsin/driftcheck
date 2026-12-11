@@ -90,7 +90,8 @@ const PRODUCTS = [
  */
 export function customerVersion(text, fieldVersions = []) {
   const t = String(text || '');
-  const re = /\b(jira(?:\s+(?:software|core|service\s+management|service\s+desk))?|confluence|bitbucket|bamboo|crowd|fisheye|crucible|jsm)(?:\s+(?:data\s+center|server|dc))?\s*(?:\(?\s*(?:version|v\.?|ver\.?)\s*)?(\d{1,2}\.\d{1,2}(?:\.\d{1,3})?)\b/gi;
+  // "Jira 9.4.12", "Jira Data Center version 9.4.12", "Our Jira is on 9.4 LTS"
+  const re = /\b(jira(?:\s+(?:software|core|service\s+management|service\s+desk))?|confluence|bitbucket|bamboo|crowd|fisheye|crucible|jsm)(?:\s+(?:data\s+center|server|dc))?(?:\s+(?:is|are|runs?|running|still|now|currently|on|at)){0,3}\s*(?:\(?\s*(?:version|v\.?|ver\.?)\s*)?(\d{1,2}\.\d{1,2}(?:\.\d{1,3})?)\b/gi;
   // every product the customer names with a release ("Jira 9.12.3 with Bitbucket 8.19.5"): a finding is judged against its own product's
   const all = [];
   for (const m of t.matchAll(re)) {
@@ -105,13 +106,14 @@ export function customerVersion(text, fieldVersions = []) {
     const c = { product: prod, ver: null, cloud: true, name: 'Cloud', label: (prod ? prod + ' ' : '') + 'Cloud' };
     return { ...c, all: [c] };
   }
-  const m = /\b(?:version|running|on|upgraded\s+to)\s*:?\s*v?(\d{1,2}\.\d{1,2}\.\d{1,3})\b/i.exec(t);
+  const m = /\b(?:version|running|on|upgraded\s+to)\s*:?\s*v?(\d{1,2}\.\d{1,2}\.\d{1,3})\b/i.exec(t) || /\b(?:version|running|on|upgraded\s+to)\s*:?\s*v?(\d{1,2}\.\d{1,2})\s*LTS\b/i.exec(t);
   if (m) return { product: null, ver: parseVer(m[1]), name: m[1], label: m[1] };
   const fv = (fieldVersions || []).map((v) => (typeof v === 'string' ? v : v?.name)).find((n) => parseVer(n));
   if (fv) return { product: null, ver: parseVer(fv), name: fv, label: fv };
   return null;
 }
 
+const STATE_BUG = /\b(out\s+of\s+sync|corrupt\w*|inconsisten\w*|duplicat\w*|orphan\w*|data\s+loss|lost\s+(data|pages?|attachments?|comments?)|stale\s+(index|cache))\b/i;
 const shownVers = (names) => (names || []).map((n) => ({ name: n, ver: parseVer(n) })).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
 /**
  * What a stale bug-state finding means for a customer on version cv.
@@ -148,6 +150,13 @@ export function forCustomer(f, cv) {
     return { status: 'unknown', upgradeTo: null, line: why + fixIn, reply: fixIn };
   }
   const v = cv.ver;
+  // a release line without a patch level ("9.4 LTS"): when the line got the fix in a bug-fix release, the answer depends on the patch level
+  const lineOnly = !/\d+\.\d+\.\d+/.test(String(cv.name || ''));
+  const inLine = vers.filter((x) => x.ver[0] === v[0] && x.ver[1] === v[1] && x.ver[2] > 0).sort((a, b) => cmpVer(a.ver, b.ver))[0];
+  if (lineOnly && inLine) {
+    const ln = v[0] + '.' + v[1];
+    return { status: 'unknown', upgradeTo: inLine.name, line: 'The customer named the ' + ln + ' line, not a release. On that line the fix is in ' + inLine.name + ': from ' + inLine.name + ' the workaround isn\'t needed; on earlier ' + ln + '.x releases it still applies. Ask which ' + ln + '.x release they run.', reply: 'On the ' + ln + ' line the fix is in ' + inLine.name + '. If you run ' + inLine.name + ' or later, the workaround isn\'t needed; on an earlier ' + ln + '.x release it still applies until you upgrade. Which ' + ln + '.x release are you on?' };
+  }
   const same = vers.filter((x) => x.ver[0] === v[0] && x.ver[1] === v[1]).sort((a, b) => cmpVer(a.ver, b.ver));
   const later = vers.filter((x) => cmpVer(x.ver, v) > 0).sort((a, b) => cmpVer(a.ver, b.ver));
   // the customer's own release line got the fix: compare within the line. Otherwise the release has the fix only when
@@ -160,7 +169,12 @@ export function forCustomer(f, cv) {
     const next = later[0];
     return { status: 'unknown', upgradeTo: next ? next.name : null, line: 'Jira lists the fix in ' + olderFeature.name + ', a feature release before ' + cv.label + ', and again in ' + (next ? next.name : 'a later line') + ', so it doesn\'t say whether ' + cv.label + ' has it. Check the release notes before dropping the workaround.', reply: 'Jira lists the fix in ' + olderFeature.name + (next ? ' and ' + next.name : '') + '. If you still see the problem on ' + cv.label + ', the workaround in the article still applies' + (next ? ', and ' + next.name + ' or later fixes it' : '') + '.' };
   }
-  if (has) { const from = same[0] || [...vers].sort((a, b) => cmpVer(b.ver, a.ver))[0]; return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so the workaround isn\'t needed.' }; }
+  if (has) {
+    const from = same[0] || [...vers].sort((a, b) => cmpVer(b.ver, a.ver))[0];
+    // a bug that leaves bad data behind (a table out of sync, corrupt index): the upgrade stops it, it doesn't repair what it already did
+    if (STATE_BUG.test(st.summary || '')) return { status: 'has-fix', upgradeTo: null, stateBug: true, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so it shouldn\'t happen again; data the bug already changed may still need the repair steps in the article.' };
+    return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so the workaround isn\'t needed.' };
+  }
   const to = same.find((x) => cmpVer(x.ver, v) > 0) || later[0];
   // the fix went only to newer lines: say plainly that no release of the customer's line will get it
   if (!same.length && to) return { status: 'needs-upgrade', upgradeTo: to.name, line: 'You run ' + cv.label + '. No ' + v[0] + '.' + v[1] + '.x release has the fix, so the workaround still applies until you upgrade; ' + to.name + ' or later fixes it.' };
