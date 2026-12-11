@@ -59,7 +59,7 @@ async function readArticle(a, asApp) {
   }
   const live = await getHtml(a.url);
   const t = /<title>([^<]+)<\/title>/i.exec(live.text);
-  return { title: deEnt(deEnt(t ? t[1] : a.url)).replace(/\s*\|.*$/, '').trim(), url: live.url, storage: supportArticleHtml(live.text), sourceSpace: /\/[^/]*cloud[^/]*\//i.test(new URL(live.url).pathname) ? 'CLOUDKB' : 'SUPPORTKB', editable: false };
+  return { title: deEnt(deEnt(t ? t[1] : a.url)).replace(/\s*\|.*$/, '').trim(), url: live.url, storage: supportArticleHtml(live.text), sourceSpace: /cloud/i.test(new URL(live.url).pathname.split('/')[1] || '') ? 'CLOUDKB' : 'SUPPORTKB', editable: false };
 }
 
 const finding = (row) => {

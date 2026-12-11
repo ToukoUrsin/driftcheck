@@ -167,7 +167,7 @@ async function checkKbLive(input) {
   } else {
     const live = await getHtml(src.url);
     const t = /<title>([^<]+)<\/title>/i.exec(live.text);
-    page = { title: (t ? t[1] : src.url).replace(/\s*\|.*$/, '').trim(), url: live.url, space: /\/[^/]*cloud[^/]*\//i.test(new URL(live.url).pathname) ? 'CLOUDKB' : 'SUPPORTKB', storage: articleHtml(live.text) };
+    page = { title: (t ? t[1] : src.url).replace(/\s*\|.*$/, '').trim(), url: live.url, space: /cloud/i.test(new URL(live.url).pathname.split('/')[1] || '') ? 'CLOUDKB' : 'SUPPORTKB', storage: articleHtml(live.text) };
   }
   const { findings, agree, tickets, units } = await checkKb({ storage: page.storage, title: page.title, space: page.space, projects: PUBLIC_PROJECTS, getTickets: publicTickets });
   const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
