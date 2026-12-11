@@ -59,7 +59,7 @@ async function readArticle(a, asApp) {
   }
   const live = await getHtml(a.url);
   const t = /<title>([^<]+)<\/title>/i.exec(live.text);
-  return { title: deEnt(deEnt(t ? t[1] : a.url)).replace(/\s*\|.*$/, '').trim(), url: live.url, storage: supportArticleHtml(live.text), sourceSpace: /cloud/i.test(new URL(live.url).pathname.split('/')[1] || '') ? 'CLOUDKB' : 'SUPPORTKB', editable: false };
+  return { title: deEnt(deEnt(t ? t[1] : a.url)).replace(/\s*\|.*$/, '').trim(), url: live.url || a.url, storage: supportArticleHtml(live.text), sourceSpace: /cloud/i.test(new URL(live.url || a.url).pathname.split('/')[1] || '') ? 'CLOUDKB' : 'SUPPORTKB', editable: false };
 }
 
 const finding = (row) => {
@@ -99,9 +99,9 @@ export async function checkRequest(issueKey, opts = {}) {
         if (g) { g.quotes.push(s.quote); g.ids.push(s.id); g.id = g.ids.join('|'); } else gs.push({ ...s, quotes: [s.quote], ids: [s.id] });
         return gs;
       }, []);
-      articles.push({ source: a.source, url: art.url, title: art.title, pageId: art.pageId || null, version: art.version || null, editable: art.editable, linkedIn: where ? { author: where.author, public: where.public, created: where.created } : { author: 'request', public: true }, stale, checked: rows.filter((r) => r.result.verdict === 'agree').length });
+      articles.push({ source: a.source, link: a.url, url: art.url || a.url, title: art.title, pageId: art.pageId || null, version: art.version || null, editable: art.editable, linkedIn: where ? { author: where.author, public: where.public, created: where.created } : { author: 'request', public: true }, stale, checked: rows.filter((r) => r.result.verdict === 'agree').length });
     } catch (e) {
-      articles.push({ source: a.source, url: a.url, title: a.url, error: String(e.message || e).slice(0, 160), stale: [], checked: 0 });
+      articles.push({ source: a.source, link: a.url, url: a.url, title: a.url, error: String(e.message || e).slice(0, 160), stale: [], checked: 0 });
     }
   }
   return { key: req.key, summary: req.summary, customerVersion: cv, versionFrom: opts.version ? 'you' : cv ? 'request' : null, articles, stale: articles.reduce((n, a) => n + a.stale.reduce((k, s) => k + s.ids.length, 0), 0), checkedAt: new Date().toISOString() };
