@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Driftcheck: support articles that Jira contradicts, caught before your customer reads them</title>
-<meta name="description" content="Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and the customer's release, writes the reply and fixes the article. On Atlassian's own support KB: 191 of 1,907 articles that cite a Jira work item say something Jira contradicts.">
+<title>Driftcheck: support articles that lag behind Jira, caught before your customer reads them</title>
+<meta name="description" content="Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and the customer's release, writes the reply and fixes the article. On Atlassian's own support KB: 191 of 1,907 articles that cite a Jira work item lag behind Jira.">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -31,7 +31,7 @@
     <p class="lede">Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and against the release this customer runs, writes the reply, and fixes the article for everyone in one click.</p>
     <ul class="stats" aria-label="Results on Atlassian's public support knowledge base">
       <li><b>1,907</b> support.atlassian.com articles that cite a Jira work item, read</li>
-      <li><b>191</b> of them still say something Jira contradicts (211 lines, each confirmed blind)</li>
+      <li><b>191</b> of them lag behind Jira (211 lines, each confirmed blind)</li>
       <li><b>33 of 35</b> Driftcheck flags right in a blind test; one frontier-model call per sentence: 57 of 75</li>
     </ul>
     <p class="cta"><a class="btn" href="#try">Check an article for a customer</a><a class="link" href="/support">See all 191</a></p>
@@ -64,7 +64,7 @@
 </section>
 
 <section id="support" class="wall-teaser">
-  <h2>191 support.atlassian.com articles say something Jira contradicts</h2>
+  <h2>191 support.atlassian.com articles lag behind Jira</h2>
   <p class="measure">On 10 Dec 2026 Driftcheck read all 1,907 articles on support.atlassian.com that cite a work item on jira.atlassian.com (3,068 sentences that cite or point back at a key) and flagged 242 lines. Fresh Claude Opus agents graded every flag blind, with the sentence, the article and the ticket in front of them and a rule written before: 211 confirmed stale, 30 not, 1 unsure. 154 call a fixed bug open, 53 point to work Atlassian closed with no fix, 4 name the wrong fix version. The oldest still calls FE-195 a known issue; Fisheye fixed it in 1.4.3, in February 2008.</p>
   <p><a class="btn" href="/support">See all 191, linked to the article and the work item</a></p>
 </section>
