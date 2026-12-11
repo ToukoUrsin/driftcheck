@@ -103,3 +103,13 @@ test('long article titles are not quoted in the reply', () => {
   assert.match(replyText({ title: 'Jira/Service Managements notifications are piling up in the mail queue due to the bug JRASERVER-62072', f, cv: customerVersion('Jira 9.12.3') }), /^An update to the article we sent you/);
   assert.match(replyText({ title: 'Mail queue stuck', f, cv: null }), /"Mail queue stuck"/);
 });
+
+test('a Data Center customer and a Cloud work item: no fix claim, a platform warning', () => {
+  const cl = { kind: 'says-open-but-fixed', key: 'JRACLOUD-80945', jira: 'fixed', ticket: { state: 'fixed', resolution: 'Fixed', resolved: '2024-01-02', fixVersions: [] } };
+  const r = forCustomer(cl, customerVersion('Jira 9.4.12'));
+  assert.equal(r.status, 'unknown');
+  assert.match(r.line, /Cloud work item/);
+  assert.match(r.reply, /tracks the problem on Cloud/);
+  assert.doesNotMatch(r.reply, /Look for/);
+  assert.equal(forCustomer(cl, null).status, 'check-rollout');
+});
