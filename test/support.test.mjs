@@ -88,3 +88,18 @@ test('Cloud and no-release replies speak to the customer, not the agent', () => 
   const it = { kind: 'says-open-but-fixed', key: 'ITS-1', jira: 'resolved', says: 'until ITS-1 is resolved', ticket: { resolution: 'Done', resolved: '2026-12-01', fixVersions: [] } };
   assert.doesNotMatch(replyText({ title: 'VPN', f: it, cv: null }), /this user/);
 });
+
+test('a fix in an older feature release and again on a newer line: say Jira does not settle it', () => {
+  const vv = (n) => ({ name: n, ver: parseVer(n) });
+  const f = { kind: 'says-open-but-fixed', key: 'JRASERVER-76117', jira: 'fixed', says: 'known issue', ticket: { resolution: 'Fixed', resolved: '2024-01-01', fixVersions: ['9.4.25', '9.12.12', '9.13.0', '9.17.2', '10.0.0'].map(vv) } };
+  const r = forCustomer(f, customerVersion('Jira 9.15.2'));
+  assert.equal(r.status, 'unknown');
+  assert.match(r.line, /9\.13\.0/); assert.match(r.line, /9\.17\.2/);
+  assert.equal(forCustomer(f, customerVersion('Jira 9.12.12')).status, 'has-fix');
+  assert.equal(forCustomer(f, customerVersion('Jira 9.17.1')).status, 'needs-upgrade');
+});
+test('long article titles are not quoted in the reply', () => {
+  const f = { kind: 'says-open-but-fixed', key: 'JRASERVER-62072', jira: 'fixed in 9.11.0', says: 'has not been fixed yet', ticket: { resolution: 'Fixed', resolved: '2023-08-30', fixVersions: [{ name: '9.11.0', ver: [9, 11, 0] }] } };
+  assert.match(replyText({ title: 'Jira/Service Managements notifications are piling up in the mail queue due to the bug JRASERVER-62072', f, cv: customerVersion('Jira 9.12.3') }), /^An update to the article we sent you/);
+  assert.match(replyText({ title: 'Mail queue stuck', f, cv: null }), /"Mail queue stuck"/);
+});

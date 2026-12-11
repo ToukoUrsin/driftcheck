@@ -144,6 +144,12 @@ export function forCustomer(f, cv) {
   // every line that got it is older (the fix carried forward); a fix on a newer line means this line never got it.
   const lineOf = (x) => [x.ver[0], x.ver[1], 0];
   const has = same.length ? cmpVer(v, same[0].ver) >= 0 : vers.every((x) => cmpVer(lineOf(x), [v[0], v[1], 0]) < 0);
+  // a fix in an older feature release (x.y.0) and again on a newer line: Jira doesn't say whether the releases in between carry it
+  const olderFeature = !has && !same.length ? vers.filter((x) => cmpVer(lineOf(x), [v[0], v[1], 0]) < 0 && !x.ver[2]).sort((a, b) => cmpVer(b.ver, a.ver))[0] : null;
+  if (olderFeature) {
+    const next = later[0];
+    return { status: 'unknown', upgradeTo: next ? next.name : null, line: 'Jira lists the fix in ' + olderFeature.name + ', a feature release before ' + cv.label + ', and again in ' + (next ? next.name : 'a later line') + ', so it doesn\'t say whether ' + cv.label + ' has it. Check the release notes before dropping the workaround.', reply: 'Jira lists the fix in ' + olderFeature.name + (next ? ' and ' + next.name : '') + '. If you still see the problem on ' + cv.label + ', the workaround in the article still applies' + (next ? ', and ' + next.name + ' or later fixes it' : '') + '.' };
+  }
   if (has) { const from = same[0] || [...vers].sort((a, b) => cmpVer(b.ver, a.ver))[0]; return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so the workaround isn\'t needed.' }; }
   const to = same.find((x) => cmpVer(x.ver, v) > 0) || later[0];
   // the fix went only to newer lines: say plainly that no release of the customer's line will get it
@@ -164,7 +170,9 @@ const NOFIX_TAIL = { 'wont-fix': ' The workaround in the article is the long-ter
 /** The reply an agent can send the customer about one stale line in an article they were sent. */
 export function replyText({ title, f, cv }) {
   const fc = forCustomer(f, cv);
-  const art = title ? '"' + String(title).replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d') + '"' : 'the article we linked';
+  // a long title quoted in full reads machine-made: name it only when short
+  const t0 = String(title || '').replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d');
+  const art = t0 && t0.length <= 60 ? '"' + t0 + '"' : 'the article we sent you';
   const listed = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i.test(f.says || '') && String(f.says).split(/\s+/).length <= 5;
   const said = f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : listed ? 'lists ' + f.key + ' under \u201c' + String(f.says).trim() + '\u201d' : 'describes ' + f.key + ' as still open';
   const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.line : 'Jira shows it ' + f.jira + '.';

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { extractClaims, versionFromTitle } from '../core/extract.js';
 import { normIssue, check, vnorm } from '../core/compare.js';
 import { checkKb, PUBLIC_PROJECTS } from '../core/kbcheck.js';
-import { fixedInNote } from '../core/kb.js';
+import { fixedInNote, parseVer } from '../core/kb.js';
 import { customerVersion, forCustomer, replyText, releaseFor } from '../core/support.js';
 const NOT_FOUND = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Driftcheck</title><link rel="stylesheet" href="/style.css"><main style="padding:4rem 1.5rem;max-width:40rem;margin:auto"><h1>Nothing at this address</h1><p><a href="/">Driftcheck home</a> · <a href="/#try">check an Atlassian article</a> · <a href="/wall">the wall</a></p></main>';
 
@@ -182,7 +182,11 @@ async function checkKbLive(input, customer) {
       .reduce((gs, x) => { const g = gs.find((y) => y.key === x.key); if (g) (g.also = g.also || []).push({ says: x.says, sentence: x.sentence, before: x.before, heading: x.heading }); else gs.push(x); return gs; }, []),
     agree: agree.map(({ unit, key, why, versions }) => ({ key, sentence: unit.sentence, why, versions: versions || null, ticket: tk(key) })),
     // every cited work item, with what Driftcheck made of it, so none goes unaccounted for
-    items: [...new Set(units.flatMap((u) => u.keys))].map((k) => ({ ...tk(k), verdict: findings.some(({ f }) => f.key === k) ? 'contradicted' : agree.some((a) => a.key === k) ? (agree.find((a) => a.key === k).why === 'open' ? 'agrees' : 'not-counted') : /^(fixed|done|resolved)$/i.test(tickets[k]?.fields?.resolution?.name || '') ? 'resolved-unread' : 'no-claim' })),
+    items: [...new Set(units.flatMap((u) => u.keys))].map((k) => ({ ...tk(k), verdict: findings.some(({ f }) => f.key === k) ? 'contradicted' : agree.some((a) => a.key === k) ? (agree.find((a) => a.key === k).why === 'open' ? 'agrees' : 'not-counted') : /^(fixed|done|resolved)$/i.test(tickets[k]?.fields?.resolution?.name || '') ? 'resolved-unread' : 'no-claim' }))
+      // a fixed bug the article doesn't contradict still matters to this customer: is their release past the fix?
+      .map((t) => { const raw = tickets[t.key]; if (!cv || t.verdict === 'contradicted' || !raw || !/^(fixed|done)$/i.test(raw.fields?.resolution?.name || '')) return t;
+        const c = forCustomer({ kind: 'says-open-but-fixed', key: t.key, ticket: { resolution: t.resolution, resolved: t.resolved, fixVersions: (t.fixVersions || []).map((n) => ({ name: n, ver: parseVer(n) })) } }, cv);
+        return c.status === 'check-rollout' ? t : { ...t, customer: { ...c, release: releaseFor({ key: t.key }, cv)?.label || null } }; }),
   };
 }
 

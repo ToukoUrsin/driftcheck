@@ -94,6 +94,9 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
         el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds to the article: '), f.note),
         f.reply ? el('div', { class: 'replybox' }, el('b', {}, 'The reply the app writes for ' + (j.customerVersion ? 'this customer' : 'the customer') + ': '), el('span', { class: 'reply-text' }, f.reply), copyBtn(f.reply)) : null);
     })));
+    const forC = (j.items || []).filter((t) => t.customer);
+    if (j.customerVersion && forC.length) kids.push(el('div', { class: 'custitems' }, el('p', {}, el('b', {}, (j.findings.length ? 'Other fixed bugs it cites, for ' : 'Fixed bugs it cites, for ') + j.customerVersion + ':')),
+      el('ul', {}, forC.map((t) => el('li', { class: 'cust cust-' + t.customer.status }, el('a', { class: 'key', href: t.url }, t.key), ' ', el('b', {}, ({ 'has-fix': 'Already fixed', 'needs-upgrade': 'Still affected', unknown: 'Check the release' })[t.customer.status] + ': '), t.customer.line)))));
     if (j.items && j.items.length > 1) kids.push(el('details', { class: 'items' }, el('summary', {}, 'All ' + j.items.length + ' cited work items'), el('ul', {}, j.items.map((t) => el('li', {}, el('a', { class: 'key', href: t.url }, t.key), ' ' + (t.status ? t.status + (t.resolution ? ' · ' + t.resolution : '') + (t.fixVersions && t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : '') : 'not readable on Jira') + ' · ', el('span', { class: 'v-' + t.verdict }, { contradicted: 'the article contradicts Jira (above)', agrees: 'still open on Jira: the article is right', 'not-counted': 'reads as open, not counted (see above)', 'resolved-unread': 'fixed on Jira; no line read as calling it open', 'no-claim': 'cited without saying it is open or fixed: nothing to check' }[t.verdict]))))));
     out.replaceChildren(...kids.filter(Boolean));
     // on a phone the result lands below the fold: bring it into view
