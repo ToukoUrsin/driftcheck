@@ -7,7 +7,7 @@ import { importArticles } from './lib/kbservice.js';
 import { SAMPLE_ARTICLES, ARTICLE_SETS } from './lib/articles.js';
 import kvs from '@forge/kvs';
 import { checkRequest, addComment, MARK } from './lib/support.js';
-import { seedSupport } from './lib/seedsupport.js';
+import { seedSupport, seedKnownError } from './lib/seedsupport.js';
 import { articleLinks, adfText } from '../core/support.js';
 
 const resolver = new Resolver();
@@ -95,6 +95,9 @@ resolver.define('fixRequestArticle', async ({ payload, context }) => {
     const key = payload?.issueKey || context.extension?.issue?.key;
     return await fixClaim(payload.pageId, payload.claimId, payload.version, payload.mode, 'found on request ' + key);
   } catch (e) { return errOut(e); }
+});
+resolver.define('seedKnownError', async ({ payload }) => {
+  try { return await seedKnownError({ projectKey: payload.projectKey, spaceKey: payload.spaceKey }); } catch (e) { return errOut(e); }
 });
 resolver.define('seedSupport', async ({ payload, context }) => {
   try { return await seedSupport({ projectKey: payload.projectKey, spaceKey: payload.spaceKey, accountId: context.accountId }); } catch (e) { return errOut(e); }

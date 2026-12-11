@@ -104,7 +104,13 @@ export async function checkPage(pageId, opts = {}) {
     issue: c.result.key ? pick(issues[c.result.key]) : c.keys[0] && issues[c.keys[0]] ? pick(issues[c.keys[0]]) : null,
   }));
   // bug-state sentences ("known bug", "being tracked in", "vote for") vs the work item, public or on this site
-  try { rows.push(...(await kbRows({ title: page.title, spaceKey: opts.spaceKey }, storage, keys, base))); } catch (e) { /* public Jira unreachable: header checks still stand */ }
+  try {
+    const kb = await kbRows({ title: page.title, spaceKey: opts.spaceKey }, storage, keys, base);
+    // one line read by both checkers ("Until ITS-7 is resolved, ...") is one finding: keep the bug-state row, which can note or rewrite it
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    for (let i = rows.length - 1; i >= 0; i--) { const r = rows[i]; if (r.source === 'prose' && kb.some((k) => k.keys[0] === r.keys[0] && (norm(r.context).startsWith(norm(k.context).slice(0, 40)) || norm(k.context).startsWith(norm(r.context).slice(0, 40))))) rows.splice(i, 1); }
+    rows.push(...kb);
+  } catch (e) { /* public Jira unreachable: header checks still stand */ }
   const summary = {
     disagree: rows.filter((r) => r.result.verdict === 'disagree').length,
     serious: rows.filter((r) => r.result.verdict === 'disagree' && r.result.severity === 3).length,

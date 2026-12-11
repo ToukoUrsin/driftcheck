@@ -102,14 +102,14 @@ const shownVers = (names) => (names || []).map((n) => ({ name: n, ver: parseVer(
 /**
  * What a stale bug-state finding means for a customer on version cv.
  * finding: { kind, key, jira, ticket: { state, resolution, resolved, fixVersions: [{name, ver}] } } (core/kb.js judgeKb output)
- * Returns { status: 'has-fix' | 'needs-upgrade' | 'no-fix-coming' | 'unknown', upgradeTo, line }.
+ * Returns { status: 'has-fix' | 'needs-upgrade' | 'no-fix-coming' | 'check-rollout' | 'unknown', upgradeTo, line }.
  */
 export function forCustomer(f, cv) {
   const st = f.ticket || {};
   if (f.kind === 'says-tracked-but-closed-unfixed') return { status: 'no-fix-coming', upgradeTo: null, line: (/^(JRA|JSW|JSD|CONF|BSERV|BAM|CWD|FE|CRUC|BCLOUD)/.test(f.key) ? 'Atlassian' : 'Jira shows that the team') + ' closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming under it.' };
   const vers = (st.fixVersions || []).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
   // internal work items (an IT problem record) carry no release: the fix is rolled out, not installed by the customer
-  if (!vers.length) return { status: 'unknown', upgradeTo: null, line: 'Jira names no release for the fix, so check that it has reached this user before dropping the workaround.' };
+  if (!vers.length) return { status: 'check-rollout', upgradeTo: null, line: 'Jira names no release for the fix, so check that it has reached this user before dropping the workaround.' };
   const asked = cv;
   cv = releaseFor(f, cv);
   // Jira Agile add-on releases (JSWSERVER fixed in 6.x and earlier) are not Jira releases
@@ -147,7 +147,7 @@ export function replyText({ title, f, cv }) {
   return 'An update to ' + art + ': it ' + said + ', but ' + jira + tail;
 }
 
-const STATUS_WORDS = { 'has-fix': 'Already fixed for this customer', 'needs-upgrade': 'Still affected', 'unknown': '' };
+const STATUS_WORDS = { 'has-fix': 'Already fixed for this customer', 'needs-upgrade': 'Still affected', 'check-rollout': 'Resolved, no release named', 'unknown': '' };
 /** Short internal note for the request when a reply linked an article with a stale line. */
 export function internalNote({ title, url, f, cv, sentence }) {
   const fc = forCustomer(f, cv);

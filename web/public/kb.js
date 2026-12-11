@@ -89,7 +89,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
         ...(f.also || []).map((a) => el('p', { class: 'says' }, el('span', { class: 'lead' }, 'And later: '), '“', ...said(clip(a.sentence, 220, f.key)), '”', a.heading ? el('span', { class: 'lead' }, ' · under “' + a.heading + '”') : null)),
         el('p', { class: 'jira' }, 'Jira: ', el('a', { class: 'key', href: f.ticket.url }, f.key), el('span', {}, f.ticket.summary || ''), el('span', { class: 'st' }, f.jira)),
         el('p', { class: 'why' }, f.why + ' ' + (f.applies || '')),
-        f.customer ? el('p', { class: 'cust cust-' + f.customer.status }, el('b', {}, ({ 'has-fix': 'Already fixed', 'needs-upgrade': 'Still affected', 'no-fix-coming': 'No fix coming', unknown: 'Check the release' })[f.customer.status] + ' · ' + (f.customer.release || j.customerVersion) + ': '), f.customer.line) : null,
+        f.customer ? el('p', { class: 'cust cust-' + f.customer.status }, el('b', {}, ({ 'has-fix': 'Already fixed', 'needs-upgrade': 'Still affected', 'no-fix-coming': 'No fix coming', 'check-rollout': 'Resolved, no release named', unknown: 'Check the release' })[f.customer.status] + ' · ' + (f.customer.release || j.customerVersion) + ': '), f.customer.line) : null,
         el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds to the article: '), f.note),
         f.reply ? el('div', { class: 'replybox' }, el('b', {}, 'The reply the app writes for ' + (j.customerVersion ? 'this customer' : 'the customer') + ': '), el('span', { class: 'reply-text' }, f.reply), copyBtn(f.reply)) : null);
     })));

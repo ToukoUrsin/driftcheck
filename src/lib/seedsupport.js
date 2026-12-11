@@ -57,3 +57,53 @@ export async function seedSupport({ projectKey, spaceKey }) {
   made.push({ key: b, customer: 'Jira 9.12.3', expect: 'has the fix: workaround not needed, look for another cause' });
   return { requests: made, article: { pageId: pg.pageId, title: pg.title, url: link }, requestType: rt.name, base: sr.baseUrl };
 }
+
+
+// "IT known-error demo": the same check for an internal IT team. A synthetic problem record, a known-error page laid out like
+// Atlassian's ITSM known errors template (problem ticket, status, workaround while the error is active, solutions in progress),
+// the problem resolved, and an employee's incident whose agent reply links the page.
+export async function seedKnownError({ projectKey, spaceKey }) {
+  if (!projectKey || !spaceKey) throw new Error('Pick a service project and a Confluence space.');
+  const sds = (await j(await jira(route`/rest/servicedeskapi/servicedesk?limit=100`), 'service projects')).values || [];
+  const sd = sds.find((s) => s.projectKey === projectKey);
+  if (!sd) throw new Error(projectKey + ' is not a service project (Jira Service Management).');
+  const proj = await j(await jira(route`/rest/api/3/project/${projectKey}`), 'project');
+  const ptype = (proj.issueTypes || []).find((t) => /problem/i.test(t.name) && !t.subtask);
+  if (!ptype) throw new Error(projectKey + ' has no Problem work type. Pick an IT service project (the IT service management template has one).');
+  const sr = await j(await jira(route`/rest/api/3/serverInfo`), 'serverInfo');
+  const prb = await j(await jira(route`/rest/api/3/issue`, 'POST', { fields: { project: { key: projectKey }, issuetype: { id: ptype.id }, summary: '[Driftcheck demo] VPN drops every 30 minutes on macOS 15.2',
+    description: ADF([['Demo problem record made by Driftcheck (synthetic).'], ['Since macOS 15.2, the VPN client 5.1 disconnects Mac laptops every 30 minutes when Wi-Fi power saving is on. Permanent fix: roll out VPN client 5.2.']]) } }), 'create problem');
+  const key = prb.key, href = sr.baseUrl + '/browse/' + key;
+  const conf = (path, method = 'GET', body) => api.asUser().requestConfluence(path, { method, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const sp = (await (await conf(route`/wiki/api/v2/spaces?keys=${spaceKey}`)).json()).results?.[0];
+  if (!sp) throw new Error('Confluence space ' + spaceKey + ' not found.');
+  const a = '<a href="' + href + '">' + key + '</a>';
+  const body = '<ac:structured-macro ac:name="info" ac:schema-version="1"><ac:rich-text-body><p>Demo page made by Driftcheck (synthetic). Laid out like Atlassian\'s ITSM known errors template.</p></ac:rich-text-body></ac:structured-macro>' +
+    '<h2>Known error</h2><table><tbody><tr><th>Problem ticket</th><td>' + a + '</td></tr><tr><th>Status</th><td>Known error</td></tr><tr><th>Services affected</th><td>Corporate VPN (Mac laptops)</td></tr></tbody></table>' +
+    '<h2>Summary</h2><p>Since the macOS 15.2 update, the VPN client disconnects Mac laptops every 30 minutes.</p>' +
+    '<h2>Causes</h2><p>VPN client 5.1 renews its session on a timer that macOS 15.2 pauses when Wi-Fi power saving is on.</p>' +
+    '<h2>Workaround</h2><p>Until ' + a + ' is resolved, ask the user to turn off Wi-Fi power saving (System Settings, Battery, Options) and reconnect. The laptop battery drains faster while it is off.</p>' +
+    '<h2>Solutions in progress</h2><p>A permanent fix is in progress under ' + a + ': rolling out VPN client 5.2 to all Mac laptops.</p>';
+  const title = 'Known error: VPN drops every 30 minutes on macOS 15.2 (Driftcheck demo ' + key + ')';
+  const pr = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId: sp.id, status: 'current', title, body: { representation: 'storage', value: body } });
+  if (!pr.ok) throw new Error('Could not create the known-error page: ' + pr.status + ' ' + (await pr.text()).slice(0, 200));
+  const page = await pr.json();
+  const link = sr.baseUrl + '/wiki/spaces/' + spaceKey + '/pages/' + page.id;
+  // the problem is solved: VPN client 5.2 rolled out. Nobody updates the known-error page.
+  const tr = (await j(await jira(route`/rest/api/3/issue/${key}/transitions?expand=transitions.fields`), 'transitions')).transitions || [];
+  const done = tr.find((t) => t.to?.statusCategory?.key === 'done' && /resolv|done|complete|close/i.test(t.name + ' ' + t.to.name)) || tr.find((t) => t.to?.statusCategory?.key === 'done');
+  let resolved = false;
+  if (done) {
+    const withRes = done.fields?.resolution ? { fields: { resolution: { name: (done.fields.resolution.allowedValues || []).find((v) => /^done$/i.test(v.name))?.name || 'Done' } } } : {};
+    const r = await jira(route`/rest/api/3/issue/${key}/transitions`, 'POST', { transition: { id: done.id }, ...withRes });
+    resolved = r.ok || r.status === 204;
+  }
+  await jira(route`/rest/api/3/issue/${key}/comment`, 'POST', { body: ADF([['VPN client 5.2 is rolled out to all Mac laptops; the session no longer drops (demo).']]) });
+  const rt = await pickRequestType(sd.id);
+  const summary = '[Driftcheck demo] VPN keeps disconnecting on my MacBook';
+  const desc = 'Demo request made by Driftcheck (synthetic employee).\n\nMy VPN drops every half hour since last week. MacBook Pro, macOS 15.2.';
+  const inc = await j(await jira(route`/rest/servicedeskapi/request`, 'POST', { serviceDeskId: sd.id, requestTypeId: rt.id, requestFieldValues: rt.hasDescription ? { summary, description: desc } : { summary } }), 'raise request');
+  if (!rt.hasDescription) await jira(route`/rest/api/3/issue/${inc.issueKey}`, 'PUT', { fields: { description: ADF(desc.split('\n\n').map((p) => [p])) } });
+  await j(await jira(route`/rest/api/3/issue/${inc.issueKey}/comment`, 'POST', { body: ADF([['This is a known error. Please follow the workaround here: ', { text: title, href: link }, '.']]), properties: [{ key: 'sd.public.comment', value: { internal: false } }] }), 'agent reply');
+  return { problem: key, resolved, incident: inc.issueKey, page: { id: page.id, title, url: link }, base: sr.baseUrl };
+}

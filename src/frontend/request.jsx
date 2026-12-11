@@ -6,7 +6,7 @@ import { invoke, showFlag } from '@forge/bridge';
 
 const card = xcss({ borderColor: 'color.border', borderWidth: 'border.width', borderStyle: 'solid', borderRadius: 'border.radius.200', padding: 'space.150', backgroundColor: 'elevation.surface' });
 const quote = xcss({ borderLeftWidth: 'border.width.outline', borderLeftStyle: 'solid', borderLeftColor: 'color.border.danger', paddingLeft: 'space.100' });
-const CUST = { 'needs-upgrade': ['removed', 'Still affected'], 'has-fix': ['success', 'Already has the fix'], 'no-fix-coming': ['moved', 'No fix coming'], unknown: ['default', 'Release not stated'] };
+const CUST = { 'needs-upgrade': ['removed', 'Still affected'], 'has-fix': ['success', 'Already has the fix'], 'no-fix-coming': ['moved', 'No fix coming'], 'check-rollout': ['inprogress', 'Resolved: check the rollout'], unknown: ['default', 'Release not stated'] };
 const SRC = { site: 'Your KB', 'atlassian-confluence': 'Atlassian KB', 'atlassian-support': 'Atlassian KB' };
 
 function StaleLine({ issueKey, article, s, onDone }) {

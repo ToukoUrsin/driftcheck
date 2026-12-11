@@ -33,6 +33,9 @@ const App = () => {
   const [supSpace, setSupSpace] = useState(null);
   const [sup, setSup] = useState(null);
   const [supBusy, setSupBusy] = useState(false);
+  const [ke, setKe] = useState(null);
+  const [keBusy, setKeBusy] = useState(false);
+  const runKnownError = async () => { setKeBusy(true); setKe(null); try { setKe(await invoke('seedKnownError', { projectKey: supProj.value, spaceKey: supSpace.value })); } catch (e) { setKe({ error: errText(e) }); } setKeBusy(false); };
   const runSupport = async () => { setSupBusy(true); setSup(null); try { setSup(await invoke('seedSupport', { projectKey: supProj.value, spaceKey: supSpace.value })); } catch (e) { setSup({ error: errText(e) }); } setSupBusy(false); };
   useEffect(() => { invoke('pickers').then(setPick); invoke('recentlyResolved').then(setResolved); }, []);
   const runImport = async () => {
@@ -125,7 +128,7 @@ const App = () => {
       <Stack space="space.300">
         <Stack space="space.100">
           <Heading size="large">Driftcheck</Heading>
-          <Text>Support agents send customers KB articles that say "this is a known bug, no fix yet" long after Jira shipped the fix. Driftcheck checks every article linked on a request against Jira, for the release that customer runs, drafts the correction, and fixes the article for everyone. It also checks what any Confluence page says about Jira work: "DONE", "ships in 2.4", "owner", "due 12 Dec".</Text>
+          <Text>Support agents send customers KB articles that say "this is a known bug, no fix yet" long after Jira shipped the fix. Driftcheck checks every article linked on a request against Jira, for the release that customer runs, drafts the correction, and fixes the article for everyone. IT desks get the same check for known-error pages that still call a resolved problem open. It also checks what any Confluence page says about Jira work: "DONE", "ships in 2.4", "owner", "due 12 Dec".</Text>
         </Stack>
         <Box xcss={panel}>
           <Stack space="space.150">
@@ -135,8 +138,17 @@ const App = () => {
               <Box xcss={xcss({ width: '260px' })}><Label labelFor="sdp">Service project</Label><Select inputId="sdp" options={sdOpts} value={supProj} onChange={setSupProj} isLoading={!pick} placeholder="Service project" /></Box>
               <Box xcss={xcss({ width: '260px' })}><Label labelFor="sds">Confluence space for the article</Label><Select inputId="sds" options={spaceOpts} value={supSpace} onChange={setSupSpace} isLoading={!pick} placeholder="Space" /></Box>
               <LoadingButton appearance="primary" isDisabled={!supProj || !supSpace} isLoading={supBusy} onClick={runSupport}>Create support demo</LoadingButton>
+              <LoadingButton isDisabled={!supProj || !supSpace} isLoading={keBusy} onClick={runKnownError}>IT known-error demo</LoadingButton>
             </Inline>
             {pick && !sdOpts.length ? <Text size="small" color="color.text.subtlest">No service project on this site: add a Jira Service Management project (the free plan works), or use the Confluence demos below.</Text> : null}
+            <Text size="small" color="color.text.subtle">IT known-error demo: for an internal IT desk. Makes a synthetic problem record, a known-error page laid out like Atlassian's ITSM known errors template ("Until the problem is resolved, use this workaround"), resolves the problem the way a team does when the fix is rolled out, and raises an employee's incident whose reply links the page. Pick an IT service project with a Problem work type.</Text>
+            {ke?.error ? <SectionMessage appearance="error" title="Couldn't create the IT known-error demo"><Text>{ke.error}</Text></SectionMessage> : null}
+            {ke && !ke.error ? (
+              <SectionMessage appearance="success" title="IT known-error demo ready">
+                <Text><Link href={ke.base + '/browse/' + ke.incident} openNewTab>{ke.incident}</Link>{' · an employee\'s incident; its reply links the known-error page · expect: the page still calls '}<Link href={ke.base + '/browse/' + ke.problem} openNewTab>{ke.problem}</Link>{ke.resolved ? ' open, Jira shows it resolved' : ' open (resolve ' + ke.problem + ' to see the flag)'}</Text>
+                <Text size="small">{'Page: '}<Link href={ke.page.url} openNewTab>{ke.page.title}</Link></Text>
+              </SectionMessage>
+            ) : null}
             {sup?.error ? <SectionMessage appearance="error" title="Couldn't create the support demo"><Text>{sup.error}</Text></SectionMessage> : null}
             {sup && !sup.error ? (
               <SectionMessage appearance="success" title="Support demo ready">
