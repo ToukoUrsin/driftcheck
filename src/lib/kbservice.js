@@ -94,13 +94,19 @@ export async function kbRows(page, storage, siteKeys, base, opts = {}) {
  * rewritten safely) for each row, one after another, on one storage string. */
 export function applyNotes(storage, rows, mode = 'note') {
   let s = storage;
-  const applied = [], missed = [];
-  for (const r of rows) {
+  const applied = [], missed = [], covered = [], notedKeys = new Set();
+  // the line that holds the stale words goes first, so the note sits under the sentence it strikes, not under a list bullet
+  const holds = (r) => { const cue = String(r.result?.says || '').toLowerCase(); return !!cue && String(r.context || '').toLowerCase().includes(cue); };
+  const order = [...rows].sort((a, b) => Number(holds(b)) - Number(holds(a)));
+  for (const r of order) {
     const w = mode === 'rewrite' ? rewriteLine(s, r) : null;
-    if (w) { s = w; applied.push({ ...r, how: 'rewrote' }); continue; }
-    const n = addNote(s, r); if (n) { s = n; applied.push({ ...r, how: 'noted' }); } else missed.push(r);
+    if (w) { s = w; applied.push({ ...r, how: 'rewrote' }); notedKeys.add(r.keys[0]); continue; }
+    // a second stale line about the same bug gets its own note only when it is struck (the note explains the strike); a line that
+    // only lists the bug (a link title, a bullet) is covered by the note already on the page
+    if (notedKeys.has(r.keys[0]) && !strikeSentence(s, r)) { covered.push(r); continue; }
+    const n = addNote(s, r); if (n) { s = n; applied.push({ ...r, how: 'noted' }); notedKeys.add(r.keys[0]); } else missed.push(r);
   }
-  return { storage: s, applied, missed };
+  return { storage: s, applied, missed, covered };
 }
 
 /** The stale line rewritten to what Jira says now (plain text), or null for kinds with no safe rewrite. */
@@ -180,6 +186,21 @@ export function noteSummary(rows) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** Strike through the stale sentence (when it holds the stale words and can be wrapped without breaking the page); the note under
+ *  it says what Jira shows now, so the article no longer contradicts itself. Null when it can't be struck safely. */
+export function strikeSentence(storage, row) {
+  const cue = String(row.result?.says || '').toLowerCase();
+  if (!cue || !String(row.context || '').toLowerCase().includes(cue)) return null;
+  const at = findSentence(storage, row.context);
+  if (!at) return null;
+  let { start, end } = at;
+  for (;;) { const m = /^<[^>]+>/.exec(storage.slice(start, end)); if (!m) break; start += m[0].length; }
+  for (;;) { const m = /<[^>]+>$/.exec(storage.slice(start, end)); if (!m) break; end -= m[0].length; }
+  const html = storage.slice(start, end);
+  if (!balanced(html) || /<(s|del|strike)\b/i.test(storage.slice(Math.max(0, start - 12), start)) || /<\/?(p|li|td|tr|table|ul|ol|h\d|ac:)/i.test(html)) return null;
+  return storage.slice(0, start) + '<s>' + html + '</s>' + storage.slice(end);
+}
+
 /** Insert a dated "fixed in" note right after the block that holds the stale sentence. */
 export function addNote(storage, row) {
   const key = row.keys[0];
@@ -202,15 +223,20 @@ export function addNote(storage, row) {
   if (at < 0) return null;
   const close = /<\/(p|li|td)>/g; close.lastIndex = at; const m = close.exec(storage);
   if (!m) return null;
-  const note = row.result.note;
+  let note = row.result.note;
+  // the stale sentence is struck through (it stays readable, and in page history) when it can be wrapped safely; the note
+  // sits after its block, so the strike's positions (before the note) stay valid
+  const struck = hit ? strikeSentence(storage, row) : null;
+  const strike = (s) => (struck ? strikeSentence(s, row) || s : s);
+  if (struck) note = note.replace(/^(Update \(Driftcheck[^)]*\): )/, '$1the struck sentence above is out of date. ');
   // the same block already carries a Driftcheck note for this key (two stale lines in one paragraph): one note covers both
   const after = storage.slice(m.index + m[0].length, m.index + m[0].length + 900), before = storage.slice(Math.max(0, m.index - 900), m.index);
-  if ((/^<ac:structured-macro ac:name="info"/.test(after) && /^[\s\S]*?Update \(Driftcheck[^<]*/.exec(after)?.[0].includes(key)) || new RegExp('<em>Update \\(Driftcheck[^<]*' + reEsc(key) + '[^<]*</em>$').test(before)) return storage;
+  if ((/^<ac:structured-macro ac:name="info"/.test(after) && /^[\s\S]*?Update \(Driftcheck[^<]*/.exec(after)?.[0].includes(key)) || new RegExp('<em>Update \\(Driftcheck[^<]*' + reEsc(key) + '[^<]*</em>$').test(before)) return strike(storage);
   if (m[1] === 'p' && !/<(li|td)\b[^>]*>(?:(?!<\/(li|td)>)[\s\S])*$/.test(storage.slice(0, at))) {
     const panel = '<ac:structured-macro ac:name="info" ac:schema-version="1"><ac:rich-text-body><p>' + esc(note) + '</p></ac:rich-text-body></ac:structured-macro>';
-    return storage.slice(0, m.index + m[0].length) + panel + storage.slice(m.index + m[0].length);
+    return strike(storage.slice(0, m.index + m[0].length) + panel + storage.slice(m.index + m[0].length));
   }
-  return storage.slice(0, m.index) + ' <em>' + esc(note) + '</em>' + storage.slice(m.index);
+  return strike(storage.slice(0, m.index) + ' <em>' + esc(note) + '</em>' + storage.slice(m.index));
 }
 
 // ---------- importer: real Atlassian KB articles into a space on this site ----------

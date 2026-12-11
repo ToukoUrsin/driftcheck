@@ -66,7 +66,15 @@ export function releaseFor(f, cv) {
   if (exact) return exact;
   // Jira Agile (JSWSERVER before 7.0) had its own release numbers; Jira Software 7+ shares Jira's
   const bare = all.find((x) => !x.product);
-  return bare || null;
+  if (bare) return bare;
+  // Jira and Jira Service Management Data Center ship together: Jira 8.x.y is JSM 4.x.y, Jira 9.x.y is JSM 5.x.y, from 10.0 the numbers match
+  const JSM = 'Jira Service Management';
+  const pair = prod === JSM ? all.find((x) => x.product === 'Jira' && x.ver) : prod === 'Jira' ? all.find((x) => x.product === JSM && x.ver) : null;
+  if (pair) {
+    const [a, b, c] = pair.ver, to = prod === JSM ? (a === 8 ? 4 : a === 9 ? 5 : a >= 10 ? a : null) : (a === 4 ? 8 : a === 5 ? 9 : a >= 10 ? a : null);
+    if (to != null) { const ver = [to, b, c ?? 0]; const name = ver.slice(0, pair.ver.length).join('.'); return { product: prod, ver, name, label: prod + ' ' + name + ' (ships with ' + pair.label + ')', mapped: true }; }
+  }
+  return null;
 }
 
 const PRODUCTS = [

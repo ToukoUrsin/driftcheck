@@ -32,7 +32,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
       el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · updated ' + fmt(x.lastEdited) : '')),
       el('span', { class: 'w-title' }, el('a', { href: x.liveUrl || x.url }, x.title)),
       el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), '“', ...said(clip((lead + x.sentence).trim(), 220, x.key)), '”'),
-      el('span', { class: 'w-jira' }, 'Jira: ', el('a', { class: 'key', href: x.ticketUrl }, x.key), ' ', el('b', {}, x.jira)));
+      el('span', { class: 'w-jira' }, 'Jira: ', el('a', { class: 'key', href: x.ticketUrl }, x.key), ' ', el('b', { class: x.kind === 'says-tracked-but-closed-unfixed' ? 'st-unfixed' : null }, x.jira)));
   }
   window.__wallItem = wallItem;
 
@@ -88,7 +88,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
       return el('article', { class: 'kbcard' },
         el('p', { class: 'says' }, el('span', { class: 'tag ' + (KIND[f.kind] || ['', ''])[1] }, f.listed ? 'Listed as known' : (KIND[f.kind] || [f.kind])[0]), '“', ...said((lead + f.sentence).trim()), '”', f.heading ? el('span', { class: 'lead' }, ' · under “' + f.heading + '”') : null),
         ...(f.also || []).map((a) => el('p', { class: 'says' }, el('span', { class: 'lead' }, 'And later: '), '“', ...said(clip(a.sentence, 220, f.key)), '”', a.heading ? el('span', { class: 'lead' }, ' · under “' + a.heading + '”') : null)),
-        el('p', { class: 'jira' }, 'Jira: ', el('a', { class: 'key', href: f.ticket.url }, f.key), el('span', {}, f.ticket.summary || ''), el('span', { class: 'st' }, f.jira)),
+        el('p', { class: 'jira' }, 'Jira: ', el('a', { class: 'key', href: f.ticket.url }, f.key), el('span', {}, f.ticket.summary || ''), el('span', { class: 'st' + (f.kind === 'says-tracked-but-closed-unfixed' ? ' st-unfixed' : '') }, f.jira)),
         el('p', { class: 'why' }, f.why + ' ' + (f.applies || '')),
         f.customer ? el('p', { class: 'cust cust-' + f.customer.status }, el('b', {}, ({ 'has-fix': 'Already fixed', 'needs-upgrade': 'Still affected', 'no-fix-coming': 'No fix coming', 'check-rollout': 'Resolved, no release named', unknown: 'Check the release' })[f.customer.status] + ' · ' + (f.customer.release || j.customerVersion) + ': '), f.customer.line) : null,
         el('div', { class: 'notebox' }, el('b', {}, 'The note the app adds to the article: '), f.note),

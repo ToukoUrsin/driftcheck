@@ -15,8 +15,8 @@ test('after its fixed-in notes are added, a page checks clean', async () => {
   const a = await run(PAGE);
   assert.equal(a.findings.length, 2); // the keyed line and the "Please vote" line that points back at it
   const rows = a.findings.map(({ unit: u, f }) => ({ keys: [f.key], context: u.sentence, result: { note: fixedInNote(f), jira: f.jira } }));
-  const { storage, applied } = applyNotes(PAGE, rows);
-  assert.equal(applied.length, 2);
+  const { storage, applied, covered } = applyNotes(PAGE, rows);
+  assert.equal(applied.length + covered.length, 2); // the second line is covered by the first one's note
   assert.equal(storage.split('Update (Driftcheck').length - 1, 1); // one note under the paragraph covers both lines
   const b = await run(storage);
   assert.equal(b.findings.length, 0);

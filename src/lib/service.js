@@ -174,7 +174,8 @@ export async function fixClaim(pageId, claimId, expectVersion, mode = 'note', be
 
 /** Put fixed-in notes under the given KB rows (or rewrite the stale lines, mode "rewrite") and save the page once (one new version). */
 async function saveNotes(page, rows, mode = 'note', because = '') {
-  const { storage, applied, missed } = applyNotes(page.body.storage.value, rows, mode);
+  const { storage, applied, missed, covered } = applyNotes(page.body.storage.value, rows, mode);
+  if (!applied.length && covered.length) return { ok: true, summary: 'already noted', version: page.version.number, added: 0, rewrote: 0, missed: missed.length };
   if (!applied.length) return { ok: false, reason: 'Could not find where to put the note. Edit the page.', missed: missed.length };
   const summary = noteSummary(applied);
   const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${page.id}`, {

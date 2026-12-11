@@ -12,6 +12,8 @@ export function storageToBlocks(storage) {
   // code / noformat / panels of logs: drop their bodies (stack traces, config) — they are not claims
   s = s.replace(/<ac:structured-macro[^>]*ac:name="(code|noformat)"[\s\S]*?<\/ac:structured-macro>/gi, '\n');
   s = s.replace(/<ac:plain-text-body>[\s\S]*?<\/ac:plain-text-body>/gi, '\n');
+  // struck-through text is retracted (Driftcheck strikes the stale sentence it notes): not a claim
+  s = s.replace(/<(s|del|strike)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
   // jira macro -> its key
   s = s.replace(/<ac:structured-macro[^>]*ac:name="jira"[^>]*>([\s\S]*?)<\/ac:structured-macro>/gi, (m, body) => {
     const k = /<ac:parameter ac:name="key">([^<]+)<\/ac:parameter>/i.exec(body); return k ? ' ' + k[1].trim() + ' ' : ' ';
