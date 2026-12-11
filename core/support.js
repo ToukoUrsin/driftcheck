@@ -128,6 +128,8 @@ export function forCustomer(f, cv) {
   const has = same.length ? cmpVer(v, same[0].ver) >= 0 : vers.every((x) => cmpVer(lineOf(x), [v[0], v[1], 0]) < 0);
   if (has) { const from = same[0] || [...vers].sort((a, b) => cmpVer(b.ver, a.ver))[0]; return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so the workaround isn\'t needed.' }; }
   const to = same.find((x) => cmpVer(x.ver, v) > 0) || later[0];
+  // the fix went only to newer lines: say plainly that no release of the customer's line will get it
+  if (!same.length && to) return { status: 'needs-upgrade', upgradeTo: to.name, line: 'You run ' + cv.label + '. No ' + v[0] + '.' + v[1] + '.x release has the fix, so the workaround still applies until you upgrade; ' + to.name + ' or later fixes it.' };
   return { status: 'needs-upgrade', upgradeTo: to ? to.name : null, line: 'You run ' + cv.label + ', which doesn\'t have the fix yet: the workaround still applies' + (to ? ', and ' + to.name + ' or later fixes it' : '') + '.' };
 }
 

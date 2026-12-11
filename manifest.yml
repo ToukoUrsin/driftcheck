@@ -98,7 +98,7 @@ modules:
           - scan-space-for-drift
   rovo:mcp:
     - key: driftcheck-mcp
-      name: Driftcheck
+      name: Driftcheck tools (MCP)
       tools:
         - check-request-articles
         - check-confluence-page

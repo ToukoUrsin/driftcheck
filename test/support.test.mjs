@@ -41,3 +41,10 @@ test('a title in quotes is not quoted twice', () => {
   const t = replyText({ title: '"Smudge error" when cloning a repository', f: fixed('BSERV-13613', ['9.3.0']), cv: null });
   assert.ok(!t.includes('""'));
 });
+
+test('a fix only on newer lines: says no release of the customer line has it', () => {
+  const r = forCustomer(fixed('JRASERVER-77777', ['9.4.0', '9.6.0']), customerVersion('We run Jira 8.20.10'));
+  assert.equal(r.status, 'needs-upgrade');
+  assert.equal(r.upgradeTo, '9.4.0');
+  assert.match(r.line, /No 8\.20\.x release has the fix/);
+});

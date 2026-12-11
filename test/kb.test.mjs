@@ -47,3 +47,14 @@ test('platform notice "Cloud and Data Center" is not a cloud-only page', () => {
   assert.equal(pagePlatform('JIRAKB', 'x', 'Platform Notice: Cloud - This article applies to Atlassian products on the cloud platform.'), 'cloud');
   assert.equal(pagePlatform('JIRAKB', 'x', 'Platform Notice: Data Center Only - This article only applies to Atlassian products on the Data Center platform.'), 'dc');
 });
+
+test('an upgrade guide to one release: its Known problems list is history, not a stale claim', async () => {
+  const { judgeKb, RELEASE_GUIDE } = await import('../core/kb.js');
+  assert.ok(RELEASE_GUIDE.test('Upgrade Guide from 7.2+ to Jira 7.6'));
+  assert.ok(RELEASE_GUIDE.test('How to Upgrade Jira Data Center to Version 7.2x: Complete Step-by-Step Guide'));
+  assert.ok(!RELEASE_GUIDE.test('Jira throws timeout errors on install or upgrade'));
+  const tickets = { 'JRASERVER-60604': { key: 'JRASERVER-60604', fields: { summary: 'Jira throws protocol violation error', status: { name: 'Closed' }, resolution: { name: 'Fixed' }, resolutiondate: '2018-05-29T00:00:00.000+0000', fixVersions: [{ name: '7.6.6', releaseDate: '2018-05-29' }], versions: [] } } };
+  const unit = { sentence: 'JRASERVER-60604 - Jira throws protocol violation error', prev: 'Workaround', next: '', keys: ['JRASERVER-60604'], space: 'SUPPORTKB', heading: 'Known Problems' };
+  assert.equal(judgeKb({ ...unit, title: 'Upgrade Guide from 7.2+ to Jira 7.6' }, tickets).length, 0);
+  assert.equal(judgeKb({ ...unit, title: 'Reindex fails with a protocol violation error' }, tickets).length, 1);
+});
