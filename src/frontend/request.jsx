@@ -57,7 +57,7 @@ function StaleLine({ issueKey, article, s, onDone }) {
           <Inline space="space.100" alignBlock="center" shouldWrap>
             <Text size="small" color="color.text.subtlest">Fix the article for everyone:</Text>
             <LoadingButton spacing="compact" isLoading={busy === 'rewrite'} onClick={() => fix('rewrite')}>Correct the line</LoadingButton>
-            <LoadingButton spacing="compact" appearance="subtle" isLoading={busy === 'note'} onClick={() => fix('note')}>Add a dated note</LoadingButton>
+            <LoadingButton spacing="compact" isLoading={busy === 'note'} onClick={() => fix('note')}>Add a dated note</LoadingButton>
           </Inline>
         ) : <Text size="small" color="color.text.subtlest">This is Atlassian's own article, so only the reply can be corrected here.</Text>}
       </Stack>
