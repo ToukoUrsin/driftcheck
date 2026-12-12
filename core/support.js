@@ -1,6 +1,6 @@
 // Support requests that link knowledge-base articles: which articles a request links, which release the customer runs,
 // and what a stale bug-state line in a linked article means for this one customer. Pure; shared by the app and tests.
-import { parseVer, cmpVer } from './kb.js';
+import { parseVer, cmpVer, claimKind, claimPhrase } from './kb.js';
 
 const URL_RE = /https?:\/\/[^\s"'<>\])]+/g;
 /** Article links in request text: this site's Confluence pages, confluence.atlassian.com pages and support.atlassian.com KB articles. */
@@ -262,10 +262,10 @@ export function replyText({ title, f, cv }) {
   // a long title quoted in full reads machine-made: name it only when short
   const t0 = String(title || '').replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d');
   const art = t0 && t0.length <= 60 ? '"' + t0 + '"' : 'the article linked here';
-  const listed = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i.test(f.says || '') && String(f.says).split(/\s+/).length <= 5;
-  // a line that names a fix version: say what it claims, never "still open"
+  // say what the line claims, in words no stronger than its own: a line that names a fix version is quoted as one; a line that
+  // only cites the bug ("due to the bug tracked in KEY") is not "open", and the reply says so in the panel's words
   const statedFix = f.kind === 'fixed-version-mismatch' || f.kind === 'says-fixed-but-not-fixed';
-  const said = statedFix ? 'says ' + f.key + ' is ' + String(f.says).trim() : f.kind === 'says-tracked-but-closed-unfixed' ? 'points to ' + f.key + ' as work still in progress' : listed ? 'lists ' + f.key + ' under \u201c' + String(f.says).trim() + '\u201d' : 'describes ' + f.key + ' as still open';
+  const said = statedFix ? 'says ' + f.key + ' is ' + String(f.says).trim() : claimPhrase(f.key, f.claim || claimKind(f.says, f.listed), f.says, f.kind === 'says-tracked-but-closed-unfixed');
   const jira = f.kind === 'says-tracked-but-closed-unfixed' ? fc.reply || fc.line : f.kind === 'fixed-version-mismatch' ? 'Jira lists the fix in ' + String(f.jira).replace(/^fixed in /, '') + '.' : 'Jira shows it ' + f.jira + '.';
   // fc.line is for the agent; fc.reply (when set) is the same point said to the customer
   const tail = f.kind === 'says-tracked-but-closed-unfixed' ? NOFIX_TAIL[noFixWhy((f.ticket || {}).resolution)] : ' ' + (fc.reply || fc.line);

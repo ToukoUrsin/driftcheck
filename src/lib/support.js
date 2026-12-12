@@ -64,7 +64,7 @@ async function readArticle(a, asApp) {
 
 const finding = (row) => {
   const r = row.result || {}, is = row.issue || {};
-  return { kind: r.kind, key: r.key || row.keys[0], jira: r.jira, says: r.says,
+  return { kind: r.kind, key: r.key || row.keys[0], jira: r.jira, says: r.says, claim: r.claim, listed: r.listed,
     ticket: { state: is.state || (r.kind === 'says-tracked-but-closed-unfixed' ? 'closed-unfixed' : 'fixed'), resolution: is.resolution, resolved: (/(\d{4}-\d{2}-\d{2})/.exec(String(r.jira || '')) || [])[1] || null, fixVersions: (is.fixVersions || []).map((n) => ({ name: n, ver: parseVer(n) })) } };
 };
 

@@ -320,15 +320,46 @@ export function judgeKb(unit, tickets, pageText = '') {
       const ff = fixedFor(st, pv);
       if (!ff.yes) continue; // correct for this version's readers, or unknown
       const from = ff.sameLine ? ff.from[0].name : null;
-      out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, jira: fixText(st),
-        why: (pv ? 'This is the ' + pv.label + ' documentation. ' : headOpen ? 'The article lists ' + key + ' under \u201c' + String(c.cue).trim() + '\u201d. ' : /^\s*(is\s+|being\s+)?tracked\b/i.test(String(c.cue)) ? 'The article points readers to ' + key + ' as the bug that tracks this and does not say it is fixed. ' : 'The article presents ' + key + ' as unresolved. ') + 'Jira: ' + fixText(st) + '.', listed: headOpen || undefined,
+      const claim = claimKind(c.cue, headOpen);
+      out.push({ key, kind: 'says-open-but-fixed', severity: 3, says: c.cue, claim, jira: fixText(st),
+        why: (pv ? 'This is the ' + pv.label + ' documentation. ' : '') + 'The article ' + claimPhrase(key, claim, c.cue) + '. Jira: ' + fixText(st) + '.', listed: headOpen || undefined,
         applies: pv ? (from ? 'Readers on ' + from + ' or later have the fix.' : 'Readers on ' + pv.label + ' have the fix.') : (vers.length ? fixedFrom(shown(vers)) : 'Jira gives no release for the fix; check that it has reached the reader before dropping the workaround.'),
         ticket: st, pageVersion: pv?.label || null });
     } else if (st.state === 'closed-unfixed' && pending) {
-      out.push({ key, kind: 'says-tracked-but-closed-unfixed', severity: 2, says: c.cue, jira: 'closed as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : ''), why: 'The article points readers to ' + key + ' as pending work; Jira closed it as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming from it.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });
+      const claim = claimKind(c.cue, headOpen);
+      out.push({ key, kind: 'says-tracked-but-closed-unfixed', severity: 2, says: c.cue, claim, jira: 'closed as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : ''), why: 'The article ' + claimPhrase(key, claim, c.cue, true) + '; Jira closed it as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '') + ', so no fix is coming from it.', applies: 'All readers.', ticket: st, pageVersion: pv?.label || null });
     }
   }
   return out;
+}
+
+// ---- what the article's line actually says (never stronger) ----
+/** The kind of bug-state claim a cue makes: 'listed' (under a "Known issues" heading), 'until-fixed' (steps to use until it is
+ *  fixed), 'tracked' (names the work item that tracks the problem), 'follow' (asks readers to vote, watch or follow it),
+ *  'open' (says in so many words it is not fixed, or a fix is still coming), 'known' (calls it a known bug), else 'cites'. */
+export function claimKind(cue, listed = false) {
+  const c = String(cue || '').trim();
+  if (listed || /^(known|open)\s+(issues?|bugs?|problems?|limitations?)(\s+(in|with|for)\s+[^.:]{1,40})?\s*:?$/i.test(c)) return 'listed';
+  if (/\b(until|before|in\s+the\s+meantime|while\b|workaround|wait(ing)?\s+for\b(?!\s+a\s+fix))/i.test(c)) return 'until-fixed';
+  if (/\btrack(ed|ing|s)?\b/i.test(c)) return 'tracked';
+  if (/\b(vote|voting|watch(er)?|follow(ing)?|monitor|comment|notified|for\s+(further\s+)?(updates|progress)|for\s+the\s+status)\b/i.test(c)) return 'follow';
+  if (/\b(not\s+(yet\s+)?(been\s+)?(fixed|resolved|addressed|implemented|released|supported|possible|available)|not\s+support|still|unresolved|no\s+(fix|resolution|solution)|(don'?t|do\s+not)\s+(yet\s+)?have|open|outstanding|ongoing|awaiting|waiting|in\s+progress|in\s+review|being\s+(worked|investigated|developed|discussed|reviewed|considered|addressed|rolled|tested)|under\s+review|working|will|going\s+to|planning|planned|future|intends?|aim|currently|cannot|can'?t|unable|active)\b/i.test(c)) return 'open';
+  if (/\b(known|bugs?|limitation|recogni[sz]ed|affect\w*|impact\w*|due\s+to|caused\s+by)\b/i.test(c)) return 'known';
+  return 'cites';
+}
+/** What the article says about a work item, in words no stronger than its own: "it <phrase>" / "The article <phrase>".
+ *  closedUnfixed: Jira closed it without a fix (no "does not say it is fixed": the point there is that no fix is coming). */
+export function claimPhrase(key, kind, cue, closedUnfixed = false) {
+  const notSaid = closedUnfixed ? '' : ' and does not say it is fixed';
+  switch (kind) {
+    case 'listed': return 'lists ' + key + ' under \u201c' + String(cue || 'Known issues').trim() + '\u201d';
+    case 'until-fixed': return 'gives steps to use until ' + key + ' is fixed';
+    case 'tracked': return 'points to ' + key + ' as the bug that tracks this' + notSaid;
+    case 'follow': return 'asks readers to follow ' + key + ' for a fix';
+    case 'open': return closedUnfixed ? 'presents ' + key + ' as work still to come' : 'says ' + key + ' is not fixed yet';
+    case 'known': return 'calls ' + key + ' a known issue' + notSaid;
+    default: return 'cites ' + key + (closedUnfixed ? ' as pending work' : notSaid);
+  }
 }
 
 export function fixedInNote(f) {

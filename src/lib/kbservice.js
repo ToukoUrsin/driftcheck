@@ -3,7 +3,7 @@
 // are read from jira.atlassian.com through the app's declared egress; keys from this site's own projects
 // are read from this site's Jira as the signed-in user.
 import api, { route, fetch } from '@forge/api';
-import { fixedInNote, ticketState } from '../../core/kb.js';
+import { fixedInNote, ticketState, claimPhrase } from '../../core/kb.js';
 import { checkKb, PUBLIC_PROJECTS } from '../../core/kbcheck.js';
 
 export { PUBLIC_PROJECTS };
@@ -79,7 +79,7 @@ export async function kbRows(page, storage, siteKeys, base, opts = {}) {
     rows.push({
       id: 'kb:' + f.key + ':' + hash(u.sentence), keys: [f.key], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true,
       context: u.sentence, before: (u.prev || '').slice(-240), value: f.says,
-      result: { verdict: 'disagree', severity: f.severity, key: f.key, says: f.says, jira: f.jira, why: f.why, applies: f.applies, kind: f.kind, note: fixedInNote(f) },
+      result: { verdict: 'disagree', severity: f.severity, key: f.key, says: f.says, claim: f.claim, listed: f.listed, articleSays: f.claim ? claimPhrase(f.key, f.claim, f.says, f.kind === 'says-tracked-but-closed-unfixed') : null, jira: f.jira, why: f.why, applies: f.applies, kind: f.kind, note: fixedInNote(f) },
       fixable: true, issue: issueOf(tickets[f.key], f.key), pageVersion: f.pageVersion,
     });
   }
