@@ -12,7 +12,7 @@
   });
   function draw() {
     const qq = q.value.trim().toLowerCase();
-    const xs = all.filter((x) => (!prod.value || product(x) === prod.value) && (!kind.value || x.kind === kind.value) && (!qq || (x.title + ' ' + x.key + ' ' + x.sentence + ' ' + (x.spaceName || '')).toLowerCase().includes(qq)));
+    const xs = all.filter((x) => (!prod.value || product(x) === prod.value) && (!kind.value || x.kind === kind.value || (kind.value === 'claim' && !x.linkTitle) || (kind.value === 'link-title' && x.linkTitle)) && (!qq || (x.title + ' ' + x.key + ' ' + x.sentence + ' ' + (x.spaceName || '')).toLowerCase().includes(qq)));
     const g = new Map(); for (const x of xs) { const k = gk(x); (g.get(k) || g.set(k, []).get(k)).push(x); }
     const groups = [...g.values()]; if (!list.dataset.src) groups.sort((a, b) => b.length - a.length);
     count.textContent = list.dataset.src ? xs.length + ' of ' + all.length + ' lines' : groups.length + ' of ' + nGroups + ' statements · ' + xs.length + ' of ' + all.length + ' places';

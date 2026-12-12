@@ -55,7 +55,7 @@ let supportScan = null;
 if (fs.existsSync(path.join(S, 'grade-labels.jsonl'))) {
   const sc = JSON.parse(fs.readFileSync(path.join(S, 'scan.json'), 'utf8'));
   const gu0 = read(path.join(S, 'grade-units.jsonl')); const gl = new Map(read(path.join(S, 'grade-labels.jsonl')).map((l) => [l.uid, l]));
-  const { ruledOut } = await import('./corpus-support/build-support-wall.mjs?lib');
+  const { ruledOut, linkTitle } = await import('./corpus-support/build-support-wall.mjs?lib');
   const rowOf = (u) => sc.rows.find((x) => x.url === u.page.url && x.sentence === u.sentence);
   const gone = gu0.filter((u) => ruledOut(rowOf(u))); const gu = gu0.filter((u) => !gone.includes(u));
   const rows = sc.rows.filter((r) => !ruledOut(r));
@@ -69,6 +69,16 @@ if (fs.existsSync(path.join(S, 'grade-labels.jsonl'))) {
     precision: +(st.length / gu.filter((u) => ['STALE', 'OK'].includes(gl.get(u.uid)?.label)).length).toFixed(3),
     confirmed_articles: new Set(st.map((u) => u.page.url)).size, confirmed_work_items: new Set(st.map((u) => gl.get(u.uid).key)).size,
     confirmed_kinds: kinds(st.map((u) => ({ kind: gl.get(u.uid).kind }))) };
+  // the scan file holds every flag the 10 Dec run made; the counts above are after the 11 Dec rule, so they add up to flagged_lines
+  supportScan.accounting = { scan_json_flagged_lines: sc.rows.length, removed_by_11_dec_rule: gone.length, flagged_lines: rows.length,
+    of_them: { confirmed_stale: st.length, ok: supportScan.ok, unsure: supportScan.unsure } };
+  // the headline without bare "KEY - summary" link titles (build-support-wall.mjs linkTitle): lines that state the claim themselves
+  const lt = st.filter((u) => linkTitle(rowOf(u))); const claim = st.filter((u) => !lt.includes(u));
+  supportScan.without_link_titles = { rule: 'bench/corpus-support/build-support-wall.mjs linkTitle: a line that is only the key, or the key and the work item title (maybe a status word after it), makes no claim of its own; its lead-in does',
+    claim_lines: claim.length, claim_articles: new Set(claim.map((u) => u.page.url)).size, claim_work_items: new Set(claim.map((u) => gl.get(u.uid).key)).size,
+    claim_kinds: kinds(claim.map((u) => ({ kind: gl.get(u.uid).kind }))),
+    link_title_lines: lt.length, link_title_articles: new Set(lt.map((u) => u.page.url)).size,
+    articles_with_only_link_titles: [...new Set(lt.map((u) => u.page.url))].filter((x) => !claim.some((u) => u.page.url === x)).length };
   const stf = path.join(S, 'stakes.json');
   if (fs.existsSync(stf)) { const s = JSON.parse(fs.readFileSync(stf, 'utf8')); supportScan.stakes = { method: 'bench/stakes.mjs: votes, watchers and comments posted after the resolution date, on jira.atlassian.com, for the work items the confirmed lines cite, by kind', fetched_at: s.fetched_at, kinds: s.kinds }; }
 }

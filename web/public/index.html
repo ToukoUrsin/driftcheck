@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driftcheck: support articles that lag behind Jira, caught before your customer reads them</title>
-<meta name="description" content="Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and the customer's release, writes the reply and fixes the article. On Atlassian's own support KB: 191 of 1,907 articles that cite a Jira work item lag behind Jira.">
+<meta name="description" content="Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and the customer's release, writes the reply and fixes the article. On Atlassian's own support KB: 164 lines on 154 of the 1,907 articles that cite a Jira work item state a bug status Jira contradicts.">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -16,7 +16,7 @@
   <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
   <nav aria-label="Sections">
     <a class="nav-keep" href="#try">Try it</a>
-    <a class="nav-keep" href="/support">The 191</a>
+    <a class="nav-keep" href="/support">The 164</a>
     <a href="#evidence">Evidence</a>
     <a href="#inside">In Atlassian</a>
     <a href="https://github.com/ToukoUrsin/driftcheck">Code</a>
@@ -31,10 +31,10 @@
     <p class="lede">Driftcheck is a Forge app for Jira Service Management and Confluence. On a support request it checks every linked KB article against Jira and against the release this customer runs, writes the reply, and fixes the article for everyone in one click.</p>
     <ul class="stats" aria-label="Results on Atlassian's public support knowledge base">
       <li><b>1,907</b> support.atlassian.com articles that cite a Jira work item, read</li>
-      <li><b>191</b> of them lag behind Jira (211 lines, each confirmed blind)</li>
+      <li><b>154</b> of them lag behind Jira: 164 lines, each confirmed blind (plus 47 bare link titles, 211 lines on 191 articles in all)</li>
       <li><b>33 of 35</b> Driftcheck flags right in a blind test; one frontier-model call per sentence: 57 of 75</li>
     </ul>
-    <p class="cta"><a class="btn" href="#try">Check an article for a customer</a><a class="link" href="/support">See all 191</a></p>
+    <p class="cta"><a class="btn" href="#try">Check an article for a customer</a><a class="link" href="/support">See all 164</a></p>
   </div>
   <figure class="specimen kb-spec" aria-label="A real stale line on support.atlassian.com, its work item, and what Driftcheck tells a customer on Jira 9.4.12">
     <div class="doc">
@@ -64,10 +64,10 @@
 </section>
 
 <section id="support" class="wall-teaser">
-  <h2>191 support.atlassian.com articles lag behind Jira</h2>
-  <p class="measure">On 10 Dec 2026 Driftcheck read all 1,907 articles on support.atlassian.com that cite a work item on jira.atlassian.com (3,068 sentences that cite or point back at a key) and flagged 242 lines. Fresh Claude Opus agents graded every flag blind, with the sentence, the article and the ticket in front of them and a rule written before: 211 confirmed stale (47 of them bare “KEY - summary” link titles), 30 not, 1 unsure. 154 call a fixed bug open, 53 point to work Atlassian closed with no fix, 4 name the wrong fix version. The oldest still calls FE-195 a known issue; Fisheye fixed it in 1.4.3, in February 2008.</p>
+  <h2>164 lines on 154 support.atlassian.com articles lag behind Jira</h2>
+  <p class="measure">On 10 Dec 2026 Driftcheck read all 1,907 articles on support.atlassian.com that cite a work item on jira.atlassian.com (3,068 sentences that cite or point back at a key) and flagged 242 lines. Fresh Claude Opus agents graded every flag blind, with the sentence, the article and the ticket in front of them and a rule written before: 211 confirmed stale, 30 not, 1 unsure (211 + 30 + 1 = 242). 164 of the 211, on 154 articles, say in their own words that the bug is open or tracked; the other 47 are bare “KEY - summary” link titles under a lead-in. Of the 164, 120 call a fixed bug open, 40 point to work Atlassian closed with no fix, 4 name the wrong fix version. The oldest still calls FE-195 a known issue; Fisheye fixed it in 1.4.3, in February 2008.</p>
   <p class="measure"><b>Who it costs.</b> The 136 fixed bugs those articles still call open carry 14,848 votes and 9,838 watchers on jira.atlassian.com, and 278 comments posted after Jira marked them fixed. On JRASERVER-62072, admins wrote “We have to reset the service every couple of weeks to get the emails flowing again” (<a href="https://jira.atlassian.com/browse/JRASERVER-62072?focusedCommentId=3205928">Nov 2022</a>), “restarting node is our daily routine for now :)” (<a href="https://jira.atlassian.com/browse/JRASERVER-62072?focusedCommentId=3341522">Sep 2023</a>) and “the latest 9.4.12 did not include this fix right?” (<a href="https://jira.atlassian.com/browse/JRASERVER-62072?focusedCommentId=3378444">Nov 2023</a>). Which release has the fix is the question Driftcheck answers per customer. Atlassian’s article on that bug shows “Updated on September 26, 2025” and still says to restart.</p>
-  <p><a class="btn" href="/support">See all 191, linked to the article and the work item</a></p>
+  <p><a class="btn" href="/support">See all 164, linked to the article and the work item</a></p>
 </section>
 
 <section id="wall" class="wall-teaser">

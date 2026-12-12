@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>191 support.atlassian.com articles that Atlassian's Jira contradicts · Driftcheck</title>
+<title>164 lines on 154 support.atlassian.com articles that Atlassian's Jira contradicts · Driftcheck</title>
 <meta name="description" content="Every line on support.atlassian.com that Driftcheck flagged and blind graders confirmed: the article tells customers a bug is open or tracked while jira.atlassian.com says it was fixed or closed.">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/kb.css">
@@ -12,16 +12,16 @@
 <body>
 <header class="top">
   <a class="mark" href="/" aria-label="Driftcheck home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M5.5 9h3M5.5 12h3M15.5 9h3M15.5 12h1.6"/></svg>Driftcheck</a>
-  <nav aria-label="Sections"><a class="nav-keep" href="/#try">Try it</a><a class="nav-keep" href="/support">The 191</a><a href="/wall">Product docs</a><a href="/#evidence">Evidence</a><a href="https://github.com/ToukoUrsin/driftcheck">Code</a><a class="btn btn-small" href="/#install">Install</a></nav>
+  <nav aria-label="Sections"><a class="nav-keep" href="/#try">Try it</a><a class="nav-keep" href="/support">The 164</a><a href="/wall">Product docs</a><a href="/#evidence">Evidence</a><a href="https://github.com/ToukoUrsin/driftcheck">Code</a><a class="btn btn-small" href="/#install">Install</a></nav>
 </header>
 <main>
 <section>
-  <h1 style="max-width:24ch">191 support articles Atlassian’s Jira contradicts</h1>
-  <p class="lede">Lines in Atlassian’s support knowledge base (support.atlassian.com) that tell a customer a bug is open, being tracked or not fixed yet, while the work item on jira.atlassian.com says it was fixed, or closed with no fix coming. Driftcheck read all 1,907 articles that cite a work item on 10 Dec 2026 and flagged 242 lines; fresh Claude Opus agents graded each one blind, and these 211 lines on 191 articles are the ones they confirmed (47 of them are bare “KEY - summary” link titles).</p>
-  <p class="small measure">Each entry links the live article and the work item, so you can check it yourself. The graders rejected 30 of the 242 flags and could not decide 1 (87% held up; the 94% quoted elsewhere is the separate blind test on set D); a few wrong ones may remain. Since 11 Dec Driftcheck no longer flags the “Known problems” list of an upgrade guide to one old release (5 flags on two guides). Data: <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> (key kb.support_kb_scan) · <a href="https://github.com/ToukoUrsin/driftcheck/tree/main/bench/corpus-support">scan and grades</a>.</p>
+  <h1 style="max-width:24ch">164 lines on 154 support articles that Atlassian’s Jira contradicts</h1>
+  <p class="lede">Lines in Atlassian’s support knowledge base (support.atlassian.com) that tell a customer a bug is open, being tracked or not fixed yet, while the work item on jira.atlassian.com says it was fixed, or closed with no fix coming. Driftcheck read all 1,907 articles that cite a work item on 10 Dec 2026 and flagged 242 lines; fresh Claude Opus agents graded each one blind and confirmed 211 lines on 191 articles. 164 of those lines, on 154 articles, say in their own words that the bug is open or tracked. The other 47 (on 42 articles, 37 of which have no other line here) are bare “KEY - summary” link titles under a lead-in such as “This is tracked in:”; they are listed too, marked “Link title”.</p>
+  <p class="small measure">Each entry links the live article and the work item, so you can check it yourself. Of the 242 flags the graders confirmed 211, rejected 30 and could not decide 1 (211 + 30 + 1 = 242); 211 of the 241 they decided is 87% (the 94% quoted elsewhere is the separate blind test on set D), so a few wrong ones may remain. The scan file holds 247 flags: since 11 Dec Driftcheck no longer flags the “Known problems” list of an upgrade guide to one old release, and the 5 flags it made on two such guides (graded 3 stale, 2 not) are left out of every number here. Data: <a href="https://github.com/ToukoUrsin/driftcheck/blob/main/numbers.json">numbers.json</a> (key kb.support_kb_scan) · <a href="https://github.com/ToukoUrsin/driftcheck/tree/main/bench/corpus-support">scan and grades</a>.</p>
   <div class="filters">
     <label for="f-prod" class="vh">Product</label><select id="f-prod"><option value="">All products</option></select>
-    <label for="f-kind" class="vh">Kind</label><select id="f-kind"><option value="">All kinds</option><option value="says-open-but-fixed">Says open, Jira says fixed</option><option value="says-tracked-but-closed-unfixed">Says tracked, Jira closed it unfixed</option><option value="fixed-version-mismatch">Names the wrong fix version</option></select>
+    <label for="f-kind" class="vh">Kind</label><select id="f-kind"><option value="">All kinds</option><option value="says-open-but-fixed">Says open, Jira says fixed</option><option value="says-tracked-but-closed-unfixed">Says tracked, Jira closed it unfixed</option><option value="fixed-version-mismatch">Names the wrong fix version</option><option value="claim">Says it in its own words (164)</option><option value="link-title">Bare link titles (47)</option></select>
     <label for="f-q" class="vh">Search</label><input id="f-q" type="search" placeholder="Search title or key">
     <span class="count" id="f-count"></span>
   </div>

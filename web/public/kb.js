@@ -31,7 +31,7 @@ function leadOf(b, s) { if (!b || s.length >= 90) return ''; const t = b.split(/
     return el('li', {},
       el('span', { class: 'w-src' }, (x.spaceName || x.space) + (x.migrated ? ' · now on support.atlassian.com' : '') + (x.lastEdited ? ' · article stamped ' + fmt(x.lastEdited) : '')),
       el('span', { class: 'w-title' }, el('a', { href: x.liveUrl || x.url }, x.title)),
-      el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), '“', ...said(clip((lead + x.sentence).trim(), 220, x.key)), '”'),
+      el('span', { class: 'w-says' }, el('span', { class: 'tag ' + (KIND[x.kind] || ['', ''])[1] }, (KIND[x.kind] || [x.kind])[0]), x.linkTitle ? el('span', { class: 'tag tag-ver', title: 'A bare “KEY - summary” link: the claim is in the lead-in before it' }, 'Link title') : null, '“', ...said(clip((lead + x.sentence).trim(), 220, x.key)), '”'),
       el('span', { class: 'w-jira' }, 'Jira: ', el('a', { class: 'key', href: x.ticketUrl }, x.key), ' ', el('b', { class: x.kind === 'says-tracked-but-closed-unfixed' ? 'st-unfixed' : null }, x.jira)));
   }
   window.__wallItem = wallItem;

@@ -323,6 +323,30 @@
         "says-tracked-but-closed-unfixed": 53,
         "fixed-version-mismatch": 4
       },
+      "accounting": {
+        "scan_json_flagged_lines": 247,
+        "removed_by_11_dec_rule": 5,
+        "flagged_lines": 242,
+        "of_them": {
+          "confirmed_stale": 211,
+          "ok": 30,
+          "unsure": 1
+        }
+      },
+      "without_link_titles": {
+        "rule": "bench/corpus-support/build-support-wall.mjs linkTitle: a line that is only the key, or the key and the work item title (maybe a status word after it), makes no claim of its own; its lead-in does",
+        "claim_lines": 164,
+        "claim_articles": 154,
+        "claim_work_items": 149,
+        "claim_kinds": {
+          "says-open-but-fixed": 120,
+          "says-tracked-but-closed-unfixed": 40,
+          "fixed-version-mismatch": 4
+        },
+        "link_title_lines": 47,
+        "link_title_articles": 42,
+        "articles_with_only_link_titles": 37
+      },
       "stakes": {
         "method": "bench/stakes.mjs: votes, watchers and comments posted after the resolution date, on jira.atlassian.com, for the work items the confirmed lines cite, by kind",
         "fetched_at": "2026-12-11T13:57:15.254Z",
