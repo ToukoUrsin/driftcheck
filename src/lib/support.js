@@ -65,7 +65,7 @@ async function readArticle(a, asApp) {
 const finding = (row) => {
   const r = row.result || {}, is = row.issue || {};
   return { kind: r.kind, key: r.key || row.keys[0], jira: r.jira, says: r.says,
-    ticket: { state: r.kind === 'says-tracked-but-closed-unfixed' ? 'closed-unfixed' : 'fixed', resolution: is.resolution, resolved: (/(\d{4}-\d{2}-\d{2})/.exec(String(r.jira || '')) || [])[1] || null, fixVersions: (is.fixVersions || []).map((n) => ({ name: n, ver: parseVer(n) })) } };
+    ticket: { state: is.state || (r.kind === 'says-tracked-but-closed-unfixed' ? 'closed-unfixed' : 'fixed'), resolution: is.resolution, resolved: (/(\d{4}-\d{2}-\d{2})/.exec(String(r.jira || '')) || [])[1] || null, fixVersions: (is.fixVersions || []).map((n) => ({ name: n, ver: parseVer(n) })) } };
 };
 
 /**
@@ -101,7 +101,8 @@ export async function checkRequest(issueKey, opts = {}) {
       }, []);
       // the other work items it cites that Jira shows closed: what each means for this customer's release
       const cited = (rows.tickets || []).filter((t) => t.resolution && t.category === 'done' && !stale.some((s) => s.result.key === t.key)).map((t) => {
-        const fixed = /^(fixed|done|resolved|deployed|released)$/i.test(t.resolution);
+        // the state comes from the resolution id / status category (kbservice issueOf); the English name is the fallback
+        const fixed = t.state ? t.state === 'fixed' : /^(fixed|done|resolved|deployed|released)$/i.test(t.resolution);
         const f = { kind: fixed ? 'says-open-but-fixed' : 'says-tracked-but-closed-unfixed', key: t.key, jira: (fixed ? 'fixed' : 'closed as ' + t.resolution) + (t.fixVersions.length ? ' in ' + t.fixVersions.join(', ') : ''), ticket: { state: fixed ? 'fixed' : 'closed-unfixed', resolution: t.resolution, resolved: null, fixVersions: t.fixVersions.map((n) => ({ name: n, ver: parseVer(n) })) } };
         return { key: t.key, summary: t.summary, jira: f.jira, customer: forCustomer(f, cv) };
       });

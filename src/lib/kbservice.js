@@ -3,13 +3,15 @@
 // are read from jira.atlassian.com through the app's declared egress; keys from this site's own projects
 // are read from this site's Jira as the signed-in user.
 import api, { route, fetch } from '@forge/api';
-import { fixedInNote } from '../../core/kb.js';
+import { fixedInNote, ticketState } from '../../core/kb.js';
 import { checkKb, PUBLIC_PROJECTS } from '../../core/kbcheck.js';
 
 export { PUBLIC_PROJECTS };
 const FIELDS = 'summary,status,resolution,fixVersions,versions,resolutiondate,issuetype';
 const PUBLIC_JIRA = 'https://jira.atlassian.com';
 const CAT = { done: 'done', indeterminate: 'indeterminate', new: 'new' };
+// anonymous jira.atlassian.com calls answer in the caller's Accept-Language (or a server default): ask for English names
+const PUB_HEADERS = { Accept: 'application/json', 'Accept-Language': 'en' };
 
 /** Raw Jira issues (REST shape) for keys on jira.atlassian.com. */
 export async function publicIssues(keys) {
@@ -18,11 +20,11 @@ export async function publicIssues(keys) {
   for (let i = 0; i < list.length; i += 50) {
     const chunk = list.slice(i, i + 50);
     try {
-      const r = await fetch(PUBLIC_JIRA + '/rest/api/2/search?maxResults=50&fields=' + FIELDS + '&jql=' + encodeURIComponent('key in (' + chunk.join(',') + ')'), { headers: { Accept: 'application/json' } });
+      const r = await fetch(PUBLIC_JIRA + '/rest/api/2/search?maxResults=50&fields=' + FIELDS + '&jql=' + encodeURIComponent('key in (' + chunk.join(',') + ')'), { headers: PUB_HEADERS });
       if (r.ok) { for (const is of (await r.json()).issues || []) out[is.key] = { ...is, _url: PUBLIC_JIRA + '/browse/' + is.key }; continue; }
     } catch (e) { /* fall through to one by one */ }
     for (const k of chunk) {
-      try { const r = await fetch(PUBLIC_JIRA + '/rest/api/2/issue/' + k + '?fields=' + FIELDS, { headers: { Accept: 'application/json' } }); if (r.ok) { const is = await r.json(); out[is.key] = { ...is, _url: PUBLIC_JIRA + '/browse/' + is.key }; } } catch (e) { /* unreachable: skip */ }
+      try { const r = await fetch(PUBLIC_JIRA + '/rest/api/2/issue/' + k + '?fields=' + FIELDS, { headers: PUB_HEADERS }); if (r.ok) { const is = await r.json(); out[is.key] = { ...is, _url: PUBLIC_JIRA + '/browse/' + is.key }; } } catch (e) { /* unreachable: skip */ }
     }
   }
   return out;
@@ -70,7 +72,8 @@ export async function kbRows(page, storage, siteKeys, base, opts = {}) {
     return { ...a, ...b };
   };
   const { findings, agree, tickets } = await checkKb({ storage, title: page.title, space: page.sourceSpace || sourceSpace(storage) || page.spaceKey || null, projects: [...PUBLIC_PROJECTS, ...siteKeys], getTickets });
-  const issueOf = (t, key) => t ? { key: t.key, url: t._url, summary: t.fields.summary, status: t.fields.status?.name, category: CAT[t.fields.status?.statusCategory?.key] || 'done', resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), public: isPub(key) } : null;
+  // state and resolution from ticketState: resolution id / status category first, so a localized name doesn't change the verdict
+  const issueOf = (t, key) => { if (!t) return null; const st = ticketState(t); return { key: t.key, url: t._url, summary: t.fields.summary, status: t.fields.status?.name, category: CAT[t.fields.status?.statusCategory?.key] || 'done', state: st.state, resolution: st.resolution, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), public: isPub(key) }; };
   const rows = [];
   for (const { unit: u, f } of findings) {
     rows.push({
@@ -84,7 +87,7 @@ export async function kbRows(page, storage, siteKeys, base, opts = {}) {
   for (const { unit: u, key: k } of agree) {
     const t = tickets[k];
     rows.push({ id: 'kb:' + k + ':' + hash(u.sentence), keys: [k], kind: 'bug state', source: 'prose', label: 'Bug state', kb: true, context: u.sentence, value: 'cites ' + k,
-      result: { verdict: 'agree', key: k, says: 'cites ' + k, jira: (t.fields.status?.name || '') + (t.fields.resolution ? ' (' + t.fields.resolution.name + ')' : '') }, fixable: false, issue: issueOf(t, k) });
+      result: { verdict: 'agree', key: k, says: 'cites ' + k, jira: (t.fields.status?.name || '') + (t.fields.resolution ? ' (' + ticketState(t).resolution + ')' : '') }, fixable: false, issue: issueOf(t, k) });
   }
   const seen = new Set();
   const out = rows.filter((r) => !seen.has(r.id) && seen.add(r.id));

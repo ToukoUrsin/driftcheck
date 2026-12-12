@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { extractClaims, versionFromTitle } from '../core/extract.js';
 import { normIssue, check, vnorm } from '../core/compare.js';
 import { checkKb, PUBLIC_PROJECTS } from '../core/kbcheck.js';
-import { fixedInNote, parseVer } from '../core/kb.js';
+import { fixedInNote, parseVer, ticketState } from '../core/kb.js';
 import { customerVersion, forCustomer, replyText, releaseFor } from '../core/support.js';
 const NOT_FOUND = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Driftcheck</title><link rel="stylesheet" href="/style.css"><main style="padding:4rem 1.5rem;max-width:40rem;margin:auto"><h1>Nothing at this address</h1><p><a href="/">Driftcheck home</a> · <a href="/#try">check an Atlassian article</a> · <a href="/wall">the wall</a></p></main>';
 
@@ -17,7 +17,8 @@ const PUB = path.join(here, 'public');
 const CW = 'https://cwiki.apache.org/confluence/rest/api';
 const JIRA = 'https://issues.apache.org/jira';
 const FIELDS = 'summary,status,resolution,resolutiondate,fixVersions,assignee,duedate,statuscategorychangedate,subtasks';
-const UA = { 'User-Agent': 'driftcheck-demo (public data)', Accept: 'application/json' };
+// Accept-Language: en, so public Jira answers with English resolution and status names (anonymous calls are otherwise localized)
+const UA = { 'User-Agent': 'driftcheck-demo (public data)', Accept: 'application/json', 'Accept-Language': 'en' };
 const featured = JSON.parse(await fs.readFile(path.join(PUB, 'featured.json'), 'utf8'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 
@@ -172,7 +173,9 @@ async function checkKbLive(input, customer) {
     page = { title: (t ? t[1] : src.url).replace(/\s*\|.*$/, '').trim(), url: live.url, space: /cloud/i.test(new URL(live.url).pathname.split('/')[1] || '') ? 'CLOUDKB' : 'SUPPORTKB', lastEdited: ((/itemProp="dateModified" content="([^"]+)"/i.exec(live.text) || [])[1] || '').slice(0, 10) || null, storage: articleHtml(live.text) };
   }
   const { findings, agree, tickets, units } = await checkKb({ storage: page.storage, title: page.title, space: page.space, projects: PUBLIC_PROJECTS, getTickets: publicTickets });
-  const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: t.fields.resolution?.name || null, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
+  const tk = (k) => { const t = tickets[k]; return t ? { key: k, url: PJ + '/browse/' + k, summary: t.fields.summary, status: t.fields.status?.name, resolution: ticketState(t).resolution, fixVersions: (t.fields.fixVersions || []).map((v) => v.name), resolved: (t.fields.resolutiondate || '').slice(0, 10) || null } : { key: k, url: PJ + '/browse/' + k }; };
+  // fixed or not from the resolution id / status category, not from the (possibly localized) resolution name
+  const isFixed = (k) => ticketState(tickets[k]).state === 'fixed';
   const cv = customer ? customerVersion(customer) || customerVersion('version ' + customer) : null;
   return {
     customerVersion: cv ? cv.label : null, customerAsked: customer || null, releaseUnread: !!customer && !cv,
@@ -183,10 +186,10 @@ async function checkKbLive(input, customer) {
       .reduce((gs, x) => { const g = gs.find((y) => y.key === x.key); if (g) (g.also = g.also || []).push({ says: x.says, sentence: x.sentence, before: x.before, heading: x.heading }); else gs.push(x); return gs; }, []),
     agree: agree.map(({ unit, key, why, versions }) => ({ key, sentence: unit.sentence, why, versions: versions || null, ticket: tk(key) })),
     // every cited work item, with what Driftcheck made of it, so none goes unaccounted for
-    items: [...new Set(units.flatMap((u) => u.keys))].map((k) => ({ ...tk(k), verdict: findings.some(({ f }) => f.key === k) ? 'contradicted' : agree.some((a) => a.key === k) ? (agree.find((a) => a.key === k).why === 'open' ? 'agrees' : 'not-counted') : /^(fixed|done|resolved)$/i.test(tickets[k]?.fields?.resolution?.name || '') ? 'resolved-unread' : 'no-claim' }))
+    items: [...new Set(units.flatMap((u) => u.keys))].map((k) => ({ ...tk(k), verdict: findings.some(({ f }) => f.key === k) ? 'contradicted' : agree.some((a) => a.key === k) ? (agree.find((a) => a.key === k).why === 'open' ? 'agrees' : 'not-counted') : isFixed(k) ? 'resolved-unread' : 'no-claim' }))
       // a fixed bug the article doesn't contradict still matters to this customer: is their release past the fix?
-      .map((t) => { const raw = tickets[t.key]; if (!cv || t.verdict === 'contradicted' || !raw || !/^(fixed|done)$/i.test(raw.fields?.resolution?.name || '')) return t;
-        const c = forCustomer({ kind: 'says-open-but-fixed', key: t.key, ticket: { resolution: t.resolution, resolved: t.resolved, fixVersions: (t.fixVersions || []).map((n) => ({ name: n, ver: parseVer(n) })) } }, cv);
+      .map((t) => { const raw = tickets[t.key]; if (!cv || t.verdict === 'contradicted' || !raw || !isFixed(t.key)) return t;
+        const c = forCustomer({ kind: 'says-open-but-fixed', key: t.key, ticket: { state: 'fixed', resolution: t.resolution, resolved: t.resolved, fixVersions: (t.fixVersions || []).map((n) => ({ name: n, ver: parseVer(n) })) } }, cv);
         return c.status === 'check-rollout' ? t : { ...t, customer: { ...c, release: releaseFor({ key: t.key }, cv)?.label || null } }; }),
   };
 }

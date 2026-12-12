@@ -1,5 +1,6 @@
 // Compares each claim a page makes with what Jira says right now.
 // Works with Jira Cloud (REST v3) and Jira Server/DC (REST v2) issue JSON.
+import { resolutionOf } from './kb.js';
 
 /** Map the words people put in lozenges and status columns to Jira's three status categories. */
 const WORDS = [
@@ -25,10 +26,15 @@ const NEUTRAL_RES = /\b(duplicate|auto ?closed|superseded|moved)\b/i;
 /** Normalise one Jira issue (v2 or v3 JSON) to the fields we compare. */
 export function normIssue(raw, base) {
   const f = raw.fields || {};
-  const cat = f.status?.statusCategory?.key || null; // new | indeterminate | done
-  const res = f.resolution?.name || null;
-  let category = cat === 'done' ? (res && NEUTRAL_RES.test(res) ? 'neutral' : res && DROP_RES.test(res) ? 'dropped' : 'done') : cat;
-  if (category !== 'done' && category !== 'dropped' && category !== 'neutral' && res && !DROP_RES.test(res) && !NEUTRAL_RES.test(res)) category = 'done';
+  const cat = f.status?.statusCategory?.key || null; // new | indeterminate | done (the same in every display language)
+  // a resolution id known on jira.atlassian.com decides before its (possibly localized) name; English names are the fallback
+  const r = resolutionOf(raw);
+  const res = r ? r.name : null;
+  const byId = r && r.byId && r.state !== 'closed-other' ? r.state : null;
+  const neutral = byId ? byId === 'moved' : !!res && NEUTRAL_RES.test(res);
+  const drop = byId ? byId === 'closed-unfixed' : !!res && DROP_RES.test(res);
+  let category = cat === 'done' ? (neutral ? 'neutral' : drop ? 'dropped' : 'done') : cat;
+  if (category !== 'done' && category !== 'dropped' && category !== 'neutral' && res && !drop && !neutral) category = 'done';
   return {
     key: raw.key,
     url: base ? base.replace(/\/$/, '') + '/browse/' + raw.key : null,

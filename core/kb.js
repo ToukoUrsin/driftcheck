@@ -33,16 +33,44 @@ export function parseVer(s) {
 export function cmpVer(a, b) { for (let i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0); return 0; }
 
 // ---- Jira side ----
+// Jira localizes resolution and status names (anonymous calls follow Accept-Language, users their profile language),
+// so the verdict comes from language-free fields first: the resolution id on jira.atlassian.com, where ids are fixed
+// (GET /rest/api/2/resolution, checked 2026-12-12), and status.statusCategory.key; English names are the fallback.
 const FIXED_RES = /^(fixed|done|implemented|resolved|released|delivered)$/i;
 const UNFIXED_RES = /^(won'?t fix|won'?t do|timed out|obsolete|low engagement|not a bug|cannot reproduce|answered|invalid|incomplete|handled by support|not being considered)$/i;
 const MOVED_RES = /^(duplicate|tracked elsewhere)$/i;
+/** jira.atlassian.com resolution id -> [English name, state]; state null where the name path also says nothing. */
+export const PUBLIC_RESOLUTIONS = {
+  1: ['Fixed', 'fixed'], 16: ['Deployed', 'fixed'], 17: ['Done', 'fixed'],
+  2: ["Won't Fix", 'closed-unfixed'], 4: ['Incomplete', 'closed-unfixed'], 5: ['Cannot Reproduce', 'closed-unfixed'], 6: ['Invalid', 'closed-unfixed'],
+  8: ['Handled by Support', 'closed-unfixed'], 9: ['Answered', 'closed-unfixed'], 10: ['Timed out', 'closed-unfixed'], 11: ['Obsolete', 'closed-unfixed'],
+  12: ['Not a bug', 'closed-unfixed'], 10000: ["Won't Do", 'closed-unfixed'], 10300: ['Low Engagement', 'closed-unfixed'],
+  3: ['Duplicate', 'moved'], 15: ['Tracked Elsewhere', 'moved'],
+  7: ['Resolved Locally', null], 13: ['Unsolved Mysteries', null], 14: ['Purchased', null], 18: ['Support Request', null],
+  10100: ['Incorrectly Filed', null], 10200: ['Spam', null], 10400: ['Unsupported - Server EoS', null],
+};
+const PUBLIC_JIRA_RE = /^https?:\/\/jira\.atlassian\.com(\/|$)/i;
+/** The resolution of a raw Jira issue: { id, name (English where the id is known), state: 'fixed'|'closed-unfixed'|'moved'|'closed-other' } or null. */
+export function resolutionOf(raw) {
+  const r = raw?.fields?.resolution;
+  if (!r) return null;
+  const id = r.id != null ? String(r.id) : null;
+  const pub = PUBLIC_JIRA_RE.test(r.self || raw.self || raw._url || '');
+  const known = pub && id ? PUBLIC_RESOLUTIONS[id] : null;
+  const name = known ? known[0] : r.name || null;
+  if (known) return { id, name, state: known[1] || 'closed-other', byId: true };
+  const state = !name ? 'closed-other' : FIXED_RES.test(name) ? 'fixed' : UNFIXED_RES.test(name) ? 'closed-unfixed' : MOVED_RES.test(name) ? 'moved' : 'closed-other';
+  return { id, name, state, byId: false };
+}
 export function ticketState(raw) {
   if (!raw || !raw.fields) return { known: false };
   const f = raw.fields;
-  const res = f.resolution?.name || null;
+  const r = resolutionOf(raw);
+  const cat = f.status?.statusCategory?.key || null; // new | indeterminate | done, the same in every language
   const fixVersions = (f.fixVersions || []).map((v) => ({ name: v.name, date: v.releaseDate || null, ver: parseVer(v.name) }));
-  const state = !res ? 'open' : FIXED_RES.test(res) ? 'fixed' : UNFIXED_RES.test(res) ? 'closed-unfixed' : MOVED_RES.test(res) ? 'moved' : 'closed-other';
-  return { known: true, key: raw.key, summary: f.summary, type: f.issuetype?.name, status: f.status?.name, resolution: res, resolved: f.resolutiondate ? f.resolutiondate.slice(0, 10) : null, fixVersions, state };
+  // no resolution: open, unless the status is in the done category (closed without one: not known to be fixed)
+  const state = r ? r.state : cat === 'done' ? 'closed-other' : 'open';
+  return { known: true, key: raw.key, summary: f.summary, type: f.issuetype?.name, status: f.status?.name, category: cat, resolution: r ? r.name : null, resolutionId: r ? r.id : null, resolved: f.resolutiondate ? f.resolutiondate.slice(0, 10) : null, fixVersions, state };
 }
 
 // ---- the sentence side ----
