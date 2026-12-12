@@ -24,7 +24,7 @@ test('each finding is judged against the release of its own product', () => {
 test('a release of another product says nothing about this one', () => {
   const r = forCustomer(fixed('BSERV-13613', ['9.3.0']), customerVersion('We run Jira Data Center 9.12.3'));
   assert.equal(r.status, 'unknown');
-  assert.match(r.line, /not their Bitbucket release/);
+  assert.match(r.line, /^The customer named Jira 9\.12\.3, not a Bitbucket release/);
 });
 
 test('Jira Agile add-on versions are not Jira releases', () => {
@@ -145,7 +145,63 @@ test('a fix backported to some lines: the reply names each line, and "or later" 
   const r = forCustomer(fixed('JRASERVER-62072', ['9.4.18', '9.11.0'], '2023-08-30'), customerVersion('Jira 9.4.12'));
   assert.match(r.line, /until you upgrade to 9\.4\.18 or a later 9\.4\.x, or 9\.11\.0 or later\./);
   const r2 = forCustomer(fixed('JRASERVER-67279', ['9.12.17', '9.17.5', '10.2.0'], '2024-11-14'), customerVersion('JSM 5.4.2'));
-  assert.match(r2.line, /No 9\.4\.x release has the fix, so the workaround still applies until you upgrade to 9\.12\.17 or a later 9\.12\.x, 9\.17\.5 or a later 9\.17\.x, or 10\.2\.0 or later\./);
+  assert.match(r2.line, /No Jira 9\.4\.x release has the fix, so the workaround still applies until you upgrade to Jira 9\.12\.17 or a later 9\.12\.x, 9\.17\.5 or a later 9\.17\.x, or 10\.2\.0 or later\./);
   const r3 = forCustomer(fixed('JRASERVER-67279', ['9.12.17', '9.17.5', '10.2.0'], '2024-11-14'), customerVersion('Jira 9.17.2'));
   assert.match(r3.line, /until you upgrade to 9\.17\.5 or a later 9\.17\.x, or 10\.2\.0 or later\./);
+});
+
+test('every product family: a release of another product is named, for every verdict', () => {
+  const nofix = (key) => ({ kind: 'says-tracked-but-closed-unfixed', key, says: 'tracked', jira: "closed as Won't Fix", ticket: { state: 'closed', resolution: "Won't Fix", resolved: '2016-03-01', fixVersions: [] } });
+  const jira = customerVersion('Our Jira Software Data Center 8.20.10 shows this');
+  // the judges' case: a Won't Fix Bitbucket bug for a customer who named only a Jira release
+  const b = forCustomer(nofix('BSERV-3461'), jira);
+  assert.equal(b.status, 'no-fix-coming');
+  assert.match(b.line, /^The customer named Jira 8\.20\.10, not a Bitbucket release/);
+  assert.equal(b.otherProduct, true);
+  const rb = replyText({ title: 'Merge fails', f: nofix('BSERV-3461'), cv: jira });
+  assert.match(rb, /BSERV-3461 is a Bitbucket bug, and you mentioned Jira 8\.20\.10/);
+  assert.doesNotMatch(rb, /The customer named/);
+  for (const [key, prod] of [['BSERV-1', 'Bitbucket'], ['BCLOUD-1', 'Bitbucket'], ['CONFSERVER-1', 'Confluence'], ['CONFCLOUD-1', 'Confluence'], ['BAM-1', 'Bamboo'], ['CWD-1', 'Crowd'], ['FE-1', 'Fisheye'], ['CRUC-1', 'Crucible']]) {
+    for (const f of [nofix(key), fixed(key, ['7.21.0']), fixed(key, [])]) {
+      const r = forCustomer(f, jira);
+      assert.match(r.line, new RegExp('not a ' + prod + ' release'), key + ' ' + r.status);
+      assert.match(replyText({ title: 'T', f, cv: jira }), new RegExp(key + ' is a ' + prod + ' bug'), key + ' reply');
+    }
+  }
+  for (const [key, cv] of [['JRASERVER-1', 'Confluence 7.19.2'], ['JSWSERVER-1', 'Bitbucket 8.9.1'], ['JSDSERVER-1', 'Bamboo 9.2.1'], ['JRACLOUD-1', 'Crowd 5.1.0']]) {
+    assert.match(forCustomer(nofix(key), customerVersion(cv)).line, /^The customer named .*, not a Jira( Service Management)? release/, key);
+    assert.match(forCustomer(fixed(key, ['9.4.18']), customerVersion(cv)).line, /The customer named .*, not (a|their) Jira( Service Management)? release/, key);
+  }
+  // a Cloud customer of another product
+  assert.match(forCustomer(fixed('CONFCLOUD-1', []), customerVersion('We use Jira Cloud')).line, /named Jira Cloud, not Confluence/);
+  // no mismatch: the product's own release, Jira and JSM (one installation), a bare number, no release at all
+  assert.equal(forCustomer(nofix('BSERV-3461'), customerVersion('Bitbucket 8.9.1')).otherProduct, undefined);
+  assert.equal(forCustomer(nofix('JSDSERVER-1'), customerVersion('Jira 9.4.12')).otherProduct, undefined);
+  assert.equal(forCustomer(nofix('JRASERVER-1'), customerVersion('JSM 5.4.10')).otherProduct, undefined);
+  assert.equal(forCustomer(fixed('JSDCLOUD-1', []), customerVersion('We use Jira Cloud')).otherProduct, undefined);
+  assert.equal(forCustomer(fixed('BSERV-1', ['7.21.0']), customerVersion('version 7.20.1')).status, 'needs-upgrade');
+  assert.equal(forCustomer(nofix('BSERV-3461'), null).otherProduct, undefined);
+  // a customer who named two products is judged on the right one, with no mismatch
+  assert.equal(forCustomer(nofix('BSERV-3461'), customerVersion('Jira 9.12.3 with Bitbucket 8.19.5')).otherProduct, undefined);
+});
+
+test('a JSM release is named as the customer said it, with the Jira release it is built on after it', () => {
+  const f = fixed('JRASERVER-62072', ['9.4.18', '9.11.0'], '2023-08-30');
+  const cv = customerVersion('We are on JSM 5.4.10');
+  const r = forCustomer(f, cv);
+  assert.equal(r.status, 'needs-upgrade');
+  assert.match(r.line, /^You run Jira Service Management 5\.4\.10 \(built on Jira 9\.4\.10\)/);
+  assert.doesNotMatch(r.line, /You run Jira 9\.4\.10/);
+  assert.match(r.line, /until you upgrade to Jira 9\.4\.18 or a later 9\.4\.x, or 9\.11\.0 or later\./);
+  assert.match(replyText({ title: 'Mail queue stuck', f, cv }), /You run Jira Service Management 5\.4\.10 \(built on Jira 9\.4\.10\)/);
+  assert.match(forCustomer(f, customerVersion('Jira Service Management 5.12.3')).line, /^You run Jira Service Management 5\.12\.3 \(built on Jira 9\.12\.3\), which has the fix for JRASERVER-62072 \(from Jira 9\.11\.0\)/);
+  // the other way round: a Jira release on a JSM work item leads with Jira
+  const j = forCustomer(fixed('JSDSERVER-13967', ['5.12.2']), customerVersion('We run Jira 9.12.3'));
+  assert.match(j.line, /^You run Jira 9\.12\.3 \(Jira Service Management 5\.12\.3\), which has the fix for JSDSERVER-13967 \(from Jira Service Management 5\.12\.2\)/);
+  // Jira Service Desk 3.x on its own table
+  assert.match(forCustomer({ ...fixed('JRASERVER-47568', ['7.1.6']) }, customerVersion('We run JSM 3.1.4')).line, /^You run Jira Service Management 3\.1\.4 \(built on Jira 7\.1\.4\)/);
+  // a JSM release line without a patch level stays a line, asked about in JSM numbers
+  const ln = forCustomer(f, customerVersion('We are on JSM 5.4'));
+  assert.equal(ln.status, 'unknown');
+  assert.match(ln.reply, /Which Jira Service Management 5\.4\.x release are you on\?/);
 });
