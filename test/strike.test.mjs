@@ -39,3 +39,18 @@ test('a Jira Data Center release answers for JSM work items (Jira 9.12.3 ships w
   assert.equal(forCustomer(f('JSDSERVER-1', ['4.13.5']), customerVersion('Jira 8.13.0')).status, 'needs-upgrade');
   assert.equal(forCustomer(f('JRASERVER-62072', ['9.4.18', '9.11.0']), customerVersion('JSM 5.12.3')).status, 'has-fix');
 });
+test('a fix version of a separate component is not compared with the customer release', () => {
+  const f = (key, vers) => ({ kind: 'says-open-but-fixed', key, jira: 'fixed', ticket: { state: 'fixed', resolution: 'Fixed', fixVersions: vers.map((n) => ({ name: n, ver: parseVer(n) })) } });
+  const r = forCustomer(f('JSDSERVER-11909', ['Discovery 3.1.9']), customerVersion('Jira Service Management 4.20.10'));
+  assert.equal(r.status, 'unknown');
+  assert.match(r.line, /separate component/);
+  // a product-named release of the work item's own product still counts
+  assert.equal(forCustomer(f('JSDSERVER-1', ['Jira Service Management 5.12.2']), customerVersion('JSM 5.12.3')).status, 'has-fix');
+});
+test('a no-fix Bitbucket bug for a customer who named only Jira says the product differs', () => {
+  const f = { kind: 'says-tracked-but-closed-unfixed', key: 'BSERV-3461', jira: "closed: Won't Fix", ticket: { state: 'closed', resolution: "Won't Fix", fixVersions: [] } };
+  const r = forCustomer(f, customerVersion('Jira Software Data Center 8.20.10'));
+  assert.equal(r.status, 'no-fix-coming');
+  assert.match(r.line, /not a Bitbucket release/);
+  assert.doesNotMatch(forCustomer(f, customerVersion('Bitbucket 8.9.1')).line, /not a Bitbucket release/);
+});

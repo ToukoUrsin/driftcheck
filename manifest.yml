@@ -66,7 +66,8 @@ modules:
         correction. Quote its forThisCustomer line; never tell a customer to apply a workaround they don't need.
         An article that was already corrected has no staleLines: then answer from otherCitedWorkItems, whose
         forThisCustomer line says whether this customer's release has each fix. Name only fix versions and
-        releases the action returned; never work out a fix version yourself.
+        releases the action returned; never work out a fix version yourself. When you say where Jira lists the fix,
+        give every fix version the action returned (a backport such as 9.4.18 matters to a 9.4.x customer), not only one.
 
         Use check-confluence-page when the user gives a page link or id, or is looking at a page.
         Use find-pages-contradicting-work-item when the user names a Jira work item (like ABC-123),

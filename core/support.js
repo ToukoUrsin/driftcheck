@@ -157,7 +157,9 @@ export function forCustomer(f, cv) {
   if (f.kind === 'says-tracked-but-closed-unfixed') {
     const who = (/^(JRA|JSW|JSD|CONF|BSERV|BAM|CWD|FE|CRUC|BCLOUD)/.test(f.key) ? 'Atlassian' : 'Jira shows that the team') + ' closed ' + f.key + ' as ' + st.resolution + (st.resolved ? ' on ' + st.resolved : '');
     const why = noFixWhy(st.resolution);
-    return { status: 'no-fix-coming', upgradeTo: null, line: who + (why === 'obsolete' ? ': no fix is coming under it, and it may no longer apply to current releases.' : why === 'not-reproduced' ? ': no fix was made under it.' : why === 'unreviewed' ? ' without a fix, so none is coming under it.' : ', so no fix is coming under it.') };
+    // the customer named another product's release ("Jira 8.20.10" on a Bitbucket bug): say so, the bug may not be theirs
+    const pk = productOfKey(f.key), other = cv && pk && !cv.cloud && !releaseFor(f, cv) ? ' The customer named ' + cv.label + ', not a ' + pk + ' release, so check that this ' + pk + ' bug is the one they hit.' : '';
+    return { status: 'no-fix-coming', upgradeTo: null, otherProduct: !!other, line: who + (why === 'obsolete' ? ': no fix is coming under it, and it may no longer apply to current releases.' : why === 'not-reproduced' ? ': no fix was made under it.' : why === 'unreviewed' ? ' without a fix, so none is coming under it.' : ', so no fix is coming under it.') + other };
   }
   // a Cloud customer: Data Center fix versions say nothing about their site; a Cloud work item fixed means their site has it
   const c0 = cv && (releaseFor(f, cv) || cv);
@@ -167,7 +169,16 @@ export function forCustomer(f, cv) {
   }
   // a Data Center or Server customer and a Cloud work item: its fix reaches Cloud sites, not their release
   if (c0 && !c0.cloud && /^[A-Z]+CLOUD-\d/i.test(f.key)) return { status: 'unknown', upgradeTo: null, line: 'The customer is on ' + c0.label + ', and ' + f.key + ' is a Cloud work item: its fix reaches Cloud sites, not Data Center releases. Look for a matching Data Center work item before dropping the workaround.', reply: 'You\'re on ' + c0.label + ', and ' + f.key + ' tracks the problem on Cloud, so its fix doesn\'t tell us about your release. Are you still seeing the problem?' };
-  const vers = (st.fixVersions || []).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
+  let vers = (st.fixVersions || []).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
+  // a fix version named for a separate component ("Discovery 3.1.9" on a Jira Service Management work item) is not a release of the product the customer named
+  const pk = productOfKey(f.key);
+  const ok = new Set(['v', 'version', 'release', 'lts', 'server', 'dc', 'data', 'center', ...(pk ? pk.toLowerCase().split(' ') : []), ...(/^Jira/.test(pk || '') ? ['jira', 'jsm', 'jsd', 'service', 'management', 'desk', 'software', 'core'] : [])]);
+  const foreign = (n) => { const m = /^([A-Za-z][A-Za-z .+-]*?)\s*v?\d/.exec(String(n || '')); return !!m && m[1].trim().toLowerCase().split(/[\s.+-]+/).some((w) => w && !ok.has(w)); };
+  if (vers.length && vers.every((x) => foreign(x.name))) {
+    const names = vers.map((x) => x.name).join(', ');
+    return { status: 'unknown', upgradeTo: null, line: 'Jira lists the fix for ' + f.key + ' in ' + names + ', a release of a separate component' + (cv ? ', not of ' + cv.label : '') + '. Ask which version of that component the customer runs before dropping the workaround.', reply: 'Jira lists the fix for ' + f.key + ' in ' + names + '. Which version of that are you running? On an earlier one, the workaround in the article still applies.' };
+  }
+  vers = vers.filter((x) => !foreign(x.name));
   // internal work items (an IT problem record) carry no release: the fix is rolled out, not installed by the customer
   if (!vers.length) return { status: 'check-rollout', upgradeTo: null, line: 'Jira names no release for the fix, so check that it has reached this user before dropping the workaround.', reply: 'If you still see the problem, the workaround in the article still applies.' };
   const asked = cv;
