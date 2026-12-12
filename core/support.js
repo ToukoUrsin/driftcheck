@@ -113,6 +113,18 @@ export function customerVersion(text, fieldVersions = []) {
   return null;
 }
 
+/**
+ * The releases that fix it, from the customer's line up: "9.4.18 or a later 9.4.x, or 9.11.0 or later".
+ * Backports reach one line each, so only the newest fix carries "or later"; "9.4.18 or later" would cover 9.5 to 9.10, which never got it.
+ */
+function ladder(vers, v) {
+  const lines = new Map();
+  for (const x of vers) { const k = x.ver[0] + '.' + x.ver[1]; if (cmpVer([x.ver[0], x.ver[1], 0], [v[0], v[1], 0]) < 0) continue; if (k === v[0] + '.' + v[1] && cmpVer(x.ver, v) <= 0) continue; if (!lines.has(k) || cmpVer(x.ver, lines.get(k).ver) < 0) lines.set(k, x); }
+  const s = [...lines.values()].sort((a, b) => cmpVer(a.ver, b.ver));
+  if (!s.length) return '';
+  const parts = s.map((x, i) => i === s.length - 1 ? x.name + ' or later' : x.name + ' or a later ' + x.ver[0] + '.' + x.ver[1] + '.x');
+  return parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ', or ' + parts[parts.length - 1];
+}
 const STATE_BUG = /\b(out\s+of\s+sync|corrupt\w*|inconsisten\w*|duplicat\w*|orphan\w*|data\s+loss|lost\s+(data|pages?|attachments?|comments?)|stale\s+(index|cache))\b/i;
 const shownVers = (names) => (names || []).map((n) => ({ name: n, ver: parseVer(n) })).filter((v) => v.ver && !/-OD-|\bOD\d/i.test(v.name));
 /**
@@ -176,9 +188,10 @@ export function forCustomer(f, cv) {
     return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so the workaround isn\'t needed.' };
   }
   const to = same.find((x) => cmpVer(x.ver, v) > 0) || later[0];
+  const lad = ladder(vers, v);
   // the fix went only to newer lines: say plainly that no release of the customer's line will get it
-  if (!same.length && to) return { status: 'needs-upgrade', upgradeTo: to.name, line: 'You run ' + cv.label + '. No ' + v[0] + '.' + v[1] + '.x release has the fix, so the workaround still applies until you upgrade; ' + to.name + ' or later fixes it.' };
-  return { status: 'needs-upgrade', upgradeTo: to ? to.name : null, line: 'You run ' + cv.label + ', which doesn\'t have the fix yet: the workaround still applies' + (to ? ', and ' + to.name + ' or later fixes it' : '') + '.' };
+  if (!same.length && to) return { status: 'needs-upgrade', upgradeTo: to.name, line: 'You run ' + cv.label + '. No ' + v[0] + '.' + v[1] + '.x release has the fix, so the workaround still applies until you upgrade to ' + lad + '.' };
+  return { status: 'needs-upgrade', upgradeTo: to ? to.name : null, line: 'You run ' + cv.label + ', which doesn\'t have the fix yet: the workaround still applies' + (lad ? ' until you upgrade to ' + lad : '') + '.' };
 }
 
 /** Why a work item was closed without a fix: 'wont-fix' (a decision), 'obsolete', 'not-reproduced' or 'unreviewed' (timed out). */
@@ -196,7 +209,7 @@ export function replyText({ title, f, cv }) {
   const fc = forCustomer(f, cv);
   // a long title quoted in full reads machine-made: name it only when short
   const t0 = String(title || '').replace(/^["“”']+|["“”']+$/g, '').replace(/"/g, '\u201d');
-  const art = t0 && t0.length <= 60 ? '"' + t0 + '"' : 'the article we sent you';
+  const art = t0 && t0.length <= 60 ? '"' + t0 + '"' : 'the article linked here';
   const listed = /\b(known\s+(issues?|bugs?|problems?|limitations?)|open\s+(issues|bugs))\b/i.test(f.says || '') && String(f.says).split(/\s+/).length <= 5;
   // a line that names a fix version: say what it claims, never "still open"
   const statedFix = f.kind === 'fixed-version-mismatch' || f.kind === 'says-fixed-but-not-fixed';

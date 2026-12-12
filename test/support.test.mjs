@@ -54,7 +54,7 @@ test('a still-affected customer reads what changed first, not "out of date"; a K
   const r = replyText({ title: 'Periodic full reindex', f, cv: customerVersion('Jira 8.20.5') });
   assert.match(r, /^An update to "Periodic full reindex": it lists JRASERVER-62379 under \u201cKnown problems\u201d, but Jira shows it fixed in 9\.4\.11/);
   assert.doesNotMatch(r, /out of date/);
-  assert.match(r, /workaround still applies until you upgrade; 9\.4\.11 or later fixes it/);
+  assert.match(r, /workaround still applies until you upgrade to 9\.4\.11 or a later 9\.4\.x, or 9\.10\.0 or later\./);
 });
 
 const unfixed = (key, resolution) => ({ kind: 'says-tracked-but-closed-unfixed', key, jira: 'closed (' + resolution + ')', ticket: { state: 'closed', resolution, resolved: '2016-03-01', fixVersions: [] } });
@@ -100,7 +100,7 @@ test('a fix in an older feature release and again on a newer line: say Jira does
 });
 test('long article titles are not quoted in the reply', () => {
   const f = { kind: 'says-open-but-fixed', key: 'JRASERVER-62072', jira: 'fixed in 9.11.0', says: 'has not been fixed yet', ticket: { resolution: 'Fixed', resolved: '2023-08-30', fixVersions: [{ name: '9.11.0', ver: [9, 11, 0] }] } };
-  assert.match(replyText({ title: 'Jira/Service Managements notifications are piling up in the mail queue due to the bug JRASERVER-62072', f, cv: customerVersion('Jira 9.12.3') }), /^An update to the article we sent you/);
+  assert.match(replyText({ title: 'Jira/Service Managements notifications are piling up in the mail queue due to the bug JRASERVER-62072', f, cv: customerVersion('Jira 9.12.3') }), /^An update to the article linked here/);
   assert.match(replyText({ title: 'Mail queue stuck', f, cv: null }), /"Mail queue stuck"/);
 });
 
@@ -139,4 +139,13 @@ test('a fixed bug that leaves bad data behind: the upgrade stops it, the repair 
   assert.equal(r.status, 'has-fix');
   assert.match(r.line, /shouldn't happen again; data the bug already changed may still need the repair steps/);
   assert.doesNotMatch(r.line, /workaround isn't needed/);
+});
+
+test('a fix backported to some lines: the reply names each line, and "or later" only for the newest', () => {
+  const r = forCustomer(fixed('JRASERVER-62072', ['9.4.18', '9.11.0'], '2023-08-30'), customerVersion('Jira 9.4.12'));
+  assert.match(r.line, /until you upgrade to 9\.4\.18 or a later 9\.4\.x, or 9\.11\.0 or later\./);
+  const r2 = forCustomer(fixed('JRASERVER-67279', ['9.12.17', '9.17.5', '10.2.0'], '2024-11-14'), customerVersion('JSM 5.4.2'));
+  assert.match(r2.line, /No 9\.4\.x release has the fix, so the workaround still applies until you upgrade to 9\.12\.17 or a later 9\.12\.x, 9\.17\.5 or a later 9\.17\.x, or 10\.2\.0 or later\./);
+  const r3 = forCustomer(fixed('JRASERVER-67279', ['9.12.17', '9.17.5', '10.2.0'], '2024-11-14'), customerVersion('Jira 9.17.2'));
+  assert.match(r3.line, /until you upgrade to 9\.17\.5 or a later 9\.17\.x, or 10\.2\.0 or later\./);
 });
