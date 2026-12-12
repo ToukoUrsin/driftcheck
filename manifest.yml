@@ -31,7 +31,7 @@ modules:
       resolver:
         function: resolver
       render: native
-      title: Docs vs Jira
+      title: Pages that cite this work item
       icon: resource:icons;driftcheck.svg
   jira:issueContext:
     - key: driftcheck-request

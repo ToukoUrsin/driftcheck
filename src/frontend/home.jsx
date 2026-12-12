@@ -254,7 +254,7 @@ const App = () => {
           <Box xcss={panel}>
             <Stack space="space.100">
               <Heading size="small">Just resolved in Jira</Heading>
-              <Text size="small" color="color.text.subtle">Work items resolved since Driftcheck was installed. Pages and KB articles that cite them may now be out of date: open the work item to see them in the "Docs vs Jira" panel.</Text>
+              <Text size="small" color="color.text.subtle">Work items resolved since Driftcheck was installed. Pages and KB articles that cite them may now be out of date: open the work item to see them in its "Pages that cite this work item" panel.</Text>
               {resolved.items.map((i) => <Text key={i.key + i.at} size="small">{i.key + ' · ' + i.resolution + (i.fixVersions?.length ? ' in ' + i.fixVersions.join(', ') : '') + ' · ' + i.summary}</Text>)}
             </Stack>
           </Box>
