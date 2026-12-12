@@ -157,7 +157,7 @@ modules:
       name: Scan a space for pages that drifted from Jira
       function: action-scan-space
       actionVerb: GET
-      description: Checks the pages of a Confluence space, most recently edited first, for as long as one call allows, and lists the pages whose statements about Jira work items Jira contradicts. Its coverage line says how many pages it checked of how many; when nextStartAt is set, call it again with that startAt to check the rest.
+      description: Checks a Confluence space, newest pages first, as far as one call allows, and lists pages whose statements about Jira work items Jira contradicts. Says how many pages it checked; call again with startAt = nextStartAt for the rest.
       inputs:
         spaceKey:
           title: Space key
