@@ -72,7 +72,9 @@ modules:
         Use check-confluence-page when the user gives a page link or id, or is looking at a page.
         Use find-pages-contradicting-work-item when the user names a Jira work item (like ABC-123),
         for example before a release or after changing its status.
-        Use scan-space-for-drift when the user names a Confluence space.
+        Use scan-space-for-drift when the user names a Confluence space. Always quote its coverage line (how many pages it
+        checked of how many); never call a space clean when wholeSpaceChecked is false. When nextStartAt is set, offer to
+        continue, and on yes call it again with startAt set to nextStartAt.
 
         Answer with the disagreements first, one line each: work item, what the page says, what Jira
         says, and the page. Jira is the source of truth. Say plainly when everything agrees. Never
@@ -155,13 +157,18 @@ modules:
       name: Scan a space for pages that drifted from Jira
       function: action-scan-space
       actionVerb: GET
-      description: Checks the most recently edited pages of a Confluence space and lists the pages whose statements about Jira work items Jira contradicts.
+      description: Checks the pages of a Confluence space, most recently edited first, for as long as one call allows, and lists the pages whose statements about Jira work items Jira contradicts. Its coverage line says how many pages it checked of how many; when nextStartAt is set, call it again with that startAt to check the rest.
       inputs:
         spaceKey:
           title: Space key
           type: string
           required: true
           description: The Confluence space key, for example ENG.
+        startAt:
+          title: Start at page
+          type: integer
+          required: false
+          description: Where to continue a scan, from the nextStartAt of the previous scan of this space. Leave empty to start with the most recently edited page.
   trigger:
     - key: driftcheck-resolved
       function: on-issue-updated

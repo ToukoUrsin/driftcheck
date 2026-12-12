@@ -7,6 +7,7 @@ import { normIssue, check, vnorm } from '../../core/compare.js';
 import { applyFix, fixable } from '../../core/fix.js';
 import { kbRows, applyNotes, noteSummary } from './kbservice.js';
 import { nextCursor, compactCheck } from './sweep.js';
+import { scanPages, coverageLine } from '../../core/scan.js';
 
 const FIELDS = ['summary', 'status', 'resolution', 'resolutiondate', 'fixVersions', 'assignee', 'duedate', 'statuscategorychangedate', 'subtasks'];
 
@@ -268,19 +269,27 @@ export async function docsForIssue(issueKey) {
   return out.sort((a, b) => b.rows.filter((x) => x.result.verdict === 'disagree').length - a.rows.filter((x) => x.result.verdict === 'disagree').length);
 }
 
-/** Check the most recently edited pages of a space. */
-export async function scanSpace(spaceKey, limit = 25) {
-  const pages = await searchPages('type=page AND space="' + spaceKey.replace(/"/g, '') + '" ORDER BY lastmodified DESC', limit);
+/** Check a space's pages, most recently edited first, from position from, for as long as budgetMs allows in one Forge call;
+ *  the result says how many pages were checked of how many and where the next call starts (coverage, next). */
+export async function scanSpace(spaceKey, { from = 0, budgetMs = 14000, limit = Infinity } = {}) {
+  const cql = 'type=page AND space="' + spaceKey.replace(/"/g, '') + '" ORDER BY lastmodified DESC';
   const keys = await projectKeys();
-  const out = [];
-  await pool(pages, 4, async (p) => {
+  const fetchBatch = async (start, size) => {
+    const j = await json(await api.asUser().requestConfluence(route`/wiki/rest/api/search?cql=${cql}&limit=${size}&start=${start}`), 'search');
+    const res = j.results || [];
+    // every result counts toward the position (the next call's start), readable page or not
+    return { pages: res.map((r) => ({ id: r.content?.type === 'page' ? r.content.id : null, title: r.content?.title || r.title })), total: typeof j.totalSize === 'number' ? j.totalSize : null };
+  };
+  const checkOne = async (p) => {
+    if (!p.id) return null;
     try {
       const r = await checkPage(p.id, { projectKeys: keys });
-      if (r.rows.length) out.push({ pageId: r.pageId, title: r.title, url: r.url, summary: r.summary, top: r.rows.filter((x) => x.result.verdict === 'disagree').slice(0, 3) });
-    } catch (e) { /* skip unreadable */ }
-  });
-  out.sort((a, b) => b.summary.serious - a.summary.serious || b.summary.disagree - a.summary.disagree);
-  return { spaceKey, scanned: pages.length, withClaims: out.length, pages: out };
+      return r.rows.length ? { pageId: r.pageId, title: r.title, url: r.url, summary: r.summary, top: r.rows.filter((x) => x.result.verdict === 'disagree').slice(0, 3) } : null;
+    } catch (e) { return null; /* skip unreadable */ }
+  };
+  const s = await scanPages({ fetchBatch, check: checkOne, from, budgetMs, limit });
+  const out = s.results.sort((a, b) => b.summary.serious - a.summary.serious || b.summary.disagree - a.summary.disagree);
+  return { spaceKey, from: s.from, scanned: s.checked, next: s.next, total: s.total, done: s.done, coverage: coverageLine(spaceKey, s), withClaims: out.length, pages: out };
 }
 
 /** Confluence pages Jira lists as "mentioned in" for a work item (same site only). */

@@ -36,7 +36,7 @@ resolver.define('issueState', async ({ payload, context }) => {
   } catch (e) { return errOut(e); }
 });
 resolver.define('scanSpace', async ({ payload }) => {
-  try { return await scanSpace(payload.spaceKey, 25); } catch (e) { return errOut(e); }
+  try { return await scanSpace(payload.spaceKey, { from: payload.from | 0 }); } catch (e) { return errOut(e); }
 });
 resolver.define('pickers', async () => {
   try {
@@ -202,7 +202,8 @@ export async function actionScanSpace(payload) {
   const key = String(payload.spaceKey || '').trim();
   if (!key) return 'Tell me which Confluence space key to scan.';
   try {
-    const r = await scanSpace(key, 20);
-    return JSON.stringify({ space: key, scanned: r.scanned, pages: r.pages.slice(0, 15).map((p) => ({ page: p.title, url: p.url, disagree: p.summary.disagree, serious: p.summary.serious, examples: p.top.map(compactRow) })) });
+    const r = await scanSpace(key, { from: Math.max(0, parseInt(payload.startAt, 10) || 0) });
+    // coverage first: how many pages this call checked of how many, and the startAt that continues the scan
+    return JSON.stringify({ space: key, coverage: r.coverage, pagesChecked: r.scanned, firstPage: r.from + 1, lastPage: r.next, pagesInSpace: r.total, wholeSpaceChecked: r.done && r.from === 0, nextStartAt: r.done ? null : r.next, pagesWithDisagreements: r.pages.filter((p) => p.summary.disagree).length, pages: r.pages.slice(0, 15).map((p) => ({ page: p.title, url: p.url, disagree: p.summary.disagree, serious: p.summary.serious, examples: p.top.map(compactRow) })) });
   } catch (e) { return 'Could not scan that space: ' + e.message; }
 }
