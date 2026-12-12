@@ -121,7 +121,7 @@ export function correctedLine(row) {
     const what = /^(fixed|resolved)\b/i.test(jira) ? jira : 'closed as ' + jira;
     return key + ' was ' + what + '.' + (r.applies ? ' ' + r.applies : '');
   }
-  if (r.kind === 'says-tracked-but-closed-unfixed') return key + ' was ' + jira + '; no fix is planned under it.';
+  if (r.kind === 'says-tracked-but-closed-unfixed') return key + ' was ' + jira + '; no fix is planned under it, ' + (/obsolete/i.test(jira) ? 'and it may no longer apply to current releases.' : 'so the problem it describes can still occur.');
   return null;
 }
 

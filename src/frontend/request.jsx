@@ -75,19 +75,21 @@ const App = () => {
   if (!data) return <Inline space="space.100" alignBlock="center"><Spinner size="small" /><Text>Reading the KB articles linked on this request…</Text></Inline>;
   if (data.error) return <SectionMessage appearance="error" title="Couldn't check this request"><Text>{data.error}</Text><Button onClick={() => load(ver)}>Try again</Button></SectionMessage>;
   const arts = data.articles || [];
+  // the release box only matters when a flagged or cited work item has fix releases (an IT problem record has none)
+  const versioned = data.versionFrom || arts.some((a) => [...(a.stale || []), ...(a.cited || [])].some((s) => s.customer && !['check-rollout', 'no-fix-coming'].includes(s.customer.status)));
   return (
     <Stack space="space.200">
-      <Inline space="space.100" alignBlock="end" shouldWrap>
+      {versioned ? <Inline space="space.100" alignBlock="end" shouldWrap>
         <Stack space="space.050">
           <Label labelFor="dc-ver">Customer runs</Label>
           <Textfield id="dc-ver" value={ver} placeholder="e.g. 9.4.12" onChange={(e) => setVer(e.target.value)} width={120} />
         </Stack>
         <Button spacing="compact" onClick={() => load(ver)}>Re-check</Button>
         <Text size="small" color="color.text.subtlest">{data.versionFrom === 'request' ? 'Read from the request: ' + data.customerVersion.label : data.versionFrom === 'you' ? 'Set by you' : 'Not stated on the request'}</Text>
-      </Inline>
+      </Inline> : null}
       {!arts.length ? <SectionMessage appearance="information" title="No KB article linked on this request"><Text>Driftcheck reads article links in the description and comments: this site's Confluence, confluence.atlassian.com and support.atlassian.com. When a reply links one with an out-of-date line, it leaves an internal note here.</Text></SectionMessage> : null}
       {data.stale ? <SectionMessage appearance="warning" title={data.stale === 1 ? 'A linked article is out of date on 1 Jira work item' : 'Linked articles are out of date on ' + data.stale + ' Jira work items'}><Text>Jira has moved on since the article was written. The requester will act on the old line unless you correct it.</Text></SectionMessage>
-        : arts.length ? <SectionMessage appearance="success" title="No out-of-date line in the linked articles"><Text>{'Checked ' + arts.length + (arts.length === 1 ? ' article' : ' articles') + ' against Jira just now. Driftcheck reads the lines that name a bug key and say it is open, tracked or known.'}</Text></SectionMessage> : null}
+        : arts.length ? <SectionMessage appearance="success" title="No stale bug status found in the linked articles"><Text>{'Checked ' + arts.length + (arts.length === 1 ? ' article' : ' articles') + ' against Jira just now. Driftcheck reads only lines that name a bug key and call it open, tracked or known; in a blind test it found about half of the stale ones, so other lines may still be out of date.'}</Text></SectionMessage> : null}
       {arts.map((a) => (
         <Stack key={a.url} space="space.100">
           <Inline space="space.075" alignBlock="center" shouldWrap>
