@@ -57,7 +57,7 @@ export async function seedSupport({ projectKey, spaceKey }) {
   const sds = (await j(await jira(route`/rest/servicedeskapi/servicedesk?limit=100`), 'service projects')).values || [];
   const sd = sds.find((s) => s.projectKey === projectKey);
   if (!sd) throw new Error(projectKey + ' is not a service project (Jira Service Management).');
-  const imp = await importArticles({ spaceKey, ids: [ARTICLE] });
+  const imp = await importArticles({ spaceKey, ids: [ARTICLE], reset: true });
   const pg = imp.pages.find((p) => p.pageId);
   if (!pg) throw new Error('Could not copy the article: ' + (imp.pages[0]?.error || 'unknown error'));
   const sr = await j(await jira(route`/rest/api/3/serverInfo`), 'serverInfo');

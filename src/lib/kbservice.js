@@ -292,7 +292,7 @@ export function importedArticle(p) {
 }
 
 /** Copies Atlassian public KB/doc articles (by page id on confluence.atlassian.com) into a space, each with its source link. */
-export async function importArticles({ spaceKey, ids }) {
+export async function importArticles({ spaceKey, ids, reset = false }) {
   const conf = (path, method = 'GET', body) => api.asUser().requestConfluence(path, { method, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const sp = await (await conf(route`/wiki/api/v2/spaces?keys=${spaceKey}`)).json();
   const spaceId = sp.results?.[0]?.id;
@@ -313,7 +313,16 @@ export async function importArticles({ spaceKey, ids }) {
     const art = importedArticle(p);
     const title = art.title;
     const exists = (await (await conf(route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}`)).json()).results?.[0];
-    if (exists) { made.push({ id, pageId: exists.id, title, existed: true }); continue; }
+    if (exists) {
+      // the support demo runs again on a page an earlier run already fixed: put the source copy back as a new version
+      if (reset) {
+        const cur = await (await conf(route`/wiki/api/v2/pages/${exists.id}`)).json();
+        const put = (value) => conf(route`/wiki/api/v2/pages/${exists.id}`, 'PUT', { id: exists.id, status: 'current', title, body: { representation: 'storage', value }, version: { number: (cur.version?.number || 1) + 1, message: 'Demo reset: fresh copy of the source article (Driftcheck)' } });
+        let u = await put(art.body); if (u.status === 400) u = await put(art.flatBody);
+        if (!u.ok) { made.push({ id, title, error: 'reset ' + u.status + ' ' + (await u.text()).slice(0, 160) }); continue; }
+      }
+      made.push({ id, pageId: exists.id, title, existed: true, reset }); continue;
+    }
     let c = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId, parentId: parent.id, status: 'current', title, body: { representation: 'storage', value: art.body } });
     // some macros (code blocks with odd parameters) are refused by the cloud editor: retry with every macro flattened to its text
     if (c.status === 400) c = await conf(route`/wiki/api/v2/pages`, 'POST', { spaceId, parentId: parent.id, status: 'current', title, body: { representation: 'storage', value: art.flatBody } });
