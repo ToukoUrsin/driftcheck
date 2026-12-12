@@ -116,7 +116,7 @@ const App = () => {
     key: p.pageId + f.id,
     cells: [
       { key: 'a', content: <Link href={pageLink(p)} openNewTab>{p.title}</Link> },
-      { key: 's', content: <Text size="small">{around(f.quote, f.says)}</Text> },
+      { key: 's', content: <Text size="small">{(f.says && f.quote && !String(f.quote).toLowerCase().includes(String(f.says).toLowerCase()) ? 'Listed under "' + f.says + '": ' : '') + around(f.quote, f.says)}</Text> },
       { key: 'k', content: f.issueUrl ? <Link href={f.issueUrl} openNewTab>{f.key}</Link> : <Text size="small">{f.key}</Text> },
       { key: 'j', content: <Text size="small">{f.jira}</Text> },
     ],
