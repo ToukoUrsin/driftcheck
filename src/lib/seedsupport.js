@@ -28,6 +28,30 @@ async function pickRequestType(sdId) {
   throw new Error('No request type in this project takes just a summary and description. Pick another service project.');
 }
 
+// A labelled synthetic customer to raise the demo requests on behalf of, so they read as coming from a customer, not from you.
+// Found by name if an earlier run made it; created with an example.com address (a reserved domain: nobody receives mail there).
+// Needs Jira admin to create a customer; without it the requests are raised by you, as before.
+async function demoCustomer(sdId, displayName, email) {
+  try {
+    let id = null;
+    const s = await jira(route`/rest/api/3/user/search?query=${displayName}`);
+    if (s.ok) id = ((await s.json()) || []).find((u) => u.displayName === displayName && u.accountType === 'customer')?.accountId || null;
+    if (!id) { const c = await jira(route`/rest/servicedeskapi/customer`, 'POST', { displayName, email }); if (c.ok) id = (await c.json()).accountId; }
+    if (!id) return null;
+    const add = await jira(route`/rest/servicedeskapi/servicedesk/${sdId}/customer`, 'POST', { accountIds: [id] });
+    return add.ok || add.status === 204 ? id : null;
+  } catch (e) { return null; }
+}
+async function raiseRequest(sd, rt, onBehalf, summary, description) {
+  const fields = rt.hasDescription ? { summary, description } : { summary };
+  let res = onBehalf ? await jira(route`/rest/servicedeskapi/request`, 'POST', { serviceDeskId: sd.id, requestTypeId: rt.id, raiseOnBehalfOf: onBehalf, requestFieldValues: fields }) : null;
+  if (!res || !res.ok) res = await jira(route`/rest/servicedeskapi/request`, 'POST', { serviceDeskId: sd.id, requestTypeId: rt.id, requestFieldValues: fields });
+  const r = await j(res, 'raise request');
+  // a request type without a description field: put the text on the work item itself
+  if (!rt.hasDescription) await jira(route`/rest/api/3/issue/${r.issueKey}`, 'PUT', { fields: { description: ADF(description.split('\n\n').map((p) => [p])) } });
+  return r;
+}
+
 export async function seedSupport({ projectKey, spaceKey }) {
   if (!projectKey || !spaceKey) throw new Error('Pick a service project and a Confluence space.');
   const sds = (await j(await jira(route`/rest/servicedeskapi/servicedesk?limit=100`), 'service projects')).values || [];
@@ -40,12 +64,8 @@ export async function seedSupport({ projectKey, spaceKey }) {
   const link = sr.baseUrl + '/wiki/spaces/' + spaceKey + '/pages/' + pg.pageId;
   const rt = await pickRequestType(sd.id);
   const made = [];
-  const raise = async (summary, description) => {
-    const r = await j(await jira(route`/rest/servicedeskapi/request`, 'POST', { serviceDeskId: sd.id, requestTypeId: rt.id, requestFieldValues: rt.hasDescription ? { summary, description } : { summary } }), 'raise request');
-    // a request type without a description field: put the text on the work item itself
-    if (!rt.hasDescription) await jira(route`/rest/api/3/issue/${r.issueKey}`, 'PUT', { fields: { description: ADF(description.split('\n\n').map((p) => [p])) } });
-    return r.issueKey;
-  };
+  const cust = await demoCustomer(sd.id, 'Demo customer (synthetic)', 'driftcheck-demo-customer@example.com');
+  const raise = async (summary, description) => (await raiseRequest(sd, rt, cust, summary, description)).issueKey;
   // 1: a customer on 9.4.12 (the 9.4 line got the fix in 9.4.18): the agent's reply links the article
   const a = await raise('[Driftcheck demo] Customers stopped getting email notifications',
     'Demo request made by Driftcheck (synthetic customer).\n\nSince this morning our customers get no emails from the portal. The outgoing mail queue keeps growing (over 3,000 items) and flushing it does nothing. We run Jira Service Management on Jira Data Center 9.4.12, two nodes.');
@@ -55,7 +75,7 @@ export async function seedSupport({ projectKey, spaceKey }) {
   const b = await raise('[Driftcheck demo] Mail queue piling up after node restart',
     'Demo request made by Driftcheck (synthetic customer).\n\nOur mail queue is piling up again. I found this article and it says it is a known bug: ' + link + ' . Should we apply the workaround? We are on Jira Data Center 9.12.3.');
   made.push({ key: b, customer: 'Jira 9.12.3', expect: 'has the fix: workaround not needed, look for another cause' });
-  return { requests: made, article: { pageId: pg.pageId, title: pg.title, url: link }, requestType: rt.name, base: sr.baseUrl };
+  return { requests: made, customer: cust ? 'Demo customer (synthetic)' : 'you', article: { pageId: pg.pageId, title: pg.title, url: link }, requestType: rt.name, base: sr.baseUrl };
 }
 
 
@@ -102,8 +122,8 @@ export async function seedKnownError({ projectKey, spaceKey }) {
   const rt = await pickRequestType(sd.id);
   const summary = '[Driftcheck demo] VPN keeps disconnecting on my MacBook';
   const desc = 'Demo request made by Driftcheck (synthetic employee).\n\nMy VPN drops every half hour since last week. MacBook Pro, macOS 15.2.';
-  const inc = await j(await jira(route`/rest/servicedeskapi/request`, 'POST', { serviceDeskId: sd.id, requestTypeId: rt.id, requestFieldValues: rt.hasDescription ? { summary, description: desc } : { summary } }), 'raise request');
-  if (!rt.hasDescription) await jira(route`/rest/api/3/issue/${inc.issueKey}`, 'PUT', { fields: { description: ADF(desc.split('\n\n').map((p) => [p])) } });
+  const emp = await demoCustomer(sd.id, 'Demo employee (synthetic)', 'driftcheck-demo-employee@example.com');
+  const inc = await raiseRequest(sd, rt, emp, summary, desc);
   await j(await jira(route`/rest/api/3/issue/${inc.issueKey}/comment`, 'POST', { body: ADF([['This is a known error. Please follow the workaround here: ', { text: title, href: link }, '.']]), properties: [{ key: 'sd.public.comment', value: { internal: false } }] }), 'agent reply');
   return { problem: key, resolved, incident: inc.issueKey, page: { id: page.id, title, url: link }, base: sr.baseUrl };
 }
