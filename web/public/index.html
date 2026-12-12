@@ -90,10 +90,10 @@
   <p class="measure">Set D: 338 sentences drawn at random from support.atlassian.com pages Driftcheck had never been tuned on, labelled by fresh Claude Opus 5.5 agents under a rule committed to git before the method or the baseline ran. Earlier sets A–C, from confluence.atlassian.com:</p>
   <p class="measure">Three held-out sets of sentences drawn at random from these articles. For each set a fresh agent wrote the labelling rule and fresh Claude Opus 5.5 agents labelled every sentence (stale or not, with the page and the ticket in front of them), and the labels were committed to git before Driftcheck ran on them. Set C was the final test: the method was frozen first and run on it once.</p>
   <div class="tbl-wrap"><table class="ev">
-    <thead><tr><th></th><th>Driftcheck, frozen, blind (set C)</th><th>One Claude Opus 5.5 call per sentence (set C)</th><th>Both agree (sets A+B+C; with set D, 147 of 151)</th></tr></thead>
+    <thead><tr><th></th><th>Driftcheck, frozen, blind (set C)</th><th>One Claude Opus 5.5 call per sentence (set C)</th><th>Flagged by both Driftcheck and the model (sets A+B+C)</th></tr></thead>
     <tbody>
-      <tr><th>Flags that are right</th><td><b>27 of 31</b> (87%)</td><td>44 of 65 (68%)</td><td><b>115 of 117</b> (98%)</td></tr>
-      <tr><th>Stale sentences found</th><td>27 of 63 (43%)</td><td>44 of 63 (70%)</td><td>115 of 275 (42%)</td></tr>
+      <tr><th>Flags that are right</th><td><b>27 of 31</b> (87%)</td><td>44 of 65 (68%)</td><td><b>115 of 117</b> (98%); with set D, 147 of 151</td></tr>
+      <tr><th>Stale sentences found</th><td>27 of 63 (43%)</td><td>44 of 63 (70%)</td><td>115 of the 275 labelled stale in sets A+B+C (42%)</td></tr>
       <tr><th>Cost per article</th><td>Free, deterministic, no model</td><td>One model call per sentence</td><td>One model call per flag</td></tr>
     </tbody>
   </table></div>
