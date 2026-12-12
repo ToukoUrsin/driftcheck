@@ -86,7 +86,7 @@ const App = () => {
         <Text size="small" color="color.text.subtlest">{data.versionFrom === 'request' ? 'Read from the request: ' + data.customerVersion.label : data.versionFrom === 'you' ? 'Set by you' : 'Not stated on the request'}</Text>
       </Inline>
       {!arts.length ? <SectionMessage appearance="information" title="No KB article linked on this request"><Text>Driftcheck reads article links in the description and comments: this site's Confluence, confluence.atlassian.com and support.atlassian.com. When a reply links one with an out-of-date line, it leaves an internal note here.</Text></SectionMessage> : null}
-      {data.stale ? <SectionMessage appearance="warning" title={data.stale === 1 ? '1 line in a linked article is out of date' : data.stale + ' lines in linked articles are out of date'}><Text>Jira has moved on since the article was written. The requester will act on the old line unless you correct it.</Text></SectionMessage>
+      {data.stale ? <SectionMessage appearance="warning" title={data.stale === 1 ? 'A linked article is out of date on 1 Jira work item' : 'Linked articles are out of date on ' + data.stale + ' Jira work items'}><Text>Jira has moved on since the article was written. The requester will act on the old line unless you correct it.</Text></SectionMessage>
         : arts.length ? <SectionMessage appearance="success" title="No out-of-date line in the linked articles"><Text>{'Checked ' + arts.length + (arts.length === 1 ? ' article' : ' articles') + ' against Jira just now. Driftcheck reads the lines that name a bug key and say it is open, tracked or known.'}</Text></SectionMessage> : null}
       {arts.map((a) => (
         <Stack key={a.url} space="space.100">

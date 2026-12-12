@@ -110,7 +110,7 @@ export async function checkRequest(issueKey, opts = {}) {
       articles.push({ source: a.source, link: a.url, url: a.url, title: a.url, error: String(e.message || e).slice(0, 160), stale: [], checked: 0 });
     }
   }
-  return { key: req.key, summary: req.summary, customerVersion: cv, versionFrom: opts.version ? 'you' : cv ? 'request' : null, articles, stale: articles.reduce((n, a) => n + a.stale.reduce((k, s) => k + s.ids.length, 0), 0), checkedAt: new Date().toISOString() };
+  return { key: req.key, summary: req.summary, customerVersion: cv, versionFrom: opts.version ? 'you' : cv ? 'request' : null, articles, stale: articles.reduce((n, a) => n + a.stale.length, 0), checkedAt: new Date().toISOString() };
 }
 
 const adfPara = (text) => ({ type: 'doc', version: 1, content: String(text).split(/\n{2,}/).map((p) => ({ type: 'paragraph', content: [{ type: 'text', text: p }] })) });

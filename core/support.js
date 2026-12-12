@@ -163,7 +163,7 @@ export function forCustomer(f, cv) {
   const c0 = cv && (releaseFor(f, cv) || cv);
   if (c0 && c0.cloud) {
     if (/^(JRASERVER|JSWSERVER|JSDSERVER|CONFSERVER|BSERV|BAM|CWD|FE|CRUC)-/i.test(f.key)) return { status: 'unknown', upgradeTo: null, line: 'The customer is on ' + c0.label + ', and ' + f.key + ' is a Data Center work item: its fix releases don\'t apply to a Cloud site. Ask whether they still see the problem before sending the workaround.', reply: 'You\'re on ' + c0.label + ', and ' + f.key + ' is a Data Center work item, so its fix releases don\'t apply to your site. Are you still seeing the problem?' };
-    if (/^(fixed|done)$/i.test(st.resolution || '')) return { status: 'has-fix', upgradeTo: null, line: 'The customer is on ' + c0.label + ', which gets fixes without an upgrade; Jira shows ' + f.key + ' fixed' + (st.resolved ? ' on ' + st.resolved : '') + ', so the workaround shouldn\'t be needed.', reply: 'You\'re on ' + c0.label + ', which gets fixes without an upgrade, so the workaround shouldn\'t be needed.' };
+    if (/^(fixed|done)$/i.test(st.resolution || '')) return { status: 'has-fix', upgradeTo: null, line: 'The customer is on ' + c0.label + ', which gets fixes without an upgrade; Jira shows ' + f.key + ' fixed' + (st.resolved ? ' on ' + st.resolved : '') + ', so the workaround for that bug shouldn\'t be needed. If the problem persists, it has another cause.', reply: 'You\'re on ' + c0.label + ', which gets fixes without an upgrade, so you shouldn\'t need the workaround for ' + f.key + '. If you still see the problem, it has another cause, so let us know.' };
   }
   // a Data Center or Server customer and a Cloud work item: its fix reaches Cloud sites, not their release
   if (c0 && !c0.cloud && /^[A-Z]+CLOUD-\d/i.test(f.key)) return { status: 'unknown', upgradeTo: null, line: 'The customer is on ' + c0.label + ', and ' + f.key + ' is a Cloud work item: its fix reaches Cloud sites, not Data Center releases. Look for a matching Data Center work item before dropping the workaround.', reply: 'You\'re on ' + c0.label + ', and ' + f.key + ' tracks the problem on Cloud, so its fix doesn\'t tell us about your release. Are you still seeing the problem?' };
@@ -205,7 +205,7 @@ export function forCustomer(f, cv) {
     const from = same[0] || [...vers].sort((a, b) => cmpVer(b.ver, a.ver))[0];
     // a bug that leaves bad data behind (a table out of sync, corrupt index): the upgrade stops it, it doesn't repair what it already did
     if (STATE_BUG.test(st.summary || '')) return { status: 'has-fix', upgradeTo: null, stateBug: true, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so it shouldn\'t happen again; data the bug already changed may still need the repair steps in the article.' };
-    return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix (from ' + from.name + '), so the workaround isn\'t needed.' };
+    return { status: 'has-fix', upgradeTo: null, line: 'You run ' + cv.label + ', which has the fix for ' + f.key + ' (from ' + from.name + '), so you don\'t need the workaround for that bug. If you still see the problem, it has another cause.' };
   }
   const to = same.find((x) => cmpVer(x.ver, v) > 0) || later[0];
   const lad = ladder(vers, v);
