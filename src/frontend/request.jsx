@@ -8,6 +8,8 @@ const card = xcss({ borderColor: 'color.border', borderWidth: 'border.width', bo
 const quote = xcss({ borderLeftWidth: 'border.width.outline', borderLeftStyle: 'solid', borderLeftColor: 'color.border.danger', paddingLeft: 'space.100' });
 const CUST = { 'needs-upgrade': ['removed', 'Still affected'], 'has-fix': ['success', 'Already has the fix'], 'no-fix-coming': ['moved', 'No fix coming'], 'check-rollout': ['inprogress', 'Resolved: check the rollout'], unknown: ['default', 'Release not stated'] };
 const SRC = { site: 'Your KB', 'atlassian-confluence': 'Atlassian KB', 'atlassian-support': 'Atlassian KB' };
+// rows that show the whole reply in the request sidebar (about 36 characters a line there), so it never stops mid-sentence
+const rowsFor = (t) => Math.max(4, String(t || '').split('\n').reduce((n, p) => n + Math.max(1, Math.ceil(p.length / 36)), 0) + 1);
 
 function StaleLine({ issueKey, article, s, onDone }) {
   const [text, setText] = useState(s.reply);
@@ -46,7 +48,7 @@ function StaleLine({ issueKey, article, s, onDone }) {
         {sent ? <SectionMessage appearance="success"><Text>{sent}</Text></SectionMessage> : (
           <Stack space="space.075">
             <Label labelFor={'dc-reply-' + s.id}>Reply to the requester (edit before sending)</Label>
-            <TextArea id={'dc-reply-' + s.id} value={text} onChange={(e) => setText(e.target.value)} resize="vertical" minimumRows={4} />
+            <TextArea id={'dc-reply-' + s.id} value={text} onChange={(e) => setText(e.target.value)} resize="smart" minimumRows={rowsFor(text)} />
             <Inline space="space.100" shouldWrap>
               <LoadingButton appearance="primary" spacing="compact" isLoading={busy === 'pub'} onClick={() => send(true)}>Send reply</LoadingButton>
               <LoadingButton spacing="compact" isLoading={busy === 'int'} onClick={() => send(false)}>Add as internal note</LoadingButton>
