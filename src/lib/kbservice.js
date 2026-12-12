@@ -108,7 +108,8 @@ export function applyNotes(storage, rows, mode = 'note') {
     // a second stale line about the same bug gets its own note only when it is struck (the note explains the strike); a line that
     // only lists the bug (a link title, a bullet) is covered by the note already on the page
     if (notedKeys.has(r.keys[0]) && !strikeSentence(s, r)) { covered.push(r); continue; }
-    const n = addNote(s, r); if (n) { s = n; applied.push({ ...r, how: 'noted' }); notedKeys.add(r.keys[0]); } else missed.push(r);
+    const struck = !!strikeSentence(s, r);
+    const n = addNote(s, r); if (n) { s = n; applied.push({ ...r, how: struck ? 'struck' : 'noted' }); notedKeys.add(r.keys[0]); } else missed.push(r);
   }
   return { storage: s, applied, missed, covered };
 }
@@ -182,7 +183,7 @@ export function noteSummary(rows) {
     return s.length > 230 ? s.slice(0, 227) + '...' : s;
   }
   const rw = rows.filter((r) => r.how === 'rewrote'), nt = rows.filter((r) => r.how !== 'rewrote');
-  if (rows.length === 1) return (rw.length ? 'rewrote the line about ' : 'added a fixed-in note for ') + rows[0].keys[0] + ' (Jira: ' + rows[0].result.jira + ')';
+  if (rows.length === 1) return (rw.length ? 'rewrote the line about ' : rows[0].how === 'struck' ? 'struck the old line through and added a fixed-in note for ' : 'added a fixed-in note for ') + rows[0].keys[0] + ' (Jira: ' + rows[0].result.jira + ')';
   const part = (xs, verb, one, many) => xs.length ? verb + ' ' + xs.length + ' ' + (xs.length === 1 ? one : many) + ': ' + xs.map((r) => r.keys[0] + ' (Jira: ' + r.result.jira + ')').join('; ') : null;
   const s = [part(rw, 'rewrote', 'line', 'lines'), part(nt, 'added', 'fixed-in note', 'fixed-in notes')].filter(Boolean).join('; ');
   return s.length > 230 ? s.slice(0, 227) + '...' : s;
@@ -271,13 +272,23 @@ export function flatten(s) {
 }
 
 /** The source banner and title for one article read from confluence.atlassian.com's REST API (pure; shared with the local verifier). */
+/** Atlassian's own page furniture that means nothing in a copy: the "Page Migrated" box (the import note links the live copy
+ *  instead), the page-properties table that only says "robots: noindex", and the authors' hidden template instructions. */
+export function dropClutter(s) {
+  return String(s)
+    .replace(/<ac:structured-macro ac:name="(?:info|note|warning)"[^>]*>(?:(?!<\/ac:structured-macro>)[\s\S])*?<ac:parameter ac:name="title">\s*Page Migrated\s*<\/ac:parameter>[\s\S]*?<\/ac:structured-macro>/gi, '')
+    .replace(/<ac:structured-macro ac:name="details"[^>]*>\s*<ac:rich-text-body>\s*<table>\s*<tbody>(?:\s*<tr>\s*<t[hd]>[^<]*<\/t[hd]>\s*<t[hd]>[^<]*<\/t[hd]>\s*<\/tr>)*\s*<\/tbody>\s*<\/table>\s*<\/ac:rich-text-body>\s*<\/ac:structured-macro>/gi, (m) => (/robots|noindex/i.test(m) ? '' : m))
+    .replace(/<ac:structured-macro ac:name="hide"[^>]*>[\s\S]*?<\/ac:structured-macro>/gi, '');
+}
+
 export function importedArticle(p) {
   const src = 'https://confluence.atlassian.com' + p._links.webui;
   const srcSpace = /\/spaces\/([^/]+)\//.test(src) ? src : 'https://confluence.atlassian.com/spaces/' + p.space.key + '/pages/' + p.id;
   const live = /https:\/\/support\.atlassian\.com\/[^"<\s]+/.exec(p.body.storage.value || '');
   const liveNote = live ? '<p>Atlassian has since moved this article to <a href="' + esc(live[0]) + '">support.atlassian.com</a>; check the live copy there.</p>' : '';
   const head = '<ac:structured-macro ac:name="note" ac:schema-version="1"><ac:rich-text-body><p>Imported from Atlassian\'s public docs: <a href="' + esc(srcSpace) + '">' + esc(p.title) + '</a> (space ' + esc(p.space.key) + ', last edited ' + esc((p.version?.when || '').slice(0, 10)) + '). The work items it cites live on <a href="' + PUBLIC_JIRA + '">jira.atlassian.com</a>.</p>' + liveNote + '</ac:rich-text-body></ac:structured-macro>';
-  return { head, title: p.title.slice(0, 230), body: head + sanitize(p.body.storage.value), flatBody: head + flatten(sanitize(p.body.storage.value)) };
+  const body = dropClutter(p.body.storage.value || '');
+  return { head, title: p.title.slice(0, 230), body: head + sanitize(body), flatBody: head + flatten(sanitize(body)) };
 }
 
 /** Copies Atlassian public KB/doc articles (by page id on confluence.atlassian.com) into a space, each with its source link. */

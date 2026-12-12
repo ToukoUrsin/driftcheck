@@ -45,10 +45,10 @@ function StaleLine({ issueKey, article, s, onDone }) {
         </Inline>
         {sent ? <SectionMessage appearance="success"><Text>{sent}</Text></SectionMessage> : (
           <Stack space="space.075">
-            <Label labelFor={'dc-reply-' + s.id}>Correction for the customer (edit before sending)</Label>
+            <Label labelFor={'dc-reply-' + s.id}>Reply to the requester (edit before sending)</Label>
             <TextArea id={'dc-reply-' + s.id} value={text} onChange={(e) => setText(e.target.value)} resize="vertical" minimumRows={4} />
             <Inline space="space.100" shouldWrap>
-              <LoadingButton appearance="primary" spacing="compact" isLoading={busy === 'pub'} onClick={() => send(true)}>Send to customer</LoadingButton>
+              <LoadingButton appearance="primary" spacing="compact" isLoading={busy === 'pub'} onClick={() => send(true)}>Send reply</LoadingButton>
               <LoadingButton spacing="compact" isLoading={busy === 'int'} onClick={() => send(false)}>Add as internal note</LoadingButton>
             </Inline>
           </Stack>
@@ -56,7 +56,7 @@ function StaleLine({ issueKey, article, s, onDone }) {
         {article.editable ? (
           <Inline space="space.100" alignBlock="center" shouldWrap>
             <Text size="small" color="color.text.subtlest">Fix the article for everyone:</Text>
-            <LoadingButton spacing="compact" isLoading={busy === 'rewrite'} onClick={() => fix('rewrite')}>Rewrite the line</LoadingButton>
+            <LoadingButton spacing="compact" isLoading={busy === 'rewrite'} onClick={() => fix('rewrite')}>Correct the line</LoadingButton>
             <LoadingButton spacing="compact" appearance="subtle" isLoading={busy === 'note'} onClick={() => fix('note')}>Add a dated note</LoadingButton>
           </Inline>
         ) : <Text size="small" color="color.text.subtlest">This is Atlassian's own article, so only the reply can be corrected here.</Text>}
@@ -87,7 +87,7 @@ const App = () => {
       </Inline>
       {!arts.length ? <SectionMessage appearance="information" title="No KB article linked on this request"><Text>Driftcheck reads article links in the description and comments: this site's Confluence, confluence.atlassian.com and support.atlassian.com. When a reply links one with an out-of-date line, it leaves an internal note here.</Text></SectionMessage> : null}
       {data.stale ? <SectionMessage appearance="warning" title={data.stale === 1 ? '1 line in a linked article is out of date' : data.stale + ' lines in linked articles are out of date'}><Text>Jira has moved on since the article was written. The customer will act on the old line unless you correct it.</Text></SectionMessage>
-        : arts.length ? <SectionMessage appearance="success" title="Linked articles agree with Jira"><Text>{'Checked ' + arts.length + (arts.length === 1 ? ' article' : ' articles') + ' just now.'}</Text></SectionMessage> : null}
+        : arts.length ? <SectionMessage appearance="success" title="No out-of-date line in the linked articles"><Text>{'Checked ' + arts.length + (arts.length === 1 ? ' article' : ' articles') + ' against Jira just now. Driftcheck reads the lines that name a bug key and say it is open, tracked or known.'}</Text></SectionMessage> : null}
       {arts.map((a) => (
         <Stack key={a.url} space="space.100">
           <Inline space="space.075" alignBlock="center" shouldWrap>
@@ -96,7 +96,8 @@ const App = () => {
           </Inline>
           {a.error ? <Text size="small" color="color.text.subtlest">{"Couldn't read it: " + a.error}</Text> : null}
           {a.stale.map((s) => <StaleLine key={s.id} issueKey={key} article={a} s={s} onDone={() => load(ver)} />)}
-          {!a.error && !a.stale.length ? <Text size="small">{a.checked ? a.checked + ' bug-state ' + (a.checked === 1 ? 'line agrees' : 'lines agree') + ' with Jira.' : 'No line about a bug\'s state to check.'}</Text> : null}
+          {!a.error && !a.stale.length ? <Text size="small">{a.checked ? a.checked + ' bug-state ' + (a.checked === 1 ? 'line agrees' : 'lines agree') + ' with Jira.' : 'No line on this page still calls a bug open.'}</Text> : null}
+          {(a.cited || []).some((c) => c.customer && c.customer.status !== 'unknown') ? <Text size="small" color="color.text.subtlest">{'For this customer' + (data.customerVersion ? ' (' + data.customerVersion.label + ')' : '') + ':'}</Text> : null}
           {(a.cited || []).filter((c) => c.customer && c.customer.status !== 'unknown').map((c) => (
             <Inline key={c.key} space="space.075" alignBlock="center" shouldWrap>
               <Lozenge appearance={(CUST[c.customer.status] || CUST.unknown)[0]} isBold>{(CUST[c.customer.status] || CUST.unknown)[1]}</Lozenge>

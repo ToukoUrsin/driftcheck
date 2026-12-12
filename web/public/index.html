@@ -39,9 +39,9 @@
   <figure class="specimen kb-spec" aria-label="A real stale line on support.atlassian.com, its work item, and what Driftcheck tells a customer on Jira 9.4.12">
     <div class="doc">
       <p class="doc-crumb">support.atlassian.com › Jira › Knowledge base</p>
-      <p class="doc-title">Jira/Service Management’s notifications are piling up in the mail queue due to the bug JRASERVER-62072</p>
+      <p class="doc-title">Jira/Service Managements notifications are piling up in the mail queue due to the bug JRASERVER-62072</p>
       <p class="doc-h">Solution</p>
-      <p class="doc-line"><mark class="flag">Since the bug has not been fixed yet</mark>, the only way to ensure that the Mail Queue Service can be automatically scheduled again is to re-start the Jira application.</p>
+      <p class="doc-line"><mark class="flag">Since the bug has not been fixed yet</mark>, the only way to ensure that the Mail Queue Service can be automatically scheduled again is to re-start the Jira application by following the steps below:</p>
       <div class="ticket" aria-hidden="false"><span class="key">JRASERVER-62072</span><span class="tk-sum">Database connectivity issue causes scheduled jobs to break</span><span class="tk-state">Closed · Fixed in 9.11.0, 9.4.18 · resolved 30 Aug 2023 · 61 votes</span></div>
       <div class="note"><b>For a customer on Jira 9.4.12:</b> still affected; the workaround applies until 9.4.18 or a later 9.4.x, or 9.11.0 or later. <b>On 9.12.3:</b> already fixed since 9.11.0; the workaround isn’t needed.</div>
     </div>
@@ -118,7 +118,7 @@
   </div>
   <div class="shot-row">
     <figure><img src="/shots/kb-fix.webp" width="1440" height="900" alt="The stale line 'This is an open issue being tracked at JRASERVER-45878' with a Driftcheck info note under it: fixed in 9.1.0, readers on Jira 11.2 have the fix"></figure>
-    <div><h3>Fix it in one click</h3><p>“Rewrite the line” swaps a stale bug-state sentence for what Jira says, with the fix version and a dated marker; a sentence that says more gets a dated note under it instead. Each fix saves a page version that says why. Status tables, lozenges, releases, owners and due dates are rewritten in place.</p></div>
+    <div><h3>Fix it in one click</h3><p>“Correct the line” swaps a stale bug-state sentence for what Jira says, with the fix version and a dated marker; a sentence that says more gets a dated note under it instead. Each fix saves a page version that says why. Status tables, lozenges, releases, owners and due dates are rewritten in place.</p></div>
   </div>
   <div class="shot-row">
     <figure><img src="/shots/kb-sweep.webp" width="1440" height="900" alt="Driftcheck app page, Fix a whole space: Fixed 47 lines on 40 articles: 12 rewritten to match Jira, 35 with a dated note. Each article is a page version you can roll back."></figure>
@@ -142,13 +142,13 @@
     <li><strong>Judge by version.</strong> A page in the Jira 11.2 docs that calls a bug fixed in 9.1.0 open is wrong for every reader of that page. A cross-version KB article gets a note that says who has the fix and who still needs the workaround. Fixed-in-this-release notes, Cloud tickets cited on Data Center pages, and pages that already name the fix are left alone.</li>
     <li><strong>Fix in place, or say why not.</strong> The stale line rewritten to match Jira (or a dated note under it), or the lozenge, version, mention or date rewritten where it sits. Every change is a page version you can roll back.</li>
   </ol>
-  <p class="measure small">No language model runs in the app: the check is deterministic and runs on Atlassian’s Forge platform. The only data that leaves your site is the work-item key, sent to jira.atlassian.com when a page cites a public Atlassian work item.</p>
+  <p class="measure small">No language model decides a verdict: the check is deterministic and runs on Atlassian’s Forge platform (in Rovo, Rovo’s own model words the answer). The only data that leaves your site is the work-item key, sent to jira.atlassian.com when a page cites a public Atlassian work item.</p>
   <p class="measure small">Also on your own pages: release plans and status tables. <a href="/apache">Tried on 2,082 public Apache wiki pages</a>.</p>
 </section>
 
 <section id="install" class="install">
   <h2>Install it</h2>
-  <p class="measure">Driftcheck installs on Confluence and Jira Cloud from one link. Choose both products on the install screen. Then open Apps › Driftcheck in Confluence and, under “Try it on a support request”, click “Create support demo”: it copies a real Atlassian KB article in and raises two labelled synthetic requests that link it, one customer on Jira 9.4.12 and one on 9.12.3. “Try it on real Atlassian KB articles” and “Fix a whole space” check and fix a whole KB.</p>
+  <p class="measure">Driftcheck installs on Confluence and Jira Cloud from one link. Choose both products on the install screen. Then open Apps › Driftcheck in Confluence and, under “Try it on a support request”, click “Create support demo”: it copies a real Atlassian KB article in and raises two labelled synthetic requests that link it, one customer on Jira 9.4.12 and one on Jira Service Management 5.12.3 (it ships with Jira 9.12.3). “Try it on real Atlassian KB articles” and “Fix a whole space” check and fix a whole KB.</p>
   <p class="cta"><a class="btn" id="install-link" href="https://developer.atlassian.com/console/install/7b069556-5139-4f53-b3c3-00dc82417319?signature=AYABeFLTV8a5dMkrTF9R3EthBkIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJb5DD98aWQqDHTdvV1P8owAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGhIgcEDIS2msU%2Fd5AIBEIA7iwk7etvFR5WcNHZc0AaTkdGRqdbPWpScmb1eOgBKpiGMuEXMwIW%2FeXyQeRFAda16P81%2BwTsJ6xdCZVsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHZZKHu2nNaFHVVj4uGdCpGAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMizXsKcwApfj76ldsAgEQgDsE1vHRha9Kv0FG8mFmLrZr86ALhGAF2z%2BMF%2FTS6ua4KSwE6P%2F7J%2FMqY2sL4cZ7fO%2FTZPNx00GK6eul6gAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEARcteSag8Z9BtkTVXh0CShkAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxM9CaWgZ2sficS%2FaoCARCAO2EknXH65eBM2KzBVLmv%2FvS3VrSWjV8kWnTMUOwX%2Ff8F2Ogo7GzfTBOQ1tREIux7cwHW%2BV6Wh8CZcgMnAgAAAAAMAAAQAAAAAAAAAAAAAAAAAAOLqFSUtJDhNRNGcfiWR7f%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJsHlbeMd4fdkyhr1gPHMdkPSNtJaqk7k%2BziXMgj90l6jvTywo7YHFHYHhOK%2FPnijIe8qeTxEJTvQY9ciZgvFGQKO8%3D&amp;product=confluence&amp;product=jira">Install Driftcheck</a><a class="link" href="https://github.com/ToukoUrsin/driftcheck">Source and setup (MIT)</a></p>
 </section>
 </main>

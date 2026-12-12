@@ -43,7 +43,7 @@ export function ClaimCard({ row, onFix, busy, showFix = true }) {
         {disagree && showFix ? (
           row.fixable
             ? (rewritable
-              ? <Inline space="space.100"><LoadingButton appearance="primary" spacing="compact" isLoading={busy === 'rewrite' || busy === true} onClick={() => onFix('rewrite')}>Rewrite the line</LoadingButton><LoadingButton spacing="compact" isLoading={busy === 'note'} onClick={() => onFix('note')}>Add a note instead</LoadingButton></Inline>
+              ? <Inline space="space.100"><LoadingButton appearance="primary" spacing="compact" isLoading={busy === 'rewrite' || busy === true} onClick={() => onFix('rewrite')}>Correct the line</LoadingButton><LoadingButton spacing="compact" isLoading={busy === 'note'} onClick={() => onFix('note')}>Add a note instead</LoadingButton></Inline>
               : <Inline><LoadingButton appearance="primary" spacing="compact" isLoading={!!busy} onClick={() => onFix('note')}>{row.kb ? 'Add a fixed-in note' : 'Update page to match Jira'}</LoadingButton></Inline>)
             : <Text size="small" color="color.text.subtlest">This is written in a sentence, so Driftcheck won't rewrite it. Edit the page to fix it.</Text>
         ) : null}

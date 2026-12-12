@@ -73,8 +73,8 @@ export async function seedSupport({ projectKey, spaceKey }) {
   made.push({ key: a, customer: 'Jira 9.4.12', expect: 'still affected: workaround applies, 9.4.18 fixes it' });
   // 2: a customer on 9.12.3 pasted the same article: they already have the fix
   const b = await raise('[Driftcheck demo] Mail queue piling up after node restart',
-    'Demo request made by Driftcheck (synthetic customer).\n\nOur mail queue is piling up again. I found this article and it says it is a known bug: ' + link + ' . Should we apply the workaround? We are on Jira Data Center 9.12.3.');
-  made.push({ key: b, customer: 'Jira 9.12.3', expect: 'has the fix: workaround not needed, look for another cause' });
+    'Demo request made by Driftcheck (synthetic customer).\n\nOur mail queue is piling up again. I found this article and it says it is a known bug: ' + link + ' . Should we apply the workaround? We are on Jira Service Management 5.12.3 (Data Center).');
+  made.push({ key: b, customer: 'Jira Service Management 5.12.3 (ships with Jira 9.12.3)', expect: 'has the fix: workaround not needed, look for another cause' });
   return { requests: made, customer: cust ? 'Demo customer (synthetic)' : 'you', article: { pageId: pg.pageId, title: pg.title, url: link }, requestType: rt.name, base: sr.baseUrl };
 }
 

@@ -57,6 +57,23 @@ export function productOfKey(key) {
   return ({ JRASERVER: 'Jira', JRACLOUD: 'Jira', JSWSERVER: 'Jira', JSWCLOUD: 'Jira', JSDSERVER: 'Jira Service Management', JSDCLOUD: 'Jira Service Management', CONFSERVER: 'Confluence', CONFCLOUD: 'Confluence', BSERV: 'Bitbucket', BCLOUD: 'Bitbucket', BAM: 'Bamboo', CWD: 'Crowd', FE: 'Fisheye', CRUC: 'Crucible' })[p] || null;
 }
 /** The customer's release of the product this finding is about: { ver, name, label } or null when they named only other products. */
+// Jira Service Desk 3.3-3.8 to Jira 7.3-7.5, from Atlassian's "Jira applications compatibility matrix"; 3.0-3.2 match 7.0-7.2
+// patch for patch, and 3.9-3.16 are Jira 7.6-7.13 with the same patch number
+const JSD3 = { '3.3.0': '7.3.0', '3.3.1': '7.3.1', '3.4.0': '7.3.3', '3.4.1': '7.3.4', '3.4.2': '7.3.5', '3.5.0': '7.3.6', '3.5.1': '7.3.7', '3.5.2': '7.3.8', '3.5.3': '7.3.9',
+  '3.6.0': '7.4.0', '3.6.1': '7.4.1', '3.6.2': '7.4.2', '3.6.4': '7.4.3', '3.7.0': '7.4.4', '3.7.1': '7.4.5', '3.7.2': '7.4.6', '3.8.1': '7.5.0', '3.8.2': '7.5.1', '3.8.3': '7.5.2', '3.8.4': '7.5.3', '3.8.5': '7.5.4' };
+export function jsd3ToJira7(v) {
+  const [, b, c = 0] = v;
+  if (b <= 2) return [7, b, c];
+  if (b >= 9 && b <= 16) return [7, b - 3, c];
+  const j = JSD3['3.' + b + '.' + c]; return j ? j.split('.').map(Number) : null;
+}
+export function jira7ToJsd3(v) {
+  const [, b, c = 0] = v;
+  if (b <= 2) return [3, b, c];
+  if (b >= 6 && b <= 13) return [3, b + 3, c];
+  const k = Object.keys(JSD3).find((x) => JSD3[x] === '7.' + b + '.' + c); return k ? k.split('.').map(Number) : null;
+}
+
 export function releaseFor(f, cv) {
   if (!cv) return null;
   const prod = productOfKey(f.key);
@@ -71,6 +88,9 @@ export function releaseFor(f, cv) {
   const JSM = 'Jira Service Management';
   const pair = prod === JSM ? all.find((x) => x.product === 'Jira' && x.ver) : prod === 'Jira' ? all.find((x) => x.product === JSM && x.ver) : null;
   if (pair) {
+    // Jira 7.x shipped with Jira Service Desk 3.x on a table of its own (Atlassian's compatibility matrix)
+    const v7 = pair.ver[0] === 3 && prod === 'Jira' ? jsd3ToJira7(pair.ver) : pair.ver[0] === 7 && prod === JSM ? jira7ToJsd3(pair.ver) : null;
+    if (v7) { const name = v7.join('.'); return { product: prod, ver: v7, name, label: prod + ' ' + name + ' (ships with ' + pair.label + ')', mapped: true }; }
     const [a, b, c] = pair.ver, to = prod === JSM ? (a === 8 ? 4 : a === 9 ? 5 : a >= 10 ? a : null) : (a === 4 ? 8 : a === 5 ? 9 : a >= 10 ? a : null);
     if (to != null) { const ver = [to, b, c ?? 0]; const name = ver.slice(0, pair.ver.length).join('.'); return { product: prod, ver, name, label: prod + ' ' + name + ' (ships with ' + pair.label + ')', mapped: true }; }
   }

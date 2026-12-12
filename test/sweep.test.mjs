@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nextCursor, compactCheck, noteable, tally } from '../src/lib/sweep.js';
-import { applyNotes, noteSummary, importedArticle, sourceSpace } from '../src/lib/kbservice.js';
+import { applyNotes, noteSummary, importedArticle, sourceSpace, dropClutter } from '../src/lib/kbservice.js';
 import { WALL_ARTICLES, SAMPLE_ARTICLES, ARTICLE_SETS } from '../src/lib/articles.js';
 
 const ART = '<h2>Cause</h2><p>This is an open issue being tracked at <a href="https://jira.atlassian.com/browse/JRASERVER-45878">JRASERVER-45878</a>.</p>' +
@@ -72,4 +72,12 @@ test('the wall set: 40 distinct real page ids, including the CSV and HTTP access
   assert.ok(WALL_ARTICLES.includes('1688897318') && WALL_ARTICLES.includes('1822590851'));
   assert.equal(SAMPLE_ARTICLES.length, 8);
   assert.equal(ARTICLE_SETS.wall, WALL_ARTICLES);
+});
+
+test('dropClutter removes the Page Migrated box, the robots table and the template instructions', () => {
+  const s = '<ac:structured-macro ac:name="info" ac:schema-version="1"><ac:parameter ac:name="title">Page Migrated</ac:parameter><ac:rich-text-body><p>This page has been moved.</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name="details" ac:schema-version="1"><ac:rich-text-body><table><tbody><tr><td>robots</td><td>noindex</td></tr></tbody></table></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name="hide"><ac:plain-text-body><![CDATA[x]]></ac:plain-text-body></ac:structured-macro><h1>Solution</h1><ac:structured-macro ac:name="info"><ac:rich-text-body><p>Keep me</p></ac:rich-text-body></ac:structured-macro>';
+  const o = dropClutter(s);
+  assert.doesNotMatch(o, /Page Migrated|noindex|CDATA/);
+  assert.match(o, /<h1>Solution<\/h1>/);
+  assert.match(o, /Keep me/);
 });

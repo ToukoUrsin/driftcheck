@@ -133,7 +133,7 @@ const App = () => {
         <Box xcss={panel}>
           <Stack space="space.150">
             <Heading size="small">Try it on a support request (1 minute)</Heading>
-            <Text size="small" color="color.text.subtle">Copies one real Atlassian KB article into a space you choose (its "known bug" line is out of date on Atlassian's own KB today) and raises two demo requests in a service project that link it: a customer on Jira 9.4.12, who still needs the workaround, and one on 9.12.3, who already has the fix. Open either request: the "KB articles" panel on the right shows the difference. Delete them afterwards.</Text>
+            <Text size="small" color="color.text.subtle">Copies one real Atlassian KB article into a space you choose (its "known bug" line is out of date on Atlassian's own KB today) and raises two demo requests in a service project that link it: a customer on Jira 9.4.12, who still needs the workaround, and one on Jira Service Management 5.12.3 (it ships with Jira 9.12.3), who already has the fix. Open either request: the "KB articles" panel on the right shows the difference. Delete them afterwards.</Text>
             <Inline space="space.100" alignBlock="end" shouldWrap>
               <Box xcss={xcss({ width: '260px' })}><Label labelFor="sdp">Service project</Label><Select inputId="sdp" options={sdOpts} value={supProj} onChange={setSupProj} isLoading={!pick} placeholder="Service project" /></Box>
               <Box xcss={xcss({ width: '260px' })}><Label labelFor="sds">Confluence space for the article</Label><Select inputId="sds" options={spaceOpts} value={supSpace} onChange={setSupSpace} isLoading={!pick} placeholder="Space" /></Box>

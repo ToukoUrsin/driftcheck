@@ -60,3 +60,5 @@ table.ev{border-collapse:collapse;min-width:640px;width:100%;font-size:.95rem}
 .kb-spec mark.flag{color:inherit;background:linear-gradient(rgba(214,69,65,.22),rgba(214,69,65,.22)) no-repeat 0 0/0% 100%;animation:flagbg .7s var(--ease) .9s forwards;border-bottom:2px solid var(--red);padding:0 1px}
 @keyframes flagbg{to{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){.kb-spec mark.flag{animation:none;background-size:100% 100%}}
+
+@media (max-width:640px){table.ev{min-width:0;font-size:.84rem}.ev th,.ev td{padding:.55rem .45rem}.ev tbody th{white-space:normal}}
